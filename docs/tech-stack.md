@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Documento | Stack tecnológico |
-| Estado | APROBADO (2026-11-25) |
+| Estado | APROBADO (2026-11-25) · rev. 1 APROBADA (2026-11-26) |
 | Rama | `docs/spec-stack` |
 | Depende de | `docs/specs/stack-tecnologico.md` (dudas S1–S13 resueltas el 2026-11-25) |
 | Fecha | 2026-11-25 |
@@ -43,7 +43,7 @@ Versiones consultadas en el registro de npm el 2026-11-25. Se fijan exactas al i
 - **Audio:** el micrófono entra por la Web Audio API en un AudioWorklet, que corre aparte de la interfaz. Allí `pitchy` saca el tono y aubio los ataques. Cada librería va envuelta en un módulo propio (`audio/pitch`, `audio/onset`, más adelante `audio/chords`), para poder cambiarla sin tocar el resto. La calibración del retardo se aplica en ese mismo punto.
 - **MIDI:** con la Web MIDI API del navegador, sin librería, en Android y Windows. En iOS no existe (D6), y allí el piano va por micrófono.
 - **Juego y partitura:** PixiJS dibuja la vista de juego. alphaTab lee los archivos, dibuja la partitura y la tablatura y suena el acompañamiento. Los dos comparten el mismo reloj de la canción.
-- **Datos:** todo vive en IndexedDB (Dexie). Firebase solo recibe el progreso, en Cloud Firestore, en un documento por usuario; la app funciona igual sin conexión y sincroniza al volver.
+- **Datos:** todo vive en IndexedDB (Dexie). Firebase solo recibe el progreso, en Cloud Firestore, en un documento raíz por usuario con subcolecciones (M7; detalle en `docs/domain-model.md` §5); la app funciona igual sin conexión y sincroniza al volver.
 - **Diseño:** los colores, tipografía, espaciados y animaciones se definen como variables del sistema de diseño (Tailwind). Los componentes de shadcn/ui, la vista de juego y el estilo de alphaTab usan esas mismas variables (D11).
 
 ## 4. Estructura del repositorio
@@ -122,3 +122,9 @@ La primera vez, Playwright necesita sus navegadores: `npx playwright install`.
 | # | Duda | Opciones | Recomendación | Estado |
 |---|---|---|---|---|
 | S14 | **Base de datos de Firebase para el progreso** | Cloud Firestore / Realtime Database | Cloud Firestore: guarda documentos por usuario con reglas de seguridad claras, funciona sin conexión y cabe de sobra en el plan gratuito | ✅ **Cloud Firestore**, con reglas que solo dejan leer y escribir a tu cuenta |
+
+## 10. Revisiones
+
+| Rev. | Fecha | Cambio | Motivo |
+|---|---|---|---|
+| 1 | 2026-11-26 | §3: el progreso va en un documento raíz por usuario con subcolecciones, no en un único documento | M7: un documento de Firestore admite como máximo 1 MiB |
