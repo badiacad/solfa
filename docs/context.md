@@ -8,9 +8,11 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 
 ## Estado
 
-- **Fase:** spec del producto **APROBADA** el 2026-11-25 (`docs/specs/producto-solfa.md`).
+- **Fase:** spec del producto **APROBADA** el 2026-11-25 (`docs/specs/producto-solfa.md`), fusionada en `main` (PR #1, `9d38b7f`). Spec del stack y `docs/tech-stack.md` **APROBADOS** el 2026-11-25, sin subir todavía.
 - **Carpeta:** `E:\Repositorio\Musician`, con git (rama `main`) enlazado a `badiacad/solfa`. Primer commit `d569820` en `main`.
-- **Siguiente paso:** commit y PR en borrador de la spec en la rama `docs/spec-producto`, cuando haya OK. Después, la spec del stack.
+- **Dudas del stack:** S1–S13 resueltas el 2026-11-25.
+- **`docs/tech-stack.md` y la spec del stack APROBADOS** el 2026-11-25. Las versiones se consultaron en npm ese día.
+- **Siguiente paso:** commit y PR en la rama `docs/spec-stack` (con OK). Después, las specs de lógica de negocio, modelo de datos, UI (con maquetas, D11) y roadmap.
 
 ## Decisiones
 
@@ -32,9 +34,25 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 | P4 | **Idiomas:** español, catalán e inglés, en la interfaz y en el temario. Los textos van separados del código desde el primer slice. | 2026-11-25 |
 | P5 | **Alojamiento:** Cloudflare Pages, con HTTPS y Cloudflare Access para que solo entres tú. Firebase queda solo para sincronizar el progreso. Hay que comprobar en el primer slice que Access no rompe la PWA instalada ni el modo sin conexión. | 2026-11-25 |
 | P6 | **Repertorio inicial:** pocas obras y muy revisadas, unas 8–12 por grado e instrumento, revisadas a mano (tonalidad, digitación, tablatura, nivel y licencia). El catálogo crece con cada slice. | 2026-11-25 |
+| S1 | **Interfaz:** TypeScript + React, compilado con Vite. La vista de juego se dibuja aparte (S2). | 2026-11-25 |
+| S2 | **Vista de juego:** WebGL con PixiJS, con Canvas 2D de respaldo. | 2026-11-25 |
+| D11 | **Diseño bonito y profesional, nada cutre.** Antes de programar cada pantalla hay una maqueta visual de alta fidelidad para aprobar. Primero se define un sistema de diseño (colores, tipografía, espaciados, componentes y animaciones) y todo lo sigue. Cada slice se revisa también por su aspecto en móvil y PC, y no se da por hecho si no está a la altura. | 2026-11-25 |
+| S3 | **Partituras, tablaturas e importación:** alphaTab. Lee Guitar Pro 3–7, MusicXML y MIDI, dibuja partitura y tablatura con letra y reproduce el acompañamiento. Licencia MPL-2.0. Su estilo se ajusta al sistema de diseño (D11). | 2026-11-25 |
+| S4 | **Detección de tono (notas sueltas):** librería pequeña de licencia permisiva (candidata `pitchy`, algoritmo MPM, MIT) dentro de un AudioWorklet, envuelta en un módulo propio para poder cambiarla. Se mide con grabaciones reales de guitarra en el primer slice. | 2026-11-25 |
+| S5 | **Detección de ataques (ritmo):** con librería, dentro del AudioWorklet y envuelta en un módulo propio. La librería concreta queda en la duda S5.1. | 2026-11-25 |
+| S5.1 | **Librería de ataques:** aubio (`aubiojs`, compilada a WebAssembly, GPL-3.0), dentro del AudioWorklet y envuelta en el módulo propio de S5. Su licencia no afecta al uso personal; si algún día cambia el uso, se revisa o se sustituye por otra. | 2026-11-25 |
+| S6 | **Acordes y varias notas a la vez:** modelo `basic-pitch` de Spotify (Apache-2.0) en el navegador, envuelto en un módulo propio. Llega en un slice posterior al primero; al empezarlo se mide su rendimiento en tus móviles. | 2026-11-25 |
+| S7 | **Almacenamiento local:** IndexedDB con Dexie, para el catálogo, las canciones importadas, el progreso y los ajustes (calibración incluida). | 2026-11-25 |
+| S8 | **Inicio de sesión en Firebase:** con cuenta de Google. Las reglas de seguridad solo dejan leer y escribir a tu cuenta. En el primer slice se comprueba que funciona en la PWA instalada en iOS. | 2026-11-25 |
+| S9 | **PWA y modo sin conexión:** `vite-plugin-pwa` (Workbox). Genera el manifiesto y el *service worker*, guarda en caché la app con sus WebAssembly y modelos, y avisa de las actualizaciones. Su encaje con Cloudflare Access se comprueba en el primer slice (P5). | 2026-11-25 |
+| S10 | **Traducciones:** i18next con `react-i18next`, para la interfaz y el temario en español, catalán e inglés. Cada idioma se carga cuando hace falta y queda disponible sin conexión. | 2026-11-25 |
+| S11 | **Tests:** Vitest para la lógica (evaluación, puntuación, detección y temario) y Playwright para los flujos en Chromium, WebKit y Firefox. El audio se prueba siempre con grabaciones reales guardadas, inyectadas como micrófono, nunca con el micrófono en vivo. | 2026-11-25 |
+| S13 | **Sistema de diseño:** Tailwind CSS + shadcn/ui (sobre Radix). Los componentes se adaptan a un sistema de diseño propio (colores, tipografía, espaciados, componentes y animaciones), definido antes de la primera pantalla (D11). | 2026-11-25 |
+| S12 | **Integración continua y publicación:** GitHub Actions. Pasa Vitest y Playwright en cada PR y publica en Cloudflare Pages al fusionar en `main`. El token de Cloudflare lo guarda el usuario como secreto de GitHub; nunca va en el código. | 2026-11-25 |
+| S14 | **Base de datos de Firebase:** Cloud Firestore, con el progreso en un documento por usuario y reglas de seguridad que solo dejan leer y escribir a tu cuenta. | 2026-11-25 |
 
 ## Dudas abiertas
 
 Las dudas del producto (P1–P6) están todas resueltas.
 
-El stack web (framework, motor de partituras, detección de tono y de acordes) se decide en su propia spec.
+Las del stack (S1–S13) están todas resueltas (`docs/specs/stack-tecnologico.md` §7). La S14, surgida al escribir `docs/tech-stack.md`, también.
