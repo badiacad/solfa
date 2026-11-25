@@ -8,11 +8,11 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 
 ## Estado
 
-- **Fase:** spec del producto **APROBADA** el 2026-11-25 (`docs/specs/producto-solfa.md`), fusionada en `main` (PR #1, `9d38b7f`). Spec del stack y `docs/tech-stack.md` **APROBADOS** el 2026-11-25, sin subir todavía.
+- **Fase:** spec del producto **APROBADA** el 2026-11-25 (`docs/specs/producto-solfa.md`), fusionada en `main` (PR #1, `9d38b7f`). Spec del stack y `docs/tech-stack.md` **APROBADOS** el 2026-11-25 y fusionados en `main` (PR #2, `b2f029f`).
 - **Carpeta:** `E:\Repositorio\Musician`, con git (rama `main`) enlazado a `badiacad/solfa`. Primer commit `d569820` en `main`.
-- **Dudas del stack:** S1–S13 resueltas el 2026-11-25.
-- **`docs/tech-stack.md` y la spec del stack APROBADOS** el 2026-11-25. Las versiones se consultaron en npm ese día.
-- **Siguiente paso:** commit y PR en la rama `docs/spec-stack` (con OK). Después, las specs de lógica de negocio, modelo de datos, UI (con maquetas, D11) y roadmap.
+- **Dudas del stack:** S1–S14 resueltas el 2026-11-25. Las versiones de `tech-stack.md` se consultaron en npm ese día.
+- **Spec de lógica de negocio APROBADA** el 2026-11-25 (`docs/specs/logica-negocio.md`), con las dudas L1–L14 resueltas. `docs/business-logic.md` **APROBADO** el mismo día, sin subir todavía.
+- **Siguiente paso:** commit y PR en la rama `docs/spec-logica` (con OK). Después, modelo de datos, UI (con maquetas, D11) y roadmap.
 
 ## Decisiones
 
@@ -50,6 +50,20 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 | S13 | **Sistema de diseño:** Tailwind CSS + shadcn/ui (sobre Radix). Los componentes se adaptan a un sistema de diseño propio (colores, tipografía, espaciados, componentes y animaciones), definido antes de la primera pantalla (D11). | 2026-11-25 |
 | S12 | **Integración continua y publicación:** GitHub Actions. Pasa Vitest y Playwright en cada PR y publica en Cloudflare Pages al fusionar en `main`. El token de Cloudflare lo guarda el usuario como secreto de GitHub; nunca va en el código. | 2026-11-25 |
 | S14 | **Base de datos de Firebase:** Cloud Firestore, con el progreso en un documento por usuario y reglas de seguridad que solo dejan leer y escribir a tu cuenta. | 2026-11-25 |
+| L1 | **Tono en guitarra, bajo y piano:** la nota cuenta como acertada si es la correcta, redondeando al semitono más cercano; la afinación no penaliza. Antes del ejercicio se avisa si el instrumento está desafinado. | 2026-11-25 |
+| L2 | **Octava:** exacta siempre en guitarra, bajo y piano. Tocar la nota en otra octava es un fallo propio, "octava equivocada", distinto de "nota equivocada". | 2026-11-25 |
+| L3 | **Ventana de ritmo:** proporcional al tempo y más estrecha en grados altos; distingue a tiempo, adelantada y atrasada, con el retardo del dispositivo ya descontado. Los valores iniciales van en `business-logic.md` y se ajustan en el primer slice. | 2026-11-25 |
+| L4 | **Calibración del retardo:** se pide la primera vez en cada dispositivo y al detectar un cambio de micrófono o auriculares, y se puede repetir a mano desde ajustes. Se guarda por dispositivo y equipo de audio, y no se repite al volver a uno ya calibrado. | 2026-11-25 |
+| L5 | **Modo práctica:** espera a la nota correcta y no puntúa. Al terminar enseña un resumen sin nota, con los pasajes más fallados y un tempo sugerido. Los fallos se guardan para las estadísticas y los puntos débiles. | 2026-11-25 |
+| L6 | **Puntuación del modo actuación:** media ponderada de notas, ritmo y afinación, de 0 a 100, con el desglose a la vista y sin bonus de racha. En guitarra, bajo y piano la afinación no cuenta (L1) y su peso pasa a notas y ritmo. Los pesos iniciales van en `business-logic.md` y se ajustan al probar. | 2026-11-25 |
+| L7 | **Estrellas:** 3, con umbrales fijos sobre la puntuación de 0 a 100. Los umbrales iniciales van en `business-logic.md`. | 2026-11-25 |
+| L8 | **Desbloqueo de lecciones:** lineal; la siguiente lección se abre al llegar al objetivo, que se expresa en estrellas y fija cada lección. Una prueba de nivel, hecha con ejercicios del propio grado o curso, permite saltárselo. | 2026-11-25 |
+| L9 | **Cambio de itinerario:** se puede cambiar desde ajustes, y lo ya superado en ejercicios y obras compartidos cuenta en los dos itinerarios. Al cambiar, la app te coloca en el primer grado o curso incompleto, desde donde puedes hacer una prueba de nivel (L8). | 2026-11-25 |
+| L10 | **Estadísticas:** un día cuenta para la racha si llegas al objetivo diario de minutos, que eliges tú y puedes cambiar. Un punto débil es un fallo repetido en las últimas sesiones, separado por tipo (nota, octava, ritmo, afinación y técnica), y puede convertirse en ejercicios. | 2026-11-25 |
+| L11 | **Voz, afinación:** una nota cantada cuenta como afinada según el porcentaje del tiempo sostenido dentro de un margen, admitiendo el vibrato natural, con más exigencia en grados altos. El margen y el porcentaje iniciales van en `business-logic.md` y se ajustan en el slice de voz. | 2026-11-25 |
+| L12 | **Acordes:** por micrófono, un acorde cuenta como acertado si suena la mayoría de sus notas, con la fundamental siempre; en grados altos tienen que sonar todas. Con teclado MIDI, en piano, todas desde el principio. Qué es "mayoría" según el tipo de acorde va en `business-logic.md`. | 2026-11-25 |
+| L13 | **Grado de las importadas:** la app propone grado y curso analizando tempo, ritmos, extensión, saltos y posiciones o técnica, y tú puedes corregirlo. Los criterios por instrumento van en `business-logic.md` y se ajustan con las canciones importadas. | 2026-11-25 |
+| L14 | **Versiones simplificadas y ejercicios de las importadas:** los genera la app automáticamente (menos notas, ritmos más simples, acordes reducidos, tempo bajo, y ejercicios de los pasajes difíciles), y tú los revisas, descartas o retocas antes de usarlos. | 2026-11-25 |
 
 ## Dudas abiertas
 
