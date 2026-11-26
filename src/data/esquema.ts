@@ -1,0 +1,180 @@
+/**
+ * Tablas de Dexie del primer slice (docs/domain-model.md §4 y §9).
+ * `progresoLecciones` se adelanta a V1 porque el primer slice incluye el desbloqueo de lecciones (R3).
+ * Llegan en sus slices: `pruebasNivel` (V2), importadas y generados, estadísticas por día,
+ * puntos débiles y sincronización.
+ */
+
+export type Instrumento = 'gtr' | 'baj' | 'pno' | 'voz'
+export type Modo = 'practica' | 'actuacion'
+export type TipoElemento = 'ejercicio' | 'obra'
+export type FormatoArchivo = 'musicxml' | 'guitarpro' | 'midi' | 'lrc'
+/** Cursos del itinerario de conservatorio (P2, docs/domain-model.md §2). */
+export type Curso = 'ee1' | 'ee2' | 'ee3' | 'ee4' | 'ep1' | 'ep2' | 'ep3' | 'ep4' | 'ep5' | 'ep6'
+
+// ---- Catálogo (§4.1) ----
+
+export interface Paquete {
+  id: string // gtr.g1
+  instrumento: Instrumento
+  grado: number
+  versionContenido: string
+  descargadoEn: string // ISO 8601
+  tamanoBytes: number
+}
+
+export interface Leccion {
+  id: string // gtr.g1.l03
+  paquete: string
+  instrumento: Instrumento
+  grado: number
+  curso?: Curso
+  orden: number
+  claveTitulo: string // clave i18n
+  objetivoEstrellas: number // R-PROG-2
+  elementos: string[] // ejercicios y obras, en orden
+}
+
+export interface Elemento {
+  id: string // gtr.g1.e07
+  paquete: string
+  instrumento: Instrumento
+  grado: number
+  curso?: Curso
+  tipo: TipoElemento
+  archivoOriginal?: string // id en `archivos`
+  listaNotas: string // id en `listasNotas`
+  fuente?: string // registro de licencias (obras)
+  licencia?: string
+}
+
+/** Lista de notas esperadas (docs/domain-model.md §3). */
+export interface NotaEsperada {
+  i: number
+  midi: number // 0–127
+  inicio: number // en pulsos
+  duracion: number // en pulsos
+  compas: number
+  cuerda?: number // guitarra y bajo
+  traste?: number
+  mano?: 'izquierda' | 'derecha' // piano
+  acorde?: string
+  silaba?: string
+}
+
+export interface CambioTempo {
+  pulso: number
+  ppm: number
+}
+
+export interface CambioCompas {
+  pulso: number
+  numerador: number
+  denominador: number
+}
+
+export interface ListaNotas {
+  id: string
+  tempo: CambioTempo[]
+  compas: CambioCompas[]
+  notas: NotaEsperada[]
+}
+
+export interface Archivo {
+  id: string
+  huella: string // SHA-256
+  formato: FormatoArchivo
+  contenido: Blob
+}
+
+// ---- Progreso e historial (§4.3) ----
+
+export interface Desglose {
+  notas: number
+  ritmo: number
+  afinacion?: number // solo voz
+}
+
+export interface Intento {
+  id: string // UUID
+  elemento: string
+  instrumento: Instrumento
+  modo: Modo
+  inicio: string // ISO 8601
+  duracionMs: number
+  tempoPorcentaje: number
+  puntuacion?: number // solo actuación
+  estrellas?: number
+  desglose?: Desglose
+  /** Copia del retardo aplicado en ese intento: la calibración puede cambiar después. */
+  calibracionMs: number
+  dispositivo: string
+}
+
+export interface ResultadoDeNota {
+  i: number
+  tono: string
+  ritmo: string
+  fraccionAfinada?: number
+  compas: number
+}
+
+export interface DetalleIntento {
+  intento: string
+  inicio: string // para borrar a los 90 días (M9)
+  notas: ResultadoDeNota[]
+}
+
+export interface ProgresoElemento {
+  elemento: string
+  instrumento: Instrumento
+  mejorPuntuacion: number
+  mejoresEstrellas: number
+  superado: boolean
+  superadoEn?: string
+  cambiadoEn: string
+}
+
+export interface ProgresoLeccion {
+  leccion: string
+  instrumento: Instrumento
+  superada: boolean
+  superadaEn?: string
+  como?: 'leccion' | 'prueba'
+}
+
+// ---- Ajustes y estado (§4.4) ----
+
+export interface Ajuste {
+  clave: string
+  valor: unknown
+  cambiadoEn: string
+}
+
+export interface Calibracion {
+  dispositivo: string
+  equipoAudio: string
+  retardoMs: number
+  dispersionMs: number
+  fecha: string
+}
+
+export interface Dispositivo {
+  id: string
+}
+
+/** Claves e índices de cada tabla, en la sintaxis de Dexie. La primera es la clave. */
+export const ESQUEMA_V1 = {
+  paquetes: 'id, instrumento',
+  lecciones: 'id, paquete, [instrumento+grado], curso',
+  elementos: 'id, paquete, [instrumento+grado], curso, tipo',
+  listasNotas: 'id',
+  archivos: 'id, huella',
+  intentos: 'id, elemento, inicio, [elemento+modo]',
+  detalleIntentos: 'intento, inicio',
+  progresoElementos: 'elemento, instrumento',
+  progresoLecciones: 'leccion, instrumento',
+  ajustes: 'clave',
+  calibraciones: '[dispositivo+equipoAudio]',
+  dispositivo: 'id',
+} as const

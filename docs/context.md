@@ -29,7 +29,8 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 - **V1.4 hecho** el 2026-11-26: Tailwind 4.3.5 con los tokens en `src/ui/theme.css` (cada color una vez con `light-dark()`; el tema sigue al dispositivo y `data-tema` en `<html>` lo fija), escala de texto, espacios, radios y movimiento; fuentes OFL incluidas con `@fontsource-variable` (añadidas a `tech-stack.md`). 34 tests de Vitest y 18 e2e en verde. Los e2e tienen su propio `tsconfig.e2e.json`.
 - **V1.5 hecho** el 2026-11-26: componentes base en `src/ui/` (Boton con 4 variantes y `asChild`, Selector segmentado y de pastillas con Radix ToggleGroup, Tarjeta, EtiquetaSeccion, BarraProgreso, Estrellas y FilaLista), con `radix-ui` 1.8.1. Las medidas de componente están en el tema con nombre. 63 tests en verde.
 - **V1.6 hecho** el 2026-11-26: i18next con `locales/{es,ca,en}/comun.json`, cada idioma cargado bajo demanda con `import()` propio; idioma del navegador con respaldo en español y `<html lang>` con el idioma cargado de verdad. Tests de paridad de claves y de carga real (`idioma.nombre` distinto por idioma). 75 tests de Vitest y 30 e2e en verde; el test de fuente de V1.4 se hizo estable.
-- **Siguiente paso:** V1.7 (Dexie: ajustes, calibración, progreso e intentos).
+- **V1.7 hecho** el 2026-11-26: base `solfa` con Dexie 4.4.7 y 12 tablas del primer slice (`src/data/`), tipadas, con `crearBase(nombre)` sin instancia global. Tests con `fake-indexeddb` que comparan cada clave e índice con `ESQUEMA_V1`. 97 tests en verde. `progresoLecciones` se adelanta a V1 (desbloqueo, R3); `intentos.calibracionMs` guarda una copia del retardo usado.
+- **Siguiente paso:** V1.8 (PWA: manifiesto, iconos, caché y aviso de actualización).
 
 ## Decisiones
 
@@ -123,6 +124,8 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 | V1.5 (correctitud, medio) | Falta un test de interacción del Selector (clic en otra opción la elige; en la activa no la vacía); se cubre con los e2e de pantallas | V1.20–V1.27 |
 | V1.5 (correctitud, menor) | El botón de icono no obliga a tener `aria-label`; revisarlo en cada pantalla | V1.20–V1.27 |
 | V1.6 (calidad, mejora) | `idiomas.ts` también escribe `<html lang>`; si crece, separar la carga de los efectos sobre el DOM | Si se complica |
+| V1.7 (correctitud, medio) | Revisar `domain-model.md` §9 (rev.): añadir `progresoLecciones` al primer slice y las claves de ajustes que piden las pantallas (`instrumento`, `tema`) | Al cerrar V1 |
+| V1.7 (seguridad, MEDIO) | Validar `ajustes.valor` al leerlo (es `unknown`) y usar un valor por defecto si no es válido | V1.21 / V1.27 |
 | V1.1 (calidad, sugerencia) | `.gitignore` incluye entradas de editores y de macOS (`.DS_Store`, `.idea/`, `.vscode/`) que quizá sobren | Revisar si molestan |
 
 ## Dudas abiertas
