@@ -18,7 +18,10 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 - **Sistema de diseño** publicado el 2026-11-26 en el lienzo privado "Solfa · Sistema de diseño": colores claro y oscuro con su contraste AA, tipografía, espacios, formas, movimiento y componentes base en los dos temas. **APROBADO** el 2026-11-26; copiado a `design/mockups/sistema-diseno/` y sus valores en `design/tokens.json` (U9).
 - **Maquetas del primer slice (móvil)** publicadas el 2026-11-26 en el lienzo privado "Solfa · Primer slice": 14 pantallas (primer uso en 4 pasos, calibración, afinador, inicio, temario, lección, ajustes, vista de juego en práctica y actuación, resultado y resumen de práctica). **APROBADAS** el 2026-11-26; copiadas a `design/mockups/primer-slice/` (U9). Versiones de PC de inicio y vista de juego (práctica) **APROBADAS** el 2026-11-26 y copiadas a la misma carpeta: en PC, menú lateral en vez de barra inferior; tira de partitura sincronizada bajo la pista y atajos de teclado (espacio, − / +, L, Esc). El resto de pantallas de PC sigue ese patrón (menú lateral y dos columnas) y se describe en `docs/ui.md`, sin maqueta propia.
 - **Spec del roadmap**: alcance **APROBADO** el 2026-11-26 (`docs/specs/roadmap.md`); dudas R1–R7 resueltas el mismo día. `docs/roadmap.md` **APROBADO** el 2026-11-26, con V1–V5 y el troceado de V1 (29 troceos).
-- **Siguiente paso:** subir en la rama `docs/spec-roadmap` (desde `origin/main`) la spec, `docs/roadmap.md` y este fichero, con PR en borrador; después, V1 por su prompt de feature (puerta 2).
+- **Roadmap fusionado** en `main` (PR #6, `495860f`).
+- **V1 · Guitarra, notas sueltas:** prompt de feature **APROBADO** el 2026-11-26 (`docs/prompts/V1-guitarra-notas/feature.md`, local). En Solfa el bloque Rol se adapta: "senior TypeScript (React, PWA)", sin "backend" ni "/PostgreSQL", porque no hay servidor propio (decidido por el usuario el 2026-11-26).
+- **V1.1 hecho** el 2026-11-26 en la rama `feat/V1-guitarra-notas` (sin commit aún): Vite 8.3.8, React 19.3.1 y TypeScript 7.0.2 con versiones exactas; `typecheck` y `build` en verde. TypeScript 7 ya aplica `strict` por defecto; se declara explícito. Revisiones: sin críticos ni altos; un bloqueante de calidad (`strict` implícito) corregido y revisado de nuevo.
+- **Siguiente paso:** commit de V1.1 (con OK); después, prompt del troceo V1.2 (Vitest y Playwright).
 
 ## Decisiones
 
@@ -98,6 +101,15 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 | R5 | **Google en el primer slice:** solo la prueba técnica de S8: entrar y salir con la cuenta de Google en la PWA instalada en iOS, Android y PC, sin sincronizar nada. Para eso V1 ya necesita el proyecto de Firebase configurado. La sincronización con Firestore llega en V3. | 2026-11-26 |
 | R6 | **Autoría del temario:** Claude redacta cada lección (explicación y ejercicios) en borrador, siguiendo el marco del itinerario y con contenido propio (D3). El usuario la revisa y la aprueba antes de cerrar el slice. | 2026-11-26 |
 | R7 | **Ramas y PR:** una rama y una PR por slice, con un commit por troceo, para revisar y revertir cada troceo por separado. Rama `feat/V<n>-<slug>` desde `origin/main` (sin Jira, el ID es el del slice). La PR se fusiona cuando el slice entero se puede probar. | 2026-11-26 |
+
+## Deuda
+
+| Origen | Qué | Cuándo |
+|---|---|---|
+| V1.1 (seguridad, INFO) | Añadir un `.npmrc` con `save-exact=true` para que los futuros `npm install` fijen la versión exacta | Al instalar la próxima dependencia (V1.2) |
+| V1.1 (seguridad, INFO) | Política de seguridad de contenido (CSP) como cabecera en Cloudflare Pages, con los dominios de Firebase | Con la PWA y el despliegue (V1.8–V1.9) o con Firebase (V1.28) |
+| V1.1 (seguridad, INFO) | El servidor de desarrollo no se expone a la red; el HTTPS para el móvil se hace de forma explícita | V1.10 |
+| V1.1 (calidad, sugerencia) | `.gitignore` incluye entradas de editores y de macOS (`.DS_Store`, `.idea/`, `.vscode/`) que quizá sobren | Revisar si molestan |
 
 ## Dudas abiertas
 

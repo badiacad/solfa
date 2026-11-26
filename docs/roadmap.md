@@ -23,7 +23,7 @@
 
 | # | Slice | Rama | Depende de | Estado |
 |---|---|---|---|---|
-| V1 | Guitarra, notas sueltas | `feat/V1-guitarra-notas` | — | pendiente |
+| V1 | Guitarra, notas sueltas | `feat/V1-guitarra-notas` | — | en curso |
 | V2 | Grado 1 de guitarra completo | `feat/V2-grado1-guitarra` | V1 | pendiente |
 | V3 | Progreso en la nube | `feat/V3-nube` | V1 | pendiente |
 | V4 | Partitura, tablatura y repertorio | `feat/V4-partitura-repertorio` | V2 | pendiente |
@@ -88,7 +88,7 @@ Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de to
 | ID | Tarea | Depende de | Estado | Verificación |
 |---|---|---|---|---|
 | **Base técnica** |  |  |  |  |
-| V1.1 | Crear el proyecto con Vite, React y TypeScript 7 y comprobar que las herramientas lo aceptan (tech-stack §8) | — | pendiente | `npm run typecheck` y `npm run build` sin errores |
+| V1.1 | Crear el proyecto con Vite, React y TypeScript 7 y comprobar que las herramientas lo aceptan (tech-stack §8) | — | hecho | `npm run typecheck` y `npm run build` sin errores |
 | V1.2 | Vitest y Playwright configurados, con un test de humo de cada uno | V1.1 | pendiente | `npm test` y `npm run test:e2e` en verde |
 | V1.3 | `ci.yml`: typecheck, tests, build y e2e en cada PR | V1.2 | pendiente | La PR del slice muestra el CI en verde |
 | V1.4 | Tailwind con los tokens de `design/tokens.json`, temas claro y oscuro y fuentes incluidas | V1.1 | pendiente | Test que comprueba las variables de los dos temas; `npm run build` |
