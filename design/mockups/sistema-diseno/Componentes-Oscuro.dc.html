@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Componentes, tema oscuro</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#E08A93}a:hover{color:#F0AEB5}
+</style>
+</helmet>
+<div style="width: 1200px; height: 760px; box-sizing: border-box; background: #1A1613; color: #F1E9DC; font-family: 'Source Sans 3', system-ui, sans-serif; padding: 40px 48px; display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 500; font-size: 36px">Componentes · tema oscuro</h1>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: #D9B77E">BOTONES</h2>
+<button style="height: 50px; border: none; border-radius: 10px; background: #B8434F; color: #FFFDF8; font-family: 'Source Sans 3', sans-serif; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="#FFFDF8" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Continuar</button>
+<button style="height: 50px; border: 1px solid #E08A93; border-radius: 10px; background: transparent; color: #E08A93; font-family: 'Source Sans 3', sans-serif; font-size: 16px; font-weight: 600; cursor: pointer">Repetir el ejercicio</button>
+<div style="display: flex; gap: 12px; align-items: center">
+<button style="height: 44px; padding: 0 16px; border: none; border-radius: 10px; background: transparent; color: #E08A93; font-family: 'Source Sans 3', sans-serif; font-size: 15px; font-weight: 600; cursor: pointer">Ahora no</button>
+<button disabled style="height: 44px; padding: 0 16px; border: none; border-radius: 10px; background: #3D342C; color: #A89C8E; font-family: 'Source Sans 3', sans-serif; font-size: 15px; font-weight: 600">Bloqueado</button>
+<button aria-label="Pausa" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #4A3F36; background: #241E1A; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F1E9DC" stroke-width="2" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: #D9B77E">SELECTORES</h2>
+<div role="group" aria-label="Modo" style="display: flex; border: 1px solid #4A3F36; border-radius: 10px; padding: 3px; background: #241E1A; align-self: flex-start">
+<button style="height: 38px; padding: 0 16px; border: none; border-radius: 7px; background: transparent; color: #BDB1A2; font-family: 'Source Sans 3', sans-serif; font-size: 15px; cursor: pointer">Práctica</button>
+<button aria-pressed="true" style="height: 38px; padding: 0 16px; border: none; border-radius: 7px; background: #B8434F; color: #FFFDF8; font-family: 'Source Sans 3', sans-serif; font-size: 15px; font-weight: 600; cursor: pointer">Actuación</button>
+</div>
+<span style="font-size: 14px; color: #BDB1A2">Objetivo diario</span>
+<div role="group" aria-label="Objetivo diario" style="display: flex; gap: 8px">
+<button style="height: 44px; min-width: 56px; border: 1px solid #4A3F36; border-radius: 22px; background: #241E1A; color: #F1E9DC; font-family: 'Source Sans 3', sans-serif; font-size: 15px; cursor: pointer">5 min</button>
+<button style="height: 44px; min-width: 56px; border: 1px solid #4A3F36; border-radius: 22px; background: #241E1A; color: #F1E9DC; font-family: 'Source Sans 3', sans-serif; font-size: 15px; cursor: pointer">10 min</button>
+<button aria-pressed="true" style="height: 44px; min-width: 56px; border: 1px solid #E08A93; border-radius: 22px; background: #3A2326; color: #E08A93; font-family: 'Source Sans 3', sans-serif; font-size: 15px; font-weight: 600; cursor: pointer">15 min</button>
+<button style="height: 44px; min-width: 56px; border: 1px solid #4A3F36; border-radius: 22px; background: #241E1A; color: #F1E9DC; font-family: 'Source Sans 3', sans-serif; font-size: 15px; cursor: pointer">30 min</button>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: #D9B77E">RESULTADOS DE CADA NOTA</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="display: flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border-radius: 14px; background: #6FB3D9; color: #1A1613; font-size: 13px; font-weight: 600"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1A1613" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A tiempo</span>
+<span style="display: flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border-radius: 14px; border: 1.5px solid #E39A55; color: #E39A55; font-size: 13px; font-weight: 600; box-sizing: border-box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#E39A55" stroke-width="2.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Adelantada</span>
+<span style="display: flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border-radius: 14px; border: 1.5px solid #E39A55; color: #E39A55; font-size: 13px; font-weight: 600; box-sizing: border-box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#E39A55" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Atrasada</span>
+<span style="display: flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border-radius: 14px; background: #E39A55; color: #1A1613; font-size: 13px; font-weight: 600"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1A1613" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Nota equivocada</span>
+<span style="display: flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border-radius: 14px; background: #E39A55; color: #1A1613; font-size: 13px; font-weight: 600"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1A1613" stroke-width="2.4" aria-hidden="true"><path d="M12 4v16M6 10l6-6 6 6"/></svg>Octava equivocada</span>
+<span style="display: flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border-radius: 14px; border: 1.5px dashed #A89C8E; color: #BDB1A2; font-size: 13px; font-weight: 600; box-sizing: border-box">No tocada</span>
+</div>
+<div style="display: flex; align-items: center; gap: 16px; margin-top: 4px">
+<span style="width: 36px; height: 36px; border-radius: 18px; background: #B8434F; color: #FFFDF8; font-weight: 600; font-size: 17px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px #1A1613, 0 0 0 6px #6FB3D9" role="img" aria-label="Nota acertada">3</span>
+<span style="width: 30px; height: 30px; border-radius: 15px; background: #B8434F; color: #FFFDF8; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center" role="img" aria-label="Nota por llegar">1</span>
+<span style="width: 30px; height: 30px; border-radius: 15px; background: #4A3F36; color: #BDB1A2; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center" role="img" aria-label="Nota ya pasada">1</span>
+<span style="font-size: 13px; color: #BDB1A2">acertada · por llegar · pasada</span>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: #D9B77E">TARJETA DE LECCIÓN</h2>
+<div style="background: #241E1A; border: 1px solid #3D342C; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: #D9B77E">LECCIÓN 3 DE 12</span>
+<span style="font-family: 'EB Garamond', serif; font-weight: 500; font-size: 22px; line-height: 1.15">Mi, Fa y Sol en la primera cuerda</span>
+<span style="font-size: 14px; color: #BDB1A2">3 ejercicios · objetivo ★★</span>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: #D9B77E">DATOS Y PROGRESO</h2>
+<div style="background: #241E1A; border: 1px solid #3D342C; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; color: #BDB1A2">Objetivo de hoy</span>
+<span style="font-family: 'EB Garamond', serif; font-size: 28px; line-height: 1">10 <span style="font-size: 16px; color: #BDB1A2">de 15 min</span></span>
+<div style="height: 6px; border-radius: 3px; background: #3D342C"><div style="width: 66%; height: 6px; border-radius: 3px; background: #E08A93"></div></div>
+</div>
+<div style="display: flex; gap: 4px; align-items: center" role="img" aria-label="2 de 3 estrellas">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="#D9B77E" aria-hidden="true"><polygon points="12 3 14.8 8.8 21 9.6 16.5 14 17.6 20.2 12 17.2 6.4 20.2 7.5 14 3 9.6 9.2 8.8"/></svg>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="#D9B77E" aria-hidden="true"><polygon points="12 3 14.8 8.8 21 9.6 16.5 14 17.6 20.2 12 17.2 6.4 20.2 7.5 14 3 9.6 9.2 8.8"/></svg>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6B5E52" stroke-width="1.4" aria-hidden="true"><polygon points="12 3 14.8 8.8 21 9.6 16.5 14 17.6 20.2 12 17.2 6.4 20.2 7.5 14 3 9.6 9.2 8.8"/></svg>
+<span style="margin-left: 8px; font-size: 14px; color: #BDB1A2">Estrellas (R-EST-1)</span>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: #D9B77E">FILAS DE LISTA</h2>
+<a href="#" style="display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid #3D342C; text-decoration: none; color: #F1E9DC">
+<span style="width: 36px; height: 36px; border-radius: 18px; background: #3A2326; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E08A93" stroke-width="1.8" aria-hidden="true"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Punto débil: Fa, cuerda 1</span><span style="font-size: 13px; color: #BDB1A2">Sueles llegar tarde · 2 min</span></span>
+</a>
+<div style="display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid #3D342C; color: #A89C8E">
+<span style="width: 36px; height: 36px; border-radius: 18px; border: 1px solid #4A3F36; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A89C8E" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Lección 4 · Negras y blancas</span><span style="font-size: 13px">Se abre al superar la lección 3</span></span>
+</div>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

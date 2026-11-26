@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Afinador</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7A1F2B}a:hover{color:#5E1520}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F1E7; color: #2B2420; font-family: 'Source Sans 3', system-ui, sans-serif; display: flex; flex-direction: column; position: relative; overflow: hidden">
+
+<header style="display: flex; align-items: center; justify-content: space-between; padding: 20px 24px 0">
+<h1 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 500; font-size: 30px">Afinador</h1>
+<div role="group" aria-label="Detección" style="display: flex; border: 1px solid #DCCFB8; border-radius: 10px; padding: 3px; background: #FFFDF8">
+<button aria-pressed="true" style="height: 34px; padding: 0 12px; border: none; border-radius: 7px; background: #7A1F2B; color: #FFFDF8; font-family: 'Source Sans 3', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">Automático</button>
+<button style="height: 34px; padding: 0 12px; border: none; border-radius: 7px; background: transparent; color: #5E544C; font-family: 'Source Sans 3', sans-serif; font-size: 14px; cursor: pointer">Por cuerda</button>
+</div>
+</header>
+<p style="margin: 6px 24px 0; font-size: 14px; color: #5E544C">Guitarra · afinación estándar · La = 440 Hz</p>
+
+<section style="margin-top: 40px; display: flex; flex-direction: column; align-items: center">
+<span style="font-family: 'EB Garamond', serif; font-size: 96px; font-weight: 500; line-height: 1">La</span>
+<span style="margin-top: 4px; font-size: 15px; color: #5E544C; font-variant-numeric: tabular-nums">A2 · cuerda 5 · 109,6 Hz</span>
+</section>
+
+<section style="margin: 34px 24px 0" aria-label="Desviación: 6 cents grave">
+<div style="position: relative; height: 70px">
+<div style="position: absolute; left: 0; right: 0; top: 34px; height: 2px; background: #CDBFA8"></div>
+<div style="position: absolute; left: calc(50% - 15px); width: 30px; top: 18px; height: 34px; border-radius: 6px; background: rgba(176, 141, 87, 0.22)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 26px; width: 2px; height: 18px; background: #8C7F72"></div>
+<div aria-hidden="true" style="position: absolute; left: 25%; top: 28px; width: 1px; height: 14px; background: #8C7F72"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 22px; width: 2px; height: 26px; background: #B08D57"></div>
+<div aria-hidden="true" style="position: absolute; left: 75%; top: 28px; width: 1px; height: 14px; background: #8C7F72"></div>
+<div aria-hidden="true" style="position: absolute; right: 0; top: 26px; width: 2px; height: 18px; background: #8C7F72"></div>
+<div aria-hidden="true" style="position: absolute; left: calc(44% - 2px); top: 4px; width: 4px; height: 62px; border-radius: 2px; background: #7A1F2B"></div>
+<span aria-hidden="true" style="position: absolute; left: 0; top: 52px; font-size: 12px; color: #5E544C">−50</span>
+<span aria-hidden="true" style="position: absolute; left: calc(50% - 4px); top: 52px; font-size: 12px; color: #5E544C">0</span>
+<span aria-hidden="true" style="position: absolute; right: 0; top: 52px; font-size: 12px; color: #5E544C">+50</span>
+</div>
+<p style="margin: 14px 0 0; text-align: center; font-size: 17px; font-weight: 600; color: #A35A17; display: flex; align-items: center; justify-content: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A35A17" stroke-width="2.6" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Un poco grave · −6 cents</p>
+<p style="margin: 4px 0 0; text-align: center; font-size: 14px; color: #5E544C">Tensa la clavija poco a poco</p>
+</section>
+
+<section style="margin: 34px 24px 0">
+<div role="group" aria-label="Cuerdas" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
+<button aria-label="Cuerda 6, Mi, afinada" style="height: 56px; border: 1px solid #DCCFB8; border-radius: 10px; background: #FFFDF8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-family: 'EB Garamond', serif; font-size: 20px; color: #2B2420; cursor: pointer">Mi<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2F6B8F" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+<button aria-label="Cuerda 5, La, afinando" aria-pressed="true" style="height: 56px; border: 2px solid #7A1F2B; border-radius: 10px; background: #F1E3D6; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'EB Garamond', serif; font-size: 20px; color: #7A1F2B; cursor: pointer">La</button>
+<button aria-label="Cuerda 4, Re" style="height: 56px; border: 1px solid #DCCFB8; border-radius: 10px; background: #FFFDF8; font-family: 'EB Garamond', serif; font-size: 20px; color: #2B2420; cursor: pointer">Re</button>
+<button aria-label="Cuerda 3, Sol" style="height: 56px; border: 1px solid #DCCFB8; border-radius: 10px; background: #FFFDF8; font-family: 'EB Garamond', serif; font-size: 20px; color: #2B2420; cursor: pointer">Sol</button>
+<button aria-label="Cuerda 2, Si" style="height: 56px; border: 1px solid #DCCFB8; border-radius: 10px; background: #FFFDF8; font-family: 'EB Garamond', serif; font-size: 20px; color: #2B2420; cursor: pointer">Si</button>
+<button aria-label="Cuerda 1, Mi agudo" style="height: 56px; border: 1px solid #DCCFB8; border-radius: 10px; background: #FFFDF8; font-family: 'EB Garamond', serif; font-size: 20px; color: #2B2420; cursor: pointer">Mi</button>
+</div>
+<p style="margin: 10px 0 0; text-align: center; font-size: 13px; color: #5E544C">De la 6.ª (más grave) a la 1.ª (más aguda)</p>
+</section>
+
+<nav aria-label="Secciones" style="position: absolute; left: 0; right: 0; bottom: 0; height: 76px; background: #FFFDF8; border-top: 1px solid #E4D9C6; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-bottom: 8px; box-sizing: border-box">
+<a href="Inicio.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #5E544C; font-size: 11px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
+<a href="Temario.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #5E544C; font-size: 11px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Temario</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #5E544C; font-size: 11px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Repertorio</a>
+<a href="#" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #7A1F2B; font-size: 11px; font-weight: 600">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 3v7a3 3 0 0 0 6 0V3"/><path d="M12 13v8"/></svg>Herramientas</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #5E544C; font-size: 11px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 20V11"/><path d="M12 20V5"/><path d="M19 20v-6"/></svg>Progreso</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

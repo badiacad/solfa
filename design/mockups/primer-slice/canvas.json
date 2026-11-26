@@ -1,0 +1,182 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-26T14:00:00Z"
+  },
+  "title": "Solfa · Primer slice",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "P1 · Primer uso 1/4 · Idioma"
+    },
+    "Instrumento.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "P1 · Primer uso 2/4 · Instrumento"
+    },
+    "Itinerario.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "P1 · Primer uso 3/4 · Itinerario"
+    },
+    "Objetivo.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "P1 · Primer uso 4/4 · Objetivo diario"
+    },
+    "Calibracion.dc.html": {
+      "x": 0,
+      "y": 1224,
+      "w": 390,
+      "h": 844,
+      "title": "P2 · Calibración"
+    },
+    "Afinador.dc.html": {
+      "x": 470,
+      "y": 1224,
+      "w": 390,
+      "h": 844,
+      "title": "P3 · Afinador"
+    },
+    "Inicio.dc.html": {
+      "x": 0,
+      "y": 2448,
+      "w": 390,
+      "h": 844,
+      "title": "P4 · Inicio"
+    },
+    "Temario.dc.html": {
+      "x": 470,
+      "y": 2448,
+      "w": 390,
+      "h": 844,
+      "title": "P5 · Temario"
+    },
+    "Leccion.dc.html": {
+      "x": 940,
+      "y": 2448,
+      "w": 390,
+      "h": 844,
+      "title": "P6 · Lección"
+    },
+    "Ajustes.dc.html": {
+      "x": 1410,
+      "y": 2448,
+      "w": 390,
+      "h": 844,
+      "title": "P14 · Ajustes"
+    },
+    "Juego-Practica.dc.html": {
+      "x": 0,
+      "y": 3672,
+      "w": 844,
+      "h": 390,
+      "title": "P7 · Vista de juego · Práctica"
+    },
+    "Juego-Actuacion.dc.html": {
+      "x": 924,
+      "y": 3672,
+      "w": 844,
+      "h": 390,
+      "title": "P7 · Vista de juego · Actuación"
+    },
+    "Resultado.dc.html": {
+      "x": 1848,
+      "y": 3672,
+      "w": 390,
+      "h": 844,
+      "title": "P8 · Resultado · Actuación"
+    },
+    "Resumen-Practica.dc.html": {
+      "x": 2318,
+      "y": 3672,
+      "w": 390,
+      "h": 844,
+      "title": "P8 · Resumen · Práctica"
+    },
+    "Inicio-PC.dc.html": {
+      "x": 0,
+      "y": 4896,
+      "w": 1440,
+      "h": 900,
+      "title": "P4 · Inicio · PC"
+    },
+    "Juego-PC.dc.html": {
+      "x": 1520,
+      "y": 4896,
+      "w": 1440,
+      "h": 900,
+      "title": "P7 · Vista de juego · Práctica · PC"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Instrumento.dc.html",
+    "Itinerario.dc.html",
+    "Objetivo.dc.html",
+    "Calibracion.dc.html",
+    "Afinador.dc.html",
+    "Inicio.dc.html",
+    "Temario.dc.html",
+    "Leccion.dc.html",
+    "Ajustes.dc.html",
+    "Juego-Practica.dc.html",
+    "Juego-Actuacion.dc.html",
+    "Resultado.dc.html",
+    "Resumen-Practica.dc.html",
+    "Inicio-PC.dc.html",
+    "Juego-PC.dc.html"
+  ],
+  "notes": {
+    "t-primeruso": {
+      "x": 0,
+      "y": -260,
+      "text": "Primer uso",
+      "kind": "title1",
+      "maxW": 1800
+    },
+    "t-antes": {
+      "x": 0,
+      "y": 964,
+      "text": "Antes de tocar",
+      "kind": "title1",
+      "maxW": 860
+    },
+    "t-aprender": {
+      "x": 0,
+      "y": 2188,
+      "text": "Aprender",
+      "kind": "title1",
+      "maxW": 1800
+    },
+    "t-tocar": {
+      "x": 0,
+      "y": 3412,
+      "text": "Tocar y resultado",
+      "kind": "title1",
+      "maxW": 2708
+    },
+    "t-pc": {
+      "x": 0,
+      "y": 4636,
+      "text": "En PC",
+      "kind": "title1",
+      "maxW": 2960
+    }
+  },
+  "designSystems": []
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Inicio, PC</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7A1F2B}a:hover{color:#5E1520}
+.nav{display:flex;align-items:center;gap:14px;height:48px;padding:0 14px;border-radius:10px;text-decoration:none;font-size:15px;color:#2B2420}
+.card{background:#FFFDF8;border:1px solid #E4D9C6;border-radius:14px}
+.lbl{font-size:12px;font-weight:600;letter-spacing:0.14em;color:#7D5F2E}
+.chip{width:40px;height:40px;border-radius:20px;background:#F1E3D6;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tile{padding:18px;display:flex;align-items:center;gap:14px;text-decoration:none;color:#2B2420}
+.dot{width:16px;height:16px;border-radius:8px;background:#7A1F2B}
+.dot.off{background:none;border:1px solid #B9A78A;box-sizing:border-box}
+.str{position:absolute;left:0;right:0;height:1px;background:#8C7F72}
+.fret{position:absolute;top:-12px;width:24px;height:24px;border-radius:12px;background:#7A1F2B;color:#FFFDF8;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; background: #F6F1E7; color: #2B2420; font-family: 'Source Sans 3', system-ui, sans-serif; display: flex">
+
+<nav aria-label="Secciones" style="width: 256px; flex-shrink: 0; background: #FFFDF8; border-right: 1px solid #E4D9C6; display: flex; flex-direction: column; padding: 28px 20px; box-sizing: border-box; gap: 4px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 14px 28px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A1F2B" stroke-width="1.6" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+<span style="font-family: 'EB Garamond', serif; font-size: 26px; font-weight: 600; letter-spacing: 0.06em">Solfa</span>
+</div>
+<a class="nav" href="#" aria-current="page" style="background: #F1E3D6; color: #7A1F2B; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
+<a class="nav" href="Temario.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Temario</a>
+<a class="nav" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Repertorio</a>
+<a class="nav" href="Afinador.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 3v7a3 3 0 0 0 6 0V3"/><path d="M12 13v8"/></svg>Herramientas</a>
+<a class="nav" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 20V11"/><path d="M12 20V5"/><path d="M19 20v-6"/></svg>Progreso</a>
+<a class="nav" href="Ajustes.dc.html" style="margin-top: auto; color: #5E544C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Perfil y ajustes</a>
+</nav>
+
+<main style="flex: 1; padding: 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<section>
+<h1 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 500; font-size: 40px; line-height: 1.1">Buenas tardes</h1>
+<p style="margin: 8px 0 0; font-size: 15px; color: #5E544C">Exámenes graduados · Guitarra · Grado 1</p>
+</section>
+
+<div style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px">
+<section class="card" style="padding: 32px; display: flex; gap: 32px">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 12px">
+<span class="lbl">LECCIÓN 3 DE 12</span>
+<h2 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 500; font-size: 32px; line-height: 1.15">Mi, Fa y Sol en la primera cuerda</h2>
+<p style="margin: 0; font-family: 'EB Garamond', serif; font-style: italic; font-size: 17px; color: #5E544C">Tres notas con los dedos 1 y 3: la base de las primeras melodías.</p>
+<div style="display: flex; align-items: center; gap: 14px; margin-top: 4px">
+<span style="font-size: 15px; color: #5E544C">Ejercicio 2 de 3 · objetivo ★★</span>
+<div style="display: flex; gap: 2px" role="img" aria-label="1 de 3 estrellas">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="#B08D57" aria-hidden="true"><polygon points="12 3 14.8 8.8 21 9.6 16.5 14 17.6 20.2 12 17.2 6.4 20.2 7.5 14 3 9.6 9.2 8.8"/></svg>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B9A78A" stroke-width="1.4" aria-hidden="true"><polygon points="12 3 14.8 8.8 21 9.6 16.5 14 17.6 20.2 12 17.2 6.4 20.2 7.5 14 3 9.6 9.2 8.8"/></svg>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B9A78A" stroke-width="1.4" aria-hidden="true"><polygon points="12 3 14.8 8.8 21 9.6 16.5 14 17.6 20.2 12 17.2 6.4 20.2 7.5 14 3 9.6 9.2 8.8"/></svg>
+</div>
+</div>
+<a href="Leccion.dc.html" style="margin-top: 16px; align-self: flex-start; height: 50px; padding: 0 28px; border-radius: 10px; background: #7A1F2B; color: #FFFDF8; font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 10px; text-decoration: none">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="#FFFDF8" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Continuar</a>
+</div>
+<div aria-hidden="true" style="width: 280px; flex-shrink: 0; border-left: 1px solid #E4D9C6; padding-left: 32px; display: flex; flex-direction: column; justify-content: center; gap: 18px">
+<span class="lbl">EN ESTA LECCIÓN</span>
+<div style="position: relative; height: 100px; margin-top: 8px">
+<div class="str" style="top: 0"></div><div class="str" style="top: 20px"></div><div class="str" style="top: 40px; height: 1.5px"></div><div class="str" style="top: 60px; height: 1.5px"></div><div class="str" style="top: 80px; height: 2px"></div><div class="str" style="top: 100px; height: 2px"></div>
+<span class="fret" style="left: 28px">0</span><span class="fret" style="left: 112px">1</span><span class="fret" style="left: 196px">3</span>
+</div>
+<div style="display: flex; font-family: 'EB Garamond', serif; font-size: 17px"><span style="width: 84px; padding-left: 30px; box-sizing: border-box">Mi</span><span style="width: 84px; padding-left: 30px; box-sizing: border-box">Fa</span><span style="padding-left: 28px">Sol</span></div>
+</div>
+</section>
+
+<div style="display: flex; flex-direction: column; gap: 24px">
+<section class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 14px; color: #5E544C">Objetivo de hoy</span>
+<span style="font-family: 'EB Garamond', serif; font-size: 34px; line-height: 1">10 <span style="font-size: 17px; color: #5E544C">de 15 min</span></span>
+<div style="height: 6px; border-radius: 3px; background: #E4D9C6"><div style="width: 66%; height: 6px; border-radius: 3px; background: #7A1F2B"></div></div>
+</section>
+<section class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 14px; color: #5E544C">Racha</span>
+<span style="font-family: 'EB Garamond', serif; font-size: 34px; line-height: 1">5 <span style="font-size: 17px; color: #5E544C">días</span></span>
+<div style="display: flex; gap: 6px" role="img" aria-label="5 de los últimos 7 días con el objetivo cumplido"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot off"></span><span class="dot off"></span></div>
+</section>
+</div>
+</div>
+
+<section>
+<h3 style="margin: 0 0 12px; font-family: 'EB Garamond', serif; font-weight: 500; font-size: 22px">Para practicar</h3>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<a class="card tile" href="Afinador.dc.html"><span class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A1F2B" stroke-width="1.8" aria-hidden="true"><path d="M9 3v7a3 3 0 0 0 6 0V3"/><path d="M12 13v8"/></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Afinar la guitarra</span><span style="font-size: 13px; color: #5E544C">Antes de empezar · 1 min</span></span></a>
+<a class="card tile" href="#"><span class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A1F2B" stroke-width="1.8" aria-hidden="true"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Punto débil: Fa, cuerda 1</span><span style="font-size: 13px; color: #5E544C">Sueles llegar tarde · 2 min</span></span></a>
+<a class="card tile" href="Temario.dc.html"><span class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A1F2B" stroke-width="1.8" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Repasar la lección 2</span><span style="font-size: 13px; color: #5E544C">Tienes ★ · a por ★★</span></span></a>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
