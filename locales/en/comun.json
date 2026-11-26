@@ -4,5 +4,10 @@
   },
   "idioma": {
     "nombre": "English"
+  },
+  "actualizacion": {
+    "disponible": "A new version of Solfa is available.",
+    "actualizar": "Update",
+    "despues": "Not now"
   }
 }

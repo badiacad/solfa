@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { I18nextProvider } from 'react-i18next'
 import { App } from './app/App.tsx'
 import { iniciarIdiomas } from './i18n/idiomas.ts'
+import { ActualizacionPwa } from './pwa/ActualizacionPwa.tsx'
 import './ui/theme.css'
 
 const rootElement = document.getElementById('root')
@@ -17,6 +18,7 @@ createRoot(rootElement).render(
   <StrictMode>
     <I18nextProvider i18n={idiomas}>
       <App />
+      <ActualizacionPwa />
     </I18nextProvider>
   </StrictMode>,
 )

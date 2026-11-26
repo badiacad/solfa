@@ -4,5 +4,10 @@
   },
   "idioma": {
     "nombre": "Español"
+  },
+  "actualizacion": {
+    "disponible": "Hay una versión nueva de Solfa.",
+    "actualizar": "Actualizar",
+    "despues": "Ahora no"
   }
 }
