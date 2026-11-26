@@ -120,5 +120,21 @@
       "La♯",
       "Si"
     ]
+  },
+  "inicio": {
+    "saludo": {
+      "manana": "Buenos días",
+      "tarde": "Buenas tardes",
+      "noche": "Buenas noches"
+    },
+    "objetivo_one": "Objetivo:",
+    "objetivo_other": "{{count}} ejercicios · objetivo",
+    "continuar": "Continuar",
+    "gradoTerminado": "Has superado todas las lecciones de este grado. Las siguientes llegan pronto.",
+    "paraPracticar": "Para practicar",
+    "afinar": {
+      "titulo": "Afinar la guitarra",
+      "detalle": "Antes de empezar · 1 min"
+    }
   }
 }

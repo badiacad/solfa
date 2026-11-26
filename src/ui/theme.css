@@ -33,6 +33,9 @@
   /* Escala de texto (tamaño / interlineado) */
   --text-portada: 34px;
   --text-portada--line-height: 1.1;
+  /* Portada en el PC (maqueta Inicio-PC; docs/ui.md §3.2) */
+  --text-portada-pc: 40px;
+  --text-portada-pc--line-height: 1.1;
   --text-titulo1: 26px;
   --text-titulo1--line-height: 1.15;
   --text-titulo2: 20px;

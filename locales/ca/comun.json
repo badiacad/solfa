@@ -120,5 +120,21 @@
       "La♯",
       "Si"
     ]
+  },
+  "inicio": {
+    "saludo": {
+      "manana": "Bon dia",
+      "tarde": "Bona tarda",
+      "noche": "Bona nit"
+    },
+    "objetivo_one": "Objectiu:",
+    "objetivo_other": "{{count}} exercicis · objectiu",
+    "continuar": "Continua",
+    "gradoTerminado": "Has superat totes les lliçons d’aquest grau. Les següents arriben aviat.",
+    "paraPracticar": "Per practicar",
+    "afinar": {
+      "titulo": "Afinar la guitarra",
+      "detalle": "Abans de començar · 1 min"
+    }
   }
 }

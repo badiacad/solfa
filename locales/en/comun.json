@@ -120,5 +120,21 @@
       "A♯",
       "B"
     ]
+  },
+  "inicio": {
+    "saludo": {
+      "manana": "Good morning",
+      "tarde": "Good afternoon",
+      "noche": "Good evening"
+    },
+    "objetivo_one": "Goal:",
+    "objetivo_other": "{{count}} exercises · goal",
+    "continuar": "Continue",
+    "gradoTerminado": "You have passed every lesson in this grade. The next ones are coming soon.",
+    "paraPracticar": "To practise",
+    "afinar": {
+      "titulo": "Tune the guitar",
+      "detalle": "Before you start · 1 min"
+    }
   }
 }
