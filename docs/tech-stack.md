@@ -23,6 +23,7 @@ Versiones consultadas en el registro de npm el 2026-11-25. Se fijan exactas al i
 | Compilación | `vite`, `@vitejs/plugin-react` | 8.3.8 / 6.3.0 | MIT | Servidor de desarrollo y compilación | S1 |
 | Estilos | `tailwindcss`, `@tailwindcss/vite` | 4.3.5 | MIT | Sistema de diseño propio | S13 |
 | Componentes | `shadcn` (herramienta), `radix-ui` | 4.23.1 / 1.8.1 | MIT | Componentes accesibles, copiados y adaptados al proyecto | S13 |
+| Fuentes | `@fontsource-variable/eb-garamond`, `@fontsource-variable/source-sans-3` | 5.3.0 / 5.3.1 | OFL-1.1 | EB Garamond y Source Sans 3 incluidas en la app, sin cargarlas de Google (añadidas en V1.4) | U3 |
 | Vista de juego | `pixi.js` | 8.23.0 | MIT | Notas que avanzan, a 60 fps, con Canvas 2D de respaldo | S2 |
 | Partituras e importación | `@coderline/alphatab` | 1.9.0 | MPL-2.0 | Guitar Pro 3–7, MusicXML y MIDI; partitura, tablatura, letra y acompañamiento | S3 |
 | Tono | `pitchy` | 4.1.0 | MIT | Notas sueltas (MPM) dentro del AudioWorklet | S4 |

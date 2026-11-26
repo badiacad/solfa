@@ -26,7 +26,8 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 - **V1.2 hecho** el 2026-11-26: Vitest 5.1.2 con un test de humo (`renderToString`, sin DOM), `.npmrc` con `save-exact=true`. Prueba de mutación hecha (falla si el título cambia). Revisiones sin bloqueantes.
 - **V1.2b hecho** el 2026-11-26: Playwright 1.65.1 con un test de humo e2e; 3 aprobados (Chromium, WebKit y Firefox) sobre `vite preview` en 127.0.0.1:4173; Vitest acotado a `src/`. **En este equipo los e2e se lanzan desde PowerShell:** desde la terminal Bash de Claude, Firefox no arranca por el aislamiento del entorno. Se mantiene `reuseExistingServer` por defecto (false), para probar siempre la compilación nueva.
 - **V1.3 hecho** el 2026-11-26: `ci.yml` en cada PR contra `main` (Node 24.22.3, `npm ci`, typecheck, tests, build, navegadores y e2e; `contents: read`, límite de 20 min) y `.gitattributes` con LF. La secuencia del CI pasa en local; en GitHub se verá con la PR del slice.
-- **Siguiente paso:** V1.4 (Tailwind, tokens, temas y fuentes).
+- **V1.4 hecho** el 2026-11-26: Tailwind 4.3.5 con los tokens en `src/ui/theme.css` (cada color una vez con `light-dark()`; el tema sigue al dispositivo y `data-tema` en `<html>` lo fija), escala de texto, espacios, radios y movimiento; fuentes OFL incluidas con `@fontsource-variable` (añadidas a `tech-stack.md`). 34 tests de Vitest y 18 e2e en verde. Los e2e tienen su propio `tsconfig.e2e.json`.
+- **Siguiente paso:** V1.5 (componentes base).
 
 ## Decisiones
 
@@ -115,6 +116,8 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 | V1.1 (seguridad, INFO) | El servidor de desarrollo no se expone a la red; el HTTPS para el móvil se hace de forma explícita | V1.10 |
 | V1.3 (correctitud, medio) | En el CI se compila dos veces (paso `build` y `webServer` de Playwright); se puede omitir uno si el CI tarda | Si el CI se hace lento |
 | V1.3 (seguridad, MEDIO) | Acciones fijadas por etiqueta (`@v7`), no por SHA; aceptable con acciones oficiales; activar Dependabot o fijar SHA si se añaden acciones de terceros | Al añadir acciones de terceros |
+| V1.4 (correctitud, INFO) | `fontsource` genera 21 `.woff2` (todos los alfabetos); al configurar la caché de la PWA, guardar solo los subconjuntos latinos | V1.8 |
+| V1.4 (seguridad, INFO) | Si algún día se publica, añadir el aviso de licencia OFL de las dos fuentes | Fuera del MVP |
 | V1.1 (calidad, sugerencia) | `.gitignore` incluye entradas de editores y de macOS (`.DS_Store`, `.idea/`, `.vscode/`) que quizá sobren | Revisar si molestan |
 
 ## Dudas abiertas

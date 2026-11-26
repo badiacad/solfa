@@ -7,7 +7,7 @@
     "strict": true,
     "skipLibCheck": true,
 
-    /* Node (configuración y tests e2e) */
+    /* Node (configuración) */
     "module": "nodenext",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
@@ -20,5 +20,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts", "playwright.config.ts", "tests/e2e"]
+  "include": ["vite.config.ts", "playwright.config.ts"]
 }
