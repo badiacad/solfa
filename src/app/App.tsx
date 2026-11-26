@@ -9,8 +9,11 @@ import { Temario } from '../features/temario/Temario.tsx'
 import { BarraInferior, MenuLateral } from './Navegacion.tsx'
 import { useRuta, type Pantalla, type Ruta } from './rutas.ts'
 
-/** Pantallas que llegan en slices posteriores (repertorio en V4, progreso en V5): "Llega más adelante" (ui.md §8). */
-const PANTALLAS_FUTURAS: ReadonlySet<Pantalla> = new Set(['repertorio', 'progreso'])
+/**
+ * Pantallas que aún no existen: "Llega más adelante" (ui.md §8). Herramientas (afinador) y el ejercicio llegan con el
+ * audio (V1.22, V1.24); repertorio en V4 y progreso en V5.
+ */
+const PANTALLAS_FUTURAS: ReadonlySet<Pantalla> = new Set(['repertorio', 'progreso', 'herramientas', 'juego'])
 
 function ContenidoProvisional({ pantalla }: { pantalla: Pantalla }) {
   const { t } = useTranslation()

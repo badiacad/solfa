@@ -7,9 +7,11 @@ import { Icono } from '../../ui/Icono.tsx'
 import type { LeccionEnTemario } from './resumen.ts'
 import { useTemario } from './useTemario.ts'
 
+import { GRADO_ACTUAL } from '../../contenido/catalogoActual.ts'
+import { etiquetaEstrellas } from '../../ui/estrellas.ts'
+
 /** En el primer slice solo existe el grado 1; los siguientes se muestran bloqueados (maqueta P5). */
-const GRADO_ACTUAL = 1
-const GRADOS_SIGUIENTES = [2, 3] as const
+const GRADOS_SIGUIENTES = [GRADO_ACTUAL + 1, GRADO_ACTUAL + 2] as const
 const TAMANO_ESTRELLA_FILA = 16
 const PORCENTAJE = 100
 
@@ -50,7 +52,7 @@ function FilaLeccion({ fila }: { fila: LeccionEnTemario }) {
         <span className="text-cuerpo font-semibold">{titulo}</span>
       </span>
       {fila.estado !== 'bloqueada' && (
-        <Estrellas conseguidas={fila.estrellas} tamano={TAMANO_ESTRELLA_FILA} etiqueta={(n) => t('comun.estrellas', { count: n })} />
+        <Estrellas conseguidas={fila.estrellas} tamano={TAMANO_ESTRELLA_FILA} etiqueta={etiquetaEstrellas(t)} />
       )}
     </>
   )
@@ -77,7 +79,7 @@ function FilaLeccion({ fila }: { fila: LeccionEnTemario }) {
 /** P5 · Temario: grados, progreso del grado y lecciones con su estado (maqueta `Temario`). */
 export function Temario() {
   const { t } = useTranslation()
-  const resumen = useTemario('gtr', GRADO_ACTUAL)
+  const resumen = useTemario()
   if (!resumen) return null
   const total = resumen.lecciones.length
 

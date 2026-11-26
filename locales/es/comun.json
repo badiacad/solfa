@@ -17,7 +17,8 @@
     "repertorio": "Repertorio",
     "herramientas": "Herramientas",
     "progreso": "Progreso",
-    "ajustes": "Perfil y ajustes"
+    "ajustes": "Perfil y ajustes",
+    "juego": "Ejercicio"
   },
   "comun": {
     "llegaMasAdelante": "Llega más adelante",
@@ -103,7 +104,8 @@
     "seguir": "Seguir con el ejercicio {{numero}}",
     "bloqueada": "Esta lección se abre al superar la anterior.",
     "noExiste": "Esta lección no existe.",
-    "posicion": "cuerda {{cuerda}}, traste {{traste}}: {{nota}}"
+    "posicion": "cuerda {{cuerda}}, traste {{traste}}: {{nota}}",
+    "repasar": "Repasar el ejercicio {{numero}}"
   },
   "notas": {
     "nombres": [

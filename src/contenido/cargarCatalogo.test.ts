@@ -46,6 +46,20 @@ describe('cargarCatalogoIncluido (M2)', () => {
     expect(await cargarCatalogoIncluido(base)).toBe(true)
   })
 
+  it('al cambiar de versión borra lo que el paquete ya no tiene', async () => {
+    const base = baseDePrueba()
+    await cargarCatalogoIncluido(base)
+    await base.elementos.put({ id: 'gtr.g1.e99', paquete: 'gtr.g1', instrumento: 'gtr', grado: 1, tipo: 'ejercicio', listaNotas: 'gtr.g1.e99' })
+    await base.listasNotas.put({ id: 'gtr.g1.e99', tempo: [], compas: [], notas: [] })
+    await base.paquetes.update('gtr.g1', { versionContenido: 'antigua' })
+
+    await cargarCatalogoIncluido(base)
+
+    expect(await base.elementos.get('gtr.g1.e99')).toBeUndefined()
+    expect(await base.listasNotas.get('gtr.g1.e99')).toBeUndefined()
+    expect(await base.elementos.count()).toBe(EJERCICIOS.length)
+  })
+
   it('no toca el progreso al recargar el catálogo', async () => {
     const base = baseDePrueba()
     await base.progresoLecciones.put({ leccion: 'gtr.g1.l01', instrumento: 'gtr', superada: true })

@@ -36,6 +36,12 @@ describe('resumirTemario', () => {
     expect(resumen.enCurso?.leccion.id).toBe('gtr.g1.l02')
   })
 
+  it('una lección sin ejercicios tiene 0 estrellas', () => {
+    const vacia = { ...LECCIONES[0]!, elementos: [] }
+
+    expect(resumirTemario([vacia], [], []).lecciones[0]?.estrellas).toBe(0)
+  })
+
   it('con todo superado no hay lección en curso', () => {
     const todas = LECCIONES.map((l) => ({ leccion: l.id, instrumento: 'gtr' as const, superada: true }))
 

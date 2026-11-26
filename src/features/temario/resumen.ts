@@ -32,7 +32,8 @@ export function resumirTemario(
   const enTemario = ordenadas.map((leccion) => ({
     leccion,
     estado: estados.get(leccion.id) ?? 'bloqueada',
-    estrellas: Math.min(...leccion.elementos.map((elemento) => estrellasPorElemento.get(elemento) ?? 0)),
+    estrellas:
+      leccion.elementos.length === 0 ? 0 : Math.min(...leccion.elementos.map((elemento) => estrellasPorElemento.get(elemento) ?? 0)),
   }))
   return {
     lecciones: enTemario,

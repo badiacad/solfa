@@ -17,7 +17,8 @@
     "repertorio": "Repertoire",
     "herramientas": "Tools",
     "progreso": "Progress",
-    "ajustes": "Profile and settings"
+    "ajustes": "Profile and settings",
+    "juego": "Exercise"
   },
   "comun": {
     "llegaMasAdelante": "Coming later",
@@ -103,7 +104,8 @@
     "seguir": "Continue with exercise {{numero}}",
     "bloqueada": "This lesson opens when you pass the previous one.",
     "noExiste": "This lesson does not exist.",
-    "posicion": "string {{cuerda}}, fret {{traste}}: {{nota}}"
+    "posicion": "string {{cuerda}}, fret {{traste}}: {{nota}}",
+    "repasar": "Review exercise {{numero}}"
   },
   "notas": {
     "nombres": [

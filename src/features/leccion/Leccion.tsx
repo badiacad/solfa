@@ -6,6 +6,9 @@ import { EtiquetaSeccion, Estrellas, Tarjeta } from '../../ui/Bloques.tsx'
 import { Boton } from '../../ui/Boton.tsx'
 import { FOCO, unirClases } from '../../ui/clases.ts'
 import { Icono } from '../../ui/Icono.tsx'
+import { GRADO_ACTUAL } from '../../contenido/catalogoActual.ts'
+import { etiquetaEstrellas } from '../../ui/estrellas.ts'
+import { siguienteEjercicio } from './siguiente.ts'
 import { useLeccion, type DatosLeccion } from './useLeccion.ts'
 
 const TAMANO_ESTRELLA_EJERCICIO = 16
@@ -44,12 +47,6 @@ function Diagrama({ posiciones }: { posiciones: PosicionNota[] }) {
   )
 }
 
-/** Primer ejercicio que aún no llega al objetivo; si todos llegan, el primero (para repasar). */
-export function siguienteEjercicio(datos: DatosLeccion): string | undefined {
-  const { elementos, objetivoEstrellas } = datos.fila.leccion
-  return elementos.find((id) => (datos.progreso.get(id)?.mejoresEstrellas ?? 0) < objetivoEstrellas) ?? elementos[0]
-}
-
 function ListaEjercicios({ datos, siguiente }: { datos: DatosLeccion; siguiente: string | undefined }) {
   const { t } = useTranslation()
   const { leccion } = datos.fila
@@ -63,7 +60,7 @@ function ListaEjercicios({ datos, siguiente }: { datos: DatosLeccion; siguiente:
             <span className={unirClases('w-4.5 font-titulos text-cita', esSiguiente ? 'text-acento-texto' : 'text-texto-suave')}>{indice + 1}</span>
             <span className={unirClases('flex-1 text-cuerpo', esSiguiente && 'font-semibold')}>{nombreEjercicio(leccion.id, id)}</span>
             {progreso ? (
-              <Estrellas conseguidas={progreso.mejoresEstrellas} tamano={TAMANO_ESTRELLA_EJERCICIO} etiqueta={(n) => t('comun.estrellas', { count: n })} />
+              <Estrellas conseguidas={progreso.mejoresEstrellas} tamano={TAMANO_ESTRELLA_EJERCICIO} etiqueta={etiquetaEstrellas(t)} />
             ) : (
               <span className="text-secundario text-texto-suave">{t('leccion.sinHacer')}</span>
             )}
@@ -78,7 +75,7 @@ function ContenidoLeccion({ datos }: { datos: DatosLeccion }) {
   const { t } = useTranslation()
   const { leccion, estado } = datos.fila
   const textos = textosLeccion(leccion.id)
-  const siguiente = siguienteEjercicio(datos)
+  const siguiente = siguienteEjercicio(leccion, datos.progreso)
   const numeroSiguiente = siguiente ? leccion.elementos.indexOf(siguiente) + 1 : 0
 
   return (
@@ -107,7 +104,7 @@ function ContenidoLeccion({ datos }: { datos: DatosLeccion }) {
             <Boton asChild className="w-full">
               <a href={hashDeJuego(siguiente)}>
                 <Icono nombre="reproducir" tamano={16} trazo={0} className="fill-current" />
-                {t('leccion.seguir', { numero: numeroSiguiente })}
+                {t(estado === 'superada' ? 'leccion.repasar' : 'leccion.seguir', { numero: numeroSiguiente })}
               </a>
             </Boton>
           )
@@ -129,7 +126,7 @@ export function Leccion({ id }: { id: string }) {
         <a href={hashDe('temario')} aria-label={t('leccion.volver')} className={unirClases('-ml-2.5 flex size-tactil items-center justify-center text-texto', FOCO)}>
           <Icono nombre="atras" trazo={1.8} />
         </a>
-        <span className="text-secundario text-texto-suave">{t('temario.grado', { numero: 1 })}</span>
+        <span className="text-secundario text-texto-suave">{t('temario.grado', { numero: GRADO_ACTUAL })}</span>
       </div>
       {datos === null ? <p className="text-texto-suave">{t('leccion.noExiste')}</p> : <ContenidoLeccion datos={datos} />}
     </section>

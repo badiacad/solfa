@@ -18,7 +18,10 @@ if (!rootElement) {
 const idiomas = await iniciarIdiomas()
 const base = crearBase()
 // El grado 1 viene dentro de la app (M2); si la base no se puede escribir, la app sigue y el temario sale vacío.
-await cargarCatalogoIncluido(base).catch(() => false)
+await cargarCatalogoIncluido(base).catch((error: unknown) => {
+  console.error('No se ha podido cargar el catálogo incluido', error)
+  return false
+})
 
 createRoot(rootElement).render(
   <StrictMode>

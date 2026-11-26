@@ -1,14 +1,13 @@
 import { EJERCICIOS, LECCIONES, PAQUETE, VERSION_CONTENIDO } from '../../content/gtr/g1/paquete.ts'
 import type { BaseSolfa } from '../data/base.ts'
 import type { Elemento, ListaNotas } from '../data/esquema.ts'
+import { GRADO_ACTUAL as GRADO, INSTRUMENTO_ACTUAL as INSTRUMENTO } from './catalogoActual.ts'
 import { generarListaNotas } from './generar.ts'
-
-const INSTRUMENTO = 'gtr'
-const GRADO = 1
 
 /**
  * Carga en la base local el paquete del grado 1 de guitarra, que viene dentro de la app (M2).
- * Solo escribe si la versión guardada es distinta, en una transacción (todo o nada). Devuelve si ha escrito.
+ * Solo escribe si la versión guardada es distinta, en una transacción (todo o nada): antes borra lo que había
+ * del paquete, para que no queden lecciones o ejercicios retirados. El progreso no se toca. Devuelve si ha escrito.
  */
 export async function cargarCatalogoIncluido(base: BaseSolfa, ahora: Date = new Date()): Promise<boolean> {
   const guardado = await base.paquetes.get(PAQUETE)
@@ -25,6 +24,10 @@ export async function cargarCatalogoIncluido(base: BaseSolfa, ahora: Date = new 
   }))
 
   await base.transaction('rw', [base.paquetes, base.lecciones, base.elementos, base.listasNotas], async () => {
+    const anteriores = await base.elementos.where('paquete').equals(PAQUETE).primaryKeys()
+    await base.listasNotas.bulkDelete(anteriores)
+    await base.elementos.where('paquete').equals(PAQUETE).delete()
+    await base.lecciones.where('paquete').equals(PAQUETE).delete()
     await base.lecciones.bulkPut([...LECCIONES])
     await base.elementos.bulkPut(elementos)
     await base.listasNotas.bulkPut(listas)

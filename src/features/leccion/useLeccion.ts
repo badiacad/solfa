@@ -14,7 +14,7 @@ export interface DatosLeccion {
 /** Lección con su estado en el temario, sus listas de notas y el progreso de sus ejercicios; `null` si no existe. */
 export function useLeccion(id: string): DatosLeccion | null | undefined {
   const base = useBase()
-  const temario = useTemario('gtr', 1)
+  const temario = useTemario()
   const fila = temario?.lecciones.find((l) => l.leccion.id === id)
   const elementos = fila?.leccion.elementos
   const detalle = useLiveQuery(async () => {

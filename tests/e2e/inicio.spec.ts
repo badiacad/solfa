@@ -5,7 +5,7 @@ test.describe('inicio (P4)', () => {
   test('saluda, muestra la lección en curso y lleva a ella', async ({ page }) => {
     await abrirApp(page)
 
-    await expect(page.getByRole('heading', { level: 1, name: /^Buen(os|as) (días|tardes|noches)$/ })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: /^(Buenos días|Buenas tardes|Buenas noches)$/ })).toBeVisible()
     await expect(page.getByText('Exámenes graduados · Guitarra · Grado 1')).toBeVisible()
     await expect(page.getByRole('heading', { level: 2, name: 'La guitarra y la postura' })).toBeVisible()
 

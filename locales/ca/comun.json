@@ -17,7 +17,8 @@
     "repertorio": "Repertori",
     "herramientas": "Eines",
     "progreso": "Progrés",
-    "ajustes": "Perfil i ajustos"
+    "ajustes": "Perfil i ajustos",
+    "juego": "Exercici"
   },
   "comun": {
     "llegaMasAdelante": "Arriba més endavant",
@@ -103,7 +104,8 @@
     "seguir": "Continua amb l’exercici {{numero}}",
     "bloqueada": "Aquesta lliçó s’obre quan superes l’anterior.",
     "noExiste": "Aquesta lliçó no existeix.",
-    "posicion": "corda {{cuerda}}, trast {{traste}}: {{nota}}"
+    "posicion": "corda {{cuerda}}, trast {{traste}}: {{nota}}",
+    "repasar": "Repassa l’exercici {{numero}}"
   },
   "notas": {
     "nombres": [

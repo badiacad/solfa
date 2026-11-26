@@ -8,9 +8,9 @@ import { FOCO, unirClases } from '../../ui/clases.ts'
 import { Icono } from '../../ui/Icono.tsx'
 import type { LeccionEnTemario } from '../temario/resumen.ts'
 import { useTemario } from '../temario/useTemario.ts'
+import { GRADO_ACTUAL, INSTRUMENTO_ACTUAL } from '../../contenido/catalogoActual.ts'
+import { etiquetaEstrellas } from '../../ui/estrellas.ts'
 import { saludoDeHora } from './saludo.ts'
-
-const GRADO_ACTUAL = 1
 const TAMANO_ESTRELLA_TARJETA = 18
 
 /** Cabecera del móvil: logotipo y acceso a perfil y ajustes (en el PC están en el menú lateral). */
@@ -44,7 +44,7 @@ function TarjetaLeccion({ fila, total }: { fila: LeccionEnTemario; total: number
         <span className="text-secundario text-texto-suave">
           {t('inicio.objetivo', { count: leccion.elementos.length })} {'★'.repeat(leccion.objetivoEstrellas)}
         </span>
-        <Estrellas conseguidas={fila.estrellas} tamano={TAMANO_ESTRELLA_TARJETA} etiqueta={(n) => t('comun.estrellas', { count: n })} />
+        <Estrellas conseguidas={fila.estrellas} tamano={TAMANO_ESTRELLA_TARJETA} etiqueta={etiquetaEstrellas(t)} />
       </div>
       <Boton asChild className="mt-1.5 lg:self-start lg:px-7">
         <a href={hashDeLeccion(leccion.id)}>
@@ -60,7 +60,7 @@ function TarjetaLeccion({ fila, total }: { fila: LeccionEnTemario; total: number
 export function Inicio({ ahora = new Date() }: { ahora?: Date }) {
   const { t } = useTranslation()
   const ajustes = useAjustes()
-  const temario = useTemario('gtr', GRADO_ACTUAL)
+  const temario = useTemario()
   if (!ajustes || !temario) return null
 
   const itinerario = ajustes.itinerario ? t(`primerUso.itinerario.${ajustes.itinerario}.nombre`) : ''
@@ -70,7 +70,7 @@ export function Inicio({ ahora = new Date() }: { ahora?: Date }) {
       <div>
         <h1 className="m-0 font-titulos text-portada font-medium lg:text-portada-pc">{t(`inicio.saludo.${saludoDeHora(ahora.getHours())}`)}</h1>
         <p className="mt-1.5 mb-0 text-secundario text-texto-suave">
-          {itinerario} · {t('primerUso.instrumento.nombres.gtr')} · {t('temario.grado', { numero: GRADO_ACTUAL })}
+          {itinerario} · {t(`primerUso.instrumento.nombres.${INSTRUMENTO_ACTUAL}`)} · {t('temario.grado', { numero: GRADO_ACTUAL })}
         </p>
       </div>
 
@@ -83,7 +83,7 @@ export function Inicio({ ahora = new Date() }: { ahora?: Date }) {
       )}
 
       <section className="flex flex-col">
-        <h3 className="mt-0 mb-1.5 font-titulos text-titulo2 font-medium">{t('inicio.paraPracticar')}</h3>
+        <h2 className="mt-0 mb-1.5 font-titulos text-titulo2 font-medium">{t('inicio.paraPracticar')}</h2>
         <a href={hashDe('herramientas')} className={unirClases('no-underline', FOCO)}>
           <FilaLista
             icono={<Icono nombre="herramientas" tamano={18} trazo={1.8} />}
