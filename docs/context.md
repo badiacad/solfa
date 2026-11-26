@@ -25,7 +25,8 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 - **Autorización del usuario (2026-11-26):** trabajar sin pedir confirmación hasta terminar V1, tomando las decisiones recomendadas (prompts, commits locales) y parando solo ante una decisión crítica o en lo que solo puede hacer el usuario (secretos, grabaciones, Firebase, aprobar lecciones, prueba en dispositivos). Las revisiones siguen siendo obligatorias.
 - **V1.2 hecho** el 2026-11-26: Vitest 5.1.2 con un test de humo (`renderToString`, sin DOM), `.npmrc` con `save-exact=true`. Prueba de mutación hecha (falla si el título cambia). Revisiones sin bloqueantes.
 - **V1.2b hecho** el 2026-11-26: Playwright 1.65.1 con un test de humo e2e; 3 aprobados (Chromium, WebKit y Firefox) sobre `vite preview` en 127.0.0.1:4173; Vitest acotado a `src/`. **En este equipo los e2e se lanzan desde PowerShell:** desde la terminal Bash de Claude, Firefox no arranca por el aislamiento del entorno. Se mantiene `reuseExistingServer` por defecto (false), para probar siempre la compilación nueva.
-- **Siguiente paso:** V1.3 (CI).
+- **V1.3 hecho** el 2026-11-26: `ci.yml` en cada PR contra `main` (Node 24.22.3, `npm ci`, typecheck, tests, build, navegadores y e2e; `contents: read`, límite de 20 min) y `.gitattributes` con LF. La secuencia del CI pasa en local; en GitHub se verá con la PR del slice.
+- **Siguiente paso:** V1.4 (Tailwind, tokens, temas y fuentes).
 
 ## Decisiones
 
@@ -112,7 +113,8 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 |---|---|---|
 | V1.1 (seguridad, INFO) | Política de seguridad de contenido (CSP) como cabecera en Cloudflare Pages, con los dominios de Firebase | Con la PWA y el despliegue (V1.8–V1.9) o con Firebase (V1.28) |
 | V1.1 (seguridad, INFO) | El servidor de desarrollo no se expone a la red; el HTTPS para el móvil se hace de forma explícita | V1.10 |
-| V1.2 (seguridad, INFO) | Git avisa de LF → CRLF en Windows; añadir `.gitattributes` con `* text=auto eol=lf` | V1.3 (con el CI) |
+| V1.3 (correctitud, medio) | En el CI se compila dos veces (paso `build` y `webServer` de Playwright); se puede omitir uno si el CI tarda | Si el CI se hace lento |
+| V1.3 (seguridad, MEDIO) | Acciones fijadas por etiqueta (`@v7`), no por SHA; aceptable con acciones oficiales; activar Dependabot o fijar SHA si se añaden acciones de terceros | Al añadir acciones de terceros |
 | V1.1 (calidad, sugerencia) | `.gitignore` incluye entradas de editores y de macOS (`.DS_Store`, `.idea/`, `.vscode/`) que quizá sobren | Revisar si molestan |
 
 ## Dudas abiertas
