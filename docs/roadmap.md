@@ -100,7 +100,7 @@ Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de to
 | V1.9 | `deploy.yml` a Cloudflare Pages; el usuario crea los secretos y configura Access | V1.3, V1.8 | pendiente | La URL abre tras Access e instala la PWA en el Android; sin conexión sigue funcionando |
 | V1.10 | Servidor de desarrollo con HTTPS en la wifi de casa, para el micrófono del móvil (tech-stack §7; se pregunta cómo) | V1.1 | hecho | El móvil abre la app de desarrollo y pide el micrófono |
 | **Contenido** |  |  |  |  |
-| V1.11 | Formato propio de lista de notas (M3) e IDs estables (M1), con su test | V1.1 | pendiente | Test de formato y de IDs únicos |
+| V1.11 | Formato propio de lista de notas (M3) e IDs estables (M1), con su test | V1.1 | hecho | Test de formato y de IDs únicos |
 | V1.12 | Lecciones 1–3 del grado 1 de guitarra en español, redactadas por Claude y aprobadas por el usuario (R6) | V1.11 | pendiente | Aprobación del usuario; test que valida el paquete `gtr.g1` |
 | **Audio** |  |  |  |  |
 | V1.13 | Grabaciones reales de guitarra para los tests (S11), que aporta el usuario según una lista de notas | — | pendiente | Ficheros en `tests/fixtures/audio/` con su descripción |

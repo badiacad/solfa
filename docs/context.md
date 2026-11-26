@@ -32,7 +32,8 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 - **V1.7 hecho** el 2026-11-26: base `solfa` con Dexie 4.4.7 y 12 tablas del primer slice (`src/data/`), tipadas, con `crearBase(nombre)` sin instancia global. Tests con `fake-indexeddb` que comparan cada clave e índice con `ESQUEMA_V1`. 97 tests en verde. `progresoLecciones` se adelanta a V1 (desbloqueo, R3); `intentos.calibracionMs` guarda una copia del retardo usado.
 - **V1.8 hecho** el 2026-11-26: PWA con `vite-plugin-pwa` 2.0.0 (`registerType: 'prompt'`), manifiesto instalable, iconos generados desde `public/icono.svg` (`scripts/generar-iconos.mjs`), precaché de 20 ficheros (700 KB) sin alfabetos no latinos, y aviso "Hay una versión nueva" en los tres idiomas. e2e: manifiesto en los tres navegadores y apertura sin conexión controlada por el service worker (solo Chromium en Playwright). 99 tests y 34 e2e en verde.
 - **V1.10 hecho** el 2026-11-26: `npm run dev:movil` sirve el desarrollo por HTTPS en la wifi (certificado propio de `@vitejs/plugin-basic-ssl` 2.3.0, solo al servir en modo `movil`); `dev`, `build`, `preview` y los tests siguen en HTTP local. **Usarlo solo en la wifi de casa:** escucha en todas las redes del PC. El móvil pide aceptar el certificado la primera vez.
-- **Siguiente paso:** V1.11 (formato de la lista de notas e identificadores).
+- **V1.11 hecho** el 2026-11-26: validación de identificadores del catálogo (`src/contenido/ids.ts`: formas de M1, repetidos, desaparecidos sin retirar y retirados presentes) y de la lista de notas (`src/contenido/listaNotas.ts`: midi, tiempos finitos, compás, cuerda y traste estándar —6 y 4 cuerdas, 24 trastes—, orden con acordes, mapas de tempo y compás). 166 tests en verde.
+- **Siguiente paso:** V1.12 (lecciones 1–3 del grado 1 de guitarra: borrador para aprobar).
 
 ## Decisiones
 
@@ -132,6 +133,7 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 | V1.8 (calidad, mejora) | Los clics del aviso de actualización y el cableado de `useRegisterSW` no tienen test (solo el e2e del service worker) | Si se añade Testing Library |
 | V1.8 (seguridad, MEDIO) | Si algún día hay rutas de servidor en el mismo origen, añadir `navigateFallbackDenylist` al service worker | Si hay API propia |
 | V1.10 (seguridad, MEDIO) | `dev:movil` escucha en todas las interfaces; si molesta, fijar `--host` a la IP de la wifi o cerrar el puerto 5173 en los perfiles de red pública del firewall | Si se usa fuera de casa |
+| V1.11 (seguridad, MEDIO) | Cuando la lista de notas venga de archivos del usuario (importador): validar la forma en tiempo de ejecución, poner tope de notas y de problemas, y sanear los valores que se muestran en los mensajes | Importador (fase posterior) |
 | V1.1 (calidad, sugerencia) | `.gitignore` incluye entradas de editores y de macOS (`.DS_Store`, `.idea/`, `.vscode/`) que quizá sobren | Revisar si molestan |
 
 ## Dudas abiertas
