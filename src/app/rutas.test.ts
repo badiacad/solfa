@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { hashDe, pantallaDeHash, PANTALLA_INICIAL, PANTALLAS } from './rutas.ts'
+import { hashDe, hashDeLeccion, pantallaDeHash, PANTALLA_INICIAL, PANTALLAS, rutaDeHash, seccionDe } from './rutas.ts'
 
 describe('rutas', () => {
   it.each([
@@ -15,8 +15,21 @@ describe('rutas', () => {
     expect(pantallaDeHash(hash)).toBe(pantalla)
   })
 
-  it.each(PANTALLAS)('hashDe y pantallaDeHash son inversas para %s', (pantalla) => {
+  it.each(PANTALLAS.filter((pantalla) => pantalla !== 'leccion'))('hashDe y pantallaDeHash son inversas para %s', (pantalla) => {
     expect(pantallaDeHash(hashDe(pantalla))).toBe(pantalla)
+  })
+
+  it('una lección lleva su id', () => {
+    expect(rutaDeHash(hashDeLeccion('gtr.g1.l03'))).toEqual({ pantalla: 'leccion', leccion: 'gtr.g1.l03' })
+  })
+
+  it.each(['#/leccion', '#/leccion/no-es-un-id', '#/leccion/gtr.g1.e01'])('una lección sin id válido (%s) lleva al temario', (hash) => {
+    expect(rutaDeHash(hash)).toEqual({ pantalla: 'temario' })
+  })
+
+  it('una lección se marca en el menú como temario', () => {
+    expect(seccionDe('leccion')).toBe('temario')
+    expect(seccionDe('inicio')).toBe('inicio')
   })
 
   it('la pantalla inicial es el inicio', () => {

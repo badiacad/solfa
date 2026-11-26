@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { FOCO, TRANSICION, unirClases } from '../ui/clases.ts'
 import { Icono } from '../ui/Icono.tsx'
-import { hashDe, SECCIONES, type Pantalla, type Seccion } from './rutas.ts'
+import { hashDe, seccionDe, SECCIONES, type Pantalla, type Seccion } from './rutas.ts'
 
 const TAMANO_LOGOTIPO = 24
 
@@ -30,7 +30,7 @@ interface EnlaceSeccionProps {
 /** Enlace a una sección con su icono y su texto; marca la actual con `aria-current`. */
 function EnlaceSeccion({ pantalla, actual, forma, activa, inactiva }: EnlaceSeccionProps) {
   const { t } = useTranslation()
-  const esActual = pantalla === actual
+  const esActual = pantalla === seccionDe(actual)
   return (
     <a
       href={hashDe(pantalla)}

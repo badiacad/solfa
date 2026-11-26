@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { I18nextProvider } from 'react-i18next'
 import { App } from './app/App.tsx'
+import { cargarCatalogoIncluido } from './contenido/cargarCatalogo.ts'
 import { crearBase } from './data/base.ts'
 import { ProveedorBase } from './data/BaseContexto.tsx'
 import { iniciarIdiomas } from './i18n/idiomas.ts'
@@ -16,6 +17,8 @@ if (!rootElement) {
 // iniciarIdiomas no rechaza: si un idioma no carga, i18next usa el español (respaldo).
 const idiomas = await iniciarIdiomas()
 const base = crearBase()
+// El grado 1 viene dentro de la app (M2); si la base no se puede escribir, la app sigue y el temario sale vacío.
+await cargarCatalogoIncluido(base).catch(() => false)
 
 createRoot(rootElement).render(
   <StrictMode>

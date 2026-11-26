@@ -1,37 +1,62 @@
 import { useEffect, useState } from 'react'
+import { tipoDeId } from '../contenido/ids.ts'
 
 /**
- * Rutas de la app por hash (`#/temario`), sin dependencia de enrutado: funcionan igual instalada,
- * sin conexión y en Cloudflare Pages sin reglas de reescritura.
+ * Rutas de la app por hash (`#/temario`, `#/leccion/gtr.g1.l03`), sin dependencia de enrutado: funcionan igual
+ * instalada, sin conexión y en Cloudflare Pages sin reglas de reescritura.
  */
 export const SECCIONES = ['inicio', 'temario', 'repertorio', 'herramientas', 'progreso'] as const
 export type Seccion = (typeof SECCIONES)[number]
 
-export const PANTALLAS = [...SECCIONES, 'ajustes'] as const
+export const PANTALLAS = [...SECCIONES, 'ajustes', 'leccion'] as const
 export type Pantalla = (typeof PANTALLAS)[number]
 
 export const PANTALLA_INICIAL: Pantalla = 'inicio'
 
-/** Pantalla de un hash; uno vacío o desconocido lleva al inicio. */
-export function pantallaDeHash(hash: string): Pantalla {
-  const nombre = hash.replace(/^#\/?/, '').split('/')[0] ?? ''
-  return (PANTALLAS as readonly string[]).includes(nombre) ? (nombre as Pantalla) : PANTALLA_INICIAL
+export interface Ruta {
+  pantalla: Pantalla
+  /** Id de la lección, solo en `leccion` (validado con la forma de M1). */
+  leccion?: string
 }
 
-export function hashDe(pantalla: Pantalla): string {
+const RUTA_INICIAL: Ruta = { pantalla: PANTALLA_INICIAL }
+
+/** Ruta de un hash; uno vacío, desconocido o con un id de lección no válido lleva al inicio o al temario. */
+export function rutaDeHash(hash: string): Ruta {
+  const [nombre = '', parametro] = hash.replace(/^#\/?/, '').split('/')
+  if (!(PANTALLAS as readonly string[]).includes(nombre)) return RUTA_INICIAL
+  if (nombre === 'leccion') {
+    return parametro && tipoDeId(parametro) === 'leccion' ? { pantalla: 'leccion', leccion: parametro } : { pantalla: 'temario' }
+  }
+  return { pantalla: nombre as Pantalla }
+}
+
+/** Pantalla de un hash (atajo de `rutaDeHash`). */
+export function pantallaDeHash(hash: string): Pantalla {
+  return rutaDeHash(hash).pantalla
+}
+
+export function hashDe(pantalla: Exclude<Pantalla, 'leccion'>): string {
   return `#/${pantalla}`
 }
 
-/** Pantalla actual; cambia al navegar con enlaces `href={hashDe(...)}` o con atrás y adelante. */
-export function usePantalla(): Pantalla {
-  const [pantalla, setPantalla] = useState<Pantalla>(() =>
-    typeof window === 'undefined' ? PANTALLA_INICIAL : pantallaDeHash(window.location.hash),
-  )
+export function hashDeLeccion(id: string): string {
+  return `#/leccion/${id}`
+}
+
+/** Sección del menú que se marca como actual (una lección pertenece al temario). */
+export function seccionDe(pantalla: Pantalla): Exclude<Pantalla, 'leccion'> {
+  return pantalla === 'leccion' ? 'temario' : pantalla
+}
+
+/** Ruta actual; cambia al navegar con enlaces de hash o con atrás y adelante. */
+export function useRuta(): Ruta {
+  const [ruta, setRuta] = useState<Ruta>(() => (typeof window === 'undefined' ? RUTA_INICIAL : rutaDeHash(window.location.hash)))
   useEffect(() => {
-    const alCambiar = () => setPantalla(pantallaDeHash(window.location.hash))
+    const alCambiar = () => setRuta(rutaDeHash(window.location.hash))
     window.addEventListener('hashchange', alCambiar)
     alCambiar() // por si el hash cambió entre el primer pintado y este efecto
     return () => window.removeEventListener('hashchange', alCambiar)
   }, [])
-  return pantalla
+  return ruta
 }

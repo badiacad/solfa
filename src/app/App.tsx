@@ -3,8 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { primerUsoHecho } from '../data/ajustes.ts'
 import { useAjustes } from '../data/useAjustes.ts'
 import { PrimerUso } from '../features/primer-uso/PrimerUso.tsx'
+import { Temario } from '../features/temario/Temario.tsx'
 import { BarraInferior, MenuLateral } from './Navegacion.tsx'
-import { usePantalla, type Pantalla } from './rutas.ts'
+import { useRuta, type Pantalla, type Ruta } from './rutas.ts'
 
 /** Pantallas que llegan en slices posteriores (repertorio en V4, progreso en V5): "Llega más adelante" (ui.md §8). */
 const PANTALLAS_FUTURAS: ReadonlySet<Pantalla> = new Set(['repertorio', 'progreso'])
@@ -19,15 +20,21 @@ function ContenidoProvisional({ pantalla }: { pantalla: Pantalla }) {
   )
 }
 
+function PantallaActual({ ruta }: { ruta: Ruta }) {
+  if (ruta.pantalla === 'temario') return <Temario />
+  return <ContenidoProvisional pantalla={ruta.pantalla} />
+}
+
 /** Marco de la app: menú lateral en el PC, barra inferior en el móvil y la pantalla actual. */
 export function Marco() {
-  const pantalla = usePantalla()
+  const ruta = useRuta()
+  const pantalla = ruta.pantalla
   return (
     <div className="flex min-h-dvh">
       <MenuLateral actual={pantalla} />
       {/* Abajo deja sitio a la barra inferior del móvil; en el PC no hay barra. */}
       <main className="flex-1 px-margen-movil pt-5 pb-[calc(var(--spacing-barra-inferior)+var(--spacing-margen-movil))] lg:px-margen-pc lg:py-margen-pc">
-        <ContenidoProvisional pantalla={pantalla} />
+        <PantallaActual ruta={ruta} />
       </main>
       <BarraInferior actual={pantalla} />
     </div>

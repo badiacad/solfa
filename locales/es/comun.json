@@ -20,7 +20,9 @@
     "ajustes": "Perfil y ajustes"
   },
   "comun": {
-    "llegaMasAdelante": "Llega más adelante"
+    "llegaMasAdelante": "Llega más adelante",
+    "estrellas_one": "{{count}} estrella de 3",
+    "estrellas_other": "{{count}} estrellas de 3"
   },
   "primerUso": {
     "paso": "Paso {{paso}} de {{total}}",
@@ -79,5 +81,16 @@
     },
     "bienvenida": "Benvingut · Bienvenido · Welcome",
     "errorAlGuardar": "No se ha podido guardar. Inténtalo de nuevo."
+  },
+  "temario": {
+    "subtitulo": "Guitarra · Exámenes graduados",
+    "grados": "Grados",
+    "grado": "Grado {{numero}}",
+    "progresoGrado": "Lecciones superadas del grado",
+    "superadas": "{{superadas}} de {{total}} lecciones superadas",
+    "leccion": "Lección {{numero}}",
+    "enCurso": "{{leccion}} · en curso",
+    "superada": "Superada",
+    "bloqueada": "Bloqueada"
   }
 }

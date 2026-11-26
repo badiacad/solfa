@@ -20,7 +20,9 @@
     "ajustes": "Profile and settings"
   },
   "comun": {
-    "llegaMasAdelante": "Coming later"
+    "llegaMasAdelante": "Coming later",
+    "estrellas_one": "{{count}} star of 3",
+    "estrellas_other": "{{count}} stars of 3"
   },
   "primerUso": {
     "paso": "Step {{paso}} of {{total}}",
@@ -79,5 +81,16 @@
     },
     "bienvenida": "Benvingut · Bienvenido · Welcome",
     "errorAlGuardar": "It could not be saved. Please try again."
+  },
+  "temario": {
+    "subtitulo": "Guitar · Graded exams",
+    "grados": "Grades",
+    "grado": "Grade {{numero}}",
+    "progresoGrado": "Lessons passed in this grade",
+    "superadas": "{{superadas}} of {{total}} lessons passed",
+    "leccion": "Lesson {{numero}}",
+    "enCurso": "{{leccion}} · in progress",
+    "superada": "Passed",
+    "bloqueada": "Locked"
   }
 }

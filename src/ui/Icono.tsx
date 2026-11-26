@@ -40,6 +40,13 @@ const ICONOS = {
   ),
   atras: <path d="M15 5l-7 7 7 7" />,
   marca: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  reproducir: <path d="M8 5v14l11-7z" />,
+  candado: (
+    <>
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+    </>
+  ),
 } satisfies Record<string, ReactNode>
 
 export type NombreIcono = keyof typeof ICONOS

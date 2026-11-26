@@ -20,7 +20,9 @@
     "ajustes": "Perfil i ajustos"
   },
   "comun": {
-    "llegaMasAdelante": "Arriba més endavant"
+    "llegaMasAdelante": "Arriba més endavant",
+    "estrellas_one": "{{count}} estrella de 3",
+    "estrellas_other": "{{count}} estrelles de 3"
   },
   "primerUso": {
     "paso": "Pas {{paso}} de {{total}}",
@@ -79,5 +81,16 @@
     },
     "bienvenida": "Benvingut · Bienvenido · Welcome",
     "errorAlGuardar": "No s’ha pogut desar. Torna-ho a provar."
+  },
+  "temario": {
+    "subtitulo": "Guitarra · Exàmens graduats",
+    "grados": "Graus",
+    "grado": "Grau {{numero}}",
+    "progresoGrado": "Lliçons superades del grau",
+    "superadas": "{{superadas}} de {{total}} lliçons superades",
+    "leccion": "Lliçó {{numero}}",
+    "enCurso": "{{leccion}} · en curs",
+    "superada": "Superada",
+    "bloqueada": "Bloquejada"
   }
 }
