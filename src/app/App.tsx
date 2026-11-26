@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { primerUsoHecho } from '../data/ajustes.ts'
 import { useAjustes } from '../data/useAjustes.ts'
 import { PrimerUso } from '../features/primer-uso/PrimerUso.tsx'
+import { Leccion } from '../features/leccion/Leccion.tsx'
 import { Temario } from '../features/temario/Temario.tsx'
 import { BarraInferior, MenuLateral } from './Navegacion.tsx'
 import { useRuta, type Pantalla, type Ruta } from './rutas.ts'
@@ -22,6 +23,7 @@ function ContenidoProvisional({ pantalla }: { pantalla: Pantalla }) {
 
 function PantallaActual({ ruta }: { ruta: Ruta }) {
   if (ruta.pantalla === 'temario') return <Temario />
+  if (ruta.pantalla === 'leccion' && ruta.leccion) return <Leccion key={ruta.leccion} id={ruta.leccion} />
   return <ContenidoProvisional pantalla={ruta.pantalla} />
 }
 

@@ -8,7 +8,7 @@ import { tipoDeId } from '../contenido/ids.ts'
 export const SECCIONES = ['inicio', 'temario', 'repertorio', 'herramientas', 'progreso'] as const
 export type Seccion = (typeof SECCIONES)[number]
 
-export const PANTALLAS = [...SECCIONES, 'ajustes', 'leccion'] as const
+export const PANTALLAS = [...SECCIONES, 'ajustes', 'leccion', 'juego'] as const
 export type Pantalla = (typeof PANTALLAS)[number]
 
 export const PANTALLA_INICIAL: Pantalla = 'inicio'
@@ -17,6 +17,8 @@ export interface Ruta {
   pantalla: Pantalla
   /** Id de la lección, solo en `leccion` (validado con la forma de M1). */
   leccion?: string
+  /** Id del ejercicio, solo en `juego`. */
+  ejercicio?: string
 }
 
 const RUTA_INICIAL: Ruta = { pantalla: PANTALLA_INICIAL }
@@ -28,6 +30,9 @@ export function rutaDeHash(hash: string): Ruta {
   if (nombre === 'leccion') {
     return parametro && tipoDeId(parametro) === 'leccion' ? { pantalla: 'leccion', leccion: parametro } : { pantalla: 'temario' }
   }
+  if (nombre === 'juego') {
+    return parametro && tipoDeId(parametro) === 'ejercicio' ? { pantalla: 'juego', ejercicio: parametro } : { pantalla: 'temario' }
+  }
   return { pantalla: nombre as Pantalla }
 }
 
@@ -36,7 +41,9 @@ export function pantallaDeHash(hash: string): Pantalla {
   return rutaDeHash(hash).pantalla
 }
 
-export function hashDe(pantalla: Exclude<Pantalla, 'leccion'>): string {
+type PantallaSinParametro = Exclude<Pantalla, 'leccion' | 'juego'>
+
+export function hashDe(pantalla: PantallaSinParametro): string {
   return `#/${pantalla}`
 }
 
@@ -44,9 +51,13 @@ export function hashDeLeccion(id: string): string {
   return `#/leccion/${id}`
 }
 
-/** Sección del menú que se marca como actual (una lección pertenece al temario). */
-export function seccionDe(pantalla: Pantalla): Exclude<Pantalla, 'leccion'> {
-  return pantalla === 'leccion' ? 'temario' : pantalla
+export function hashDeJuego(ejercicio: string): string {
+  return `#/juego/${ejercicio}`
+}
+
+/** Sección del menú que se marca como actual (una lección y su juego pertenecen al temario). */
+export function seccionDe(pantalla: Pantalla): PantallaSinParametro {
+  return pantalla === 'leccion' || pantalla === 'juego' ? 'temario' : pantalla
 }
 
 /** Ruta actual; cambia al navegar con enlaces de hash o con atrás y adelante. */

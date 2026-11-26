@@ -92,5 +92,33 @@
     "enCurso": "{{leccion}} · in progress",
     "superada": "Passed",
     "bloqueada": "Locked"
+  },
+  "leccion": {
+    "numero": "Lesson {{numero}} of {{total}}",
+    "volver": "Back to the syllabus",
+    "ejercicios": "Exercises",
+    "sinHacer": "not done",
+    "objetivo_one": "Goal in the exercise, in performance mode:",
+    "objetivo_other": "Goal in all {{count}}, in performance mode:",
+    "seguir": "Continue with exercise {{numero}}",
+    "bloqueada": "This lesson opens when you pass the previous one.",
+    "noExiste": "This lesson does not exist.",
+    "posicion": "string {{cuerda}}, fret {{traste}}: {{nota}}"
+  },
+  "notas": {
+    "nombres": [
+      "C",
+      "C♯",
+      "D",
+      "D♯",
+      "E",
+      "F",
+      "F♯",
+      "G",
+      "G♯",
+      "A",
+      "A♯",
+      "B"
+    ]
   }
 }

@@ -15,7 +15,7 @@ describe('rutas', () => {
     expect(pantallaDeHash(hash)).toBe(pantalla)
   })
 
-  it.each(PANTALLAS.filter((pantalla) => pantalla !== 'leccion'))('hashDe y pantallaDeHash son inversas para %s', (pantalla) => {
+  it.each(PANTALLAS.filter((pantalla) => pantalla !== 'leccion' && pantalla !== 'juego'))('hashDe y pantallaDeHash son inversas para %s', (pantalla) => {
     expect(pantallaDeHash(hashDe(pantalla))).toBe(pantalla)
   })
 
@@ -25,6 +25,11 @@ describe('rutas', () => {
 
   it.each(['#/leccion', '#/leccion/no-es-un-id', '#/leccion/gtr.g1.e01'])('una lección sin id válido (%s) lleva al temario', (hash) => {
     expect(rutaDeHash(hash)).toEqual({ pantalla: 'temario' })
+  })
+
+  it('un ejercicio lleva su id; uno no válido lleva al temario', () => {
+    expect(rutaDeHash('#/juego/gtr.g1.e07')).toEqual({ pantalla: 'juego', ejercicio: 'gtr.g1.e07' })
+    expect(rutaDeHash('#/juego/gtr.g1.l03')).toEqual({ pantalla: 'temario' })
   })
 
   it('una lección se marca en el menú como temario', () => {

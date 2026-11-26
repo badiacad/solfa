@@ -92,5 +92,33 @@
     "enCurso": "{{leccion}} · en curs",
     "superada": "Superada",
     "bloqueada": "Bloquejada"
+  },
+  "leccion": {
+    "numero": "Lliçó {{numero}} de {{total}}",
+    "volver": "Tornar al temari",
+    "ejercicios": "Exercicis",
+    "sinHacer": "per fer",
+    "objetivo_one": "Objectiu a l’exercici, en mode actuació:",
+    "objetivo_other": "Objectiu als {{count}}, en mode actuació:",
+    "seguir": "Continua amb l’exercici {{numero}}",
+    "bloqueada": "Aquesta lliçó s’obre quan superes l’anterior.",
+    "noExiste": "Aquesta lliçó no existeix.",
+    "posicion": "corda {{cuerda}}, trast {{traste}}: {{nota}}"
+  },
+  "notas": {
+    "nombres": [
+      "Do",
+      "Do♯",
+      "Re",
+      "Re♯",
+      "Mi",
+      "Fa",
+      "Fa♯",
+      "Sol",
+      "Sol♯",
+      "La",
+      "La♯",
+      "Si"
+    ]
   }
 }

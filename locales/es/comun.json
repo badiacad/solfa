@@ -92,5 +92,33 @@
     "enCurso": "{{leccion}} · en curso",
     "superada": "Superada",
     "bloqueada": "Bloqueada"
+  },
+  "leccion": {
+    "numero": "Lección {{numero}} de {{total}}",
+    "volver": "Volver al temario",
+    "ejercicios": "Ejercicios",
+    "sinHacer": "sin hacer",
+    "objetivo_one": "Objetivo en el ejercicio, en modo actuación:",
+    "objetivo_other": "Objetivo en los {{count}}, en modo actuación:",
+    "seguir": "Seguir con el ejercicio {{numero}}",
+    "bloqueada": "Esta lección se abre al superar la anterior.",
+    "noExiste": "Esta lección no existe.",
+    "posicion": "cuerda {{cuerda}}, traste {{traste}}: {{nota}}"
+  },
+  "notas": {
+    "nombres": [
+      "Do",
+      "Do♯",
+      "Re",
+      "Re♯",
+      "Mi",
+      "Fa",
+      "Fa♯",
+      "Sol",
+      "Sol♯",
+      "La",
+      "La♯",
+      "Si"
+    ]
   }
 }
