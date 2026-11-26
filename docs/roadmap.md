@@ -108,7 +108,7 @@ Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de to
 | V1.15 | Comprobar el origen y la licencia de `aubiojs`, y módulo `audio/onset` (si no está claro, se para y se pregunta) | V1.14 | pendiente | Tests: ataques detectados dentro del margen en las grabaciones |
 | V1.16 | Calibración del retardo (R-CAL), por dispositivo y equipo de audio | V1.7, V1.15 | pendiente | Tests de la lógica con clics simulados |
 | **Evaluación** |  |  |  |  |
-| V1.17 | Evaluación de cada nota: tono, octava y ritmo (R-NOTA, R-RITMO) | V1.11 | pendiente | Tests de cada resultado y de los bordes de las ventanas |
+| V1.17 | Evaluación de cada nota: tono, octava y ritmo (R-NOTA, R-RITMO) | V1.11 | hecho | Tests de cada resultado y de los bordes de las ventanas |
 | V1.18 | Modo práctica y resumen (R-PRAC) | V1.17 | pendiente | Tests: espera, tempo sugerido y compases más fallados |
 | V1.19 | Puntuación, estrellas y desbloqueo (R-PUNT, R-EST, R-PROG) | V1.17 | pendiente | Tests con casos calculados según `business-logic.md` (p. ej. notas 88 y ritmo 76 → 83, ★★) |
 | **Pantallas** (copiadas de `design/mockups/primer-slice/`) |  |  |  |  |

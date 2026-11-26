@@ -34,7 +34,8 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 - **V1.10 hecho** el 2026-11-26: `npm run dev:movil` sirve el desarrollo por HTTPS en la wifi (certificado propio de `@vitejs/plugin-basic-ssl` 2.3.0, solo al servir en modo `movil`); `dev`, `build`, `preview` y los tests siguen en HTTP local. **Usarlo solo en la wifi de casa:** escucha en todas las redes del PC. El móvil pide aceptar el certificado la primera vez.
 - **V1.11 hecho** el 2026-11-26: validación de identificadores del catálogo (`src/contenido/ids.ts`: formas de M1, repetidos, desaparecidos sin retirar y retirados presentes) y de la lista de notas (`src/contenido/listaNotas.ts`: midi, tiempos finitos, compás, cuerda y traste estándar —6 y 4 cuerdas, 24 trastes—, orden con acordes, mapas de tempo y compás). 166 tests en verde.
 - **V1.12 en curso** el 2026-11-26: borrador de las lecciones 1–3 del grado 1 de guitarra (`content/gtr/g1/`: 3 lecciones con 3 ejercicios cada una, objetivo ★★) y generador de listas de notas (`src/contenido/generar.ts`). **Falta la aprobación del contenido por el usuario (R6).** Decisión recomendada: en V1 la fuente de los ejercicios es una descripción compacta (cuerda, traste, duración) en lugar de MusicXML; se revisará M3 en V4. 192 tests en verde.
-- **Siguiente paso:** mientras el usuario revisa las lecciones, V1.17–V1.19 (evaluación, práctica, puntuación y desbloqueo).
+- **V1.17 hecho** el 2026-11-26: evaluación de cada nota en `src/evaluacion/` (`reglas.ts` con los valores iniciales de `business-logic.md` y `nota.ts`: R-NOTA-1/2 y R-RITMO-1 a 4, tono y ritmo por separado). Entradas no válidas del audio cuentan como no tocada; un tempo o grado no válidos son error. R-NOTA-3 (aviso de desafinado) va con la comprobación previa, en V1.22.
+- **Siguiente paso:** V1.18 (resumen del modo práctica) y V1.19 (puntuación, estrellas y desbloqueo).
 
 ## Decisiones
 
