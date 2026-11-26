@@ -138,5 +138,22 @@
       "titulo": "Tune the guitar",
       "detalle": "Before you start · 1 min"
     }
+  },
+  "ajustes": {
+    "titulo": "Settings",
+    "aprendizaje": "Learning",
+    "app": "App",
+    "audio": "Audio",
+    "contenido": "Content",
+    "tema": {
+      "etiqueta": "Theme",
+      "auto": "Auto",
+      "claro": "Light",
+      "oscuro": "Dark"
+    },
+    "calibracion": "Latency calibration",
+    "incluido": "Included · offline",
+    "sincronizacion": "Backups and sync",
+    "pie": "Solfa · personal use"
   }
 }

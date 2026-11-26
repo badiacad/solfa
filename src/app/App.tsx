@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { primerUsoHecho } from '../data/ajustes.ts'
 import { useAjustes } from '../data/useAjustes.ts'
 import { PrimerUso } from '../features/primer-uso/PrimerUso.tsx'
+import { Ajustes } from '../features/ajustes/Ajustes.tsx'
 import { Inicio } from '../features/inicio/Inicio.tsx'
 import { Leccion } from '../features/leccion/Leccion.tsx'
 import { Temario } from '../features/temario/Temario.tsx'
@@ -27,6 +28,7 @@ function ContenidoProvisional({ pantalla }: { pantalla: Pantalla }) {
 
 function PantallaActual({ ruta }: { ruta: Ruta }) {
   if (ruta.pantalla === 'inicio') return <Inicio />
+  if (ruta.pantalla === 'ajustes') return <Ajustes />
   if (ruta.pantalla === 'temario') return <Temario />
   if (ruta.pantalla === 'leccion' && ruta.leccion) return <Leccion key={ruta.leccion} id={ruta.leccion} />
   return <ContenidoProvisional pantalla={ruta.pantalla} />
@@ -56,10 +58,20 @@ function useIdiomaGuardado(idioma: string | undefined) {
   }, [idioma, i18n])
 }
 
+/** Fija el tema en `<html data-tema>` (U2); en automático, sigue al dispositivo. */
+function useTemaGuardado(tema: string | undefined) {
+  useEffect(() => {
+    const raiz = document.documentElement
+    if (tema === 'claro' || tema === 'oscuro') raiz.dataset.tema = tema
+    else delete raiz.dataset.tema
+  }, [tema])
+}
+
 /** Primer uso la primera vez (U10); después, la app con su navegación. */
 export function App() {
   const ajustes = useAjustes()
   useIdiomaGuardado(ajustes?.idioma)
+  useTemaGuardado(ajustes?.tema)
 
   if (ajustes === undefined) return null
   return primerUsoHecho(ajustes) ? <Marco /> : <PrimerUso />

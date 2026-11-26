@@ -138,5 +138,22 @@
       "titulo": "Afinar la guitarra",
       "detalle": "Abans de començar · 1 min"
     }
+  },
+  "ajustes": {
+    "titulo": "Ajustos",
+    "aprendizaje": "Aprenentatge",
+    "app": "App",
+    "audio": "Àudio",
+    "contenido": "Contingut",
+    "tema": {
+      "etiqueta": "Tema",
+      "auto": "Auto",
+      "claro": "Clar",
+      "oscuro": "Fosc"
+    },
+    "calibracion": "Calibratge del retard",
+    "incluido": "Inclòs · sense connexió",
+    "sincronizacion": "Còpies i sincronització",
+    "pie": "Solfa · ús personal"
   }
 }
