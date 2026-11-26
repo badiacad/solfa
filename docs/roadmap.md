@@ -1,0 +1,140 @@
+# Roadmap de Solfa
+
+| Campo | Valor |
+|---|---|
+| Documento | Roadmap del MVP por vertical slices (documento final) |
+| Estado | APROBADO (2026-11-26) |
+| Rama | `docs/spec-roadmap` (se crea al subirlo) |
+| Depende de | `docs/specs/roadmap.md` (dudas R1–R7 resueltas) y los documentos aprobados de producto, stack, lógica, datos e interfaz |
+| Fecha | 2026-11-26 |
+
+## 1. Cómo se usa
+
+- **MVP = V1 a V5** (R1): una guitarra completa en grado 1. Lo demás está en §4 como fases posteriores, sin orden fijo.
+- **Orden: temario primero** (R2): V1 → V2 → V3 → V4 → V5.
+- **Cada slice empieza en la puerta 2:** prompt de feature C.O.D.I.G.O, después el troceado (ya escrito para V1; los demás se trocean al empezarlos, con su aprobación), después un prompt por troceo y la implementación con sus revisiones.
+- **Ramas y PR** (R7): una rama `feat/V<n>-<slug>` desde `origin/main` y una PR por slice, con **un commit por troceo**. La PR se fusiona cuando el slice entero se puede probar.
+- **Contenido** (R6): Claude redacta cada lección en borrador y el usuario la revisa y aprueba antes de cerrar el slice.
+- **Idiomas** (R4): la interfaz, en español, catalán e inglés desde V1; las lecciones, primero en español y traducidas al cerrar cada una.
+- **Estados:** `pendiente | en curso | hecho | bloqueado`. Un troceo pasa a `hecho` solo con los tests en verde y las revisiones sin bloqueantes.
+- **Cada slice cierra con su prueba** en el Android del usuario y en el PC (y en iOS cuando el slice lo pida): qué abrir, qué hacer y qué debería verse.
+
+## 2. Slices del MVP
+
+| # | Slice | Rama | Depende de | Estado |
+|---|---|---|---|---|
+| V1 | Guitarra, notas sueltas | `feat/V1-guitarra-notas` | — | pendiente |
+| V2 | Grado 1 de guitarra completo | `feat/V2-grado1-guitarra` | V1 | pendiente |
+| V3 | Progreso en la nube | `feat/V3-nube` | V1 | pendiente |
+| V4 | Partitura, tablatura y repertorio | `feat/V4-partitura-repertorio` | V2 | pendiente |
+| V5 | Herramientas y estadísticas | `feat/V5-herramientas` | V2 | pendiente |
+
+### V1 · Guitarra, notas sueltas
+
+- **Objetivo:** la app instalada en el móvil desde Cloudflare, de punta a punta: primer uso, calibración, afinador, inicio, temario mínimo, las 3 primeras lecciones del grado 1 (R3) en práctica y actuación, y su resultado.
+- **Alcance:**
+  - base técnica completa: Vite, React y TypeScript, sistema de diseño con los tokens, idiomas, Dexie, tests, CI, PWA y publicación en Cloudflare Pages con Access;
+  - audio: tono (`pitchy`) y ataques (aubio) en un AudioWorklet, con calibración del retardo;
+  - evaluación, puntuación y estrellas (R-NOTA, R-RITMO, R-CAL, R-PRAC, R-PUNT, R-EST) y desbloqueo lineal (R-PROG);
+  - pantallas P1–P8 y P14 en mínimo, copiadas de sus maquetas (`docs/ui.md` §6);
+  - prueba técnica del inicio de sesión con Google en la PWA, sin sincronizar (R5).
+- **No alcance:** el resto del grado 1, prueba de nivel, racha y objetivo diario con datos reales (V2); sincronización (V3); partitura, tablatura y acompañamiento (V4); metrónomo y estadísticas (V5); acordes.
+- **Prueba:**
+  1. Abrir la URL de Cloudflare en el Android, entrar por Access e instalar la app.
+  2. Hacer el primer uso: idioma, guitarra, itinerario y 15 minutos.
+  3. Afinar la guitarra con el afinador.
+  4. Abrir la lección 1, calibrar cuando lo pida y tocar el ejercicio 1 en práctica: la pista espera a cada nota y dice qué ha sonado.
+  5. Repetirlo en actuación: al acabar se ven la puntuación, las estrellas y el desglose.
+  6. Al llegar al objetivo, la lección 2 se desbloquea.
+  7. Activar el modo avión y abrir la app: funciona igual.
+  8. Cambiar el idioma a catalán y a inglés: ningún texto se rompe.
+  9. En el PC, repetir los pasos 1, 4 y 5 con el menú lateral y los atajos.
+  10. En el iPhone, instalar la PWA y entrar y salir con Google.
+
+### V2 · Grado 1 de guitarra completo
+
+- **Objetivo:** todo el grado 1 de guitarra del itinerario de exámenes graduados, usable para aprender a diario.
+- **Alcance:** el resto de lecciones del grado 1 con sus ejercicios; prueba de nivel (R-PROG); objetivo diario y racha con datos reales (R-STAT); punto débil en el inicio; traducción de las lecciones de V1 y V2.
+- **No alcance:** el itinerario de conservatorio, la nube, la partitura y las estadísticas completas.
+- **Prueba:** recorrer el temario del grado 1 de principio a fin en el móvil, hacer la prueba de nivel para saltar una lección y comprobar que la racha sube al cumplir el objetivo dos días seguidos.
+
+### V3 · Progreso en la nube
+
+- **Objetivo:** el mismo progreso en el móvil y en el PC.
+- **Alcance:** sesión con Google; sincronización con Firestore (M5–M7) y sus reglas de seguridad; fusión por reglas (M6); exportar e importar en JSON (M8); estado de la sincronización en Ajustes.
+- **No alcance:** las importadas (V10).
+- **Prueba:** superar una lección en el móvil sin conexión, recuperar la conexión y ver la lección superada en el PC; exportar el progreso, borrar los datos de la app e importarlo.
+
+### V4 · Partitura, tablatura y repertorio
+
+- **Objetivo:** leer y tocar obras reales del grado 1.
+- **Alcance:** vista de partitura y tablatura con alphaTab (P9), con el estilo del sistema de diseño; acompañamiento con volumen y silencio de la parte propia; Repertorio (P10) con las primeras obras de grado 1 de dominio público o licencia libre y su registro de licencias (P6); tira de partitura de la vista de juego en PC.
+- **No alcance:** el importador (V10).
+- **Prueba:** abrir una obra del repertorio, ver su partitura y tablatura, tocarla con acompañamiento en práctica y en actuación, y consultar su licencia.
+
+### V5 · Herramientas y estadísticas
+
+- **Objetivo:** cerrar el MVP con las herramientas de estudio.
+- **Alcance:** metrónomo (P12); estadísticas (P13): tiempo, racha, evolución de puntuaciones y puntos débiles (R-STAT); puntos débiles convertidos en ejercicios; limpieza del detalle de más de 90 días (M9).
+- **No alcance:** estadísticas de otros instrumentos.
+- **Prueba:** usar el metrónomo con varios compases y acentos; tras unos días de práctica, ver el tiempo y los puntos débiles en Progreso y abrir un ejercicio generado desde uno de ellos.
+
+## 3. Troceado de V1
+
+Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de todos: `feat/V1-guitarra-notas`, un commit por troceo.
+
+**En paralelo** (cuando se cumplen sus dependencias): V1.4, V1.6, V1.7, V1.8, V1.10 y V1.11 tras V1.1; V1.13 desde el principio; V1.17 a la vez que el audio (V1.14–V1.16); V1.20 a la vez que la evaluación.
+
+| ID | Tarea | Depende de | Estado | Verificación |
+|---|---|---|---|---|
+| **Base técnica** |  |  |  |  |
+| V1.1 | Crear el proyecto con Vite, React y TypeScript 7 y comprobar que las herramientas lo aceptan (tech-stack §8) | — | pendiente | `npm run typecheck` y `npm run build` sin errores |
+| V1.2 | Vitest y Playwright configurados, con un test de humo de cada uno | V1.1 | pendiente | `npm test` y `npm run test:e2e` en verde |
+| V1.3 | `ci.yml`: typecheck, tests, build y e2e en cada PR | V1.2 | pendiente | La PR del slice muestra el CI en verde |
+| V1.4 | Tailwind con los tokens de `design/tokens.json`, temas claro y oscuro y fuentes incluidas | V1.1 | pendiente | Test que comprueba las variables de los dos temas; `npm run build` |
+| V1.5 | Componentes base adaptados de shadcn/ui (`docs/ui.md` §3.4) | V1.4 | pendiente | Tests de los componentes; vista de prueba en claro y oscuro |
+| V1.6 | i18next con `locales/` (es, ca y en) y detección del idioma | V1.1 | pendiente | Test que falla si falta una clave en algún idioma |
+| V1.7 | Esquema de Dexie del primer slice: ajustes, calibración, progreso e intentos (`docs/domain-model.md`) | V1.1 | pendiente | Tests de lectura y escritura con IndexedDB simulado |
+| V1.8 | PWA con `vite-plugin-pwa`: manifiesto, iconos, caché y aviso de actualización | V1.1 | pendiente | `npm run preview` y test e2e sin conexión |
+| V1.9 | `deploy.yml` a Cloudflare Pages; el usuario crea los secretos y configura Access | V1.3, V1.8 | pendiente | La URL abre tras Access e instala la PWA en el Android; sin conexión sigue funcionando |
+| V1.10 | Servidor de desarrollo con HTTPS en la wifi de casa, para el micrófono del móvil (tech-stack §7; se pregunta cómo) | V1.1 | pendiente | El móvil abre la app de desarrollo y pide el micrófono |
+| **Contenido** |  |  |  |  |
+| V1.11 | Formato propio de lista de notas (M3) e IDs estables (M1), con su test | V1.1 | pendiente | Test de formato y de IDs únicos |
+| V1.12 | Lecciones 1–3 del grado 1 de guitarra en español, redactadas por Claude y aprobadas por el usuario (R6) | V1.11 | pendiente | Aprobación del usuario; test que valida el paquete `gtr.g1` |
+| **Audio** |  |  |  |  |
+| V1.13 | Grabaciones reales de guitarra para los tests (S11), que aporta el usuario según una lista de notas | — | pendiente | Ficheros en `tests/fixtures/audio/` con su descripción |
+| V1.14 | AudioWorklet y módulo `audio/pitch` con `pitchy` | V1.1, V1.13 | pendiente | Tests: cada grabación da su nota esperada |
+| V1.15 | Comprobar el origen y la licencia de `aubiojs`, y módulo `audio/onset` (si no está claro, se para y se pregunta) | V1.14 | pendiente | Tests: ataques detectados dentro del margen en las grabaciones |
+| V1.16 | Calibración del retardo (R-CAL), por dispositivo y equipo de audio | V1.7, V1.15 | pendiente | Tests de la lógica con clics simulados |
+| **Evaluación** |  |  |  |  |
+| V1.17 | Evaluación de cada nota: tono, octava y ritmo (R-NOTA, R-RITMO) | V1.11 | pendiente | Tests de cada resultado y de los bordes de las ventanas |
+| V1.18 | Modo práctica y resumen (R-PRAC) | V1.17 | pendiente | Tests: espera, tempo sugerido y compases más fallados |
+| V1.19 | Puntuación, estrellas y desbloqueo (R-PUNT, R-EST, R-PROG) | V1.17 | pendiente | Tests con casos calculados según `business-logic.md` (p. ej. notas 88 y ritmo 76 → 83, ★★) |
+| **Pantallas** (copiadas de `design/mockups/primer-slice/`) |  |  |  |  |
+| V1.20 | Navegación: barra inferior en el móvil y menú lateral en el PC | V1.5, V1.6 | pendiente | Test e2e de navegación en los dos tamaños |
+| V1.21 | P1 · Primer uso en 4 pasos | V1.20, V1.7 | pendiente | Test e2e del primer uso; revisión visual con la maqueta |
+| V1.22 | P2 · Calibración y P3 · Afinador | V1.16, V1.20 | pendiente | Test e2e con audio inyectado; revisión visual |
+| V1.23 | P4 · Inicio, P5 · Temario y P6 · Lección | V1.12, V1.19, V1.20 | pendiente | Test e2e: lección bloqueada y abierta; revisión visual |
+| V1.24 | P7 · Vista de juego con PixiJS, modo práctica | V1.18, V1.22 | pendiente | Test e2e con una grabación inyectada; 60 fps en el Android |
+| V1.25 | P7 · Vista de juego, modo actuación | V1.24, V1.19 | pendiente | Test e2e con una grabación inyectada |
+| V1.26 | P8 · Resultado y resumen, y guardado del intento (M4) | V1.25 | pendiente | Test e2e: el intento queda guardado y desbloquea la lección |
+| V1.27 | P14 · Ajustes en mínimo: itinerario, objetivo, idioma, tema y calibración | V1.21, V1.22 | pendiente | Test e2e de cada ajuste |
+| **Cierre** |  |  |  |  |
+| V1.28 | Prueba técnica del inicio de sesión con Google (R5); el usuario crea el proyecto de Firebase y su `.env` | V1.9 | pendiente | Entrar y salir en la PWA del iPhone, el Android y el PC |
+| V1.29 | Prueba del slice en los dispositivos (§2, V1) y ajuste de los valores iniciales de `business-logic.md` si hace falta | Todos | pendiente | Las 10 comprobaciones de la prueba de V1, hechas por el usuario |
+
+Lo que necesita al usuario: los secretos de Cloudflare y la configuración de Access (V1.9), las grabaciones (V1.13), la aprobación de las lecciones (V1.12), el proyecto de Firebase (V1.28) y la prueba final (V1.29).
+
+## 4. Fases posteriores al MVP
+
+Sin orden fijo: se ordenan después de usar el MVP (R1).
+
+| Fase | Contenido |
+|---|---|
+| Acordes en guitarra | `basic-pitch` (S6), medido en los móviles; lecciones de acordes (R-ACORDE) |
+| Bajo | Vista de juego y grado 1 de bajo |
+| Piano | Vista sobre las teclas, MIDI en Android y Windows, micrófono en iOS; grado 1 |
+| Voz | Curva de altura, afinación (R-VOZ), resultado "desafinada"; grado 1 |
+| Importador | Guitar Pro, MusicXML y MIDI, con grado propuesto, versiones y letra (R-IMP, M10) |
+| Itinerario de conservatorio | El segundo itinerario (P2, R-ITIN) sobre el contenido ya hecho |
+| Grados 2–8 | Contenido por instrumento y grado |
