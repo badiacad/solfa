@@ -36,7 +36,8 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 - **V1.12 en curso** el 2026-11-26: borrador de las lecciones 1–3 del grado 1 de guitarra (`content/gtr/g1/`: 3 lecciones con 3 ejercicios cada una, objetivo ★★) y generador de listas de notas (`src/contenido/generar.ts`). **Falta la aprobación del contenido por el usuario (R6).** Decisión recomendada: en V1 la fuente de los ejercicios es una descripción compacta (cuerda, traste, duración) en lugar de MusicXML; se revisará M3 en V4. 192 tests en verde.
 - **V1.17 hecho** el 2026-11-26: evaluación de cada nota en `src/evaluacion/` (`reglas.ts` con los valores iniciales de `business-logic.md` y `nota.ts`: R-NOTA-1/2 y R-RITMO-1 a 4, tono y ritmo por separado). Entradas no válidas del audio cuentan como no tocada; un tempo o grado no válidos son error. R-NOTA-3 (aviso de desafinado) va con la comprobación previa, en V1.22.
 - **V1.18 hecho** el 2026-11-26: resumen del modo práctica (`src/evaluacion/practica.ts`, R-PRAC-4): 3 compases más fallados, fracción de notas falladas (notas distintas) y tempo sugerido (−10 %/+5 % sobre el actual, entre 1 % y 100 %).
-- **Siguiente paso:** V1.19 (puntuación, estrellas y desbloqueo).
+- **V1.19 hecho** el 2026-11-26: puntuación de 0 a 100 con desglose y estrellas (`src/evaluacion/puntuacion.ts`, R-PUNT, R-EST; ejemplo 88/76 → 83 ★★) y desbloqueo en orden (`src/evaluacion/progreso.ts`, R-PROG-1/2). Estrellas guardadas no válidas cuentan como 0 y un objetivo fuera de 1–3 es error. 298 tests en verde. La prueba de nivel (R-PROG-3) va en V2.
+- **Siguiente paso:** pantallas V1.20–V1.27 (navegación, primer uso, calibración y afinador, inicio, temario, lección, vista de juego, resultado y ajustes).
 
 ## Decisiones
 
@@ -138,6 +139,7 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 | V1.10 (seguridad, MEDIO) | `dev:movil` escucha en todas las interfaces; si molesta, fijar `--host` a la IP de la wifi o cerrar el puerto 5173 en los perfiles de red pública del firewall | Si se usa fuera de casa |
 | V1.11 (seguridad, MEDIO) | Cuando la lista de notas venga de archivos del usuario (importador): validar la forma en tiempo de ejecución, poner tope de notas y de problemas, y sanear los valores que se muestran en los mensajes | Importador (fase posterior) |
 | V1.12 (correctitud, decisión) | Revisar `domain-model.md` M3: en V1 los ejercicios salen de una descripción compacta, no de MusicXML; pasar a MusicXML con alphaTab | V4 |
+| V1.18–V1.19 (correctitud, decisión) | Revisar `business-logic.md` (rev.) con las decisiones tomadas: sin calibración el peso del ritmo pasa a las notas (R-CAL-4); la fracción fallada de práctica cuenta notas distintas; el tempo sugerido se calcula sobre el actual y queda entre 1 % y 100 %; una nota correcta fuera de tolerancia es "no tocada" también en tono (R-RITMO-4) | Al cerrar V1 |
 | V1.1 (calidad, sugerencia) | `.gitignore` incluye entradas de editores y de macOS (`.DS_Store`, `.idea/`, `.vscode/`) que quizá sobren | Revisar si molestan |
 
 ## Dudas abiertas
