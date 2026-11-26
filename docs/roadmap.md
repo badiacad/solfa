@@ -89,8 +89,9 @@ Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de to
 |---|---|---|---|---|
 | **Base técnica** |  |  |  |  |
 | V1.1 | Crear el proyecto con Vite, React y TypeScript 7 y comprobar que las herramientas lo aceptan (tech-stack §8) | — | hecho | `npm run typecheck` y `npm run build` sin errores |
-| V1.2 | Vitest y Playwright configurados, con un test de humo de cada uno | V1.1 | pendiente | `npm test` y `npm run test:e2e` en verde |
-| V1.3 | `ci.yml`: typecheck, tests, build y e2e en cada PR | V1.2 | pendiente | La PR del slice muestra el CI en verde |
+| V1.2 | Vitest configurado, con `.npmrc` (`save-exact`) y un test de humo de la app | V1.1 | hecho | `npm test` en verde |
+| V1.2b | Playwright configurado (Chromium, WebKit y Firefox), con un test de humo e2e | V1.2 | pendiente | `npm run test:e2e` en verde |
+| V1.3 | `ci.yml`: typecheck, tests, build y e2e en cada PR | V1.2b | pendiente | La PR del slice muestra el CI en verde |
 | V1.4 | Tailwind con los tokens de `design/tokens.json`, temas claro y oscuro y fuentes incluidas | V1.1 | pendiente | Test que comprueba las variables de los dos temas; `npm run build` |
 | V1.5 | Componentes base adaptados de shadcn/ui (`docs/ui.md` §3.4) | V1.4 | pendiente | Tests de los componentes; vista de prueba en claro y oscuro |
 | V1.6 | i18next con `locales/` (es, ca y en) y detección del idioma | V1.1 | pendiente | Test que falla si falta una clave en algún idioma |

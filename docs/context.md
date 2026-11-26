@@ -20,8 +20,11 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 - **Spec del roadmap**: alcance **APROBADO** el 2026-11-26 (`docs/specs/roadmap.md`); dudas R1–R7 resueltas el mismo día. `docs/roadmap.md` **APROBADO** el 2026-11-26, con V1–V5 y el troceado de V1 (29 troceos).
 - **Roadmap fusionado** en `main` (PR #6, `495860f`).
 - **V1 · Guitarra, notas sueltas:** prompt de feature **APROBADO** el 2026-11-26 (`docs/prompts/V1-guitarra-notas/feature.md`, local). En Solfa el bloque Rol se adapta: "senior TypeScript (React, PWA)", sin "backend" ni "/PostgreSQL", porque no hay servidor propio (decidido por el usuario el 2026-11-26).
-- **V1.1 hecho** el 2026-11-26 en la rama `feat/V1-guitarra-notas` (sin commit aún): Vite 8.3.8, React 19.3.1 y TypeScript 7.0.2 con versiones exactas; `typecheck` y `build` en verde. TypeScript 7 ya aplica `strict` por defecto; se declara explícito. Revisiones: sin críticos ni altos; un bloqueante de calidad (`strict` implícito) corregido y revisado de nuevo.
-- **Siguiente paso:** commit de V1.1 (con OK); después, prompt del troceo V1.2 (Vitest y Playwright).
+- **V1.1 hecho** el 2026-11-26 en la rama `feat/V1-guitarra-notas` (commit `e3b310d`, sin subir): Vite 8.3.8, React 19.3.1 y TypeScript 7.0.2 con versiones exactas; `typecheck` y `build` en verde. TypeScript 7 ya aplica `strict` por defecto; se declara explícito. Revisiones: sin críticos ni altos; un bloqueante de calidad (`strict` implícito) corregido y revisado de nuevo.
+- **V1.2 partido** el 2026-11-26 (decisión del usuario, para cumplir 1–3 ficheros por troceo): V1.2 = Vitest, `.npmrc` y test de humo; V1.2b = Playwright y test e2e. V1.3 pasa a depender de V1.2b.
+- **Autorización del usuario (2026-11-26):** trabajar sin pedir confirmación hasta terminar V1, tomando las decisiones recomendadas (prompts, commits locales) y parando solo ante una decisión crítica o en lo que solo puede hacer el usuario (secretos, grabaciones, Firebase, aprobar lecciones, prueba en dispositivos). Las revisiones siguen siendo obligatorias.
+- **V1.2 hecho** el 2026-11-26: Vitest 5.1.2 con un test de humo (`renderToString`, sin DOM), `.npmrc` con `save-exact=true`. Prueba de mutación hecha (falla si el título cambia). Revisiones sin bloqueantes.
+- **Siguiente paso:** V1.2b (Playwright).
 
 ## Decisiones
 
@@ -106,9 +109,9 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 
 | Origen | Qué | Cuándo |
 |---|---|---|
-| V1.1 (seguridad, INFO) | Añadir un `.npmrc` con `save-exact=true` para que los futuros `npm install` fijen la versión exacta | Al instalar la próxima dependencia (V1.2) |
 | V1.1 (seguridad, INFO) | Política de seguridad de contenido (CSP) como cabecera en Cloudflare Pages, con los dominios de Firebase | Con la PWA y el despliegue (V1.8–V1.9) o con Firebase (V1.28) |
 | V1.1 (seguridad, INFO) | El servidor de desarrollo no se expone a la red; el HTTPS para el móvil se hace de forma explícita | V1.10 |
+| V1.2 (seguridad, INFO) | Git avisa de LF → CRLF en Windows; añadir `.gitattributes` con `* text=auto eol=lf` | V1.3 (con el CI) |
 | V1.1 (calidad, sugerencia) | `.gitignore` incluye entradas de editores y de macOS (`.DS_Store`, `.idea/`, `.vscode/`) que quizá sobren | Revisar si molestan |
 
 ## Dudas abiertas
