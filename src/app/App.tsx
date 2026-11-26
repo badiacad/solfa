@@ -1,4 +1,8 @@
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
+import { primerUsoHecho } from '../data/ajustes.ts'
+import { useAjustes } from '../data/useAjustes.ts'
+import { PrimerUso } from '../features/primer-uso/PrimerUso.tsx'
 import { BarraInferior, MenuLateral } from './Navegacion.tsx'
 import { usePantalla, type Pantalla } from './rutas.ts'
 
@@ -16,7 +20,7 @@ function ContenidoProvisional({ pantalla }: { pantalla: Pantalla }) {
 }
 
 /** Marco de la app: menú lateral en el PC, barra inferior en el móvil y la pantalla actual. */
-export function App() {
+export function Marco() {
   const pantalla = usePantalla()
   return (
     <div className="flex min-h-dvh">
@@ -28,4 +32,21 @@ export function App() {
       <BarraInferior actual={pantalla} />
     </div>
   )
+}
+
+/** Aplica el idioma guardado en los ajustes (si lo hay) en lugar del detectado. */
+function useIdiomaGuardado(idioma: string | undefined) {
+  const { i18n } = useTranslation()
+  useEffect(() => {
+    if (idioma && i18n.resolvedLanguage !== idioma) void i18n.changeLanguage(idioma)
+  }, [idioma, i18n])
+}
+
+/** Primer uso la primera vez (U10); después, la app con su navegación. */
+export function App() {
+  const ajustes = useAjustes()
+  useIdiomaGuardado(ajustes?.idioma)
+
+  if (ajustes === undefined) return null
+  return primerUsoHecho(ajustes) ? <Marco /> : <PrimerUso />
 }

@@ -21,5 +21,63 @@
   },
   "comun": {
     "llegaMasAdelante": "Arriba més endavant"
+  },
+  "primerUso": {
+    "paso": "Pas {{paso}} de {{total}}",
+    "atras": "Enrere",
+    "continuar": "Continua",
+    "empezar": "Comença",
+    "idioma": {
+      "titulo": "En quina llengua vols l’app?",
+      "texto": "L’hem detectada al teu dispositiu. Pots canviar-la quan vulguis als ajustos.",
+      "etiqueta": "Llengua",
+      "detectado": "Detectada",
+      "nombres": {
+        "es": "Español",
+        "ca": "Català",
+        "en": "English"
+      }
+    },
+    "instrumento": {
+      "titulo": "Què vols aprendre?",
+      "texto": "Comença per un. Podràs afegir els altres quan arribin.",
+      "etiqueta": "Instrument",
+      "nombres": {
+        "gtr": "Guitarra",
+        "baj": "Baix",
+        "pno": "Piano",
+        "voz": "Veu"
+      }
+    },
+    "itinerario": {
+      "titulo": "Quin camí segueixes?",
+      "texto": "Tots dos van de zero a avançat amb el mateix nivell d’exigència. Pots canviar després sense perdre el que hagis superat.",
+      "etiqueta": "Itinerari",
+      "graduados": {
+        "etiqueta": "8 graus",
+        "nombre": "Exàmens graduats",
+        "texto": "A l’estil dels graus internacionals. A la guitarra, enfocament modern: tècnica, repertori, lectura, ritme i oïda a cada grau."
+      },
+      "conservatorio": {
+        "etiqueta": "4 + 6 cursos",
+        "nombre": "Conservatori",
+        "texto": "Amb l’estructura dels Ensenyaments Elementals i Professionals d’Espanya."
+      }
+    },
+    "objetivo": {
+      "titulo": "Quant vols practicar cada dia?",
+      "texto": "Cada dia que arribis al teu objectiu suma a la ratxa. Millor poc i constant que molt de tant en tant.",
+      "etiqueta": "Objectiu diari",
+      "minutos": "{{minutos}} min",
+      "nivel": {
+        "5": "per començar",
+        "10": "lleuger",
+        "15": "recomanat",
+        "30": "intens"
+      },
+      "nota": "Només compta el temps tocant, no el dels menús."
+    },
+    "bienvenida": "Benvingut · Bienvenido · Welcome",
+    "errorAlGuardar": "No s’ha pogut desar. Torna-ho a provar."
   }
 }

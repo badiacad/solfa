@@ -21,5 +21,63 @@
   },
   "comun": {
     "llegaMasAdelante": "Coming later"
+  },
+  "primerUso": {
+    "paso": "Step {{paso}} of {{total}}",
+    "atras": "Back",
+    "continuar": "Continue",
+    "empezar": "Start",
+    "idioma": {
+      "titulo": "Which language do you want the app in?",
+      "texto": "We detected it on your device. You can change it any time in settings.",
+      "etiqueta": "Language",
+      "detectado": "Detected",
+      "nombres": {
+        "es": "Español",
+        "ca": "Català",
+        "en": "English"
+      }
+    },
+    "instrumento": {
+      "titulo": "What do you want to learn?",
+      "texto": "Start with one. You can add the others when they arrive.",
+      "etiqueta": "Instrument",
+      "nombres": {
+        "gtr": "Guitar",
+        "baj": "Bass",
+        "pno": "Piano",
+        "voz": "Voice"
+      }
+    },
+    "itinerario": {
+      "titulo": "Which path do you follow?",
+      "texto": "Both go from zero to advanced with the same level of demand. You can switch later without losing what you have passed.",
+      "etiqueta": "Path",
+      "graduados": {
+        "etiqueta": "8 grades",
+        "nombre": "Graded exams",
+        "texto": "In the style of international grades. On guitar, a modern approach: technique, repertoire, reading, rhythm and ear in every grade."
+      },
+      "conservatorio": {
+        "etiqueta": "4 + 6 years",
+        "nombre": "Conservatory",
+        "texto": "Following the structure of Spain’s Elementary and Professional music studies."
+      }
+    },
+    "objetivo": {
+      "titulo": "How much do you want to practise each day?",
+      "texto": "Every day you reach your goal adds to your streak. Little and often beats a lot now and then.",
+      "etiqueta": "Daily goal",
+      "minutos": "{{minutos}} min",
+      "nivel": {
+        "5": "to get started",
+        "10": "light",
+        "15": "recommended",
+        "30": "intense"
+      },
+      "nota": "Only time spent playing counts, not time in menus."
+    },
+    "bienvenida": "Benvingut · Bienvenido · Welcome",
+    "errorAlGuardar": "It could not be saved. Please try again."
   }
 }

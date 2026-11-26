@@ -113,7 +113,7 @@ Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de to
 | V1.19 | Puntuación, estrellas y desbloqueo (R-PUNT, R-EST, R-PROG) | V1.17 | hecho | Tests con casos calculados según `business-logic.md` (p. ej. notas 88 y ritmo 76 → 83, ★★) |
 | **Pantallas** (copiadas de `design/mockups/primer-slice/`) |  |  |  |  |
 | V1.20 | Navegación: barra inferior en el móvil y menú lateral en el PC | V1.5, V1.6 | hecho | Test e2e de navegación en los dos tamaños |
-| V1.21 | P1 · Primer uso en 4 pasos | V1.20, V1.7 | pendiente | Test e2e del primer uso; revisión visual con la maqueta |
+| V1.21 | P1 · Primer uso en 4 pasos | V1.20, V1.7 | hecho | Test e2e del primer uso; revisión visual con la maqueta |
 | V1.22 | P2 · Calibración y P3 · Afinador | V1.16, V1.20 | pendiente | Test e2e con audio inyectado; revisión visual |
 | V1.23 | P4 · Inicio, P5 · Temario y P6 · Lección | V1.12, V1.19, V1.20 | pendiente | Test e2e: lección bloqueada y abierta; revisión visual |
 | V1.24 | P7 · Vista de juego con PixiJS, modo práctica | V1.18, V1.22 | pendiente | Test e2e con una grabación inyectada; 60 fps en el Android |

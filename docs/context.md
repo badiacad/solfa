@@ -38,7 +38,8 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 - **V1.18 hecho** el 2026-11-26: resumen del modo práctica (`src/evaluacion/practica.ts`, R-PRAC-4): 3 compases más fallados, fracción de notas falladas (notas distintas) y tempo sugerido (−10 %/+5 % sobre el actual, entre 1 % y 100 %).
 - **V1.19 hecho** el 2026-11-26: puntuación de 0 a 100 con desglose y estrellas (`src/evaluacion/puntuacion.ts`, R-PUNT, R-EST; ejemplo 88/76 → 83 ★★) y desbloqueo en orden (`src/evaluacion/progreso.ts`, R-PROG-1/2). Estrellas guardadas no válidas cuentan como 0 y un objetivo fuera de 1–3 es error. 298 tests en verde. La prueba de nivel (R-PROG-3) va en V2.
 - **V1.20 hecho** el 2026-11-26: navegación con enrutado propio por hash (`src/app/rutas.ts`, lista cerrada de pantallas), barra inferior en el móvil con margen seguro del iPhone y menú lateral en el PC (`src/app/Navegacion.tsx`), textos en es/ca/en. Los e2e fijan `locale: 'es-ES'` y los de idioma comprueban el nombre del menú en cada idioma. 318 tests y 46 e2e en verde.
-- **Siguiente paso:** V1.21 (primer uso en 4 pasos).
+- **V1.21 hecho** el 2026-11-26: primer uso en 4 pasos (`src/features/primer-uso/`: idioma con bienvenida, instrumento, itinerario y objetivo diario), con la base por contexto (`src/data/BaseContexto.tsx`) y ajustes validados al leer y al guardar (`src/data/ajustes.ts`; si la base no se puede leer, valores por defecto). El idioma elegido se aplica al momento y al volver. En V1 solo se elige guitarra y exámenes graduados (el resto, "Llega más adelante"). `Icono` pasa a `src/ui/`. 318 tests y 58 e2e en verde.
+- **Siguiente paso:** V1.23 (inicio, temario y lección) y V1.27 (ajustes); V1.22 (calibración y afinador) necesita el audio.
 
 ## Decisiones
 
@@ -143,6 +144,7 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 | V1.18–V1.19 (correctitud, decisión) | Revisar `business-logic.md` (rev.) con las decisiones tomadas: sin calibración el peso del ritmo pasa a las notas (R-CAL-4); la fracción fallada de práctica cuenta notas distintas; el tempo sugerido se calcula sobre el actual y queda entre 1 % y 100 %; una nota correcta fuera de tolerancia es "no tocada" también en tono (R-RITMO-4) | Al cerrar V1 |
 | V1.20 (correctitud, medio) | En el móvil, Ajustes se abre desde el botón de perfil de la cabecera del inicio | V1.23 |
 | V1.20 (correctitud, menor) | Mover el foco al título al cambiar de pantalla y comprobar en el Android que "Herramientas" cabe en la barra | V1.29 |
+| V1.21 (correctitud, menor) | Al recargar se puede ver un instante el idioma detectado antes del guardado; resolverlo leyendo el ajuste antes de pintar si molesta | V1.29 |
 | V1.1 (calidad, sugerencia) | `.gitignore` incluye entradas de editores y de macOS (`.DS_Store`, `.idea/`, `.vscode/`) que quizá sobren | Revisar si molestan |
 
 ## Dudas abiertas

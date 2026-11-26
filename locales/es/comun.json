@@ -21,5 +21,63 @@
   },
   "comun": {
     "llegaMasAdelante": "Llega más adelante"
+  },
+  "primerUso": {
+    "paso": "Paso {{paso}} de {{total}}",
+    "atras": "Atrás",
+    "continuar": "Continuar",
+    "empezar": "Empezar",
+    "idioma": {
+      "titulo": "¿En qué idioma quieres la app?",
+      "texto": "Lo hemos detectado en tu dispositivo. Puedes cambiarlo cuando quieras en ajustes.",
+      "etiqueta": "Idioma",
+      "detectado": "Detectado",
+      "nombres": {
+        "es": "Español",
+        "ca": "Català",
+        "en": "English"
+      }
+    },
+    "instrumento": {
+      "titulo": "¿Qué quieres aprender?",
+      "texto": "Empieza por uno. Podrás añadir los demás cuando lleguen.",
+      "etiqueta": "Instrumento",
+      "nombres": {
+        "gtr": "Guitarra",
+        "baj": "Bajo",
+        "pno": "Piano",
+        "voz": "Voz"
+      }
+    },
+    "itinerario": {
+      "titulo": "¿Qué camino sigues?",
+      "texto": "Los dos van de cero a avanzado con el mismo nivel de exigencia. Puedes cambiar después sin perder lo que hayas superado.",
+      "etiqueta": "Itinerario",
+      "graduados": {
+        "etiqueta": "8 grados",
+        "nombre": "Exámenes graduados",
+        "texto": "Al estilo de los grados internacionales. En guitarra, enfoque moderno: técnica, repertorio, lectura, ritmo y oído en cada grado."
+      },
+      "conservatorio": {
+        "etiqueta": "4 + 6 cursos",
+        "nombre": "Conservatorio",
+        "texto": "Con la estructura de las Enseñanzas Elementales y Profesionales de España."
+      }
+    },
+    "objetivo": {
+      "titulo": "¿Cuánto quieres practicar al día?",
+      "texto": "Cada día que llegues a tu objetivo suma a la racha. Mejor poco y constante que mucho de vez en cuando.",
+      "etiqueta": "Objetivo diario",
+      "minutos": "{{minutos}} min",
+      "nivel": {
+        "5": "para empezar",
+        "10": "ligero",
+        "15": "recomendado",
+        "30": "intenso"
+      },
+      "nota": "Solo cuenta el tiempo tocando, no el de los menús."
+    },
+    "bienvenida": "Benvingut · Bienvenido · Welcome",
+    "errorAlGuardar": "No se ha podido guardar. Inténtalo de nuevo."
   }
 }
