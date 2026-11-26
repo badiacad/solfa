@@ -52,9 +52,19 @@
   --spacing-margen-movil: 24px;
   --spacing-margen-pc: 48px;
 
+  /* Medidas de componentes, tomadas de la maqueta del sistema de diseño */
+  --spacing-boton: 50px;
+  --spacing-selector: 38px;
+  --spacing-selector-relleno: 3px;
+  --spacing-pastilla: 56px;
+  --spacing-icono-fila: 36px;
+  --spacing-barra: 6px;
+
   /* Radios */
   --radius-boton: 10px;
   --radius-tarjeta: 14px;
+  /* Radio interior del selector: radio del botón menos su relleno */
+  --radius-selector: calc(var(--radius-boton) - var(--spacing-selector-relleno));
 
   /* Movimiento (U8) */
   --ease-solfa: cubic-bezier(0.2, 0, 0, 1);
