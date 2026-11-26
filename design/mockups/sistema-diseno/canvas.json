@@ -1,0 +1,21 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-11-26T13:00:00Z"},
+  "title": "Solfa · Sistema de diseño",
+  "launch": {"view": "canvas"},
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {"x": 0, "y": 0, "w": 1200, "h": 900, "title": "Colores · claro y oscuro"},
+    "Tipografia.dc.html": {"x": 1280, "y": 0, "w": 1200, "h": 900, "title": "Tipografía, espacios y formas"},
+    "Componentes-Claro.dc.html": {"x": 0, "y": 1020, "w": 1200, "h": 760, "title": "Componentes · tema claro"},
+    "Componentes-Oscuro.dc.html": {"x": 1280, "y": 1020, "w": 1200, "h": 760, "title": "Componentes · tema oscuro"}
+  },
+  "order": [
+    "Main.dc.html",
+    "Tipografia.dc.html",
+    "Componentes-Claro.dc.html",
+    "Componentes-Oscuro.dc.html"
+  ],
+  "notes": {},
+  "designSystems": []
+}
