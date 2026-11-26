@@ -40,7 +40,8 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 - **V1.20 hecho** el 2026-11-26: navegación con enrutado propio por hash (`src/app/rutas.ts`, lista cerrada de pantallas), barra inferior en el móvil con margen seguro del iPhone y menú lateral en el PC (`src/app/Navegacion.tsx`), textos en es/ca/en. Los e2e fijan `locale: 'es-ES'` y los de idioma comprueban el nombre del menú en cada idioma. 318 tests y 46 e2e en verde.
 - **V1.21 hecho** el 2026-11-26: primer uso en 4 pasos (`src/features/primer-uso/`: idioma con bienvenida, instrumento, itinerario y objetivo diario), con la base por contexto (`src/data/BaseContexto.tsx`) y ajustes validados al leer y al guardar (`src/data/ajustes.ts`; si la base no se puede leer, valores por defecto). El idioma elegido se aplica al momento y al volver. En V1 solo se elige guitarra y exámenes graduados (el resto, "Llega más adelante"). `Icono` pasa a `src/ui/`. 318 tests y 58 e2e en verde.
 - **V1.23 hecho** el 2026-11-26 (4 commits): el grado 1 se carga en la base al arrancar si cambia su versión, borrando lo retirado (`src/contenido/cargarCatalogo.ts`); temario P5, lección P6 (diagrama de posiciones, ejercicios con estrellas, seguir o repasar) e inicio P4 (cabecera del móvil con perfil, saludo por hora, lección en curso). Instrumento y grado actuales en `src/contenido/catalogoActual.ts`. El ejercicio y el afinador muestran "Llega más adelante" hasta que llegue el audio. Objetivo de hoy y racha, en V2. 357 tests y 82 e2e en verde.
-- **Siguiente paso:** V1.27 (ajustes en mínimo); después, lo que permita el audio (V1.13–V1.16, V1.22, V1.24–V1.26).
+- **V1.27 hecho** el 2026-11-26: ajustes en mínimo (`src/features/ajustes/Ajustes.tsx`): objetivo diario, idioma y tema se guardan al momento y se aplican desde lo guardado (con aviso si falla); el tema va en `<html data-tema>` (`src/ui/tema.ts`, con test). Itinerario y contenido a la vista; calibración y sincronización, "Llega más adelante". 361 tests y 94 e2e en verde.
+- **Siguiente paso:** lo que depende del audio: V1.13 (grabaciones del usuario) → V1.14–V1.16 → V1.22 y V1.24–V1.26; y los pasos del usuario: V1.9 (Cloudflare), V1.12 (aprobar lecciones) y V1.28 (Firebase).
 
 ## Decisiones
 
@@ -148,6 +149,8 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 | V1.21 (correctitud, menor) | Al recargar se puede ver un instante el idioma detectado antes del guardado; resolverlo leyendo el ajuste antes de pintar si molesta | V1.29 |
 | V1.23 (seguridad, INFO) | Una lección bloqueada se puede ver por URL (sin botón de empezar); cuando exista el juego, `#/juego/<id>` debe comprobar que su lección no está bloqueada | V1.24 |
 | V1.23 (calidad, mejora) | Al retirar ejercicios de un paquete, su progreso queda sin elemento (huérfano); limpiarlo si molesta en estadísticas | V5 |
+| V1.27 (correctitud, menor) | El itinerario no se puede cambiar en Ajustes (R-ITIN-1) porque en V1 solo existe el de exámenes graduados; hacerlo editable cuando llegue el de conservatorio | Fase del itinerario de conservatorio |
+| V1.27 (correctitud, menor) | Comprobar con una herramienta el contraste AA de `texto-inactivo` en las filas apagadas, en los dos temas | V1.29 |
 | V1.1 (calidad, sugerencia) | `.gitignore` incluye entradas de editores y de macOS (`.DS_Store`, `.idea/`, `.vscode/`) que quizá sobren | Revisar si molestan |
 
 ## Dudas abiertas

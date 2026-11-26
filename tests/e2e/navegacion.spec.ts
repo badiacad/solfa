@@ -27,7 +27,7 @@ test.describe('navegación', () => {
     await menu.getByRole('link', { name: 'Perfil y ajustes' }).click()
 
     await expect(page).toHaveURL(/#\/ajustes$/)
-    await expect(page.getByRole('heading', { level: 1, name: 'Perfil y ajustes' })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: 'Ajustes' })).toBeVisible()
   })
 
   test('atrás vuelve a la sección anterior', async ({ page }) => {

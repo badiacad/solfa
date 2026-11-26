@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { GRADO_ACTUAL, INSTRUMENTO_ACTUAL } from '../../contenido/catalogoActual.ts'
 import { guardarAjustes, IDIOMAS_AJUSTE, OBJETIVOS_DIARIOS_MIN, TEMAS, type Ajustes as ValoresAjustes } from '../../data/ajustes.ts'
@@ -29,18 +29,30 @@ function Fila({ etiqueta, children, apagada = false }: { etiqueta: string; child
 
 /** P14 · Ajustes en mínimo (maqueta `Ajustes`): lo que el primer slice puede cambiar, guardado al momento. */
 export function Ajustes() {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const base = useBase()
   const ajustes = useAjustes()
-  if (!ajustes) return null
+  const [errorAlGuardar, setErrorAlGuardar] = useState(false)
+  if (ajustes === undefined) return null
 
+  // El idioma y el tema se aplican desde lo guardado (App: useIdiomaGuardado, useTemaGuardado):
+  // si el guardado falla, la app no cambia y se avisa.
   const guardar = (cambios: Partial<ValoresAjustes>) => {
-    void guardarAjustes(base, cambios).catch((error: unknown) => console.error('No se han podido guardar los ajustes', error))
+    setErrorAlGuardar(false)
+    guardarAjustes(base, cambios).catch((error: unknown) => {
+      console.error('No se han podido guardar los ajustes', error)
+      setErrorAlGuardar(true)
+    })
   }
 
   return (
     <section className="flex max-w-xl flex-col gap-5">
       <h1 className="m-0 font-titulos text-titulo1 font-medium">{t('ajustes.titulo')}</h1>
+      {errorAlGuardar && (
+        <p role="alert" className="m-0 text-secundario text-aviso">
+          {t('primerUso.errorAlGuardar')}
+        </p>
+      )}
 
       <Seccion titulo={t('ajustes.aprendizaje')}>
         <Fila etiqueta={t('primerUso.itinerario.etiqueta')}>
@@ -67,10 +79,7 @@ export function Ajustes() {
           <Selector
             etiqueta={t('primerUso.idioma.etiqueta')}
             valor={ajustes.idioma ?? 'es'}
-            alCambiar={(idioma) => {
-              guardar({ idioma })
-              void i18n.changeLanguage(idioma)
-            }}
+            alCambiar={(idioma) => guardar({ idioma })}
             opciones={IDIOMAS_AJUSTE.map((idioma) => ({ valor: idioma, etiqueta: t(`primerUso.idioma.nombres.${idioma}`) }))}
           />
         </Fila>

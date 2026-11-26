@@ -1,12 +1,13 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { primerUsoHecho } from '../data/ajustes.ts'
+import { primerUsoHecho, type Ajustes as ValoresAjustes } from '../data/ajustes.ts'
 import { useAjustes } from '../data/useAjustes.ts'
 import { PrimerUso } from '../features/primer-uso/PrimerUso.tsx'
 import { Ajustes } from '../features/ajustes/Ajustes.tsx'
 import { Inicio } from '../features/inicio/Inicio.tsx'
 import { Leccion } from '../features/leccion/Leccion.tsx'
 import { Temario } from '../features/temario/Temario.tsx'
+import { aplicarTema } from '../ui/tema.ts'
 import { BarraInferior, MenuLateral } from './Navegacion.tsx'
 import { useRuta, type Pantalla, type Ruta } from './rutas.ts'
 
@@ -58,13 +59,9 @@ function useIdiomaGuardado(idioma: string | undefined) {
   }, [idioma, i18n])
 }
 
-/** Fija el tema en `<html data-tema>` (U2); en automático, sigue al dispositivo. */
-function useTemaGuardado(tema: string | undefined) {
-  useEffect(() => {
-    const raiz = document.documentElement
-    if (tema === 'claro' || tema === 'oscuro') raiz.dataset.tema = tema
-    else delete raiz.dataset.tema
-  }, [tema])
+/** Fija el tema guardado en `<html data-tema>` (U2); en automático, sigue al dispositivo. */
+function useTemaGuardado(tema: ValoresAjustes['tema'] | undefined) {
+  useEffect(() => aplicarTema(document.documentElement, tema), [tema])
 }
 
 /** Primer uso la primera vez (U10); después, la app con su navegación. */
