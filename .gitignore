@@ -3,6 +3,10 @@ node_modules/
 dist/
 *.tsbuildinfo
 
+# Resultados de Playwright
+test-results/
+playwright-report/
+
 # Configuración local y secretos
 .env
 .env.*

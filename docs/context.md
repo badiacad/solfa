@@ -24,7 +24,8 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 - **V1.2 partido** el 2026-11-26 (decisión del usuario, para cumplir 1–3 ficheros por troceo): V1.2 = Vitest, `.npmrc` y test de humo; V1.2b = Playwright y test e2e. V1.3 pasa a depender de V1.2b.
 - **Autorización del usuario (2026-11-26):** trabajar sin pedir confirmación hasta terminar V1, tomando las decisiones recomendadas (prompts, commits locales) y parando solo ante una decisión crítica o en lo que solo puede hacer el usuario (secretos, grabaciones, Firebase, aprobar lecciones, prueba en dispositivos). Las revisiones siguen siendo obligatorias.
 - **V1.2 hecho** el 2026-11-26: Vitest 5.1.2 con un test de humo (`renderToString`, sin DOM), `.npmrc` con `save-exact=true`. Prueba de mutación hecha (falla si el título cambia). Revisiones sin bloqueantes.
-- **Siguiente paso:** V1.2b (Playwright).
+- **V1.2b hecho** el 2026-11-26: Playwright 1.65.1 con un test de humo e2e; 3 aprobados (Chromium, WebKit y Firefox) sobre `vite preview` en 127.0.0.1:4173; Vitest acotado a `src/`. **En este equipo los e2e se lanzan desde PowerShell:** desde la terminal Bash de Claude, Firefox no arranca por el aislamiento del entorno. Se mantiene `reuseExistingServer` por defecto (false), para probar siempre la compilación nueva.
+- **Siguiente paso:** V1.3 (CI).
 
 ## Decisiones
 
