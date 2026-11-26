@@ -1,4 +1,5 @@
 import tailwindcss from '@tailwindcss/vite'
+import basicSsl from '@vitejs/plugin-basic-ssl'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vitest/config'
@@ -6,10 +7,17 @@ import { defineConfig } from 'vitest/config'
 // Color de fondo del tema claro (design/tokens.json) para la barra del sistema y la pantalla de carga.
 const FONDO = '#F6F1E7'
 
-export default defineConfig({
+/**
+ * Modo para probar desde el móvil en la wifi de casa (`npm run dev:movil`): el micrófono exige HTTPS,
+ * así que el servidor de desarrollo usa un certificado propio. Fuera de este modo, todo va por HTTP local.
+ */
+const MODO_MOVIL = 'movil'
+
+export default defineConfig(({ mode, command }) => ({
   plugins: [
     react(),
     tailwindcss(),
+    command === 'serve' && mode === MODO_MOVIL && basicSsl(),
     VitePWA({
       // La app avisa de que hay versión nueva y el usuario decide cuándo actualizar (S9).
       registerType: 'prompt',
@@ -40,4 +48,4 @@ export default defineConfig({
     // Sin procesar CSS, Vitest devuelve vacío el `?raw` de theme.css que usa theme.test.ts.
     css: true,
   },
-})
+}))

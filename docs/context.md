@@ -31,7 +31,8 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 - **V1.6 hecho** el 2026-11-26: i18next con `locales/{es,ca,en}/comun.json`, cada idioma cargado bajo demanda con `import()` propio; idioma del navegador con respaldo en español y `<html lang>` con el idioma cargado de verdad. Tests de paridad de claves y de carga real (`idioma.nombre` distinto por idioma). 75 tests de Vitest y 30 e2e en verde; el test de fuente de V1.4 se hizo estable.
 - **V1.7 hecho** el 2026-11-26: base `solfa` con Dexie 4.4.7 y 12 tablas del primer slice (`src/data/`), tipadas, con `crearBase(nombre)` sin instancia global. Tests con `fake-indexeddb` que comparan cada clave e índice con `ESQUEMA_V1`. 97 tests en verde. `progresoLecciones` se adelanta a V1 (desbloqueo, R3); `intentos.calibracionMs` guarda una copia del retardo usado.
 - **V1.8 hecho** el 2026-11-26: PWA con `vite-plugin-pwa` 2.0.0 (`registerType: 'prompt'`), manifiesto instalable, iconos generados desde `public/icono.svg` (`scripts/generar-iconos.mjs`), precaché de 20 ficheros (700 KB) sin alfabetos no latinos, y aviso "Hay una versión nueva" en los tres idiomas. e2e: manifiesto en los tres navegadores y apertura sin conexión controlada por el service worker (solo Chromium en Playwright). 99 tests y 34 e2e en verde.
-- **Siguiente paso:** V1.10 (HTTPS en la wifi de casa para el móvil). V1.9 (Cloudflare) espera los secretos y Access del usuario.
+- **V1.10 hecho** el 2026-11-26: `npm run dev:movil` sirve el desarrollo por HTTPS en la wifi (certificado propio de `@vitejs/plugin-basic-ssl` 2.3.0, solo al servir en modo `movil`); `dev`, `build`, `preview` y los tests siguen en HTTP local. **Usarlo solo en la wifi de casa:** escucha en todas las redes del PC. El móvil pide aceptar el certificado la primera vez.
+- **Siguiente paso:** V1.11 (formato de la lista de notas e identificadores).
 
 ## Decisiones
 
@@ -130,6 +131,7 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 | V1.8 (seguridad, MEDIO) | `npm audit` da 4 moderadas en `glob`/`minimatch` dentro de `workbox-build`; solo afectan al build (`npm audit --omit=dev` = 0). Actualizar cuando `workbox-build` lo arregle | Al actualizar dependencias |
 | V1.8 (calidad, mejora) | Los clics del aviso de actualización y el cableado de `useRegisterSW` no tienen test (solo el e2e del service worker) | Si se añade Testing Library |
 | V1.8 (seguridad, MEDIO) | Si algún día hay rutas de servidor en el mismo origen, añadir `navigateFallbackDenylist` al service worker | Si hay API propia |
+| V1.10 (seguridad, MEDIO) | `dev:movil` escucha en todas las interfaces; si molesta, fijar `--host` a la IP de la wifi o cerrar el puerto 5173 en los perfiles de red pública del firewall | Si se usa fuera de casa |
 | V1.1 (calidad, sugerencia) | `.gitignore` incluye entradas de editores y de macOS (`.DS_Store`, `.idea/`, `.vscode/`) que quizá sobren | Revisar si molestan |
 
 ## Dudas abiertas
