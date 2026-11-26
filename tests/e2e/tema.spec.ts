@@ -59,10 +59,11 @@ test.describe('tema', () => {
   test('carga la fuente de interfaz incluida', async ({ page }) => {
     await page.goto('/')
 
-    const cargada = await page.evaluate(async () => {
-      await document.fonts.load('16px "Source Sans 3 Variable"')
-      return document.fonts.check('16px "Source Sans 3 Variable"')
+    // load() devuelve las caras de la fuente que se han descargado y están listas.
+    const carasCargadas = await page.evaluate(async () => {
+      const caras = await document.fonts.load('16px "Source Sans 3 Variable"')
+      return caras.length
     })
-    expect(cargada).toBe(true)
+    expect(carasCargadas).toBeGreaterThan(0)
   })
 })

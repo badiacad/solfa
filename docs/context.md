@@ -28,7 +28,8 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 - **V1.3 hecho** el 2026-11-26: `ci.yml` en cada PR contra `main` (Node 24.22.3, `npm ci`, typecheck, tests, build, navegadores y e2e; `contents: read`, límite de 20 min) y `.gitattributes` con LF. La secuencia del CI pasa en local; en GitHub se verá con la PR del slice.
 - **V1.4 hecho** el 2026-11-26: Tailwind 4.3.5 con los tokens en `src/ui/theme.css` (cada color una vez con `light-dark()`; el tema sigue al dispositivo y `data-tema` en `<html>` lo fija), escala de texto, espacios, radios y movimiento; fuentes OFL incluidas con `@fontsource-variable` (añadidas a `tech-stack.md`). 34 tests de Vitest y 18 e2e en verde. Los e2e tienen su propio `tsconfig.e2e.json`.
 - **V1.5 hecho** el 2026-11-26: componentes base en `src/ui/` (Boton con 4 variantes y `asChild`, Selector segmentado y de pastillas con Radix ToggleGroup, Tarjeta, EtiquetaSeccion, BarraProgreso, Estrellas y FilaLista), con `radix-ui` 1.8.1. Las medidas de componente están en el tema con nombre. 63 tests en verde.
-- **Siguiente paso:** V1.6 (idiomas con i18next).
+- **V1.6 hecho** el 2026-11-26: i18next con `locales/{es,ca,en}/comun.json`, cada idioma cargado bajo demanda con `import()` propio; idioma del navegador con respaldo en español y `<html lang>` con el idioma cargado de verdad. Tests de paridad de claves y de carga real (`idioma.nombre` distinto por idioma). 75 tests de Vitest y 30 e2e en verde; el test de fuente de V1.4 se hizo estable.
+- **Siguiente paso:** V1.7 (Dexie: ajustes, calibración, progreso e intentos).
 
 ## Decisiones
 
@@ -121,6 +122,7 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 | V1.4 (seguridad, INFO) | Si algún día se publica, añadir el aviso de licencia OFL de las dos fuentes | Fuera del MVP |
 | V1.5 (correctitud, medio) | Falta un test de interacción del Selector (clic en otra opción la elige; en la activa no la vacía); se cubre con los e2e de pantallas | V1.20–V1.27 |
 | V1.5 (correctitud, menor) | El botón de icono no obliga a tener `aria-label`; revisarlo en cada pantalla | V1.20–V1.27 |
+| V1.6 (calidad, mejora) | `idiomas.ts` también escribe `<html lang>`; si crece, separar la carga de los efectos sobre el DOM | Si se complica |
 | V1.1 (calidad, sugerencia) | `.gitignore` incluye entradas de editores y de macOS (`.DS_Store`, `.idea/`, `.vscode/`) que quizá sobren | Revisar si molestan |
 
 ## Dudas abiertas

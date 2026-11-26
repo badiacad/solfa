@@ -94,7 +94,7 @@ Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de to
 | V1.3 | `ci.yml`: typecheck, tests, build y e2e en cada PR | V1.2b | hecho | La PR del slice muestra el CI en verde |
 | V1.4 | Tailwind con los tokens de `design/tokens.json`, temas claro y oscuro y fuentes incluidas | V1.1 | hecho | Test que comprueba las variables de los dos temas; `npm run build` |
 | V1.5 | Componentes base adaptados de shadcn/ui (`docs/ui.md` §3.4) | V1.4 | hecho | Tests de los componentes; vista de prueba en claro y oscuro |
-| V1.6 | i18next con `locales/` (es, ca y en) y detección del idioma | V1.1 | pendiente | Test que falla si falta una clave en algún idioma |
+| V1.6 | i18next con `locales/` (es, ca y en) y detección del idioma | V1.1 | hecho | Test que falla si falta una clave en algún idioma |
 | V1.7 | Esquema de Dexie del primer slice: ajustes, calibración, progreso e intentos (`docs/domain-model.md`) | V1.1 | pendiente | Tests de lectura y escritura con IndexedDB simulado |
 | V1.8 | PWA con `vite-plugin-pwa`: manifiesto, iconos, caché y aviso de actualización | V1.1 | pendiente | `npm run preview` y test e2e sin conexión |
 | V1.9 | `deploy.yml` a Cloudflare Pages; el usuario crea los secretos y configura Access | V1.3, V1.8 | pendiente | La URL abre tras Access e instala la PWA en el Android; sin conexión sigue funcionando |
