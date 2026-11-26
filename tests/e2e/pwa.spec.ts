@@ -24,12 +24,12 @@ test('abre sin conexión una vez instalada', async ({ page, context, browserName
     await navigator.serviceWorker.ready
   })
   await page.reload()
-  await expect(page.getByRole('heading', { name: 'Solfa' })).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'Secciones' })).toHaveCount(1)
   // Sin esto, la recarga sin conexión podría salir de la caché HTTP y no probar la precaché.
   expect(await page.evaluate(() => navigator.serviceWorker.controller !== null)).toBe(true)
 
   await context.setOffline(true)
   await page.reload()
 
-  await expect(page.getByRole('heading', { name: 'Solfa' })).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'Secciones' })).toHaveCount(1)
 })

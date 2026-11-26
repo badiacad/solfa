@@ -9,5 +9,17 @@
     "disponible": "Hay una versión nueva de Solfa.",
     "actualizar": "Actualizar",
     "despues": "Ahora no"
+  },
+  "navegacion": {
+    "etiqueta": "Secciones",
+    "inicio": "Inicio",
+    "temario": "Temario",
+    "repertorio": "Repertorio",
+    "herramientas": "Herramientas",
+    "progreso": "Progreso",
+    "ajustes": "Perfil y ajustes"
+  },
+  "comun": {
+    "llegaMasAdelante": "Llega más adelante"
   }
 }

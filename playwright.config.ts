@@ -9,6 +9,8 @@ export default defineConfig({
   testDir: 'tests/e2e',
   use: {
     baseURL: URL_BASE,
+    // Los e2e comprueban los textos en español; los de idioma fijan el suyo con test.use({ locale }).
+    locale: 'es-ES',
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },

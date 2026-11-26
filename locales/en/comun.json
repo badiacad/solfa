@@ -9,5 +9,17 @@
     "disponible": "A new version of Solfa is available.",
     "actualizar": "Update",
     "despues": "Not now"
+  },
+  "navegacion": {
+    "etiqueta": "Sections",
+    "inicio": "Home",
+    "temario": "Syllabus",
+    "repertorio": "Repertoire",
+    "herramientas": "Tools",
+    "progreso": "Progress",
+    "ajustes": "Profile and settings"
+  },
+  "comun": {
+    "llegaMasAdelante": "Coming later"
   }
 }

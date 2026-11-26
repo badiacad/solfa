@@ -1,6 +1,31 @@
 import { useTranslation } from 'react-i18next'
+import { BarraInferior, MenuLateral } from './Navegacion.tsx'
+import { usePantalla, type Pantalla } from './rutas.ts'
 
-export function App() {
+/** Pantallas que llegan en slices posteriores (repertorio en V4, progreso en V5): "Llega más adelante" (ui.md §8). */
+const PANTALLAS_FUTURAS: ReadonlySet<Pantalla> = new Set(['repertorio', 'progreso'])
+
+function ContenidoProvisional({ pantalla }: { pantalla: Pantalla }) {
   const { t } = useTranslation()
-  return <h1>{t('app.titulo')}</h1>
+  return (
+    <section className="flex flex-col gap-2">
+      <h1 className="m-0 font-titulos text-portada font-medium">{t(`navegacion.${pantalla}`)}</h1>
+      {PANTALLAS_FUTURAS.has(pantalla) && <p className="m-0 text-texto-suave">{t('comun.llegaMasAdelante')}</p>}
+    </section>
+  )
+}
+
+/** Marco de la app: menú lateral en el PC, barra inferior en el móvil y la pantalla actual. */
+export function App() {
+  const pantalla = usePantalla()
+  return (
+    <div className="flex min-h-dvh">
+      <MenuLateral actual={pantalla} />
+      {/* Abajo deja sitio a la barra inferior del móvil; en el PC no hay barra. */}
+      <main className="flex-1 px-margen-movil pt-5 pb-[calc(var(--spacing-barra-inferior)+var(--spacing-margen-movil))] lg:px-margen-pc lg:py-margen-pc">
+        <ContenidoProvisional pantalla={pantalla} />
+      </main>
+      <BarraInferior actual={pantalla} />
+    </div>
+  )
 }

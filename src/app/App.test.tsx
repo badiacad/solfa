@@ -4,10 +4,8 @@ import { describe, expect, it } from 'vitest'
 import { iniciarIdiomas } from '../i18n/idiomas.ts'
 import { App } from './App.tsx'
 
-const TITULO_SOLFA = /<h1[^>]*>Solfa<\/h1>/
-
 describe('App', () => {
-  it('muestra el título Solfa', async () => {
+  it('abre en el inicio con el menú lateral y la barra inferior', async () => {
     const idiomas = await iniciarIdiomas('es')
 
     const html = renderToString(
@@ -16,6 +14,10 @@ describe('App', () => {
       </I18nextProvider>,
     )
 
-    expect(html).toMatch(TITULO_SOLFA)
+    expect(html).toMatch(/<h1[^>]*>Inicio<\/h1>/)
+    // Menú lateral (PC) y barra inferior (móvil): el CSS muestra uno según el ancho.
+    const NAVEGACIONES = 2
+    expect(html.match(/<nav /g)).toHaveLength(NAVEGACIONES)
+    expect(html.match(/aria-current="page"/g)).toHaveLength(NAVEGACIONES)
   })
 })

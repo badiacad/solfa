@@ -60,6 +60,10 @@
   --spacing-icono-fila: 36px;
   --spacing-barra: 6px;
 
+  /* Navegación (docs/ui.md §5): barra inferior del móvil y menú lateral del PC */
+  --spacing-barra-inferior: 76px;
+  --spacing-menu-lateral: 256px;
+
   /* Radios */
   --radius-boton: 10px;
   --radius-tarjeta: 14px;
