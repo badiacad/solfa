@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { hashDe, hashDeJuego } from '../../app/rutas.ts'
 import { nombreNota, posicionesDeLeccion, type PosicionNota } from '../../contenido/notas.ts'
 import { nombreEjercicio, textosLeccion } from '../../contenido/textos.ts'
+import { useNombresNotas } from '../../i18n/useNombresNotas.ts'
 import { EtiquetaSeccion, Estrellas, Tarjeta } from '../../ui/Bloques.tsx'
 import { Boton } from '../../ui/Boton.tsx'
 import { FOCO, unirClases } from '../../ui/clases.ts'
@@ -18,7 +19,7 @@ const NOMBRE_CUERDA = ['e', 'B', 'G', 'D', 'A', 'E'] as const
 /** Diagrama de la lección: las posiciones que usa, sobre sus cuerdas (maqueta P6). */
 function Diagrama({ posiciones }: { posiciones: PosicionNota[] }) {
   const { t } = useTranslation()
-  const nombres = t('notas.nombres', { returnObjects: true }) as string[]
+  const nombres = useNombresNotas()
   const cuerdas = [...new Set(posiciones.map((p) => p.cuerda))].sort((a, b) => a - b)
   const descripcion = posiciones
     .map((p) => t('leccion.posicion', { cuerda: p.cuerda, traste: p.traste, nota: nombreNota(p.midi, nombres) }))

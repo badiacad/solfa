@@ -1,7 +1,8 @@
 import { RETARDO_MAXIMO_MS } from '../audio/calibracion/calibracion.ts'
+import { enRango, enteroEnRango, PORCENTAJE } from '../comun/numeros.ts'
 import { leccionSuperada } from '../evaluacion/progreso.ts'
-import { estrellasDe, type Puntuacion } from '../evaluacion/puntuacion.ts'
-import { OBJETIVO_ESTRELLAS_POR_DEFECTO, UMBRALES_ESTRELLAS } from '../evaluacion/reglas.ts'
+import { estrellasDe, PUNTUACION_MAXIMA, type Puntuacion } from '../evaluacion/puntuacion.ts'
+import { ESTRELLAS_MAXIMAS, OBJETIVO_ESTRELLAS_POR_DEFECTO } from '../evaluacion/reglas.ts'
 import type { BaseSolfa } from './base.ts'
 import { idDispositivo } from './dispositivo.ts'
 import type { Instrumento, Intento, Leccion, Modo, ProgresoElemento, ResultadoDeNota } from './esquema.ts'
@@ -39,23 +40,12 @@ export interface IntentoGuardado {
   leccionesSuperadas: string[]
 }
 
-const ESTRELLAS_MAXIMAS = UMBRALES_ESTRELLAS.length
-const PUNTUACION_MAXIMA = 100
-const TEMPO_MAXIMO = 100
 /** Tope de notas del detalle de un intento: de sobra para una obra, y un fallo de quien llama no llena la base. */
 export const NOTAS_MAXIMAS_DETALLE = 5000
 /** Longitud máxima de los textos del detalle (resultado de tono y de ritmo). */
 const LONGITUD_MAXIMA_TEXTO = 32
 const MODOS: readonly unknown[] = ['practica', 'actuacion'] satisfies Modo[]
 const INSTRUMENTOS: readonly unknown[] = ['gtr', 'baj', 'pno', 'voz'] satisfies Instrumento[]
-
-function enRango(valor: number, minimo: number, maximo: number): boolean {
-  return Number.isFinite(valor) && valor >= minimo && valor <= maximo
-}
-
-function enteroEnRango(valor: number, minimo: number, maximo: number): boolean {
-  return Number.isInteger(valor) && valor >= minimo && valor <= maximo
-}
 
 function puntuacionValida(p: Puntuacion): boolean {
   return (
@@ -94,7 +84,7 @@ function validar(nuevo: NuevoIntento): void {
   if (!MODOS.includes(modo)) throw new RangeError(`Modo no válido: ${String(modo)}`)
   if (!(inicio instanceof Date) || Number.isNaN(inicio.getTime())) throw new RangeError('Inicio del intento no válido')
   if (!enRango(duracionMs, 0, Number.MAX_SAFE_INTEGER)) throw new RangeError(`Duración no válida: ${duracionMs}`)
-  if (!enRango(tempoPorcentaje, 1, TEMPO_MAXIMO)) throw new RangeError(`Tempo no válido: ${tempoPorcentaje} %`)
+  if (!enRango(tempoPorcentaje, 1, PORCENTAJE)) throw new RangeError(`Tempo no válido: ${tempoPorcentaje} %`)
   if (calibracionMs !== null && !enRango(calibracionMs, 0, RETARDO_MAXIMO_MS)) throw new RangeError('Retardo no válido')
   if (modo === 'actuacion' && (!puntuacion || !puntuacionValida(puntuacion))) throw new RangeError('Actuación sin puntuación válida')
   if (modo === 'practica' && puntuacion) throw new RangeError('La práctica no puntúa (R-PRAC-2)')

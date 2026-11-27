@@ -1,7 +1,8 @@
 import type { ResultadoNota, ResultadoRitmo } from './nota.ts'
 import { PESOS_INSTRUMENTO, UMBRALES_ESTRELLAS, VALOR_RITMO } from './reglas.ts'
 
-const ESCALA = 100
+/** Puntuación máxima de un intento (R-PUNT-2). */
+export const PUNTUACION_MAXIMA = 100
 
 export interface Puntuacion {
   /** De 0 a 100, entera (R-PUNT-2). */
@@ -50,11 +51,11 @@ export function puntuar(resultados: readonly ResultadoNota[], calibracionValida:
   const notas = media(resultados.map((nota) => (esAcierto(nota) ? 1 : 0)))
   const ritmo = media(resultados.map(valorRitmo))
   const fraccion = calibracionValida ? PESOS_INSTRUMENTO.notas * notas + PESOS_INSTRUMENTO.ritmo * ritmo : notas
-  const total = Math.min(ESCALA, Math.max(0, Math.round(fraccion * ESCALA)))
+  const total = Math.min(PUNTUACION_MAXIMA, Math.max(0, Math.round(fraccion * PUNTUACION_MAXIMA)))
   return {
     total,
-    notas: Math.round(notas * ESCALA),
-    ritmo: Math.round(ritmo * ESCALA),
+    notas: Math.round(notas * PUNTUACION_MAXIMA),
+    ritmo: Math.round(ritmo * PUNTUACION_MAXIMA),
     ritmoPuntuado: calibracionValida,
     estrellas: estrellasDe(total),
   }

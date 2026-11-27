@@ -6,6 +6,7 @@ import { hashDe } from '../../app/rutas.ts'
 import { INSTRUMENTO_ACTUAL } from '../../contenido/catalogoActual.ts'
 import { AFINACION_ESTANDAR } from '../../contenido/generar.ts'
 import { nombreNota } from '../../contenido/notas.ts'
+import { useNombresNotas } from '../../i18n/useNombresNotas.ts'
 import { EtiquetaSeccion, Tarjeta } from '../../ui/Bloques.tsx'
 import { Boton } from '../../ui/Boton.tsx'
 import { FOCO, unirClases } from '../../ui/clases.ts'
@@ -64,7 +65,7 @@ function Inicio({ pidiendo, motivo, alEmpezar }: { pidiendo: boolean; motivo?: s
 
 function PruebaSonido({ cuerdas, alSeguir }: { cuerdas: ReadonlySet<number>; alSeguir: () => void }) {
   const { t } = useTranslation()
-  const nombres = t('notas.nombres', { returnObjects: true }) as string[]
+  const nombres = useNombresNotas()
   return (
     <>
       <Cabecera titulo={t('calibracion.pruebaSonido.titulo')} texto={t('calibracion.pruebaSonido.texto')} />

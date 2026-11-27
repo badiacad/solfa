@@ -1,9 +1,7 @@
-import { UMBRALES_ESTRELLAS } from './reglas.ts'
+import { ESTRELLAS_MAXIMAS } from './reglas.ts'
 
 /** Estado de una lección en el temario (pantalla P5). */
 export type EstadoLeccion = 'superada' | 'abierta' | 'bloqueada'
-
-const ESTRELLAS_MAXIMAS = UMBRALES_ESTRELLAS.length
 
 /** Estrellas guardadas: un valor que no sea un entero de 0 a 3 cuenta como 0. */
 function estrellasValidas(estrellas: number | undefined): number {

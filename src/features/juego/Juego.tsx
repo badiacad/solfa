@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { hashDeLeccion } from '../../app/rutas.ts'
+import { PORCENTAJE } from '../../comun/numeros.ts'
 import { nombreNota } from '../../contenido/notas.ts'
 import type { NotaEsperada } from '../../data/esquema.ts'
+import { useNombresNotas } from '../../i18n/useNombresNotas.ts'
 import { consejoDe } from '../../juego/consejo.ts'
 import { TEMPO_MAXIMO } from '../../juego/motorPractica.ts'
 import type { UltimaOida } from '../../juego/motorPractica.ts'
@@ -14,21 +16,15 @@ import { BOTON_REDONDO, Cabecera, Centrado, type ModoJuego } from './Comunes.tsx
 import { Lienzo } from './Lienzo.tsx'
 import { PartidaActuacion } from './PartidaActuacion.tsx'
 import { Resultado } from './Resultado.tsx'
+import { ResumenPractica } from './ResumenPractica.tsx'
 import type { FinalActuacion } from './useActuacion.ts'
 import { useEjercicio, type DatosEjercicio } from './useEjercicio.ts'
-import { ResumenPractica } from './ResumenPractica.tsx'
 import { usePractica, type FinalPractica, type VistaPractica } from './usePractica.ts'
-
-const PORCENTAJE = 100
-function useNombres() {
-  const { t } = useTranslation()
-  return t('notas.nombres', { returnObjects: true }) as string[]
-}
 
 /** "Te espero": la nota que falta y, si ha sonado otra, cuál y qué hacer (maqueta `Juego-Practica`). */
 function TeEspero({ esperada, ultimaOida }: { esperada: NotaEsperada; ultimaOida: UltimaOida | null }) {
   const { t } = useTranslation()
-  const nombres = useNombres()
+  const nombres = useNombresNotas()
   const fallida = ultimaOida && ultimaOida.resultado !== 'correcta' && ultimaOida.esperada.i === esperada.i ? ultimaOida : null
   const consejo = fallida && consejoDe(esperada.midi, fallida.midi)
   return (

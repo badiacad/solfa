@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { hashDeLeccion } from '../../app/rutas.ts'
+import { PORCENTAJE } from '../../comun/numeros.ts'
 import { textosLeccion } from '../../contenido/textos.ts'
 import { BarraProgreso, Estrellas, Tarjeta } from '../../ui/Bloques.tsx'
 import { FOCO, unirClases } from '../../ui/clases.ts'
@@ -13,7 +14,6 @@ import { etiquetaEstrellas } from '../../ui/estrellas.ts'
 /** En el primer slice solo existe el grado 1; los siguientes se muestran bloqueados (maqueta P5). */
 const GRADOS_SIGUIENTES = [GRADO_ACTUAL + 1, GRADO_ACTUAL + 2] as const
 const TAMANO_ESTRELLA_FILA = 16
-const PORCENTAJE = 100
 
 function IndicadorEstado({ fila }: { fila: LeccionEnTemario }) {
   const { t } = useTranslation()

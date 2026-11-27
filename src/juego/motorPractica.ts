@@ -1,3 +1,4 @@
+import { PORCENTAJE } from '../comun/numeros.ts'
 import type { ListaNotas, NotaEsperada } from '../data/esquema.ts'
 import { evaluarTono, type ResultadoTono } from '../evaluacion/nota.ts'
 import type { FalloPractica } from '../evaluacion/practica.ts'
@@ -20,7 +21,6 @@ export const PULSOS_PREPARACION = 2
 export const FALLOS_MAXIMOS = 1000
 
 const S_POR_MINUTO = 60
-const PORCENTAJE = 100
 
 export interface UltimaOida {
   midi: number

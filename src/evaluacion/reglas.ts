@@ -54,5 +54,8 @@ export const VALOR_RITMO = Object.freeze({ aTiempo: 1, desviada: 0.5, noTocada: 
 /** R-EST-1: puntuación mínima para cada estrella. */
 export const UMBRALES_ESTRELLAS = Object.freeze([60, 80, 95] as const)
 
+/** Estrellas posibles en un intento: una por umbral (R-EST-1). */
+export const ESTRELLAS_MAXIMAS = UMBRALES_ESTRELLAS.length
+
 /** R-PROG-2: objetivo por defecto de una lección, en estrellas. */
 export const OBJETIVO_ESTRELLAS_POR_DEFECTO = 2

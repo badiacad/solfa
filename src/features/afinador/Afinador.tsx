@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { leerAfinador, posicionEnEscala, type LecturaAfinador } from '../../audio/afinador/afinador.ts'
+import { PORCENTAJE } from '../../comun/numeros.ts'
 import { AFINACION_ESTANDAR } from '../../contenido/generar.ts'
 import { INSTRUMENTO_ACTUAL } from '../../contenido/catalogoActual.ts'
 import { nombreCientifico, nombreNota } from '../../contenido/notas.ts'
+import { useNombresNotas } from '../../i18n/useNombresNotas.ts'
 import { Boton } from '../../ui/Boton.tsx'
 import { FOCO, TRANSICION, unirClases } from '../../ui/clases.ts'
 import { Icono } from '../../ui/Icono.tsx'
@@ -18,12 +20,6 @@ const CUERDAS_DE_GRAVE_A_AGUDA = AFINACION.map((_, indice) => AFINACION.length -
 const CENTRO_ESCALA = 50
 const MARCAS_ESCALA = [0, 25, CENTRO_ESCALA, 75, 100] as const
 const DECIMALES_HZ = 1
-const PORCENTAJE = 100
-
-function useNombres() {
-  const { t } = useTranslation()
-  return t('notas.nombres', { returnObjects: true }) as string[]
-}
 
 /** Escala de −50 a +50 cents con la aguja; la franja central es "afinada" (maqueta P3). */
 function Escala({ lectura }: { lectura: LecturaAfinador | null }) {
@@ -101,7 +97,7 @@ interface PropsCuerdas {
 
 function BotonesCuerdas({ actual, eligiendo, afinadas, alElegir }: PropsCuerdas) {
   const { t } = useTranslation()
-  const nombres = useNombres()
+  const nombres = useNombresNotas()
   return (
     <section className="mt-8.5">
       <div role="group" aria-label={t('afinador.cuerdas')} className="grid grid-cols-6 gap-2">
@@ -137,7 +133,7 @@ function BotonesCuerdas({ actual, eligiendo, afinadas, alElegir }: PropsCuerdas)
 
 function NotaGrande({ lectura, hz }: { lectura: LecturaAfinador | null; hz: number | null }) {
   const { t, i18n } = useTranslation()
-  const nombres = useNombres()
+  const nombres = useNombresNotas()
   const formato = new Intl.NumberFormat(i18n.resolvedLanguage, { minimumFractionDigits: DECIMALES_HZ, maximumFractionDigits: DECIMALES_HZ })
   return (
     <section className="mt-10 flex min-h-31 flex-col items-center">

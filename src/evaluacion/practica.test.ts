@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { compasesMasFallados, errorMasRepetido, resumirPractica, tempoSugerido, type FalloPractica } from './practica.ts'
+import { compasesMasFallados, errorMasRepetido, resumirPractica, sentidoTempo, tempoSugerido, type FalloPractica } from './practica.ts'
 
 const MI = 64
 const FA = 65
@@ -119,5 +119,15 @@ describe('resumirPractica · notas falladas', () => {
   it('el error repetido conserva el traste de la nota esperada', () => {
     const conTraste = { ...fallo(0, 1), trasteEsperado: 3 }
     expect(errorMasRepetido([conTraste, conTraste])?.trasteEsperado).toBe(3)
+  })
+})
+
+describe('sentidoTempo (R-PRAC-4)', () => {
+  it.each([
+    [100, 90, 'baja'],
+    [90, 95, 'sube'],
+    [100, 100, 'mantiene'],
+  ] as const)('de %i %% a %i %% → %s', (actual, sugerido, sentido) => {
+    expect(sentidoTempo(actual, sugerido)).toBe(sentido)
   })
 })

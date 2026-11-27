@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { hashDeJuego, hashDeLeccion } from '../../app/rutas.ts'
+import { PORCENTAJE } from '../../comun/numeros.ts'
 import type { Puntuacion } from '../../evaluacion/puntuacion.ts'
-import { PESOS_INSTRUMENTO, UMBRALES_ESTRELLAS } from '../../evaluacion/reglas.ts'
+import { ESTRELLAS_MAXIMAS, PESOS_INSTRUMENTO, UMBRALES_ESTRELLAS } from '../../evaluacion/reglas.ts'
 import { ORDEN_RECUENTO } from '../../juego/categoria.ts'
 import { BarraProgreso, Estrellas, Tarjeta } from '../../ui/Bloques.tsx'
 import { Boton } from '../../ui/Boton.tsx'
@@ -11,7 +12,6 @@ import { CabeceraCierre, EnlaceCalibrar, IconoCategoria } from './Comunes.tsx'
 import type { FinalActuacion } from './useActuacion.ts'
 import type { DatosEjercicio } from './useEjercicio.ts'
 
-const PORCENTAJE = 100
 const TAMANO_ESTRELLA_RESULTADO = 44
 /** Diferencia entre notas y ritmo a partir de la que se señala la parte más floja. */
 const DIFERENCIA_PARA_CONSEJO = 10
@@ -25,7 +25,7 @@ const TRAZO_MARCA = 2.6
 function useFraseValoracion(puntuacion: Puntuacion): string {
   const { t } = useTranslation()
   const frase = t(`resultado.valoracion.${puntuacion.estrellas}`)
-  if (!puntuacion.ritmoPuntuado || puntuacion.estrellas === UMBRALES_ESTRELLAS.length) return frase
+  if (!puntuacion.ritmoPuntuado || puntuacion.estrellas === ESTRELLAS_MAXIMAS) return frase
   if (puntuacion.notas - puntuacion.ritmo >= DIFERENCIA_PARA_CONSEJO) return `${frase} ${t('resultado.afinarRitmo')}`
   if (puntuacion.ritmo - puntuacion.notas >= DIFERENCIA_PARA_CONSEJO) return `${frase} ${t('resultado.afinarNotas')}`
   return frase

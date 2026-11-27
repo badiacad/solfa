@@ -1,3 +1,4 @@
+import { enteroEnRango } from '../comun/numeros.ts'
 import type { CambioCompas, CambioTempo, Instrumento, ListaNotas, NotaEsperada } from '../data/esquema.ts'
 
 /** Límites de la lista de notas (docs/domain-model.md §3). */
@@ -19,10 +20,6 @@ function esNumeroFinito(valor: unknown): valor is number {
   return typeof valor === 'number' && Number.isFinite(valor)
 }
 
-function enRango(valor: unknown, minimo: number, maximo: number): boolean {
-  return esEntero(valor) && valor >= minimo && valor <= maximo
-}
-
 function cuerdasDe(instrumento: Instrumento): number | undefined {
   return Object.hasOwn(CUERDAS, instrumento) ? CUERDAS[instrumento] : undefined
 }
@@ -31,7 +28,7 @@ function revisarCamposBase(nota: NotaEsperada, posicion: number): string[] {
   const donde = `nota ${posicion}`
   const problemas: string[] = []
   if (nota.i !== posicion) problemas.push(`${donde}: el índice es ${nota.i} y debería ser ${posicion}`)
-  if (!enRango(nota.midi, MIDI_MINIMO, MIDI_MAXIMO)) {
+  if (!enteroEnRango(nota.midi, MIDI_MINIMO, MIDI_MAXIMO)) {
     problemas.push(`${donde}: midi ${nota.midi} fuera de ${MIDI_MINIMO}–${MIDI_MAXIMO}`)
   }
   if (!esNumeroFinito(nota.inicio) || nota.inicio < 0) problemas.push(`${donde}: el inicio debe ser un número ≥ 0`)
@@ -43,8 +40,8 @@ function revisarCamposBase(nota: NotaEsperada, posicion: number): string[] {
 function revisarCuerdaYTraste(nota: NotaEsperada, posicion: number, cuerdas: number): string[] {
   const donde = `nota ${posicion}`
   const problemas: string[] = []
-  if (!enRango(nota.cuerda, 1, cuerdas)) problemas.push(`${donde}: cuerda ${nota.cuerda} fuera de 1–${cuerdas}`)
-  if (!enRango(nota.traste, 0, TRASTE_MAXIMO)) problemas.push(`${donde}: traste ${nota.traste} fuera de 0–${TRASTE_MAXIMO}`)
+  if (!enteroEnRango(nota.cuerda, 1, cuerdas)) problemas.push(`${donde}: cuerda ${nota.cuerda} fuera de 1–${cuerdas}`)
+  if (!enteroEnRango(nota.traste, 0, TRASTE_MAXIMO)) problemas.push(`${donde}: traste ${nota.traste} fuera de 0–${TRASTE_MAXIMO}`)
   return problemas
 }
 

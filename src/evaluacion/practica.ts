@@ -1,3 +1,4 @@
+import { PORCENTAJE } from '../comun/numeros.ts'
 import type { ResultadoTono } from './nota.ts'
 import { PRACTICA } from './reglas.ts'
 
@@ -42,12 +43,11 @@ export interface ResumenPractica {
   tempoSugeridoPorcentaje: number
 }
 
-const PORCENTAJE_MAXIMO = 100
 /** Nunca se sugiere por debajo del 1 %: es el mínimo con sentido de un porcentaje de tempo. */
 const PORCENTAJE_MINIMO = 1
 
 function validarTempo(porcentaje: number): void {
-  if (!Number.isFinite(porcentaje) || porcentaje < PORCENTAJE_MINIMO || porcentaje > PORCENTAJE_MAXIMO) {
+  if (!Number.isFinite(porcentaje) || porcentaje < PORCENTAJE_MINIMO || porcentaje > PORCENTAJE) {
     throw new RangeError(`Tempo de práctica no válido: ${porcentaje} %`)
   }
 }
@@ -72,7 +72,7 @@ export function tempoSugerido(tempoActualPorcentaje: number, fraccionFallada: nu
   let sugerido = tempoActualPorcentaje
   if (fraccionFallada > PRACTICA.fallosParaBajar) sugerido = tempoActualPorcentaje * (1 - PRACTICA.bajada)
   else if (fraccionFallada < PRACTICA.fallosParaSubir) sugerido = tempoActualPorcentaje * (1 + PRACTICA.subida)
-  return Math.min(PORCENTAJE_MAXIMO, Math.max(PORCENTAJE_MINIMO, Math.round(sugerido)))
+  return Math.min(PORCENTAJE, Math.max(PORCENTAJE_MINIMO, Math.round(sugerido)))
 }
 
 /**
@@ -92,6 +92,14 @@ export function errorMasRepetido(fallos: readonly FalloPractica[]): ErrorRepetid
     if (error.veces >= VECES_ERROR_REPETIDO && (!mejor || error.veces > mejor.veces)) mejor = error
   }
   return mejor
+}
+
+export type SentidoTempo = 'baja' | 'sube' | 'mantiene'
+
+/** Hacia dónde va el tempo sugerido respecto al actual (R-PRAC-4). */
+export function sentidoTempo(actual: number, sugerido: number): SentidoTempo {
+  if (sugerido < actual) return 'baja'
+  return sugerido > actual ? 'sube' : 'mantiene'
 }
 
 /**

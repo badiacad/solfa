@@ -1,8 +1,8 @@
 import type { HTMLAttributes, ReactNode } from 'react'
+import { PORCENTAJE } from '../comun/numeros.ts'
+import { ESTRELLAS_MAXIMAS } from '../evaluacion/reglas.ts'
 import { unirClases } from './clases.ts'
 
-export const ESTRELLAS_MAXIMAS = 3
-const PORCENTAJE_MAXIMO = 100
 
 /** Limita el valor al rango; un valor no numérico (NaN, infinito) cuenta como el mínimo. */
 function limitar(valor: number, minimo: number, maximo: number): number {
@@ -33,13 +33,13 @@ export interface BarraProgresoProps {
 }
 
 export function BarraProgreso({ porcentaje, etiqueta, texto }: BarraProgresoProps) {
-  const valor = Math.round(limitar(porcentaje, 0, PORCENTAJE_MAXIMO))
+  const valor = Math.round(limitar(porcentaje, 0, PORCENTAJE))
   return (
     <div
       role="progressbar"
       aria-label={etiqueta}
       aria-valuemin={0}
-      aria-valuemax={PORCENTAJE_MAXIMO}
+      aria-valuemax={PORCENTAJE}
       aria-valuenow={valor}
       aria-valuetext={texto}
       className="h-barra rounded-full bg-borde"

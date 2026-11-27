@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
+import { PORCENTAJE } from '../../comun/numeros.ts'
 import { GRADO_ACTUAL } from '../../contenido/catalogoActual.ts'
 import { LEYENDA } from '../../juego/categoria.ts'
 import { BarraProgreso } from '../../ui/Bloques.tsx'
@@ -8,8 +9,6 @@ import { Cabecera, Centrado, EnlaceCalibrar, IconoCategoria, type ModoJuego } fr
 import { Lienzo } from './Lienzo.tsx'
 import { useActuacion, type FinalActuacion, type VistaActuacion } from './useActuacion.ts'
 import type { DatosEjercicio } from './useEjercicio.ts'
-
-const PORCENTAJE = 100
 
 /** Sin calibración (R-CAL-4) el ✓ no dice "a tiempo", solo "acierto": la leyenda lo explica así. */
 function Leyenda({ ritmoPuntuado }: { ritmoPuntuado: boolean | null }) {

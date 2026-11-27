@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next'
+import { PORCENTAJE } from '../../comun/numeros.ts'
 import { nombreNota } from '../../contenido/notas.ts'
-import type { ErrorRepetido } from '../../evaluacion/practica.ts'
+import { sentidoTempo, type ErrorRepetido } from '../../evaluacion/practica.ts'
+import { useNombresNotas } from '../../i18n/useNombresNotas.ts'
 import { TRASTES_MAXIMOS_CONSEJO } from '../../juego/consejo.ts'
 import { EtiquetaSeccion, Tarjeta } from '../../ui/Bloques.tsx'
 import { Boton } from '../../ui/Boton.tsx'
@@ -10,25 +12,12 @@ import type { DatosEjercicio } from './useEjercicio.ts'
 import type { FinalPractica } from './usePractica.ts'
 
 const MS_POR_MINUTO = 60_000
-const PORCENTAJE = 100
-
-type CambioTempo = 'baja' | 'sube' | 'mantiene'
-
-function cambioDeTempo(actual: number, sugerido: number): CambioTempo {
-  if (sugerido < actual) return 'baja'
-  return sugerido > actual ? 'sube' : 'mantiene'
-}
-
-function useNombres() {
-  const { t } = useTranslation()
-  return t('notas.nombres', { returnObjects: true }) as string[]
-}
 
 /** Tempo sugerido para la próxima vez (R-PRAC-4) y por qué. */
 function TempoSugerido({ final }: { final: FinalPractica }) {
   const { t } = useTranslation()
   const sugerido = final.resumen.tempoSugeridoPorcentaje
-  const clave = cambioDeTempo(final.tempoPorcentaje, sugerido)
+  const clave = sentidoTempo(final.tempoPorcentaje, sugerido)
   return (
     <Tarjeta className="mt-5.5 flex items-center gap-3.5 px-4.5 py-4">
       <span className="flex size-tactil shrink-0 items-center justify-center rounded-full bg-acento-suave text-acento-texto">
@@ -80,7 +69,7 @@ function trastesDe(error: ErrorRepetido): { esperado: number; oido: number } | n
 /** El error que más se repite: qué suena en lugar de qué (maqueta `Resumen-Practica`). */
 function ErrorQueSeRepite({ error }: { error: ErrorRepetido }) {
   const { t } = useTranslation()
-  const nombres = useNombres()
+  const nombres = useNombresNotas()
   const trastes = trastesDe(error)
   const notas = { oida: nombreNota(error.midiOido, nombres), esperada: nombreNota(error.midiEsperado, nombres) }
   const texto = trastes ? t('resumen.tocasEnTraste', { ...notas, ...trastes }) : t('resumen.tocas', notas)
