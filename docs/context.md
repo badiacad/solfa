@@ -43,7 +43,8 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 - **V1.27 hecho** el 2026-11-26: ajustes en mínimo (`src/features/ajustes/Ajustes.tsx`): objetivo diario, idioma y tema se guardan al momento y se aplican desde lo guardado (con aviso si falla); el tema va en `<html data-tema>` (`src/ui/tema.ts`, con test). Itinerario y contenido a la vista; calibración y sincronización, "Llega más adelante". 361 tests y 94 e2e en verde.
 - **V1.13 hecho** el 2026-11-27: generador de sonidos de guitarra para tests (`src/audio/sintetico.ts`: armónicos con pesos, ataque, caída, palmadas y ruido con semilla), según S11.1.
 - **V1.14 hecho** el 2026-11-27: módulo `src/audio/pitch/tono.ts` sobre `pitchy` 4.1.0 (inyectable): ventana de 4096 muestras, claridad ≥ 0,9, volumen ≥ −45 dB de amplitud (corrige la conversión de pitchy), 35–1400 Hz. Reconoce las cuerdas al aire de guitarra y bajo (41 Hz), Mi-Fa-Sol con 10 cents, desafinación, fundamental débil, 44,1 kHz y ruido; silencio y ruido dan null. El AudioWorklet llega con V1.22.
-- **Siguiente paso:** V1.15 (ataques con aubiojs; el usuario decidió usarlo pese a no declarar licencia en npm: el paquete trae licencia MIT del envoltorio, aubio dentro es GPL-3.0, código en github.com/qiuxiang/aubiojs).
+- **V1.15 hecho** el 2026-11-27: módulo `src/audio/onset/ataques.ts` sobre `aubiojs` 0.2.1 (versión fija, inyectable; el usuario decidió usarlo: envoltorio MIT, aubio dentro GPL-3.0, sin scripts de instalación ni dependencias, wasm incrustado sin red). Bloques de 256 muestras, ventana 1024, silencio −60 dB; descarta el ataque falso de aubio en la primera ventana (~21 ms). Mi-Fa-Sol y 8 palmadas exactas con error < 15 ms; silencio y ruido suave, sin ataques. Los instantes cuentan desde que se crea el detector: uno por ejercicio.
+- **Siguiente paso:** V1.16 (lógica de calibración R-CAL-3 y guardado por dispositivo y equipo de audio).
 
 ## Decisiones
 
@@ -155,6 +156,11 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 | V1.27 (correctitud, menor) | El itinerario no se puede cambiar en Ajustes (R-ITIN-1) porque en V1 solo existe el de exámenes graduados; hacerlo editable cuando llegue el de conservatorio | Fase del itinerario de conservatorio |
 | V1.27 (correctitud, menor) | Comprobar con una herramienta el contraste AA de `texto-inactivo` en las filas apagadas, en los dos temas | V1.29 |
 | V1.14 (correctitud, medio) | `tech-stack.md` S4 y §8 dicen que pitchy se mide con grabaciones reales; actualizar a S11.1 (sonidos generados en tests y prueba de sonido en la app) | Al cerrar V1 |
+| V1.15 | Licencia GPL-3.0 de aubio: si la app se publica o se distribuye, liberar el código bajo GPL-3.0 o cambiar de librería (el envoltorio lo permite) | Antes de publicar |
+| V1.15 | Cadena de suministro de aubiojs (un solo mantenedor, wasm opaco): `npm ci` siempre, no subir la versión sin revisar el diff; si hay Dependabot, revisión manual de sus subidas | Siempre |
+| V1.15 | `aubio()` se carga en cada detector (¿una instancia WASM por ejercicio?), sin mensaje claro si falla la carga ni `reset()`/liberación: medir y decidir al cablearlo en el AudioWorklet | V1.22 |
+| V1.15 | Interfaz `OnsetLibreria` con forma de aubio (`do`, `getLastS`, `setSilence`); hacerla neutra como `BuscarAltura` de tono si se cambia de librería | Si se cambia de librería |
+| V1.15 | CSP: si se añade, aubio exige `'wasm-unsafe-eval'` y su `new Function` `'unsafe-eval'` | Si se añade CSP |
 | V1.1 (calidad, sugerencia) | `.gitignore` incluye entradas de editores y de macOS (`.DS_Store`, `.idea/`, `.vscode/`) que quizá sobren | Revisar si molestan |
 
 ## Dudas abiertas
