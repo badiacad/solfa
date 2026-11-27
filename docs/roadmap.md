@@ -122,7 +122,7 @@ Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de to
 | V1.22f | P2 · Prueba de sonido (cuerdas al aire) y calibración tras el primer uso (S11.1) y desde ajustes | V1.22e | hecho | Test e2e en Chromium con micrófono simulado; revisión visual |
 | V1.23 | P4 · Inicio, P5 · Temario y P6 · Lección | V1.12, V1.19, V1.20 | hecho | Test e2e: lección bloqueada y abierta; revisión visual |
 | V1.24a | Escucha (una nota oída = un ataque y una altura estable tras él) y motor del modo práctica: la pista avanza al tempo elegido y se para en cada nota hasta que suena la correcta, guardando los fallos (R-PRAC-1, R-PRAC-3) | V1.17, V1.18, V1.22f | hecho | Tests con notas y ataques simulados |
-| V1.24b | Pista de la vista de juego con PixiJS: cuerdas, notas con su traste, compases y línea de toque (ui.md §4) | V1.24a | pendiente | Tests de la disposición; `npm run build` |
+| V1.24b | Pista de la vista de juego con PixiJS: cuerdas, notas con su traste, compases y línea de toque (ui.md §4) | V1.24a | hecho | Tests de la disposición; `npm run build` |
 | V1.24c | P7 · Vista de juego en práctica: tarjeta "Te espero", qué ha sonado, tempo − / +, salir y girar el móvil | V1.24b | pendiente | Test e2e en Chromium con micrófono simulado tocando el ejercicio; revisión visual; 60 fps en el Android (V1.29) |
 | V1.25 | P7 · Vista de juego, modo actuación | V1.24c, V1.19 | pendiente | Test e2e con una grabación inyectada |
 | V1.26 | P8 · Resultado y resumen, y guardado del intento (M4) | V1.25 | pendiente | Test e2e: el intento queda guardado y desbloquea la lección |
