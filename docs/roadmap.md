@@ -124,8 +124,9 @@ Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de to
 | V1.24a | Escucha (una nota oída = un ataque y una altura estable tras él) y motor del modo práctica: la pista avanza al tempo elegido y se para en cada nota hasta que suena la correcta, guardando los fallos (R-PRAC-1, R-PRAC-3) | V1.17, V1.18, V1.22f | hecho | Tests con notas y ataques simulados |
 | V1.24b | Pista de la vista de juego con PixiJS: cuerdas, notas con su traste, compases y línea de toque (ui.md §4) | V1.24a | hecho | Tests de la disposición; `npm run build` |
 | V1.24c | P7 · Vista de juego en práctica: tarjeta "Te espero", qué ha sonado, tempo − / +, salir y girar el móvil | V1.24b | hecho | Test e2e en Chromium con micrófono simulado tocando el ejercicio; revisión visual; 60 fps en el Android (V1.29) |
-| V1.25 | P7 · Vista de juego, modo actuación | V1.24c, V1.19 | pendiente | Test e2e con una grabación inyectada |
-| V1.26 | P8 · Resultado y resumen, y guardado del intento (M4) | V1.25 | pendiente | Test e2e: el intento queda guardado y desbloquea la lección |
+| V1.25a | Motor del modo actuación: la pista no se para; cada nota oída se asigna a la esperada más cercana dentro de la tolerancia, descontando el retardo calibrado; las que pasan sin sonar, "no tocada"; puntuación al acabar (R-RITMO, R-PUNT, R-CAL-4) | V1.24a, V1.19 | hecho | Tests con notas oídas simuladas y retardo |
+| V1.25b | P7 · Vista de juego en actuación: elegir el modo, resultado de cada nota con color e icono (ui.md §4.1), progreso por compases y leyenda, aviso sin calibración | V1.25a, V1.24c | pendiente | Test e2e en Chromium con micrófono simulado; revisión visual |
+| V1.26 | P8 · Resultado y resumen, y guardado del intento (M4) | V1.25b | pendiente | Test e2e: el intento queda guardado y desbloquea la lección |
 | V1.27 | P14 · Ajustes en mínimo: itinerario, objetivo, idioma, tema y calibración | V1.21, V1.22 | hecho | Test e2e de cada ajuste |
 | **Cierre** |  |  |  |  |
 | V1.28 | Prueba técnica del inicio de sesión con Google (R5); el usuario crea el proyecto de Firebase y su `.env` | V1.9 | pendiente | Entrar y salir en la PWA del iPhone, el Android y el PC |
