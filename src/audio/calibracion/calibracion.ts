@@ -13,7 +13,7 @@ export const RETARDO_MAXIMO_MS = 500
 const FRACCION_PARES_MINIMOS = 0.75
 export const PARES_MINIMOS = Math.ceil(CLICS_CALIBRACION * FRACCION_PARES_MINIMOS)
 
-const MS_POR_S = 1000
+export const MS_POR_S = 1000
 const S_POR_MINUTO = 60
 
 export interface ResultadoCalibracion {

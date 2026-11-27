@@ -10,6 +10,8 @@ export type AlBloque = (bloque: Float32Array, inicioS: number) => void
 
 export interface Captura {
   frecuenciaMuestreo: number
+  /** Nombre del micrófono que da el navegador (vacío si no lo da); sirve para distinguir el equipo de audio. */
+  nombreMicrofono: string
   /** Instante actual del reloj del AudioContext (s): el mismo de los bloques y de los clics. */
   ahoraS(): number
   /** Programa los clics del metrónomo en esos instantes del reloj del AudioContext. */
@@ -99,6 +101,7 @@ export async function iniciarCaptura(
     let detenida = false
     return {
       frecuenciaMuestreo: abierto.sampleRate,
+      nombreMicrofono: flujo.getAudioTracks()[0]?.label ?? '',
       ahoraS: () => abierto.currentTime,
       sonarClics: (instantesS) => sonarClics(abierto, instantesS),
       async detener() {

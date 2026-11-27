@@ -7,7 +7,7 @@ const FS = 48_000
 /** Navegador simulado: micrófono, contexto de audio y nodo del worklet, con lo que la captura les pide. */
 function entornoSimulado(cambios: Partial<EntornoAudio> = {}, opciones: { fallaAddModule?: boolean } = {}) {
   const pista = { stop: vi.fn() }
-  const flujo = { getTracks: () => [pista] } as unknown as MediaStream
+  const flujo = { getTracks: () => [pista], getAudioTracks: () => [{ label: 'Micrófono interno' }] } as unknown as MediaStream
   const puerto: { onmessage: ((evento: MessageEvent) => void) | null } = { onmessage: null }
   const nodo = { port: puerto, disconnect: vi.fn() } as unknown as AudioWorkletNode
   const fuente = { connect: vi.fn() }
@@ -43,6 +43,7 @@ describe('iniciarCaptura', () => {
     simulado.puerto.onmessage?.({ data: { bloque: new Float32Array(4), inicioS: 1.25 } } as MessageEvent)
 
     expect(captura.frecuenciaMuestreo).toBe(FS)
+    expect(captura.nombreMicrofono).toBe('Micrófono interno')
     expect(simulado.pedirMicrofono).toHaveBeenCalledWith({
       audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
     })
@@ -59,6 +60,14 @@ describe('iniciarCaptura', () => {
 
     expect(captura.ahoraS()).toBe(3.5)
     expect(simulado.contexto.createOscillator).toHaveBeenCalledTimes(2)
+  })
+
+  it('sin nombre de micrófono da un nombre vacío', async () => {
+    const simulado = entornoSimulado({
+      pedirMicrofono: async () => ({ getTracks: () => [], getAudioTracks: () => [] }) as unknown as MediaStream,
+    })
+
+    expect((await iniciarCaptura(() => {}, simulado.entorno)).nombreMicrofono).toBe('')
   })
 
   it('al detener suelta el micrófono y cierra el audio, y una segunda vez no hace nada', async () => {
