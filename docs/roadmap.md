@@ -103,8 +103,8 @@ Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de to
 | V1.11 | Formato propio de lista de notas (M3) e IDs estables (M1), con su test | V1.1 | hecho | Test de formato y de IDs únicos |
 | V1.12 | Lecciones 1–3 del grado 1 de guitarra en español, redactadas por Claude y aprobadas por el usuario (R6) | V1.11 | en curso | Aprobación del usuario; test que valida el paquete `gtr.g1` |
 | **Audio** |  |  |  |  |
-| V1.13 | Generador de sonidos de guitarra para los tests de audio (S11.1: sustituye a las grabaciones del usuario) | — | en curso | Tests del generador: frecuencia y ataques donde se piden |
-| V1.14 | AudioWorklet y módulo `audio/pitch` con `pitchy` | V1.1, V1.13 | pendiente | Tests: cada grabación da su nota esperada |
+| V1.13 | Generador de sonidos de guitarra para los tests de audio (S11.1: sustituye a las grabaciones del usuario) | — | hecho | Tests del generador: frecuencia y ataques donde se piden |
+| V1.14 | Módulo `audio/pitch` con `pitchy` (el AudioWorklet llega con V1.22) | V1.1, V1.13 | hecho | Tests con sonidos generados (S11.1): cada nota da su altura |
 | V1.15 | Comprobar el origen y la licencia de `aubiojs`, y módulo `audio/onset` (si no está claro, se para y se pregunta) | V1.14 | pendiente | Tests: ataques detectados dentro del margen en las grabaciones |
 | V1.16 | Calibración del retardo (R-CAL), por dispositivo y equipo de audio | V1.7, V1.15 | pendiente | Tests de la lógica con clics simulados |
 | **Evaluación** |  |  |  |  |

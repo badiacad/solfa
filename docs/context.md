@@ -41,7 +41,9 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 - **V1.21 hecho** el 2026-11-26: primer uso en 4 pasos (`src/features/primer-uso/`: idioma con bienvenida, instrumento, itinerario y objetivo diario), con la base por contexto (`src/data/BaseContexto.tsx`) y ajustes validados al leer y al guardar (`src/data/ajustes.ts`; si la base no se puede leer, valores por defecto). El idioma elegido se aplica al momento y al volver. En V1 solo se elige guitarra y exámenes graduados (el resto, "Llega más adelante"). `Icono` pasa a `src/ui/`. 318 tests y 58 e2e en verde.
 - **V1.23 hecho** el 2026-11-26 (4 commits): el grado 1 se carga en la base al arrancar si cambia su versión, borrando lo retirado (`src/contenido/cargarCatalogo.ts`); temario P5, lección P6 (diagrama de posiciones, ejercicios con estrellas, seguir o repasar) e inicio P4 (cabecera del móvil con perfil, saludo por hora, lección en curso). Instrumento y grado actuales en `src/contenido/catalogoActual.ts`. El ejercicio y el afinador muestran "Llega más adelante" hasta que llegue el audio. Objetivo de hoy y racha, en V2. 357 tests y 82 e2e en verde.
 - **V1.27 hecho** el 2026-11-26: ajustes en mínimo (`src/features/ajustes/Ajustes.tsx`): objetivo diario, idioma y tema se guardan al momento y se aplican desde lo guardado (con aviso si falla); el tema va en `<html data-tema>` (`src/ui/tema.ts`, con test). Itinerario y contenido a la vista; calibración y sincronización, "Llega más adelante". 361 tests y 94 e2e en verde.
-- **Siguiente paso:** audio según S11.1: V1.13 (generador de sonidos para tests), V1.14 (tono), V1.15 (ataques), V1.16 (calibración), V1.22 (prueba de sonido, calibración y afinador en la app).
+- **V1.13 hecho** el 2026-11-27: generador de sonidos de guitarra para tests (`src/audio/sintetico.ts`: armónicos con pesos, ataque, caída, palmadas y ruido con semilla), según S11.1.
+- **V1.14 hecho** el 2026-11-27: módulo `src/audio/pitch/tono.ts` sobre `pitchy` 4.1.0 (inyectable): ventana de 4096 muestras, claridad ≥ 0,9, volumen ≥ −45 dB de amplitud (corrige la conversión de pitchy), 35–1400 Hz. Reconoce las cuerdas al aire de guitarra y bajo (41 Hz), Mi-Fa-Sol con 10 cents, desafinación, fundamental débil, 44,1 kHz y ruido; silencio y ruido dan null. El AudioWorklet llega con V1.22.
+- **Siguiente paso:** V1.15 (ataques con aubiojs; el usuario decidió usarlo pese a no declarar licencia en npm: el paquete trae licencia MIT del envoltorio, aubio dentro es GPL-3.0, código en github.com/qiuxiang/aubiojs).
 
 ## Decisiones
 
@@ -152,6 +154,7 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 | V1.23 (calidad, mejora) | Al retirar ejercicios de un paquete, su progreso queda sin elemento (huérfano); limpiarlo si molesta en estadísticas | V5 |
 | V1.27 (correctitud, menor) | El itinerario no se puede cambiar en Ajustes (R-ITIN-1) porque en V1 solo existe el de exámenes graduados; hacerlo editable cuando llegue el de conservatorio | Fase del itinerario de conservatorio |
 | V1.27 (correctitud, menor) | Comprobar con una herramienta el contraste AA de `texto-inactivo` en las filas apagadas, en los dos temas | V1.29 |
+| V1.14 (correctitud, medio) | `tech-stack.md` S4 y §8 dicen que pitchy se mide con grabaciones reales; actualizar a S11.1 (sonidos generados en tests y prueba de sonido en la app) | Al cerrar V1 |
 | V1.1 (calidad, sugerencia) | `.gitignore` incluye entradas de editores y de macOS (`.DS_Store`, `.idea/`, `.vscode/`) que quizá sobren | Revisar si molestan |
 
 ## Dudas abiertas

@@ -55,10 +55,23 @@ describe('generarSenal', () => {
     expect(energia(senal, 0.52, 0.6)).toBe(0)
   })
 
-  it('con la misma semilla da exactamente la misma señal', () => {
+  it('con la misma semilla da la misma señal, y con otra, otra distinta', () => {
     const opciones = { duracionS: 0.5, palmadas: [{ inicioS: 0.1 }], ruido: 0.01, semilla: 7 }
 
     expect(generarSenal(opciones)).toEqual(generarSenal(opciones))
+    expect(generarSenal({ ...opciones, semilla: 8 })).not.toEqual(generarSenal(opciones))
+  })
+
+  it('tiene armónicos y se apaga con el tiempo', () => {
+    const f0 = hzDeMidi(57)
+    const senal = generarSenal({ duracionS: 1, notas: [{ hz: f0, inicioS: 0, duracionS: 1 }] })
+
+    expect(magnitudEn(senal, 2 * f0, 0, 0.3)).toBeGreaterThan(0.01)
+    expect(energia(senal, 0.6, 1)).toBeLessThan(energia(senal, 0, 0.4))
+  })
+
+  it('rechaza un inicio negativo', () => {
+    expect(() => generarSenal({ duracionS: 1, notas: [{ hz: 440, inicioS: -0.1, duracionS: 0.5 }] })).toThrow(RangeError)
   })
 })
 
