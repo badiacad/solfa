@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { hashDeLeccion } from '../../app/rutas.ts'
+import { hashDe, hashDeLeccion } from '../../app/rutas.ts'
 import { nombreEjercicio } from '../../contenido/textos.ts'
+import { ICONO_CATEGORIA, TONO_CATEGORIA, type CategoriaResultado, type TonoCategoria } from '../../juego/categoria.ts'
 import { Tarjeta } from '../../ui/Bloques.tsx'
 import { FOCO, unirClases } from '../../ui/clases.ts'
 import { Icono } from '../../ui/Icono.tsx'
@@ -15,6 +16,31 @@ export const BOTON_REDONDO = unirClases(
   FOCO,
 )
 
+/** Clase de color de cada tono (ui.md §4.1), el mismo que usa la pista. */
+const CLASE_TONO: Readonly<Record<TonoCategoria, string>> = {
+  correcto: 'text-correcto',
+  aviso: 'text-aviso',
+  inactivo: 'text-texto-inactivo',
+}
+
+/** Icono de un resultado con su color (leyenda y pantalla de resultado); el texto lo pone quien lo usa. */
+export function IconoCategoria({ categoria }: { categoria: CategoriaResultado }) {
+  return (
+    <span aria-hidden="true" className={unirClases('font-semibold', CLASE_TONO[TONO_CATEGORIA[categoria]])}>
+      {ICONO_CATEGORIA[categoria]}
+    </span>
+  )
+}
+
+/** Enlace a la calibración, para los avisos de "sin calibrar" (R-CAL-4). */
+export function EnlaceCalibrar() {
+  const { t } = useTranslation()
+  return (
+    <a href={hashDe('calibracion')} className={unirClases('font-semibold text-acento-texto underline', FOCO)}>
+      {t('ajustes.calibrar')}
+    </a>
+  )
+}
 
 export type ModoJuego = 'practica' | 'actuacion'
 

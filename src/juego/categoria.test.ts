@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { ResultadoNota } from '../evaluacion/nota.ts'
-import { categoriaDe, ICONO_CATEGORIA, LEYENDA } from './categoria.ts'
+import { categoriaDe, ICONO_CATEGORIA, LEYENDA, recuento, type CategoriaResultado } from './categoria.ts'
 
 describe('categoriaDe (ui.md §4.1)', () => {
   it.each<[ResultadoNota, string]>([
@@ -25,5 +25,12 @@ describe('categoriaDe (ui.md §4.1)', () => {
     const iconos = LEYENDA.map((categoria) => ICONO_CATEGORIA[categoria])
 
     expect(new Set(iconos).size).toBe(LEYENDA.length)
+  })
+
+  it('recuento cuenta cada categoría e ignora valores desconocidos', () => {
+    const categorias = ['aTiempo', 'aTiempo', 'fallo', 'noTocada', 'otra'] as CategoriaResultado[]
+
+    expect(recuento(categorias)).toEqual({ aTiempo: 2, acierto: 0, adelantada: 0, atrasada: 0, fallo: 1, noTocada: 1 })
+    expect(recuento([])).toEqual({ aTiempo: 0, acierto: 0, adelantada: 0, atrasada: 0, fallo: 0, noTocada: 0 })
   })
 })

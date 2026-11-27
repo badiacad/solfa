@@ -274,13 +274,48 @@
       "fallo": "Miss",
       "noTocada": "Not played"
     },
-    "puntuacion": "{{total}} points",
-    "desglose": "Notes {{notas}} · Rhythm {{ritmo}}",
-    "desgloseSinRitmo": "Notes {{notas}} · rhythm not scored (not calibrated)",
     "antesActuacion": "The track doesn't stop: play each note when it reaches the gold line. Notes and rhythm are scored.",
     "sinCalibrar": "Not calibrated: rhythm isn't scored.",
     "tempoActuacion": "♩ = {{ppm}} · 100 %",
     "compasDe": "Bar {{compas}} of {{total}}",
     "progreso": "Progress by bars"
+  },
+  "resultado": {
+    "titulo": "Performance · Exercise {{numero}}",
+    "puntuacion": "Score",
+    "de100": "out of 100",
+    "de100Siguiente": "out of 100 · {{estrellas}} from {{umbral}}",
+    "valoracion": {
+      "0": "Not yet. Try it in practice, more slowly, and come back.",
+      "1": "Good: you're on the right track.",
+      "2": "Very good.",
+      "3": "Perfect!"
+    },
+    "afinarRitmo": "Almost all the notes; the rhythm can be tightened.",
+    "afinarNotas": "The rhythm is good; go over the notes.",
+    "notas": "Notes",
+    "ritmo": "Rhythm",
+    "peso": "{{peso}} %",
+    "ritmoSinCalibrar": "Rhythm wasn't scored: calibration needed.",
+    "recuento": "Note count",
+    "cuenta": {
+      "aTiempo_one": "{{count}} on time",
+      "aTiempo_other": "{{count}} on time",
+      "acierto_one": "{{count}} hit",
+      "acierto_other": "{{count}} hits",
+      "atrasada_one": "{{count}} late",
+      "atrasada_other": "{{count}} late",
+      "adelantada_one": "{{count}} early",
+      "adelantada_other": "{{count}} early",
+      "fallo_one": "{{count}} wrong note",
+      "fallo_other": "{{count}} wrong notes",
+      "noTocada_one": "{{count}} not played",
+      "noTocada_other": "{{count}} not played"
+    },
+    "objetivoConseguido": "Goal {{estrellas}} reached in this exercise",
+    "objetivoPendiente": "Goal {{estrellas}}: not reached yet in this exercise",
+    "leccionSuperada": "Lesson passed",
+    "sinGuardar": "This attempt couldn't be saved.",
+    "siguiente": "Next: exercise {{numero}}"
   }
 }

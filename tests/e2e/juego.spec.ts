@@ -56,9 +56,32 @@ test.describe('vista de juego en práctica', () => {
     await page.getByRole('button', { name: 'Empezar' }).click()
     await expect(page.getByText('Sin calibrar: el ritmo no puntúa.')).toBeVisible({ timeout: 10_000 })
 
-    await expect(page.getByText('100 puntos')).toBeVisible({ timeout: ESPERA_ACTUACION_MS })
-    await expect(page.getByText('Notas 100 · el ritmo no ha puntuado (sin calibrar)')).toBeVisible()
+    // P8: la pantalla de resultado sustituye a la vista de juego, con el intento ya guardado.
+    await expect(page.getByRole('heading', { level: 1, name: 'Puntuación 100' })).toBeVisible({ timeout: ESPERA_ACTUACION_MS })
     await expect(page.getByRole('img', { name: '3 estrellas de 3' })).toBeVisible()
+    await expect(page.getByText('El ritmo no ha puntuado: falta calibrar.')).toBeVisible()
+    await expect(page.getByRole('list', { name: 'Recuento de notas' })).toHaveText('✓8 aciertos')
+    await expect(page.getByText('Objetivo ★★ conseguido en este ejercicio')).toBeVisible()
+
+    await page.getByRole('link', { name: 'Siguiente: ejercicio 2' }).click()
+    await expect(page).toHaveURL(/#\/juego\/gtr\.g1\.e02\/actuacion$/)
+    await expect(page.getByRole('radio', { name: 'Actuación' })).toBeChecked()
+  })
+
+  test('superar los tres ejercicios en actuación supera la lección 1 y abre la 2', async ({ page }) => {
+    test.setTimeout(3 * ESPERA_ACTUACION_MS + 30_000)
+    await abrirApp(page, '/#/juego/gtr.g1.e01/actuacion')
+
+    for (const siguiente of ['Siguiente: ejercicio 2', 'Siguiente: ejercicio 3', null]) {
+      await page.getByRole('button', { name: 'Empezar' }).click()
+      await expect(page.getByText('Objetivo ★★ conseguido en este ejercicio')).toBeVisible({ timeout: ESPERA_ACTUACION_MS })
+      if (siguiente) await page.getByRole('link', { name: siguiente }).click()
+    }
+    await expect(page.getByText('Lección superada')).toBeVisible()
+
+    await page.goto('/#/temario')
+    await expect(page.getByText('1 de 3 lecciones superadas')).toBeVisible()
+    await expect(page.getByRole('link', { name: /Lección 2 · en curso.*Las cuerdas al aire/ })).toBeVisible()
   })
 
   test('en un móvil en vertical pide girarlo', async ({ page }) => {

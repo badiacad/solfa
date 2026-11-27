@@ -274,13 +274,48 @@
       "fallo": "Error",
       "noTocada": "No tocada"
     },
-    "puntuacion": "{{total}} punts",
-    "desglose": "Notes {{notas}} · Ritme {{ritmo}}",
-    "desgloseSinRitmo": "Notes {{notas}} · el ritme no ha puntuat (sense calibrar)",
     "antesActuacion": "La pista no s'atura: toca cada nota quan arribi a la línia daurada. Es puntuen les notes i el ritme.",
     "sinCalibrar": "Sense calibrar: el ritme no puntua.",
     "tempoActuacion": "♩ = {{ppm}} · 100 %",
     "compasDe": "Compàs {{compas}} de {{total}}",
     "progreso": "Progrés per compassos"
+  },
+  "resultado": {
+    "titulo": "Actuació · Exercici {{numero}}",
+    "puntuacion": "Puntuació",
+    "de100": "de 100",
+    "de100Siguiente": "de 100 · {{estrellas}} des de {{umbral}}",
+    "valoracion": {
+      "0": "Encara no. Prova-ho en pràctica, més a poc a poc, i torna.",
+      "1": "Bé: vas per bon camí.",
+      "2": "Molt bé.",
+      "3": "Perfecte!"
+    },
+    "afinarRitmo": "Les notes, gairebé totes; el ritme es pot afinar.",
+    "afinarNotas": "El ritme va bé; repassa les notes.",
+    "notas": "Notes",
+    "ritmo": "Ritme",
+    "peso": "{{peso}} %",
+    "ritmoSinCalibrar": "El ritme no ha puntuat: cal calibrar.",
+    "recuento": "Recompte de notes",
+    "cuenta": {
+      "aTiempo_one": "{{count}} a temps",
+      "aTiempo_other": "{{count}} a temps",
+      "acierto_one": "{{count}} encert",
+      "acierto_other": "{{count}} encerts",
+      "atrasada_one": "{{count}} endarrerida",
+      "atrasada_other": "{{count}} endarrerides",
+      "adelantada_one": "{{count}} avançada",
+      "adelantada_other": "{{count}} avançades",
+      "fallo_one": "{{count}} nota equivocada",
+      "fallo_other": "{{count}} notes equivocades",
+      "noTocada_one": "{{count}} no tocada",
+      "noTocada_other": "{{count}} no tocades"
+    },
+    "objetivoConseguido": "Objectiu {{estrellas}} aconseguit en aquest exercici",
+    "objetivoPendiente": "Objectiu {{estrellas}}: encara no el tens en aquest exercici",
+    "leccionSuperada": "Lliçó superada",
+    "sinGuardar": "No s'ha pogut desar aquest intent.",
+    "siguiente": "Següent: exercici {{numero}}"
   }
 }

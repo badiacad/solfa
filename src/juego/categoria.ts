@@ -38,3 +38,13 @@ export const TONO_CATEGORIA: Readonly<Record<CategoriaResultado, TonoCategoria>>
 
 /** Categorías que se explican en la leyenda, en el orden de la maqueta `Juego-Actuacion`. */
 export const LEYENDA: readonly CategoriaResultado[] = ['aTiempo', 'adelantada', 'atrasada', 'fallo', 'noTocada']
+
+/** Orden del recuento en la pantalla de resultado (maqueta `Resultado`). */
+export const ORDEN_RECUENTO: readonly CategoriaResultado[] = ['aTiempo', 'acierto', 'atrasada', 'adelantada', 'fallo', 'noTocada']
+
+/** Cuántas notas hay de cada categoría (pantalla de resultado, P8). */
+export function recuento(categorias: Iterable<CategoriaResultado>): Record<CategoriaResultado, number> {
+  const cuentas: Record<CategoriaResultado, number> = { aTiempo: 0, acierto: 0, adelantada: 0, atrasada: 0, fallo: 0, noTocada: 0 }
+  for (const categoria of categorias) if (Object.hasOwn(cuentas, categoria)) cuentas[categoria] += 1
+  return cuentas
+}

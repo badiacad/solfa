@@ -46,7 +46,7 @@ export function Marco() {
   // La prueba de sonido y la calibración ocupan toda la pantalla, sin menú (maqueta `Calibracion`).
   if (pantalla === 'calibracion') return <Calibracion />
   // La vista de juego tampoco tiene menú: solo la flecha para salir (ui.md §5).
-  if (pantalla === 'juego' && ruta.ejercicio) return <Juego key={ruta.ejercicio} id={ruta.ejercicio} />
+  if (pantalla === 'juego' && ruta.ejercicio) return <Juego key={`${ruta.ejercicio}/${ruta.actuacion ? 'a' : 'p'}`} id={ruta.ejercicio} actuacion={ruta.actuacion === true} />
   return (
     <div className="flex min-h-dvh">
       <MenuLateral actual={pantalla} />

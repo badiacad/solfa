@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { hashDeLeccion } from '../../app/rutas.ts'
 import { nombreNota } from '../../contenido/notas.ts'
@@ -12,6 +12,8 @@ import { Icono } from '../../ui/Icono.tsx'
 import { BOTON_REDONDO, Cabecera, Centrado, type ModoJuego } from './Comunes.tsx'
 import { Lienzo } from './Lienzo.tsx'
 import { PartidaActuacion } from './PartidaActuacion.tsx'
+import { Resultado } from './Resultado.tsx'
+import type { FinalActuacion } from './useActuacion.ts'
 import { useEjercicio, type DatosEjercicio } from './useEjercicio.ts'
 import { usePractica, type VistaPractica } from './usePractica.ts'
 
@@ -146,15 +148,22 @@ function Aviso({ datos, texto }: { datos: DatosEjercicio | null; texto: string }
 }
 
 /** P7 · Vista de juego (ui.md §4, maquetas `Juego-Practica`, `Juego-Actuacion` y `Juego-PC`). Sin menú: solo salir. */
-export function Juego({ id }: { id: string }) {
+export function Juego({ id, actuacion = false }: { id: string; actuacion?: boolean }) {
   const { t } = useTranslation()
   const datos = useEjercicio(id)
   // Repetir o cambiar de modo crea una partida nueva desde cero (motor, oyente y micrófono).
   const [partida, setPartida] = useState(0)
-  const [modo, setModo] = useState<ModoJuego>('practica')
+  const [modo, setModo] = useState<ModoJuego>(actuacion ? 'actuacion' : 'practica')
+  // Al acabar una actuación, la pantalla de resultado (P8) sustituye a la vista de juego, en cualquier orientación.
+  const [final, setFinal] = useState<FinalActuacion | null>(null)
+  const repetir = useCallback(() => {
+    setFinal(null)
+    setPartida((n) => n + 1)
+  }, [])
   if (datos === undefined) return null
   if (datos === null) return <Aviso datos={null} texto={t('juego.noExiste')} />
   if (datos.estadoLeccion === 'bloqueada') return <Aviso datos={datos} texto={t('leccion.bloqueada')} />
+  if (final) return <Resultado datos={datos} final={final} alRepetir={repetir} />
 
   return (
     <>
@@ -165,9 +174,9 @@ export function Juego({ id }: { id: string }) {
       </section>
       <section className="flex h-dvh flex-col portrait:max-lg:hidden">
         {modo === 'practica' ? (
-          <PartidaPractica key={partida} datos={datos} alRepetir={() => setPartida((n) => n + 1)} alCambiarModo={setModo} />
+          <PartidaPractica key={partida} datos={datos} alRepetir={repetir} alCambiarModo={setModo} />
         ) : (
-          <PartidaActuacion key={partida} datos={datos} alRepetir={() => setPartida((n) => n + 1)} alCambiarModo={setModo} />
+          <PartidaActuacion key={partida} datos={datos} alCambiarModo={setModo} alTerminar={setFinal} />
         )}
       </section>
     </>

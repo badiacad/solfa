@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { hashDe, hashDeLeccion, pantallaDeHash, PANTALLA_INICIAL, PANTALLAS, rutaDeHash, seccionDe } from './rutas.ts'
+import { hashDe, hashDeJuego, hashDeLeccion, pantallaDeHash, PANTALLA_INICIAL, PANTALLAS, rutaDeHash, seccionDe } from './rutas.ts'
 
 describe('rutas', () => {
   it.each([
@@ -30,6 +30,12 @@ describe('rutas', () => {
   it('un ejercicio lleva su id; uno no válido lleva al temario', () => {
     expect(rutaDeHash('#/juego/gtr.g1.e07')).toEqual({ pantalla: 'juego', ejercicio: 'gtr.g1.e07' })
     expect(rutaDeHash('#/juego/gtr.g1.l03')).toEqual({ pantalla: 'temario' })
+  })
+
+  it('un ejercicio puede abrirse en actuación; otro segmento se ignora', () => {
+    expect(rutaDeHash(hashDeJuego('gtr.g1.e02', true))).toEqual({ pantalla: 'juego', ejercicio: 'gtr.g1.e02', actuacion: true })
+    expect(rutaDeHash(hashDeJuego('gtr.g1.e02'))).toEqual({ pantalla: 'juego', ejercicio: 'gtr.g1.e02' })
+    expect(rutaDeHash('#/juego/gtr.g1.e02/otro')).toEqual({ pantalla: 'juego', ejercicio: 'gtr.g1.e02' })
   })
 
   it('una lección se marca en el menú como temario', () => {

@@ -274,13 +274,48 @@
       "fallo": "Fallo",
       "noTocada": "No tocada"
     },
-    "puntuacion": "{{total}} puntos",
-    "desglose": "Notas {{notas}} · Ritmo {{ritmo}}",
-    "desgloseSinRitmo": "Notas {{notas}} · el ritmo no ha puntuado (sin calibrar)",
     "antesActuacion": "La pista no se para: toca cada nota cuando llegue a la línea dorada. Se puntúan las notas y el ritmo.",
     "sinCalibrar": "Sin calibrar: el ritmo no puntúa.",
     "tempoActuacion": "♩ = {{ppm}} · 100 %",
     "compasDe": "Compás {{compas}} de {{total}}",
     "progreso": "Progreso por compases"
+  },
+  "resultado": {
+    "titulo": "Actuación · Ejercicio {{numero}}",
+    "puntuacion": "Puntuación",
+    "de100": "de 100",
+    "de100Siguiente": "de 100 · {{estrellas}} desde {{umbral}}",
+    "valoracion": {
+      "0": "Todavía no. Prueba en práctica, más despacio, y vuelve.",
+      "1": "Bien: vas por buen camino.",
+      "2": "Muy bien.",
+      "3": "¡Perfecto!"
+    },
+    "afinarRitmo": "Las notas, casi todas; el ritmo se puede afinar.",
+    "afinarNotas": "El ritmo va bien; repasa las notas.",
+    "notas": "Notas",
+    "ritmo": "Ritmo",
+    "peso": "{{peso}} %",
+    "ritmoSinCalibrar": "El ritmo no ha puntuado: falta calibrar.",
+    "recuento": "Recuento de notas",
+    "cuenta": {
+      "aTiempo_one": "{{count}} a tiempo",
+      "aTiempo_other": "{{count}} a tiempo",
+      "acierto_one": "{{count}} acierto",
+      "acierto_other": "{{count}} aciertos",
+      "atrasada_one": "{{count}} atrasada",
+      "atrasada_other": "{{count}} atrasadas",
+      "adelantada_one": "{{count}} adelantada",
+      "adelantada_other": "{{count}} adelantadas",
+      "fallo_one": "{{count}} nota equivocada",
+      "fallo_other": "{{count}} notas equivocadas",
+      "noTocada_one": "{{count}} no tocada",
+      "noTocada_other": "{{count}} no tocadas"
+    },
+    "objetivoConseguido": "Objetivo {{estrellas}} conseguido en este ejercicio",
+    "objetivoPendiente": "Objetivo {{estrellas}}: aún no lo tienes en este ejercicio",
+    "leccionSuperada": "Lección superada",
+    "sinGuardar": "No se ha podido guardar este intento.",
+    "siguiente": "Siguiente: ejercicio {{numero}}"
   }
 }

@@ -19,19 +19,24 @@ export interface Ruta {
   leccion?: string
   /** Id del ejercicio, solo en `juego`. */
   ejercicio?: string
+  /** Solo en `juego`: abrir directamente en actuación (al pasar al siguiente ejercicio desde un resultado). */
+  actuacion?: boolean
 }
+
+const SEGMENTO_ACTUACION = 'actuacion'
 
 const RUTA_INICIAL: Ruta = { pantalla: PANTALLA_INICIAL }
 
 /** Ruta de un hash; uno vacío, desconocido o con un id de lección no válido lleva al inicio o al temario. */
 export function rutaDeHash(hash: string): Ruta {
-  const [nombre = '', parametro] = hash.replace(/^#\/?/, '').split('/')
+  const [nombre = '', parametro, modo] = hash.replace(/^#\/?/, '').split('/')
   if (!(PANTALLAS as readonly string[]).includes(nombre)) return RUTA_INICIAL
   if (nombre === 'leccion') {
     return parametro && tipoDeId(parametro) === 'leccion' ? { pantalla: 'leccion', leccion: parametro } : { pantalla: 'temario' }
   }
   if (nombre === 'juego') {
-    return parametro && tipoDeId(parametro) === 'ejercicio' ? { pantalla: 'juego', ejercicio: parametro } : { pantalla: 'temario' }
+    if (!parametro || tipoDeId(parametro) !== 'ejercicio') return { pantalla: 'temario' }
+    return modo === SEGMENTO_ACTUACION ? { pantalla: 'juego', ejercicio: parametro, actuacion: true } : { pantalla: 'juego', ejercicio: parametro }
   }
   return { pantalla: nombre as Pantalla }
 }
@@ -51,8 +56,8 @@ export function hashDeLeccion(id: string): string {
   return `#/leccion/${id}`
 }
 
-export function hashDeJuego(ejercicio: string): string {
-  return `#/juego/${ejercicio}`
+export function hashDeJuego(ejercicio: string, actuacion = false): string {
+  return actuacion ? `#/juego/${ejercicio}/${SEGMENTO_ACTUACION}` : `#/juego/${ejercicio}`
 }
 
 /** Sección del menú que se marca como actual (una lección y su juego pertenecen al temario). */
