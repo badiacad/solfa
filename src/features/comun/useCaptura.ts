@@ -4,7 +4,6 @@ import { iniciarCaptura, type AlBloque, type Captura } from '../../audio/captura
 /**
  * Ciclo de vida de la captura del micrófono en una pantalla: la abre al pedirlo (nunca al montar), la suelta al
  * salir (también si el permiso llega después de salir) y no abre dos a la vez.
- * El afinador y la calibración tienen su propia copia de este ciclo; pasarlos aquí es deuda (V1.22f).
  */
 export function useCaptura(iniciar: (alBloque: AlBloque) => Promise<Captura> = iniciarCaptura) {
   const captura = useRef<Captura | null>(null)

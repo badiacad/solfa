@@ -10,6 +10,7 @@ import type { BaseSolfa } from '../../data/base.ts'
 import { useBase } from '../../data/BaseContexto.tsx'
 import { guardarCalibracion } from '../../data/calibraciones.ts'
 import { idDispositivo, idEquipoAudio } from '../../data/dispositivo.ts'
+import { useCaptura } from '../comun/useCaptura.ts'
 
 const AFINACION = AFINACION_ESTANDAR[INSTRUMENTO_ACTUAL] ?? []
 /** En la prueba de sonido una cuerda "se oye" si suena a menos de medio semitono de su nota al aire. */
@@ -42,7 +43,8 @@ function guardarEnBase(base: BaseSolfa): DependenciasCalibracion['guardar'] {
 /**
  * Prueba de sonido y calibración (P2, S11.1): una sola captura del micrófono. Primero se comprueba que se oye cada
  * cuerda al aire; después, 8 clics con palmadas (R-CAL-3) y, si sale bien, se guarda para este dispositivo y equipo
- * de audio (R-CAL-2). Al salir de la pantalla se suelta el micrófono.
+ * de audio (R-CAL-2). El ciclo del micrófono es el de `useCaptura`; aquí se añaden los clics y el refresco, que
+ * también se paran al salir de la pantalla.
  */
 export function useCalibracion(dependencias?: Partial<DependenciasCalibracion>) {
   const base = useBase()
@@ -52,51 +54,50 @@ export function useCalibracion(dependencias?: Partial<DependenciasCalibracion>) 
   const guardar = useMemo(() => inyectado ?? guardarEnBase(base), [inyectado, base])
 
   const [estado, setEstado] = useState<EstadoCalibracion>({ fase: 'inicio' })
-  const captura = useRef<Captura | null>(null)
   /** A quién van los bloques del micrófono: la prueba de sonido o la calibración. */
   const destino = useRef<AlBloque | null>(null)
   const temporizador = useRef<ReturnType<typeof setInterval> | undefined>(undefined)
   /** Para los clics de la calibración en curso, si la hay. */
   const cancelarClics = useRef<(() => void) | null>(null)
-  const montado = useRef(false)
 
-  const soltar = useCallback(() => {
+  /** Para los clics y el refresco; el micrófono lo suelta `useCaptura`. */
+  const pararClicsYRefresco = useCallback(() => {
     cancelarClics.current?.()
     cancelarClics.current = null
     clearInterval(temporizador.current)
     destino.current = null
-    void captura.current?.detener().catch(() => {})
-    captura.current = null
   }, [])
 
+  // Al salir de la pantalla se paran primero los clics y el refresco y después (efecto de `useCaptura`, declarado
+  // más abajo) el micrófono: React limpia los efectos en el orden en que se declaran.
   useEffect(() => {
-    montado.current = true
-    return () => {
-      montado.current = false
-      soltar()
-    }
-  }, [soltar])
+    return () => pararClicsYRefresco()
+  }, [pararClicsYRefresco])
+
+  const { abrir, soltar: soltarMicrofono, actual: capturaActual, montado } = useCaptura(iniciar)
+  const soltar = useCallback(() => {
+    pararClicsYRefresco()
+    soltarMicrofono()
+  }, [pararClicsYRefresco, soltarMicrofono])
 
   const fallar = useCallback(
     (error: unknown) => {
       soltar()
-      if (montado.current) setEstado({ fase: 'error', motivo: error instanceof ErrorCaptura ? error.motivo : 'otro' })
+      if (montado()) setEstado({ fase: 'error', motivo: error instanceof ErrorCaptura ? error.motivo : 'otro' })
     },
-    [soltar],
+    [montado, soltar],
   )
 
-  /** Abre el micrófono si no lo está; `null` si falla o se salió de la pantalla mientras tanto. */
-  const abrir = useCallback(async (): Promise<Captura | null> => {
-    if (captura.current) return captura.current
+  /**
+   * Abre el micrófono si no lo está: la prueba de sonido y la calibración usan la misma captura. `null` si ya se
+   * estaba abriendo o se salió de la pantalla mientras tanto.
+   */
+  const abrirOReutilizar = useCallback(async (): Promise<Captura | null> => {
+    const abierta = capturaActual()
+    if (abierta) return abierta
     setEstado({ fase: 'pidiendo' })
-    const nueva = await iniciar((bloque, inicioS) => destino.current?.(bloque, inicioS))
-    if (!montado.current) {
-      void nueva.detener().catch(() => {})
-      return null
-    }
-    captura.current = nueva
-    return nueva
-  }, [iniciar])
+    return abrir((bloque, inicioS) => destino.current?.(bloque, inicioS))
+  }, [abrir, capturaActual])
 
   /** Evita dos arranques a la vez (doble clic antes de que el botón se desactive). */
   const enCurso = useRef(false)
@@ -119,7 +120,7 @@ export function useCalibracion(dependencias?: Partial<DependenciasCalibracion>) 
   const empezar = useCallback(
     () =>
       unaVez(async () => {
-        const nueva = await abrir()
+        const nueva = await abrirOReutilizar()
         if (!nueva) return
         let cuerdas: ReadonlySet<number> = new Set()
         const seguidor = crearSeguidorTono(nueva.frecuenciaMuestreo, (tono) => {
@@ -131,23 +132,21 @@ export function useCalibracion(dependencias?: Partial<DependenciasCalibracion>) 
         destino.current = (bloque) => seguidor.anadir(bloque)
         setEstado({ fase: 'pruebaSonido', cuerdas })
       }),
-    [unaVez, abrir],
+    [unaVez, abrirOReutilizar],
   )
 
   /** Calibra (también para repetir desde el resultado, cuando el micrófono ya se soltó). */
   const calibrar = useCallback(
     () =>
       unaVez(async () => {
-        clearInterval(temporizador.current)
-        cancelarClics.current?.()
-        destino.current = null
+        pararClicsYRefresco()
         // Cada calibración tiene su número: un guardado lento de la anterior no pisa a la nueva.
         const id = ++secuencia.current
-        const actual = await abrir()
+        const actual = await abrirOReutilizar()
         if (!actual) return
         const sesion = await crearSesion(actual, actual.frecuenciaMuestreo)
         // Si se salió de la pantalla durante la espera, no se arranca nada.
-        if (!montado.current || captura.current !== actual) return sesion.cancelar()
+        if (!montado() || capturaActual() !== actual) return sesion.cancelar()
         cancelarClics.current = sesion.cancelar
         destino.current = (bloque, inicioS) => sesion.anadir(bloque, inicioS)
         setEstado({ fase: 'calibrando', progreso: sesion.progreso() })
@@ -159,14 +158,14 @@ export function useCalibracion(dependencias?: Partial<DependenciasCalibracion>) 
           soltar()
           const resultado = sesion.resultado()
           const guardado = resultado.valida ? guardar(resultado, nombreMicrofono) : Promise.resolve()
-          const vigente = () => montado.current && id === secuencia.current
+          const vigente = () => montado() && id === secuencia.current
           guardado.then(
             () => vigente() && setEstado({ fase: 'resultado', resultado }),
             () => vigente() && setEstado({ fase: 'error', motivo: 'guardar' }),
           )
         }, REFRESCO_MS)
       }),
-    [unaVez, abrir, crearSesion, guardar, soltar, fallar],
+    [unaVez, abrirOReutilizar, pararClicsYRefresco, crearSesion, guardar, soltar, montado, capturaActual],
   )
 
   return { estado, empezar, calibrar }
