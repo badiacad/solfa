@@ -5,6 +5,7 @@ import { useAjustes } from '../data/useAjustes.ts'
 import { PrimerUso } from '../features/primer-uso/PrimerUso.tsx'
 import { Afinador } from '../features/afinador/Afinador.tsx'
 import { Ajustes } from '../features/ajustes/Ajustes.tsx'
+import { Calibracion } from '../features/calibracion/Calibracion.tsx'
 import { Inicio } from '../features/inicio/Inicio.tsx'
 import { Leccion } from '../features/leccion/Leccion.tsx'
 import { Temario } from '../features/temario/Temario.tsx'
@@ -41,6 +42,8 @@ function PantallaActual({ ruta }: { ruta: Ruta }) {
 export function Marco() {
   const ruta = useRuta()
   const pantalla = ruta.pantalla
+  // La prueba de sonido y la calibración ocupan toda la pantalla, sin menú (maqueta `Calibracion`).
+  if (pantalla === 'calibracion') return <Calibracion />
   return (
     <div className="flex min-h-dvh">
       <MenuLateral actual={pantalla} />

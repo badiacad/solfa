@@ -50,6 +50,14 @@ describe('sonarClics', () => {
     expect(volumenes[0]!.exponentialRampToValueAtTime.mock.calls[0]![0]).toBeGreaterThan(0)
   })
 
+  it('cancelar para los clics programados', () => {
+    const { contexto, osciladores } = contextoSimulado()
+
+    sonarClics(contexto, [1, 1.5])()
+
+    expect(osciladores[1]!.stop).toHaveBeenLastCalledWith()
+  })
+
   it('al acabar cada clic suelta sus nodos', () => {
     const { contexto, finales } = contextoSimulado()
     sonarClics(contexto, [1])

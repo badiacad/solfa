@@ -4,6 +4,7 @@ import { guardarAjustes, IDIOMAS_AJUSTE, OBJETIVO_DIARIO_RECOMENDADO } from '../
 import { INSTRUMENTO_ACTUAL } from '../../contenido/catalogoActual.ts'
 import { useBase } from '../../data/BaseContexto.tsx'
 import { idiomaEnUso } from '../../i18n/idiomas.ts'
+import { hashDe } from '../../app/rutas.ts'
 import { Boton } from '../../ui/Boton.tsx'
 import { PantallaPaso } from './PantallaPaso.tsx'
 import {
@@ -50,6 +51,8 @@ export function PrimerUso() {
     setErrorAlGuardar(false)
     try {
       await guardarAjustes(base, { idioma, instrumento, itinerario, objetivoDiario: objetivo })
+      // Después del primer uso, la prueba de sonido y la calibración (S11.1); se pueden dejar para luego.
+      window.location.hash = hashDe('calibracion')
     } catch {
       setErrorAlGuardar(true)
       setGuardando(false)

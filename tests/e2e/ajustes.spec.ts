@@ -8,7 +8,8 @@ test.describe('ajustes (P14)', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Ajustes' })).toBeVisible()
     await expect(page.getByText('Exámenes graduados')).toBeVisible()
     await expect(page.getByText('Guitarra · Grado 1')).toBeVisible()
-    await expect(page.getByText('Llega más adelante')).toHaveCount(2)
+    await expect(page.getByText('Llega más adelante')).toHaveCount(1)
+    await expect(page.getByRole('link', { name: 'Calibrar' })).toHaveAttribute('href', '#/calibracion')
   })
 
   test('el tema oscuro se aplica al momento y se guarda', async ({ page }) => {

@@ -154,7 +154,8 @@
     "calibracion": "Calibratge del retard",
     "incluido": "Inclòs · sense connexió",
     "sincronizacion": "Còpies i sincronització",
-    "pie": "Solfa · ús personal"
+    "pie": "Solfa · ús personal",
+    "calibrar": "Calibra"
   },
   "afinador": {
     "titulo": "Afinador",
@@ -194,5 +195,39 @@
       "noCompatible": "Aquest navegador no pot fer servir el micròfon aquí. Obre l'app per HTTPS amb un navegador actualitzat.",
       "otro": "No s'ha pogut fer servir el micròfon. Torna-ho a provar."
     }
+  },
+  "calibracion": {
+    "antesDeTocar": "Abans de tocar",
+    "cerrar": "Tanca",
+    "titulo": "Ajustem l'oïda de Solfa",
+    "porQue": "El teu dispositiu triga una mica a sentir el que toques. Ho mesurem un cop per puntuar bé el ritme.",
+    "pasos": "Primer, una prova de so amb les cordes a l'aire; després, toca amb 8 clics del metrònom. Es triga menys d'un minut.",
+    "ahoraNo": "Ara no",
+    "pruebaSonido": {
+      "titulo": "Prova de so",
+      "texto": "Toca cada corda a l'aire, de la 6a a la 1a. Així comprovem que el micròfon et sent bé.",
+      "oida": "Corda {{cuerda}}, {{nota}}: se sent",
+      "pendiente": "Corda {{cuerda}}, {{nota}}: encara no s'ha sentit",
+      "cuenta": "Se senten {{oidas}} de {{total}} cordes",
+      "seguir": "Continua: mesurar el retard"
+    },
+    "preparate": "Prepara't: els clics comencen de seguida",
+    "clicDe": "Clic {{clic}} de {{total}}, ara",
+    "listos": "A punt",
+    "ahora": "Ara",
+    "recogidas": "{{recogidas}} cops recollits de {{total}}",
+    "instruccion": "Toca la corda Mi aguda a l'aire just amb cada clic",
+    "palmada": "També val un picament de mans",
+    "repetir": "Torna a començar",
+    "resultado": {
+      "valida": "Fet: el teu equip triga {{ms}} ms",
+      "guardada": "Es desa per a aquest dispositiu i aquest micròfon.",
+      "pocasPalmadas": "No s'han sentit prou cops. Acosta't al micròfon i torna-ho a provar.",
+      "irregular": "Els cops han anat una mica irregulars. Torna-ho a provar seguint el clic.",
+      "terminar": "Acaba"
+    },
+    "microfono": "Micròfon del dispositiu",
+    "seGuarda": "Sense auriculars · es desa per a aquest equip",
+    "errorGuardar": "No s'ha pogut desar el calibratge. Torna-ho a provar."
   }
 }

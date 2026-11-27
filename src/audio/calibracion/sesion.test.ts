@@ -11,7 +11,8 @@ const INICIO_S = 7
 
 function relojSimulado() {
   let ahora = INICIO_S
-  const reloj = { ahoraS: () => ahora, sonarClics: vi.fn<RelojMetronomo['sonarClics']>() }
+  const cancelar = vi.fn()
+  const reloj = { ahoraS: () => ahora, sonarClics: vi.fn<RelojMetronomo['sonarClics']>(() => cancelar), cancelar }
   return { reloj, avanzarA: (instante: number) => (ahora = instante) }
 }
 
@@ -30,6 +31,8 @@ describe('crearSesionCalibracion', () => {
     expect(sesion.clicsS[0]).toBe(INICIO_S + PREPARACION_S)
     expect(sesion.clicsS[1]! - sesion.clicsS[0]!).toBe(PULSO_S)
     expect(reloj.sonarClics).toHaveBeenCalledWith(sesion.clicsS)
+    sesion.cancelar()
+    expect(reloj.cancelar).toHaveBeenCalled()
   })
 
   it('de punta a punta con aubio: palmadas 180 ms tras cada clic dan 180 ± 15 ms', async () => {

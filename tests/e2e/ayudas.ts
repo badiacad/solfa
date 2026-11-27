@@ -6,6 +6,8 @@ export async function completarPrimerUso(page: Page): Promise<void> {
     await page.getByRole('button', { name: 'Continuar' }).click()
   }
   await page.getByRole('button', { name: 'Empezar' }).click()
+  // Tras el primer uso llega la prueba de sonido y la calibración (S11.1); aquí se deja para luego.
+  await page.getByRole('link', { name: 'Ahora no' }).click()
   await expect(page.getByRole('navigation', { name: 'Secciones' })).toHaveCount(1)
 }
 

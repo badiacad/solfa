@@ -154,7 +154,8 @@
     "calibracion": "Latency calibration",
     "incluido": "Included · offline",
     "sincronizacion": "Backups and sync",
-    "pie": "Solfa · personal use"
+    "pie": "Solfa · personal use",
+    "calibrar": "Calibrate"
   },
   "afinador": {
     "titulo": "Tuner",
@@ -194,5 +195,39 @@
       "noCompatible": "This browser can't use the microphone here. Open the app over HTTPS in an up-to-date browser.",
       "otro": "The microphone couldn't be used. Try again."
     }
+  },
+  "calibracion": {
+    "antesDeTocar": "Before you play",
+    "cerrar": "Close",
+    "titulo": "Let's tune Solfa's ear",
+    "porQue": "Your device takes a moment to hear what you play. We measure it once to score your rhythm fairly.",
+    "pasos": "First, a sound check with the open strings; then play along with 8 metronome clicks. It takes less than a minute.",
+    "ahoraNo": "Not now",
+    "pruebaSonido": {
+      "titulo": "Sound check",
+      "texto": "Play each open string, from the 6th to the 1st. This checks that the microphone hears you well.",
+      "oida": "String {{cuerda}}, {{nota}}: heard",
+      "pendiente": "String {{cuerda}}, {{nota}}: not heard yet",
+      "cuenta": "{{oidas}} of {{total}} strings heard",
+      "seguir": "Next: measure the delay"
+    },
+    "preparate": "Get ready: the clicks start shortly",
+    "clicDe": "Click {{clic}} of {{total}}, now",
+    "listos": "Ready",
+    "ahora": "Now",
+    "recogidas": "{{recogidas}} of {{total}} hits picked up",
+    "instruccion": "Play the open high E string right on each click",
+    "palmada": "A clap works too",
+    "repetir": "Start again",
+    "resultado": {
+      "valida": "Done: your setup takes {{ms}} ms",
+      "guardada": "Saved for this device and this microphone.",
+      "pocasPalmadas": "Not enough hits were heard. Move closer to the microphone and try again.",
+      "irregular": "The hits were a bit uneven. Try again, following the click.",
+      "terminar": "Finish"
+    },
+    "microfono": "Device microphone",
+    "seGuarda": "No headphones · saved for this setup",
+    "errorGuardar": "The calibration couldn't be saved. Try again."
   }
 }

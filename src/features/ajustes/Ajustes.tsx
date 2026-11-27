@@ -6,6 +6,8 @@ import { useBase } from '../../data/BaseContexto.tsx'
 import { useAjustes } from '../../data/useAjustes.ts'
 import { EtiquetaSeccion, Tarjeta } from '../../ui/Bloques.tsx'
 import { Selector } from '../../ui/Selector.tsx'
+import { Boton } from '../../ui/Boton.tsx'
+import { hashDe } from '../../app/rutas.ts'
 
 function Seccion({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
@@ -94,8 +96,10 @@ export function Ajustes() {
       </Seccion>
 
       <Seccion titulo={t('ajustes.audio')}>
-        <Fila etiqueta={t('ajustes.calibracion')} apagada>
-          <span className="text-secundario">{t('comun.llegaMasAdelante')}</span>
+        <Fila etiqueta={t('ajustes.calibracion')}>
+          <Boton variante="texto" asChild>
+            <a href={hashDe('calibracion')}>{t('ajustes.calibrar')}</a>
+          </Boton>
         </Fila>
       </Seccion>
 

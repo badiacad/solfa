@@ -23,6 +23,8 @@ test.describe('primer uso (U10)', () => {
     await page.getByRole('radio', { name: /30 min/ }).click()
     await page.getByRole('button', { name: 'Empezar' }).click()
 
+    await expect(page.getByRole('heading', { level: 1, name: 'Ajustemos el oído de Solfa' })).toBeVisible()
+    await page.getByRole('link', { name: 'Ahora no' }).click()
     await expect(page.getByRole('navigation', { name: 'Secciones' })).toHaveCount(1)
     await page.reload()
     await expect(page.getByRole('navigation', { name: 'Secciones' })).toHaveCount(1)
@@ -52,6 +54,8 @@ test.describe('primer uso (U10)', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'En quina llengua vols l’app?' })).toBeVisible()
     for (let paso = 0; paso < 3; paso += 1) await page.getByRole('button', { name: 'Continua' }).click()
     await page.getByRole('button', { name: 'Comença' }).click()
+    await expect(page.getByRole('heading', { level: 1, name: "Ajustem l'oïda de Solfa" })).toBeVisible()
+    await page.getByRole('link', { name: 'Ara no' }).click()
     await expect(page.getByRole('navigation', { name: 'Seccions' })).toHaveCount(1)
     await page.reload()
 

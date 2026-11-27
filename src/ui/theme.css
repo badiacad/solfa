@@ -78,6 +78,8 @@
 
   /* Movimiento (U8) */
   --ease-solfa: cubic-bezier(0.2, 0, 0, 1);
+  /* Halo del círculo de la calibración (maqueta P2). */
+  --shadow-anillo: 0 0 0 10px color-mix(in srgb, var(--color-dorado) 15%, transparent);
   --duracion-rapida: 150ms;
   --duracion-normal: 200ms;
   --duracion-lenta: 250ms;

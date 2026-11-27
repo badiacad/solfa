@@ -19,7 +19,7 @@ export const PREPARACION_S = 1.5
 /** Lo que la sesión usa de la captura: su reloj y su metrónomo. */
 export interface RelojMetronomo {
   ahoraS(): number
-  sonarClics(instantesS: readonly number[]): void
+  sonarClics(instantesS: readonly number[]): () => void
 }
 
 export interface ProgresoCalibracion {
@@ -36,6 +36,8 @@ export interface SesionCalibracion {
   anadir(bloque: Float32Array, inicioS: number): void
   progreso(): ProgresoCalibracion
   resultado(): ResultadoCalibracion
+  /** Para los clics que faltan (al repetir o salir a mitad). */
+  cancelar(): void
 }
 
 /** Crea la sesión y programa ya sus 8 clics: el metrónomo empieza a sonar tras la preparación. */
@@ -47,7 +49,7 @@ export async function crearSesionCalibracion(
   const detector: DetectorAtaques = await crearDetectorAtaques(frecuenciaMuestreo, crearOnset)
   const clicsS = instantesDeClics(reloj.ahoraS() + PREPARACION_S, PPM_CALIBRACION)
   const finS = clicsS.at(-1)! + RETARDO_MAXIMO_MS / MS_POR_S
-  reloj.sonarClics(clicsS)
+  const cancelarClics = reloj.sonarClics(clicsS)
 
   const ataquesS: number[] = []
   let procesadasS = 0
@@ -72,5 +74,6 @@ export async function crearSesionCalibracion(
       }
     },
     resultado: () => calcularCalibracion(clicsS, ataquesS),
+    cancelar: cancelarClics,
   }
 }

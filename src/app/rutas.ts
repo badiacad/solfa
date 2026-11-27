@@ -8,7 +8,7 @@ import { tipoDeId } from '../contenido/ids.ts'
 export const SECCIONES = ['inicio', 'temario', 'repertorio', 'herramientas', 'progreso'] as const
 export type Seccion = (typeof SECCIONES)[number]
 
-export const PANTALLAS = [...SECCIONES, 'ajustes', 'leccion', 'juego'] as const
+export const PANTALLAS = [...SECCIONES, 'ajustes', 'calibracion', 'leccion', 'juego'] as const
 export type Pantalla = (typeof PANTALLAS)[number]
 
 export const PANTALLA_INICIAL: Pantalla = 'inicio'

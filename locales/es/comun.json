@@ -154,7 +154,8 @@
     "calibracion": "Calibración del retardo",
     "incluido": "Incluido · sin conexión",
     "sincronizacion": "Copias y sincronización",
-    "pie": "Solfa · uso personal"
+    "pie": "Solfa · uso personal",
+    "calibrar": "Calibrar"
   },
   "afinador": {
     "titulo": "Afinador",
@@ -194,5 +195,39 @@
       "noCompatible": "Este navegador no puede usar el micrófono aquí. Abre la app por HTTPS con un navegador actualizado.",
       "otro": "No se ha podido usar el micrófono. Vuelve a probar."
     }
+  },
+  "calibracion": {
+    "antesDeTocar": "Antes de tocar",
+    "cerrar": "Cerrar",
+    "titulo": "Ajustemos el oído de Solfa",
+    "porQue": "Tu dispositivo tarda un poco en oír lo que tocas. Lo medimos una vez para puntuar bien el ritmo.",
+    "pasos": "Primero, una prueba de sonido con las cuerdas al aire; después, toca con 8 clics del metrónomo. Se tarda menos de un minuto.",
+    "ahoraNo": "Ahora no",
+    "pruebaSonido": {
+      "titulo": "Prueba de sonido",
+      "texto": "Toca cada cuerda al aire, de la 6.ª a la 1.ª. Así comprobamos que el micrófono te oye bien.",
+      "oida": "Cuerda {{cuerda}}, {{nota}}: se oye",
+      "pendiente": "Cuerda {{cuerda}}, {{nota}}: aún no se ha oído",
+      "cuenta": "Se oyen {{oidas}} de {{total}} cuerdas",
+      "seguir": "Seguir: medir el retardo"
+    },
+    "preparate": "Prepárate: los clics empiezan enseguida",
+    "clicDe": "Clic {{clic}} de {{total}}, ahora",
+    "listos": "Listos",
+    "ahora": "Ahora",
+    "recogidas": "{{recogidas}} golpes recogidos de {{total}}",
+    "instruccion": "Toca la cuerda Mi aguda al aire justo con cada clic",
+    "palmada": "También vale una palmada",
+    "repetir": "Empezar de nuevo",
+    "resultado": {
+      "valida": "Listo: tu equipo tarda {{ms}} ms",
+      "guardada": "Se guarda para este dispositivo y este micrófono.",
+      "pocasPalmadas": "No se han oído bastantes golpes. Acércate al micrófono y vuelve a probar.",
+      "irregular": "Los golpes han ido algo irregulares. Vuelve a probar siguiendo el clic.",
+      "terminar": "Terminar"
+    },
+    "microfono": "Micrófono del dispositivo",
+    "seGuarda": "Sin auriculares · se guarda para este equipo",
+    "errorGuardar": "No se ha podido guardar la calibración. Vuelve a probar."
   }
 }

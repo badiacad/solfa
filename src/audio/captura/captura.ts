@@ -1,5 +1,5 @@
 import urlProcesador from './procesador.worklet.ts?worker&url'
-import { sonarClics } from './metronomo.ts'
+import { sonarClics, type CancelarClics } from './metronomo.ts'
 import { NOMBRE_PROCESADOR, type MensajeBloque } from './contrato.ts'
 
 /** Sin cancelación de eco, supresión de ruido ni control de ganancia: deforman la nota y el ataque. */
@@ -14,8 +14,8 @@ export interface Captura {
   nombreMicrofono: string
   /** Instante actual del reloj del AudioContext (s): el mismo de los bloques y de los clics. */
   ahoraS(): number
-  /** Programa los clics del metrónomo en esos instantes del reloj del AudioContext. */
-  sonarClics(instantesS: readonly number[]): void
+  /** Programa los clics del metrónomo en esos instantes del reloj del AudioContext; devuelve cómo pararlos. */
+  sonarClics(instantesS: readonly number[]): CancelarClics
   /** Para el micrófono y libera el audio; se puede llamar más de una vez. */
   detener(): Promise<void>
 }

@@ -119,7 +119,7 @@ Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de to
 | V1.22c | P3 · Afinador: pantalla con el micrófono real | V1.22b, V1.20 | hecho | Test e2e en Chromium con micrófono simulado; revisión visual |
 | V1.22d | Tiempos del audio: cada bloque llega con su instante en el reloj del AudioContext, y la captura toca los clics del metrónomo en ese mismo reloj | V1.22c | hecho | Tests del acumulador con tiempos y de la captura con el metrónomo simulado |
 | V1.22e | Sesión de calibración: clics, ataques detectados con aubio y resultado (R-CAL-3); identificador del dispositivo y del equipo de audio (R-CAL-2) | V1.22d, V1.16 | hecho | Tests con palmadas generadas y el reloj simulado |
-| V1.22f | P2 · Prueba de sonido (cuerdas al aire) y calibración tras el primer uso (S11.1) y desde ajustes | V1.22e | pendiente | Test e2e en Chromium con micrófono simulado; revisión visual |
+| V1.22f | P2 · Prueba de sonido (cuerdas al aire) y calibración tras el primer uso (S11.1) y desde ajustes | V1.22e | hecho | Test e2e en Chromium con micrófono simulado; revisión visual |
 | V1.23 | P4 · Inicio, P5 · Temario y P6 · Lección | V1.12, V1.19, V1.20 | hecho | Test e2e: lección bloqueada y abierta; revisión visual |
 | V1.24 | P7 · Vista de juego con PixiJS, modo práctica | V1.18, V1.22f | pendiente | Test e2e con una grabación inyectada; 60 fps en el Android |
 | V1.25 | P7 · Vista de juego, modo actuación | V1.24, V1.19 | pendiente | Test e2e con una grabación inyectada |

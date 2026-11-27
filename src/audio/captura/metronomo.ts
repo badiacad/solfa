@@ -15,13 +15,16 @@ const VOLUMEN_MINIMO = 0.001
 /** Lo que el metrónomo usa del AudioContext; se inyecta para probarlo sin audio. */
 export type ContextoMetronomo = Pick<BaseAudioContext, 'createOscillator' | 'createGain' | 'destination' | 'currentTime'>
 
+/** Para los clics que aún no han sonado. */
+export type CancelarClics = () => void
+
 /** Programa un clic en cada instante (s del reloj del AudioContext), que debe estar por llegar. */
-export function sonarClics(contexto: ContextoMetronomo, instantesS: readonly number[]): void {
+export function sonarClics(contexto: ContextoMetronomo, instantesS: readonly number[]): CancelarClics {
   if (instantesS.length > CLICS_MAXIMOS) throw new RangeError(`Demasiados clics: ${instantesS.length}`)
   // Se valida todo antes de programar nada: o suenan todos, o ninguno.
   const invalido = instantesS.find((instante) => !Number.isFinite(instante) || instante < contexto.currentTime)
   if (invalido !== undefined) throw new RangeError(`Instante de clic no válido: ${invalido}`)
-  for (const instante of instantesS) {
+  const osciladores = instantesS.map((instante) => {
     const oscilador = contexto.createOscillator()
     const volumen = contexto.createGain()
     oscilador.frequency.value = HZ_CLIC
@@ -35,5 +38,17 @@ export function sonarClics(contexto: ContextoMetronomo, instantesS: readonly num
     }
     oscilador.start(instante)
     oscilador.stop(instante + DURACION_CLIC_S)
+    return oscilador
+  })
+  return () => {
+    // Parar ya un oscilador programado lo silencia; `onended` suelta sus nodos. Algún navegador antiguo no deja
+    // llamar a stop() dos veces: ese clic ya estaba parado, así que se ignora.
+    for (const oscilador of osciladores) {
+      try {
+        oscilador.stop()
+      } catch {
+        // ya parado
+      }
+    }
   }
 }

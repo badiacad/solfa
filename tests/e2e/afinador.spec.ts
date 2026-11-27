@@ -1,8 +1,7 @@
-import { mkdirSync, writeFileSync } from 'node:fs'
-import { resolve } from 'node:path'
 import { expect, test } from '@playwright/test'
-import { FRECUENCIA_MUESTREO, generarSenal, hzDeMidi } from '../../src/audio/sintetico.ts'
+import { generarSenal, hzDeMidi } from '../../src/audio/sintetico.ts'
 import { abrirApp } from './ayudas.ts'
+import { microfonoSimulado } from './microfono.ts'
 
 /**
  * El afinador con el micrófono simulado de Chromium, que reproduce en bucle un WAV: la cuerda 5 (La, 110 Hz)
@@ -12,45 +11,10 @@ import { abrirApp } from './ayudas.ts'
 const LA_GRAVE = 45
 const CENTS_GRAVE = -6
 const DURACION_S = 1
-const MAXIMO_16_BITS = 32767
-const CABECERA_WAV = 44
 
-function wavMono16(senal: Float32Array, frecuenciaMuestreo: number): Buffer {
-  const datos = senal.length * 2
-  const wav = Buffer.alloc(CABECERA_WAV + datos)
-  wav.write('RIFF', 0)
-  wav.writeUInt32LE(36 + datos, 4)
-  wav.write('WAVEfmt ', 8)
-  wav.writeUInt32LE(16, 16) // tamaño del bloque fmt
-  wav.writeUInt16LE(1, 20) // PCM
-  wav.writeUInt16LE(1, 22) // mono
-  wav.writeUInt32LE(frecuenciaMuestreo, 24)
-  wav.writeUInt32LE(frecuenciaMuestreo * 2, 28)
-  wav.writeUInt16LE(2, 32)
-  wav.writeUInt16LE(16, 34)
-  wav.write('data', 36)
-  wav.writeUInt32LE(datos, 40)
-  senal.forEach((muestra, i) => wav.writeInt16LE(Math.round(Math.max(-1, Math.min(1, muestra)) * MAXIMO_16_BITS), CABECERA_WAV + 2 * i))
-  return wav
-}
-
-const carpeta = resolve('test-results', 'audio')
-mkdirSync(carpeta, { recursive: true })
-const ficheroLa = resolve(carpeta, 'la-grave.wav')
 const hz = hzDeMidi(LA_GRAVE) * 2 ** (CENTS_GRAVE / 1200)
-writeFileSync(ficheroLa, wavMono16(generarSenal({ duracionS: DURACION_S, notas: [{ hz, inicioS: 0, duracionS: DURACION_S }] }), FRECUENCIA_MUESTREO))
-
-const ARGUMENTOS_MICROFONO = ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-audio-capture=${ficheroLa}`]
-
 // Las opciones de lanzamiento van fuera del describe (Playwright las exige así) y solo se aplican en Chromium.
-test.use({
-  launchOptions: async ({ browserName, launchOptions }, use) => {
-    await use(browserName === 'chromium' ? { ...launchOptions, args: [...(launchOptions.args ?? []), ...ARGUMENTOS_MICROFONO] } : launchOptions)
-  },
-  permissions: async ({ browserName }, use) => {
-    await use(browserName === 'chromium' ? ['microphone'] : [])
-  },
-})
+test.use(microfonoSimulado('la-grave', generarSenal({ duracionS: DURACION_S, notas: [{ hz, inicioS: 0, duracionS: DURACION_S }] })))
 
 test.describe('afinador', () => {
   test.skip(({ browserName }) => browserName !== 'chromium', 'Micrófono simulado con fichero solo en Chromium')
