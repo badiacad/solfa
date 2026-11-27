@@ -1,25 +1,21 @@
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { hashDeLeccion } from '../../app/rutas.ts'
 import { nombreNota } from '../../contenido/notas.ts'
-import { nombreEjercicio } from '../../contenido/textos.ts'
 import type { NotaEsperada } from '../../data/esquema.ts'
 import { consejoDe } from '../../juego/consejo.ts'
 import type { UltimaOida } from '../../juego/motorPractica.ts'
 import { EtiquetaSeccion, Tarjeta } from '../../ui/Bloques.tsx'
 import { Boton } from '../../ui/Boton.tsx'
-import { FOCO, unirClases } from '../../ui/clases.ts'
+import { unirClases } from '../../ui/clases.ts'
 import { Icono } from '../../ui/Icono.tsx'
+import { BOTON_REDONDO, Cabecera, Centrado, type ModoJuego } from './Comunes.tsx'
 import { Lienzo } from './Lienzo.tsx'
+import { PartidaActuacion } from './PartidaActuacion.tsx'
 import { useEjercicio, type DatosEjercicio } from './useEjercicio.ts'
 import { usePractica, type VistaPractica } from './usePractica.ts'
 
 const PORCENTAJE = 100
-const BOTON_REDONDO = unirClases(
-  'flex size-tactil items-center justify-center rounded-full border border-borde-fuerte bg-superficie text-titulo2 text-texto',
-  FOCO,
-)
-
 function useNombres() {
   const { t } = useTranslation()
   return t('notas.nombres', { returnObjects: true }) as string[]
@@ -48,14 +44,6 @@ function TeEspero({ esperada, ultimaOida }: { esperada: NotaEsperada; ultimaOida
         </span>
       )}
     </Tarjeta>
-  )
-}
-
-function Centrado({ children }: { children: ReactNode }) {
-  return (
-    <div className="absolute inset-0 flex items-center justify-center p-4">
-      <Tarjeta className="flex max-w-md flex-col items-center gap-3 px-6 py-5 text-center shadow-sm">{children}</Tarjeta>
-    </div>
   )
 }
 
@@ -98,7 +86,7 @@ function Superpuesto({ vista, alEmpezar, alRepetir, leccion }: { vista: VistaPra
   )
 }
 
-function Partida({ datos, alRepetir }: { datos: DatosEjercicio; alRepetir: () => void }) {
+function PartidaPractica({ datos, alRepetir, alCambiarModo }: { datos: DatosEjercicio; alRepetir: () => void; alCambiarModo: (modo: ModoJuego) => void }) {
   const { t } = useTranslation()
   const { vista, empezar, cambiarTempo, alternarPausa, leerPista } = usePractica(datos.lista)
   const ppm = datos.lista.tempo[0]?.ppm ?? 0
@@ -108,7 +96,7 @@ function Partida({ datos, alRepetir }: { datos: DatosEjercicio; alRepetir: () =>
 
   return (
     <>
-      <Cabecera datos={datos}>
+      <Cabecera datos={datos} modo="practica" alCambiarModo={alCambiarModo}>
         <button
           type="button"
           aria-label={t(vista.pausado ? 'juego.seguir' : 'juego.pausa')}
@@ -143,30 +131,6 @@ function Partida({ datos, alRepetir }: { datos: DatosEjercicio; alRepetir: () =>
   )
 }
 
-function Cabecera({ datos, children }: { datos: Pick<DatosEjercicio, 'id' | 'leccion' | 'numeroLeccion' | 'numero' | 'total'>; children?: ReactNode }) {
-  const { t } = useTranslation()
-  return (
-    <header className="flex h-14 shrink-0 items-center gap-3 border-b border-borde px-4">
-      <a href={hashDeLeccion(datos.leccion)} aria-label={t('juego.salir')} className={unirClases('flex size-tactil items-center justify-center text-texto', FOCO)}>
-        <Icono nombre="atras" tamano={22} trazo={1.8} />
-      </a>
-      <div className="flex min-w-0 flex-col">
-        <h1 className="m-0 truncate font-titulos text-titulo2 leading-tight font-medium">{nombreEjercicio(datos.leccion, datos.id)}</h1>
-        <span className="text-etiqueta text-texto-suave">{t('juego.donde', { leccion: datos.numeroLeccion, numero: datos.numero, total: datos.total })}</span>
-      </div>
-      <div role="group" aria-label={t('juego.modo')} className="ml-auto inline-flex rounded-boton border border-borde-fuerte bg-superficie p-selector-relleno">
-        <span aria-current="true" className="flex h-selector items-center rounded-selector bg-acento px-3.5 text-secundario font-semibold text-sobre-acento">
-          {t('juego.practica')}
-        </span>
-        <span aria-disabled="true" title={t('comun.llegaMasAdelante')} className="flex h-selector items-center px-3.5 text-secundario text-texto-inactivo">
-          {t('juego.actuacion')}
-        </span>
-      </div>
-      {children}
-    </header>
-  )
-}
-
 function Aviso({ datos, texto }: { datos: DatosEjercicio | null; texto: string }) {
   const { t } = useTranslation()
   return (
@@ -181,12 +145,13 @@ function Aviso({ datos, texto }: { datos: DatosEjercicio | null; texto: string }
   )
 }
 
-/** P7 · Vista de juego en modo práctica (ui.md §4, maquetas `Juego-Practica` y `Juego-PC`). Sin menú: solo salir. */
+/** P7 · Vista de juego (ui.md §4, maquetas `Juego-Practica`, `Juego-Actuacion` y `Juego-PC`). Sin menú: solo salir. */
 export function Juego({ id }: { id: string }) {
   const { t } = useTranslation()
   const datos = useEjercicio(id)
-  // Repetir crea una partida nueva desde cero (motor, oyente y micrófono).
+  // Repetir o cambiar de modo crea una partida nueva desde cero (motor, oyente y micrófono).
   const [partida, setPartida] = useState(0)
+  const [modo, setModo] = useState<ModoJuego>('practica')
   if (datos === undefined) return null
   if (datos === null) return <Aviso datos={null} texto={t('juego.noExiste')} />
   if (datos.estadoLeccion === 'bloqueada') return <Aviso datos={datos} texto={t('leccion.bloqueada')} />
@@ -199,7 +164,11 @@ export function Juego({ id }: { id: string }) {
         <p className="m-0 text-cuerpo">{t('juego.girar')}</p>
       </section>
       <section className="flex h-dvh flex-col portrait:max-lg:hidden">
-        <Partida key={partida} datos={datos} alRepetir={() => setPartida((n) => n + 1)} />
+        {modo === 'practica' ? (
+          <PartidaPractica key={partida} datos={datos} alRepetir={() => setPartida((n) => n + 1)} alCambiarModo={setModo} />
+        ) : (
+          <PartidaActuacion key={partida} datos={datos} alRepetir={() => setPartida((n) => n + 1)} alCambiarModo={setModo} />
+        )}
       </section>
     </>
   )

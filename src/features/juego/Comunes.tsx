@@ -1,0 +1,64 @@
+import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
+import { hashDeLeccion } from '../../app/rutas.ts'
+import { nombreEjercicio } from '../../contenido/textos.ts'
+import { Tarjeta } from '../../ui/Bloques.tsx'
+import { FOCO, unirClases } from '../../ui/clases.ts'
+import { Icono } from '../../ui/Icono.tsx'
+import { Selector } from '../../ui/Selector.tsx'
+import type { DatosEjercicio } from './useEjercicio.ts'
+
+/** Piezas comunes a los dos modos de la vista de juego. */
+
+export const BOTON_REDONDO = unirClases(
+  'flex size-tactil items-center justify-center rounded-full border border-borde-fuerte bg-superficie text-titulo2 text-texto',
+  FOCO,
+)
+
+
+export type ModoJuego = 'practica' | 'actuacion'
+
+interface PropsCabecera {
+  datos: Pick<DatosEjercicio, 'id' | 'leccion' | 'numeroLeccion' | 'numero' | 'total'>
+  modo: ModoJuego
+  alCambiarModo: (modo: ModoJuego) => void
+  children?: ReactNode
+}
+
+/** Cabecera de la vista de juego: salir, nombre del ejercicio, modo (práctica o actuación) y lo que añada cada modo. */
+export function Cabecera({ datos, modo, alCambiarModo, children }: PropsCabecera) {
+  const { t } = useTranslation()
+  return (
+    <header className="flex h-14 shrink-0 items-center gap-3 border-b border-borde px-4">
+      <a href={hashDeLeccion(datos.leccion)} aria-label={t('juego.salir')} className={unirClases('flex size-tactil items-center justify-center text-texto', FOCO)}>
+        <Icono nombre="atras" tamano={22} trazo={1.8} />
+      </a>
+      <div className="flex min-w-0 flex-col">
+        <h1 className="m-0 truncate font-titulos text-titulo2 leading-tight font-medium">{nombreEjercicio(datos.leccion, datos.id)}</h1>
+        <span className="text-etiqueta text-texto-suave">{t('juego.donde', { leccion: datos.numeroLeccion, numero: datos.numero, total: datos.total })}</span>
+      </div>
+      <div className="ml-auto">
+        <Selector<ModoJuego>
+          etiqueta={t('juego.modo')}
+          opciones={[
+            { valor: 'practica', etiqueta: t('juego.practica') },
+            { valor: 'actuacion', etiqueta: t('juego.actuacion') },
+          ]}
+          valor={modo}
+          alCambiar={alCambiarModo}
+        />
+      </div>
+      {children}
+    </header>
+  )
+}
+
+/** Tarjeta centrada sobre la pista (antes de empezar, al terminar). */
+export function Centrado({ children }: { children: ReactNode }) {
+  return (
+    <div className="absolute inset-0 flex items-center justify-center p-4">
+      <Tarjeta className="flex max-w-md flex-col items-center gap-3 px-6 py-5 text-center shadow-sm">{children}</Tarjeta>
+    </div>
+  )
+}
+

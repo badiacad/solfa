@@ -116,6 +116,16 @@ describe('disponerPista', () => {
     expect(pulsosPorCompas({ pulso: 0, numerador: 6, denominador: 8 })).toBe(3)
   })
 
+  it('en actuación, las notas decididas llevan su resultado y las demás son futuras', () => {
+    const { notas } = disponerPista({ ...DATOS, esperada: null, categorias: new Map([[0, 'aTiempo' as const]]) })
+
+    expect(notas.map((n) => [n.estado, n.categoria])).toEqual([
+      ['pasada', 'aTiempo'],
+      ['futura', undefined],
+      ['futura', undefined],
+    ])
+  })
+
   it('las notas sin cuerda o traste no se dibujan', () => {
     const sinCuerda: NotaEsperada = { i: 9, midi: 60, inicio: 1, duracion: 1, compas: 1 }
 

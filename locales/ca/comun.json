@@ -264,6 +264,23 @@
     "repetir": "Repeteix",
     "volverLeccion": "Torna a la lliçó",
     "noExiste": "Aquest exercici no existeix.",
-    "girar": "Gira el mòbil: la vista de joc es fa servir en horitzontal."
+    "girar": "Gira el mòbil: la vista de joc es fa servir en horitzontal.",
+    "leyenda": "Llegenda",
+    "resultado": {
+      "aTiempo": "A temps",
+      "acierto": "Encert",
+      "adelantada": "Avançada",
+      "atrasada": "Endarrerida",
+      "fallo": "Error",
+      "noTocada": "No tocada"
+    },
+    "puntuacion": "{{total}} punts",
+    "desglose": "Notes {{notas}} · Ritme {{ritmo}}",
+    "desgloseSinRitmo": "Notes {{notas}} · el ritme no ha puntuat (sense calibrar)",
+    "antesActuacion": "La pista no s'atura: toca cada nota quan arribi a la línia daurada. Es puntuen les notes i el ritme.",
+    "sinCalibrar": "Sense calibrar: el ritme no puntua.",
+    "tempoActuacion": "♩ = {{ppm}} · 100 %",
+    "compasDe": "Compàs {{compas}} de {{total}}",
+    "progreso": "Progrés per compassos"
   }
 }

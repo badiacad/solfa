@@ -28,9 +28,11 @@ export interface BarraProgresoProps {
   porcentaje: number
   /** Texto accesible, por ejemplo "Objetivo de hoy". */
   etiqueta: string
+  /** Valor para el lector de pantalla si el porcentaje no basta (por ejemplo "Compás 3 de 4"). */
+  texto?: string
 }
 
-export function BarraProgreso({ porcentaje, etiqueta }: BarraProgresoProps) {
+export function BarraProgreso({ porcentaje, etiqueta, texto }: BarraProgresoProps) {
   const valor = Math.round(limitar(porcentaje, 0, PORCENTAJE_MAXIMO))
   return (
     <div
@@ -39,6 +41,7 @@ export function BarraProgreso({ porcentaje, etiqueta }: BarraProgresoProps) {
       aria-valuemin={0}
       aria-valuemax={PORCENTAJE_MAXIMO}
       aria-valuenow={valor}
+      aria-valuetext={texto}
       className="h-barra rounded-full bg-borde"
     >
       <div className="h-barra rounded-full bg-acento" style={{ width: `${valor}%` }} />

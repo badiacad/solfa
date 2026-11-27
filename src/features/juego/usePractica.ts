@@ -3,6 +3,7 @@ import { ErrorCaptura, type MotivoFallo } from '../../audio/captura/captura.ts'
 import type { ListaNotas, NotaEsperada } from '../../data/esquema.ts'
 import type { FalloPractica } from '../../evaluacion/practica.ts'
 import { crearMotorPractica, type MotorPractica, type UltimaOida } from '../../juego/motorPractica.ts'
+import type { CategoriaResultado } from '../../juego/categoria.ts'
 import { crearOyente, type Oyente } from '../../juego/oyente.ts'
 import { useCaptura } from '../comun/useCaptura.ts'
 
@@ -22,6 +23,8 @@ export interface VistaPractica {
 export interface EstadoPista {
   posicion: number
   esperada: number | null
+  /** Solo en actuación: resultado de cada nota decidida. */
+  categorias?: ReadonlyMap<number, CategoriaResultado>
 }
 
 const VISTA_INICIAL: Omit<VistaPractica, 'esperada'> = { fase: 'inicio', ultimaOida: null, tempoPorcentaje: 100, pausado: false, fallos: [] }

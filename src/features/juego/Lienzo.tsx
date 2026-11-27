@@ -29,7 +29,7 @@ function alCambiarTema(avisar: () => void): () => void {
  * Lienzo de la pista (PixiJS): en cada fotograma lee dónde va la pista (`leer`) y la dibuja. Antes de empezar, la
  * muestra quieta en la preparación. Si la pantalla se cierra antes de que PixiJS arranque, lo destruye al llegar.
  */
-export function Lienzo({ lista, leer, etiqueta }: { lista: ListaNotas; leer: () => EstadoPista | null; etiqueta: string }) {
+export function Lienzo({ lista, leer, etiqueta, actuacion = false }: { lista: ListaNotas; leer: () => EstadoPista | null; etiqueta: string; actuacion?: boolean }) {
   const contenedor = useRef<HTMLDivElement>(null)
   const lector = useRef(leer)
   useEffect(() => {
@@ -44,7 +44,10 @@ export function Lienzo({ lista, leer, etiqueta }: { lista: ListaNotas; leer: () 
     let destruir = () => {}
     let colores: ColoresPista = coloresDelTema(elemento)
     const dejarDeOir = alCambiarTema(() => (colores = coloresDelTema(elemento)))
-    const reposo: EstadoPista = { posicion: (lista.notas[0]?.inicio ?? 0) - PULSOS_PREPARACION, esperada: lista.notas[0]?.i ?? null }
+    // En reposo, en práctica se marca la primera nota como esperada; en actuación no se espera a ninguna.
+    const reposo: EstadoPista = actuacion
+      ? { posicion: (lista.notas[0]?.inicio ?? 0) - PULSOS_PREPARACION, esperada: null, categorias: new Map() }
+      : { posicion: (lista.notas[0]?.inicio ?? 0) - PULSOS_PREPARACION, esperada: lista.notas[0]?.i ?? null }
     const compas = lista.compas[0] ?? { pulso: 0, numerador: 4, denominador: 4 }
     const finPulsos = finDe(lista)
 
@@ -56,7 +59,7 @@ export function Lienzo({ lista, leer, etiqueta }: { lista: ListaNotas; leer: () 
       if (cancelado) return dibujo.destruir()
       destruir = () => dibujo.destruir()
       const pintar = () => {
-        const { posicion, esperada } = lector.current() ?? reposo
+        const { posicion, esperada, categorias } = lector.current() ?? reposo
         const disposicion = disponerPista({
           ancho: elemento.clientWidth,
           alto: elemento.clientHeight,
@@ -64,6 +67,7 @@ export function Lienzo({ lista, leer, etiqueta }: { lista: ListaNotas; leer: () 
           posicion,
           notas: lista.notas,
           esperada,
+          categorias,
           compas,
           finPulsos: finPulsos + PULSOS_VISIBLES,
         })
@@ -82,7 +86,7 @@ export function Lienzo({ lista, leer, etiqueta }: { lista: ListaNotas; leer: () 
       dejarDeOir()
       destruir()
     }
-  }, [lista])
+  }, [lista, actuacion])
 
   return (
     <div className="relative h-full w-full">

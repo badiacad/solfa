@@ -1,4 +1,5 @@
 import type { CambioCompas, NotaEsperada } from '../../data/esquema.ts'
+import type { CategoriaResultado } from '../categoria.ts'
 
 /**
  * Disposición de la pista de la vista de juego (ui.md §4, maqueta `Juego-Practica`): dónde va cada cuerda, cada
@@ -33,6 +34,8 @@ export interface NotaEnPista {
   radio: number
   traste: number
   estado: EstadoNotaPista
+  /** Resultado ya decidido (modo actuación): se pinta con su color e icono (ui.md §4.1). */
+  categoria?: CategoriaResultado
 }
 
 export interface CuerdaEnPista {
@@ -60,8 +63,10 @@ export interface DatosPista {
   /** Posición de la pista en pulsos (la del motor). */
   posicion: number
   notas: readonly NotaEsperada[]
-  /** Índice `i` de la nota esperada (`null` si ya no hay). */
+  /** Índice `i` de la nota esperada (`null` si ya no hay, o en actuación, donde no se espera a ninguna). */
   esperada: number | null
+  /** Modo actuación: resultado de cada nota ya decidida, por su índice `i`. Las que no están, pendientes. */
+  categorias?: ReadonlyMap<number, CategoriaResultado>
   compas: CambioCompas
   /** Pulso en que acaba la pista (hasta ahí se dibujan compases). */
   finPulsos: number
@@ -111,7 +116,9 @@ export function disponerPista(datos: DatosPista): Disposicion {
     .filter(tienePosicion)
     .filter((nota) => nota.cuerda >= 1 && nota.cuerda <= numeroCuerdas && visible(xDe(nota.inicio)))
     .map((nota): NotaEnPista => {
-      const estado = estadoDe(nota.i, indiceEsperada)
+      const categoria = datos.categorias?.get(nota.i)
+      // En actuación no hay nota esperada: cada una está decidida (pasada) o pendiente (futura).
+      const estado: EstadoNotaPista = datos.categorias ? (categoria ? 'pasada' : 'futura') : estadoDe(nota.i, indiceEsperada)
       return {
         i: nota.i,
         x: xDe(nota.inicio),
@@ -119,6 +126,7 @@ export function disponerPista(datos: DatosPista): Disposicion {
         radio: Math.min(separacion * (estado === 'esperada' ? RADIO_ESPERADA : RADIO_NOTA), estado === 'esperada' ? RADIO_MAXIMO_ESPERADA_PX : RADIO_MAXIMO_PX),
         traste: nota.traste,
         estado,
+        ...(categoria ? { categoria } : {}),
       }
     })
 

@@ -264,6 +264,23 @@
     "repetir": "Play again",
     "volverLeccion": "Back to the lesson",
     "noExiste": "This exercise doesn't exist.",
-    "girar": "Turn your phone: the game view is used in landscape."
+    "girar": "Turn your phone: the game view is used in landscape.",
+    "leyenda": "Legend",
+    "resultado": {
+      "aTiempo": "On time",
+      "acierto": "Correct",
+      "adelantada": "Early",
+      "atrasada": "Late",
+      "fallo": "Miss",
+      "noTocada": "Not played"
+    },
+    "puntuacion": "{{total}} points",
+    "desglose": "Notes {{notas}} · Rhythm {{ritmo}}",
+    "desgloseSinRitmo": "Notes {{notas}} · rhythm not scored (not calibrated)",
+    "antesActuacion": "The track doesn't stop: play each note when it reaches the gold line. Notes and rhythm are scored.",
+    "sinCalibrar": "Not calibrated: rhythm isn't scored.",
+    "tempoActuacion": "♩ = {{ppm}} · 100 %",
+    "compasDe": "Bar {{compas}} of {{total}}",
+    "progreso": "Progress by bars"
   }
 }

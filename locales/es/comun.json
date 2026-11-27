@@ -264,6 +264,23 @@
     "repetir": "Repetir",
     "volverLeccion": "Volver a la lección",
     "noExiste": "Este ejercicio no existe.",
-    "girar": "Gira el móvil: la vista de juego se usa en horizontal."
+    "girar": "Gira el móvil: la vista de juego se usa en horizontal.",
+    "leyenda": "Leyenda",
+    "resultado": {
+      "aTiempo": "A tiempo",
+      "acierto": "Acierto",
+      "adelantada": "Adelantada",
+      "atrasada": "Atrasada",
+      "fallo": "Fallo",
+      "noTocada": "No tocada"
+    },
+    "puntuacion": "{{total}} puntos",
+    "desglose": "Notas {{notas}} · Ritmo {{ritmo}}",
+    "desgloseSinRitmo": "Notas {{notas}} · el ritmo no ha puntuado (sin calibrar)",
+    "antesActuacion": "La pista no se para: toca cada nota cuando llegue a la línea dorada. Se puntúan las notas y el ritmo.",
+    "sinCalibrar": "Sin calibrar: el ritmo no puntúa.",
+    "tempoActuacion": "♩ = {{ppm}} · 100 %",
+    "compasDe": "Compás {{compas}} de {{total}}",
+    "progreso": "Progreso por compases"
   }
 }

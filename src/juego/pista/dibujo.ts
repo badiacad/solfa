@@ -1,4 +1,5 @@
 import { Application, Container, Graphics, Text } from 'pixi.js'
+import { ICONO_CATEGORIA, TONO_CATEGORIA, type CategoriaResultado } from '../categoria.ts'
 import type { Disposicion } from './disposicion.ts'
 
 /**
@@ -15,6 +16,9 @@ export interface ColoresPista {
   dorado: string
   compas: string
   textoSuave: string
+  correcto: string
+  aviso: string
+  inactivo: string
 }
 
 /** Tokens del tema de cada color (src/ui/theme.css). */
@@ -26,6 +30,14 @@ const TOKENS: Record<keyof ColoresPista, string> = {
   dorado: '--color-dorado',
   compas: '--color-borde-fuerte',
   textoSuave: '--color-texto-suave',
+  correcto: '--color-correcto',
+  aviso: '--color-aviso',
+  inactivo: '--color-texto-inactivo',
+}
+
+/** Color de cada resultado (ui.md §4.1). */
+function colorDe(categoria: CategoriaResultado, colores: ColoresPista): string {
+  return colores[TONO_CATEGORIA[categoria]]
 }
 
 /**
@@ -51,6 +63,8 @@ const SEPARACION_ANILLO = 4
 const ANCHO_COMPAS = 1
 const PROPORCION_TEXTO_NOTA = 1.05
 const TAMANO_NUMERO_COMPAS = 13
+const TAMANO_ICONO = 15
+const SEPARACION_ICONO = 12
 const ALTO_NUMERO_COMPAS = 18
 const FUENTE = 'Source Sans 3 Variable, system-ui, sans-serif'
 
@@ -75,6 +89,7 @@ export async function crearDibujoPista(contenedor: HTMLElement): Promise<DibujoP
   app.stage.addChild(fondo, notas, textos)
   const trastes = new Map<number, Text>()
   const numerosCompas = new Map<number, Text>()
+  const iconos = new Map<number, Text>()
 
   let coloresPrevios: ColoresPista | null = null
   let destruido = false
@@ -104,6 +119,9 @@ export async function crearDibujoPista(contenedor: HTMLElement): Promise<DibujoP
         // Tema nuevo: los textos guardados tienen el color del anterior.
         for (const texto of trastes.values()) texto.style.fill = colores.sobreNota
         for (const texto of numerosCompas.values()) texto.style.fill = colores.textoSuave
+        // El color de cada icono depende de su resultado: se crean de nuevo con el tema nuevo.
+        for (const icono of iconos.values()) icono.destroy()
+        iconos.clear()
         coloresPrevios = colores
       }
       const alto = app.screen.height
@@ -112,11 +130,17 @@ export async function crearDibujoPista(contenedor: HTMLElement): Promise<DibujoP
       for (const cuerda of cuerdas) fondo.rect(0, cuerda.y - cuerda.grosor / 2, app.screen.width, cuerda.grosor).fill(colores.cuerda)
       fondo.rect(lineaToqueX - ANCHO_LINEA_TOQUE / 2, 0, ANCHO_LINEA_TOQUE, alto).fill(colores.dorado)
 
-      for (const texto of [...trastes.values(), ...numerosCompas.values()]) texto.visible = false
+      for (const texto of [...trastes.values(), ...numerosCompas.values(), ...iconos.values()]) texto.visible = false
       notas.clear()
       for (const nota of notasPista) {
         if (nota.estado === 'esperada') notas.circle(nota.x, nota.y, nota.radio + SEPARACION_ANILLO).stroke({ width: ANCHO_ANILLO, color: colores.dorado })
-        notas.circle(nota.x, nota.y, nota.radio).fill(nota.estado === 'pasada' ? colores.notaPasada : colores.nota)
+        const relleno = nota.categoria ? colorDe(nota.categoria, colores) : nota.estado === 'pasada' ? colores.notaPasada : colores.nota
+        notas.circle(nota.x, nota.y, nota.radio).fill(relleno)
+        if (nota.categoria) {
+          // Color e icono, nunca solo color (U7): el icono va encima de la nota.
+          const icono = textoDe(iconos, nota.i, ICONO_CATEGORIA[nota.categoria], relleno, TAMANO_ICONO)
+          icono.position.set(nota.x, nota.y - nota.radio - SEPARACION_ICONO)
+        }
         textoDe(trastes, nota.i, String(nota.traste), colores.sobreNota, Math.round(nota.radio * PROPORCION_TEXTO_NOTA)).position.set(nota.x, nota.y)
       }
       for (const compas of compases) {

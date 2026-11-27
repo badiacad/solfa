@@ -11,6 +11,8 @@ import { microfonoSimulado } from './microfono.ts'
 const MI_AGUDO = 64
 const DURACION_S = 1
 const ESPERA_FINAL_MS = 20_000
+/** 8 blancas a 60 ppm más la preparación: unos 19 s de pista. */
+const ESPERA_ACTUACION_MS = 30_000
 const notas = [0, 0.5].map((inicioS) => ({ hz: hzDeMidi(MI_AGUDO), inicioS, duracionS: 0.5 }))
 
 test.use(microfonoSimulado('mi-agudo', generarSenal({ duracionS: DURACION_S, notas })))
@@ -42,6 +44,21 @@ test.describe('vista de juego en práctica', () => {
     await expect(page.getByText('♩ 57 · 95 %')).toBeVisible()
     await page.getByRole('button', { name: 'Pausa' }).click()
     await expect(page.getByRole('button', { name: 'Seguir' })).toBeVisible()
+  })
+
+  test('actuación de punta a punta: la pista no se para, se puntúa y, sin calibrar, el ritmo no cuenta', async ({ page }) => {
+    test.setTimeout(ESPERA_ACTUACION_MS + 20_000)
+    await abrirApp(page, '/#/juego/gtr.g1.e01')
+    await page.getByRole('radio', { name: 'Actuación' }).click()
+    await expect(page.getByText('♩ = 60 · 100 %')).toBeVisible()
+    await expect(page.getByRole('list', { name: 'Leyenda' })).toContainText('A tiempo')
+
+    await page.getByRole('button', { name: 'Empezar' }).click()
+    await expect(page.getByText('Sin calibrar: el ritmo no puntúa.')).toBeVisible({ timeout: 10_000 })
+
+    await expect(page.getByText('100 puntos')).toBeVisible({ timeout: ESPERA_ACTUACION_MS })
+    await expect(page.getByText('Notas 100 · el ritmo no ha puntuado (sin calibrar)')).toBeVisible()
+    await expect(page.getByRole('img', { name: '3 estrellas de 3' })).toBeVisible()
   })
 
   test('en un móvil en vertical pide girarlo', async ({ page }) => {
