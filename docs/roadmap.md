@@ -105,8 +105,8 @@ Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de to
 | **Audio** |  |  |  |  |
 | V1.13 | Generador de sonidos de guitarra para los tests de audio (S11.1: sustituye a las grabaciones del usuario) | — | hecho | Tests del generador: frecuencia y ataques donde se piden |
 | V1.14 | Módulo `audio/pitch` con `pitchy` (el AudioWorklet llega con V1.22) | V1.1, V1.13 | hecho | Tests con sonidos generados (S11.1): cada nota da su altura |
-| V1.15 | Comprobar el origen y la licencia de `aubiojs`, y módulo `audio/onset` (si no está claro, se para y se pregunta) | V1.14 | pendiente | Tests: ataques detectados dentro del margen en las grabaciones |
-| V1.16 | Calibración del retardo (R-CAL), por dispositivo y equipo de audio | V1.7, V1.15 | pendiente | Tests de la lógica con clics simulados |
+| V1.15 | Comprobar el origen y la licencia de `aubiojs`, y módulo `audio/onset` (si no está claro, se para y se pregunta) | V1.14 | hecho | Tests: ataques detectados dentro del margen en las grabaciones |
+| V1.16 | Calibración del retardo (R-CAL), por dispositivo y equipo de audio | V1.7, V1.15 | hecho | Tests de la lógica con clics simulados |
 | **Evaluación** |  |  |  |  |
 | V1.17 | Evaluación de cada nota: tono, octava y ritmo (R-NOTA, R-RITMO) | V1.11 | hecho | Tests de cada resultado y de los bordes de las ventanas |
 | V1.18 | Modo práctica y resumen (R-PRAC) | V1.17 | hecho | Tests: espera, tempo sugerido y compases más fallados |

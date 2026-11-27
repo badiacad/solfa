@@ -44,7 +44,8 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 - **V1.13 hecho** el 2026-11-27: generador de sonidos de guitarra para tests (`src/audio/sintetico.ts`: armónicos con pesos, ataque, caída, palmadas y ruido con semilla), según S11.1.
 - **V1.14 hecho** el 2026-11-27: módulo `src/audio/pitch/tono.ts` sobre `pitchy` 4.1.0 (inyectable): ventana de 4096 muestras, claridad ≥ 0,9, volumen ≥ −45 dB de amplitud (corrige la conversión de pitchy), 35–1400 Hz. Reconoce las cuerdas al aire de guitarra y bajo (41 Hz), Mi-Fa-Sol con 10 cents, desafinación, fundamental débil, 44,1 kHz y ruido; silencio y ruido dan null. El AudioWorklet llega con V1.22.
 - **V1.15 hecho** el 2026-11-27: módulo `src/audio/onset/ataques.ts` sobre `aubiojs` 0.2.1 (versión fija, inyectable; el usuario decidió usarlo: envoltorio MIT, aubio dentro GPL-3.0, sin scripts de instalación ni dependencias, wasm incrustado sin red). Bloques de 256 muestras, ventana 1024, silencio −60 dB; descarta el ataque falso de aubio en la primera ventana (~21 ms). Mi-Fa-Sol y 8 palmadas exactas con error < 15 ms; silencio y ruido suave, sin ataques. Los instantes cuentan desde que se crea el detector: uno por ejercicio.
-- **Siguiente paso:** V1.16 (lógica de calibración R-CAL-3 y guardado por dispositivo y equipo de audio).
+- **V1.16 hecho** el 2026-11-27: lógica de calibración (`src/audio/calibracion/calibracion.ts`, R-CAL-3): cada clic se empareja con la primera palmada que llega después (hasta 500 ms, sin reutilizarlas); retardo = mediana; se repite si hay menos de 6 de 8 parejas o la dispersión pasa de 30 ms. Guardado por dispositivo y equipo de audio (`src/data/calibraciones.ts`, R-CAL-2), validado al leer y al guardar (identificadores de 1–256 caracteres). Prueba de punta a punta: palmadas generadas con 180 ms de retardo dan 180 ± 15 ms con aubio.
+- **Siguiente paso:** V1.22 (captura del micrófono con AudioWorklet, prueba de sonido y calibración tras el primer uso, S11.1, y afinador P3).
 
 ## Decisiones
 
@@ -161,6 +162,9 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 | V1.15 | `aubio()` se carga en cada detector (¿una instancia WASM por ejercicio?), sin mensaje claro si falla la carga ni `reset()`/liberación: medir y decidir al cablearlo en el AudioWorklet | V1.22 |
 | V1.15 | Interfaz `OnsetLibreria` con forma de aubio (`do`, `getLastS`, `setSilence`); hacerla neutra como `BuscarAltura` de tono si se cambia de librería | Si se cambia de librería |
 | V1.15 | CSP: si se añade, aubio exige `'wasm-unsafe-eval'` y su `new Function` `'unsafe-eval'` | Si se añade CSP |
+| V1.16 | Decisiones propias para la revisión de business-logic (R-CAL-3 no las fija): dispersión = desviación absoluta mediana, mínimo 6 de 8 parejas, palmada hasta 500 ms tras el clic, ataques dobles descartados | Revisión al cerrar V1 |
+| V1.16 | Resultado no válido con retardo y dispersión a 0 (centinelas): pasar a unión discriminada; la capa de datos importa los límites desde audio; clave {dispositivo, equipoAudio} como objeto | Si crece |
+| V1.16 | Identificadores de dispositivo y equipo: no usar el deviceId en bruto (huella), no registrarlos en logs | V1.22 |
 | V1.1 (calidad, sugerencia) | `.gitignore` incluye entradas de editores y de macOS (`.DS_Store`, `.idea/`, `.vscode/`) que quizá sobren | Revisar si molestan |
 
 ## Dudas abiertas
