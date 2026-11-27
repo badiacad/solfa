@@ -93,9 +93,10 @@ export async function iniciarCaptura(
       async detener() {
         if (detenida) return
         detenida = true
+        // Primero el micrófono: aunque lo demás falle, deja de escuchar.
+        pararFlujo(flujo)
         nodo.port.onmessage = null
         nodo.disconnect()
-        pararFlujo(flujo)
         await abierto.close()
       },
     }

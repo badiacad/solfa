@@ -40,6 +40,8 @@ const ICONOS = {
   ),
   atras: <path d="M15 5l-7 7 7 7" />,
   marca: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  bajar: <path d="M12 5v14M6 13l6 6 6-6" />,
+  subir: <path d="M12 19V5M6 11l6-6 6 6" />,
   reproducir: <path d="M8 5v14l11-7z" />,
   candado: (
     <>

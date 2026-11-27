@@ -155,5 +155,44 @@
     "incluido": "Included · offline",
     "sincronizacion": "Backups and sync",
     "pie": "Solfa · personal use"
+  },
+  "afinador": {
+    "titulo": "Tuner",
+    "deteccion": "Detection",
+    "automatico": "Automatic",
+    "porCuerda": "By string",
+    "instrumento": "Guitar · standard tuning · A = 440 Hz",
+    "detalle": "{{nota}} · string {{cuerda}} · {{hz}} Hz",
+    "desviacion_one": "Deviation: {{count}} cent, {{estado}}",
+    "desviacion_other": "Deviation: {{count}} cents, {{estado}}",
+    "sinNota": "Deviation: no note playing",
+    "lectura": "{{estado}} · {{cents}} cents",
+    "estado": {
+      "afinada": "In tune",
+      "unPocoGrave": "Slightly flat",
+      "graveBastante": "Quite flat",
+      "unPocoAguda": "Slightly sharp",
+      "agudaBastante": "Quite sharp"
+    },
+    "consejo": {
+      "afinada": "Done: move on to the next string",
+      "grave": "Tighten the peg little by little",
+      "aguda": "Loosen the peg little by little"
+    },
+    "tocaUnaCuerda": "Play an open string",
+    "cuerdas": "Strings",
+    "cuerda": "String {{cuerda}}, {{nota}}",
+    "cuerdaAfinada": "String {{cuerda}}, {{nota}}, in tune",
+    "ordenCuerdas": "From the 6th (lowest) to the 1st (highest)",
+    "explicacion": "The tuner listens to your guitar through the microphone. The sound is analysed on this device: it is not saved or sent.",
+    "empezar": "Use the microphone",
+    "pidiendo": "Waiting for permission…",
+    "reintentar": "Try again",
+    "error": {
+      "permisoDenegado": "There is no permission to use the microphone. Allow it in the browser settings for this page and try again.",
+      "sinMicrofono": "No microphone found. Connect one and try again.",
+      "noCompatible": "This browser can't use the microphone here. Open the app over HTTPS in an up-to-date browser.",
+      "otro": "The microphone couldn't be used. Try again."
+    }
   }
 }

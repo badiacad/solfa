@@ -155,5 +155,44 @@
     "incluido": "Inclòs · sense connexió",
     "sincronizacion": "Còpies i sincronització",
     "pie": "Solfa · ús personal"
+  },
+  "afinador": {
+    "titulo": "Afinador",
+    "deteccion": "Detecció",
+    "automatico": "Automàtic",
+    "porCuerda": "Per corda",
+    "instrumento": "Guitarra · afinació estàndard · La = 440 Hz",
+    "detalle": "{{nota}} · corda {{cuerda}} · {{hz}} Hz",
+    "desviacion_one": "Desviació: {{count}} cent, {{estado}}",
+    "desviacion_other": "Desviació: {{count}} cents, {{estado}}",
+    "sinNota": "Desviació: no sona cap nota",
+    "lectura": "{{estado}} · {{cents}} cents",
+    "estado": {
+      "afinada": "Afinada",
+      "unPocoGrave": "Una mica greu",
+      "graveBastante": "Força greu",
+      "unPocoAguda": "Una mica aguda",
+      "agudaBastante": "Força aguda"
+    },
+    "consejo": {
+      "afinada": "A punt: passa a la corda següent",
+      "grave": "Tensa la clavilla a poc a poc",
+      "aguda": "Afluixa la clavilla a poc a poc"
+    },
+    "tocaUnaCuerda": "Toca una corda a l'aire",
+    "cuerdas": "Cordes",
+    "cuerda": "Corda {{cuerda}}, {{nota}}",
+    "cuerdaAfinada": "Corda {{cuerda}}, {{nota}}, afinada",
+    "ordenCuerdas": "De la 6a (més greu) a la 1a (més aguda)",
+    "explicacion": "L'afinador escolta la teva guitarra pel micròfon. El so s'analitza en aquest dispositiu: no es desa ni s'envia.",
+    "empezar": "Fes servir el micròfon",
+    "pidiendo": "Esperant el permís…",
+    "reintentar": "Torna-ho a provar",
+    "error": {
+      "permisoDenegado": "No hi ha permís per fer servir el micròfon. Dona'l a la configuració del navegador per a aquesta pàgina i torna-ho a provar.",
+      "sinMicrofono": "No es troba cap micròfon. Connecta'n un i torna-ho a provar.",
+      "noCompatible": "Aquest navegador no pot fer servir el micròfon aquí. Obre l'app per HTTPS amb un navegador actualitzat.",
+      "otro": "No s'ha pogut fer servir el micròfon. Torna-ho a provar."
+    }
   }
 }

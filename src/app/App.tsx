@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { primerUsoHecho, type Ajustes as ValoresAjustes } from '../data/ajustes.ts'
 import { useAjustes } from '../data/useAjustes.ts'
 import { PrimerUso } from '../features/primer-uso/PrimerUso.tsx'
+import { Afinador } from '../features/afinador/Afinador.tsx'
 import { Ajustes } from '../features/ajustes/Ajustes.tsx'
 import { Inicio } from '../features/inicio/Inicio.tsx'
 import { Leccion } from '../features/leccion/Leccion.tsx'
@@ -12,10 +13,10 @@ import { BarraInferior, MenuLateral } from './Navegacion.tsx'
 import { useRuta, type Pantalla, type Ruta } from './rutas.ts'
 
 /**
- * Pantallas que aún no existen: "Llega más adelante" (ui.md §8). Herramientas (afinador) y el ejercicio llegan con el
- * audio (V1.22, V1.24); repertorio en V4 y progreso en V5.
+ * Pantallas que aún no existen: "Llega más adelante" (ui.md §8). El ejercicio llega con V1.24; repertorio en V4 y
+ * progreso en V5. En V1, Herramientas es el afinador, la única herramienta.
  */
-const PANTALLAS_FUTURAS: ReadonlySet<Pantalla> = new Set(['repertorio', 'progreso', 'herramientas', 'juego'])
+const PANTALLAS_FUTURAS: ReadonlySet<Pantalla> = new Set(['repertorio', 'progreso', 'juego'])
 
 function ContenidoProvisional({ pantalla }: { pantalla: Pantalla }) {
   const { t } = useTranslation()
@@ -31,6 +32,7 @@ function PantallaActual({ ruta }: { ruta: Ruta }) {
   if (ruta.pantalla === 'inicio') return <Inicio />
   if (ruta.pantalla === 'ajustes') return <Ajustes />
   if (ruta.pantalla === 'temario') return <Temario />
+  if (ruta.pantalla === 'herramientas') return <Afinador />
   if (ruta.pantalla === 'leccion' && ruta.leccion) return <Leccion key={ruta.leccion} id={ruta.leccion} />
   return <ContenidoProvisional pantalla={ruta.pantalla} />
 }

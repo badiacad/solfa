@@ -47,6 +47,9 @@
   --text-secundario: 14px;
   --text-secundario--line-height: 1.4;
   --text-etiqueta: 12px;
+  /* Nota grande del afinador (maqueta P3); no está en tokens.json porque solo la usa esa pantalla. */
+  --text-nota: 96px;
+  --text-nota--line-height: 1;
   --tracking-etiqueta: 0.14em;
 
   /* Espacios: la escala de tokens (4–48 px) es la de Tailwind con base 4 px */

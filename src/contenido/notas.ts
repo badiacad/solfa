@@ -18,6 +18,16 @@ export function nombreNota(midi: number, nombres: readonly string[]): string {
   return nombres[indice] ?? String(midi)
 }
 
+const NOMBRES_CIENTIFICOS = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'] as const
+/** En la notación científica, el MIDI 60 es C4: la octava empieza en −1. */
+const OCTAVA_MIDI_0 = -1
+
+/** Nombre científico con octava (A2, E4), igual en todos los idiomas: el afinador lo muestra junto al nombre. */
+export function nombreCientifico(midi: number): string {
+  const indice = ((midi % SEMITONOS_POR_OCTAVA) + SEMITONOS_POR_OCTAVA) % SEMITONOS_POR_OCTAVA
+  return `${NOMBRES_CIENTIFICOS[indice]}${Math.floor(midi / SEMITONOS_POR_OCTAVA) + OCTAVA_MIDI_0}`
+}
+
 /** Posiciones distintas que usan los ejercicios de una lección, de grave a agudo (diagrama de P6). */
 export function posicionesDeLeccion(listas: readonly ListaNotas[]): PosicionNota[] {
   const vistas = new Map<string, PosicionNota>()

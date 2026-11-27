@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { ListaNotas } from '../data/esquema.ts'
-import { nombreNota, posicionesDeLeccion } from './notas.ts'
+import { nombreCientifico, nombreNota, posicionesDeLeccion } from './notas.ts'
 
 const NOMBRES = ['Do', 'Do♯', 'Re', 'Re♯', 'Mi', 'Fa', 'Fa♯', 'Sol', 'Sol♯', 'La', 'La♯', 'Si']
 
@@ -24,6 +24,19 @@ describe('nombreNota', () => {
     [61, 'Do♯'],
   ])('%s es %s', (midi, nombre) => {
     expect(nombreNota(midi, NOMBRES)).toBe(nombre)
+  })
+})
+
+describe('nombreCientifico', () => {
+  it.each([
+    [45, 'A2'],
+    [40, 'E2'],
+    [64, 'E4'],
+    [60, 'C4'],
+    [61, 'C♯4'],
+    [0, 'C-1'],
+  ])('MIDI %s → %s', (midi, nombre) => {
+    expect(nombreCientifico(midi)).toBe(nombre)
   })
 })
 

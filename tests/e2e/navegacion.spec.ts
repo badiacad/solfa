@@ -33,7 +33,7 @@ test.describe('navegación', () => {
   test('atrás vuelve a la sección anterior', async ({ page }) => {
     await abrirApp(page, '/#/temario')
     await page.goto('/#/herramientas')
-    await expect(page.getByRole('heading', { level: 1, name: 'Herramientas' })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: 'Afinador' })).toBeVisible()
 
     await page.goBack()
 

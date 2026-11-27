@@ -155,5 +155,44 @@
     "incluido": "Incluido · sin conexión",
     "sincronizacion": "Copias y sincronización",
     "pie": "Solfa · uso personal"
+  },
+  "afinador": {
+    "titulo": "Afinador",
+    "deteccion": "Detección",
+    "automatico": "Automático",
+    "porCuerda": "Por cuerda",
+    "instrumento": "Guitarra · afinación estándar · La = 440 Hz",
+    "detalle": "{{nota}} · cuerda {{cuerda}} · {{hz}} Hz",
+    "desviacion_one": "Desviación: {{count}} cent, {{estado}}",
+    "desviacion_other": "Desviación: {{count}} cents, {{estado}}",
+    "sinNota": "Desviación: no suena ninguna nota",
+    "lectura": "{{estado}} · {{cents}} cents",
+    "estado": {
+      "afinada": "Afinada",
+      "unPocoGrave": "Un poco grave",
+      "graveBastante": "Bastante grave",
+      "unPocoAguda": "Un poco aguda",
+      "agudaBastante": "Bastante aguda"
+    },
+    "consejo": {
+      "afinada": "Lista: pasa a la siguiente cuerda",
+      "grave": "Tensa la clavija poco a poco",
+      "aguda": "Afloja la clavija poco a poco"
+    },
+    "tocaUnaCuerda": "Toca una cuerda al aire",
+    "cuerdas": "Cuerdas",
+    "cuerda": "Cuerda {{cuerda}}, {{nota}}",
+    "cuerdaAfinada": "Cuerda {{cuerda}}, {{nota}}, afinada",
+    "ordenCuerdas": "De la 6.ª (más grave) a la 1.ª (más aguda)",
+    "explicacion": "El afinador escucha tu guitarra por el micrófono. El sonido se analiza en este dispositivo: no se guarda ni se envía.",
+    "empezar": "Usar el micrófono",
+    "pidiendo": "Esperando el permiso…",
+    "reintentar": "Probar otra vez",
+    "error": {
+      "permisoDenegado": "No hay permiso para usar el micrófono. Dalo en los ajustes del navegador para esta página y vuelve a probar.",
+      "sinMicrofono": "No se encuentra ningún micrófono. Conecta uno y vuelve a probar.",
+      "noCompatible": "Este navegador no puede usar el micrófono aquí. Abre la app por HTTPS con un navegador actualizado.",
+      "otro": "No se ha podido usar el micrófono. Vuelve a probar."
+    }
   }
 }
