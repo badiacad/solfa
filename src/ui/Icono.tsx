@@ -50,6 +50,13 @@ const ICONOS = {
     </>
   ),
   cerrar: <path d="M6 6l12 12M18 6 6 18" />,
+  pausa: <path d="M8 5v14M16 5v14" />,
+  girar: (
+    <>
+      <rect x="7" y="2" width="10" height="16" rx="2" />
+      <path d="M3 14a9 9 0 0 0 9 8M19 10a9 9 0 0 0-4-6" />
+    </>
+  ),
   atencion: (
     <>
       <circle cx="12" cy="12" r="9" />

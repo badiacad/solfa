@@ -12,13 +12,21 @@ test.describe('lección (P6)', () => {
     await expect(page.getByRole('link', { name: 'Seguir con el ejercicio 1' })).toHaveAttribute('href', '#/juego/gtr.g1.e01')
   })
 
-  test('el ejercicio todavía no existe y lo dice (llega con el audio)', async ({ page }) => {
+  test('seguir abre la vista de juego del ejercicio, sin pedir aún el micrófono', async ({ page }) => {
     await abrirApp(page, '/#/leccion/gtr.g1.l01')
 
     await page.getByRole('link', { name: 'Seguir con el ejercicio 1' }).click()
 
-    await expect(page.getByRole('heading', { level: 1, name: 'Ejercicio' })).toBeVisible()
-    await expect(page.getByText('Llega más adelante')).toBeVisible()
+    await expect(page).toHaveURL(/#\/juego\/gtr\.g1\.e01$/)
+    await expect(page.getByText('Lección 1 · Ejercicio 1 de 3')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Empezar' })).toBeVisible()
+  })
+
+  test('un ejercicio de una lección bloqueada no se puede tocar', async ({ page }) => {
+    await abrirApp(page, '/#/juego/gtr.g1.e07')
+
+    await expect(page.getByText('Esta lección se abre al superar la anterior.')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Empezar' })).toHaveCount(0)
   })
 
   test('una lección bloqueada no deja empezar', async ({ page }) => {

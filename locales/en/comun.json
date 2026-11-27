@@ -229,5 +229,41 @@
     "microfono": "Device microphone",
     "seGuarda": "No headphones · saved for this setup",
     "errorGuardar": "The calibration couldn't be saved. Try again."
+  },
+  "juego": {
+    "salir": "Leave the exercise",
+    "donde": "Lesson {{leccion}} · Exercise {{numero}} of {{total}}",
+    "modo": "Mode",
+    "practica": "Practice",
+    "actuacion": "Performance",
+    "pausa": "Pause",
+    "seguir": "Resume",
+    "pista": "Track with the exercise notes on the strings",
+    "teEspero": "Waiting for you",
+    "nota": "{{nota}} · string {{cuerda}} · fret {{traste}}",
+    "haSonado": "You played {{nota}}",
+    "consejo": {
+      "subir_one": "go up one fret",
+      "subir_other": "go up {{count}} frets",
+      "bajar_one": "go down one fret",
+      "bajar_other": "go down {{count}} frets",
+      "octavaMasAguda": "same note, one octave higher",
+      "octavaMasGrave": "same note, one octave lower"
+    },
+    "antes": "Play each note when it reaches the gold line: the track waits for you.",
+    "empezar": "Start",
+    "tempo": "Tempo",
+    "bajarTempo": "Slow down",
+    "subirTempo": "Speed up",
+    "tempoValor": "♩ {{ppm}} · {{porcentaje}} %",
+    "estado": "No score · bar {{compas}} of {{total}}",
+    "terminado": "Done! You played every note.",
+    "fallos_zero": "No mistakes at all.",
+    "fallos_one": "You missed one note at some point.",
+    "fallos_other": "You missed {{count}} notes at some point.",
+    "repetir": "Play again",
+    "volverLeccion": "Back to the lesson",
+    "noExiste": "This exercise doesn't exist.",
+    "girar": "Turn your phone: the game view is used in landscape."
   }
 }

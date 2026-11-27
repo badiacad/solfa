@@ -6,6 +6,7 @@ import { PrimerUso } from '../features/primer-uso/PrimerUso.tsx'
 import { Afinador } from '../features/afinador/Afinador.tsx'
 import { Ajustes } from '../features/ajustes/Ajustes.tsx'
 import { Calibracion } from '../features/calibracion/Calibracion.tsx'
+import { Juego } from '../features/juego/Juego.tsx'
 import { Inicio } from '../features/inicio/Inicio.tsx'
 import { Leccion } from '../features/leccion/Leccion.tsx'
 import { Temario } from '../features/temario/Temario.tsx'
@@ -17,7 +18,7 @@ import { useRuta, type Pantalla, type Ruta } from './rutas.ts'
  * Pantallas que aún no existen: "Llega más adelante" (ui.md §8). El ejercicio llega con V1.24; repertorio en V4 y
  * progreso en V5. En V1, Herramientas es el afinador, la única herramienta.
  */
-const PANTALLAS_FUTURAS: ReadonlySet<Pantalla> = new Set(['repertorio', 'progreso', 'juego'])
+const PANTALLAS_FUTURAS: ReadonlySet<Pantalla> = new Set(['repertorio', 'progreso'])
 
 function ContenidoProvisional({ pantalla }: { pantalla: Pantalla }) {
   const { t } = useTranslation()
@@ -44,6 +45,8 @@ export function Marco() {
   const pantalla = ruta.pantalla
   // La prueba de sonido y la calibración ocupan toda la pantalla, sin menú (maqueta `Calibracion`).
   if (pantalla === 'calibracion') return <Calibracion />
+  // La vista de juego tampoco tiene menú: solo la flecha para salir (ui.md §5).
+  if (pantalla === 'juego' && ruta.ejercicio) return <Juego key={ruta.ejercicio} id={ruta.ejercicio} />
   return (
     <div className="flex min-h-dvh">
       <MenuLateral actual={pantalla} />

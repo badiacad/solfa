@@ -41,6 +41,10 @@ export interface MotorPractica {
   tempoPorcentaje(): number
   /** Sube o baja el tempo un paso, sin saltos en la posición. */
   cambiarTempo(pasos: number, ahoraS: number): void
+  /** Pausa: la pista se queda donde está hasta reanudar. */
+  pausar(ahoraS: number): void
+  reanudar(ahoraS: number): void
+  pausado(): boolean
 }
 
 function limitarTempo(porcentaje: number): number {
@@ -72,8 +76,9 @@ export function crearMotorPractica(lista: ListaNotas, inicioS: number, tempoPorc
   const pulsosPorS = () => (ppmOriginal * porcentaje) / PORCENTAJE / S_POR_MINUTO
   const ultima = notas.at(-1)
   const finPulsos = ultima ? ultima.inicio + ultima.duracion : 0
+  let enPausa = false
   const posicion = (ahoraS: number) => {
-    const libre = basePulsos + Math.max(0, ahoraS - baseS) * pulsosPorS()
+    const libre = enPausa ? basePulsos : basePulsos + Math.max(0, ahoraS - baseS) * pulsosPorS()
     return Math.min(libre, notas[indice]?.inicio ?? finPulsos)
   }
   const fijarBase = (ahoraS: number) => {
@@ -102,6 +107,17 @@ export function crearMotorPractica(lista: ListaNotas, inicioS: number, tempoPorc
     ultimaOida: () => ultimaOida,
     fallos: () => [...fallos],
     tempoPorcentaje: () => porcentaje,
+    pausar(ahoraS) {
+      if (enPausa || !Number.isFinite(ahoraS)) return
+      fijarBase(ahoraS)
+      enPausa = true
+    },
+    reanudar(ahoraS) {
+      if (!enPausa || !Number.isFinite(ahoraS)) return
+      baseS = ahoraS
+      enPausa = false
+    },
+    pausado: () => enPausa,
     cambiarTempo(pasos, ahoraS) {
       if (!Number.isFinite(pasos) || !Number.isFinite(ahoraS)) return
       fijarBase(ahoraS)

@@ -15,6 +15,9 @@ export const MARGEN_VERTICAL = 0.14
 /** Radio de una nota respecto a la separación entre cuerdas; la esperada, algo mayor. */
 export const RADIO_NOTA = 0.36
 export const RADIO_ESPERADA = 0.46
+/** Radio máximo de una nota (px): en pantallas altas las cuerdas se separan, pero las notas no crecen sin fin (maqueta PC: unos 40 px de diámetro). */
+export const RADIO_MAXIMO_PX = 22
+export const RADIO_MAXIMO_ESPERADA_PX = (RADIO_MAXIMO_PX * RADIO_ESPERADA) / RADIO_NOTA
 /** Grosor de la cuerda más fina y lo que crece cada cuerda hacia la más grave (ui.md: grosor creciente). */
 export const GROSOR_CUERDA = 1
 export const GROSOR_POR_CUERDA = 0.5
@@ -113,7 +116,7 @@ export function disponerPista(datos: DatosPista): Disposicion {
         i: nota.i,
         x: xDe(nota.inicio),
         y: yDe(nota.cuerda),
-        radio: separacion * (estado === 'esperada' ? RADIO_ESPERADA : RADIO_NOTA),
+        radio: Math.min(separacion * (estado === 'esperada' ? RADIO_ESPERADA : RADIO_NOTA), estado === 'esperada' ? RADIO_MAXIMO_ESPERADA_PX : RADIO_MAXIMO_PX),
         traste: nota.traste,
         estado,
       }

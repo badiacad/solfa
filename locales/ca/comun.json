@@ -229,5 +229,41 @@
     "microfono": "Micròfon del dispositiu",
     "seGuarda": "Sense auriculars · es desa per a aquest equip",
     "errorGuardar": "No s'ha pogut desar el calibratge. Torna-ho a provar."
+  },
+  "juego": {
+    "salir": "Surt de l'exercici",
+    "donde": "Lliçó {{leccion}} · Exercici {{numero}} de {{total}}",
+    "modo": "Mode",
+    "practica": "Pràctica",
+    "actuacion": "Actuació",
+    "pausa": "Pausa",
+    "seguir": "Continua",
+    "pista": "Pista amb les notes de l'exercici sobre les cordes",
+    "teEspero": "T'espero",
+    "nota": "{{nota}} · corda {{cuerda}} · trast {{traste}}",
+    "haSonado": "Ha sonat {{nota}}",
+    "consejo": {
+      "subir_one": "puja un trast",
+      "subir_other": "puja {{count}} trastos",
+      "bajar_one": "baixa un trast",
+      "bajar_other": "baixa {{count}} trastos",
+      "octavaMasAguda": "la mateixa nota, una octava més aguda",
+      "octavaMasGrave": "la mateixa nota, una octava més greu"
+    },
+    "antes": "Toca cada nota quan arribi a la línia daurada: la pista t'espera.",
+    "empezar": "Comença",
+    "tempo": "Tempo",
+    "bajarTempo": "Abaixa el tempo",
+    "subirTempo": "Puja el tempo",
+    "tempoValor": "♩ {{ppm}} · {{porcentaje}} %",
+    "estado": "Sense puntuació · compàs {{compas}} de {{total}}",
+    "terminado": "Fet! Has tocat totes les notes.",
+    "fallos_zero": "Sense cap error.",
+    "fallos_one": "Has fallat una nota alguna vegada.",
+    "fallos_other": "Has fallat {{count}} notes alguna vegada.",
+    "repetir": "Repeteix",
+    "volverLeccion": "Torna a la lliçó",
+    "noExiste": "Aquest exercici no existeix.",
+    "girar": "Gira el mòbil: la vista de joc es fa servir en horitzontal."
   }
 }

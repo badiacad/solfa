@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { NotaEsperada } from '../../data/esquema.ts'
-import { disponerPista, LINEA_TOQUE, PULSOS_VISIBLES, pulsosPorCompas, RADIO_ESPERADA, RADIO_NOTA, type DatosPista } from './disposicion.ts'
+import { disponerPista, LINEA_TOQUE, PULSOS_VISIBLES, pulsosPorCompas, RADIO_ESPERADA, RADIO_MAXIMO_ESPERADA_PX, RADIO_MAXIMO_PX, RADIO_NOTA, type DatosPista } from './disposicion.ts'
 
 /** Pista de 1000 × 400: línea de toque en 220, 130 px por pulso, cuerdas cada 57,6 px desde 56. */
 const ANCHO = 1000
@@ -96,6 +96,13 @@ describe('disponerPista', () => {
 
   it('una nota en una cuerda que no existe no se dibuja', () => {
     expect(disponerPista({ ...DATOS, notas: [nota(0, 0, 7, 1), nota(1, 0, 0, 1)] }).notas).toEqual([])
+  })
+
+  it('en una pista muy alta, las notas no pasan del tamaño máximo', () => {
+    const { notas } = disponerPista({ ...DATOS, alto: 4000 })
+
+    expect(notas.find((n) => n.estado === 'futura')!.radio).toBe(RADIO_MAXIMO_PX)
+    expect(notas.find((n) => n.estado === 'esperada')!.radio).toBe(RADIO_MAXIMO_ESPERADA_PX)
   })
 
   it('con una sola cuerda, las notas siguen teniendo tamaño', () => {

@@ -229,5 +229,41 @@
     "microfono": "Micrófono del dispositivo",
     "seGuarda": "Sin auriculares · se guarda para este equipo",
     "errorGuardar": "No se ha podido guardar la calibración. Vuelve a probar."
+  },
+  "juego": {
+    "salir": "Salir del ejercicio",
+    "donde": "Lección {{leccion}} · Ejercicio {{numero}} de {{total}}",
+    "modo": "Modo",
+    "practica": "Práctica",
+    "actuacion": "Actuación",
+    "pausa": "Pausa",
+    "seguir": "Seguir",
+    "pista": "Pista con las notas del ejercicio sobre las cuerdas",
+    "teEspero": "Te espero",
+    "nota": "{{nota}} · cuerda {{cuerda}} · traste {{traste}}",
+    "haSonado": "Ha sonado {{nota}}",
+    "consejo": {
+      "subir_one": "sube un traste",
+      "subir_other": "sube {{count}} trastes",
+      "bajar_one": "baja un traste",
+      "bajar_other": "baja {{count}} trastes",
+      "octavaMasAguda": "la misma nota, una octava más aguda",
+      "octavaMasGrave": "la misma nota, una octava más grave"
+    },
+    "antes": "Toca cada nota cuando llegue a la línea dorada: la pista te espera.",
+    "empezar": "Empezar",
+    "tempo": "Tempo",
+    "bajarTempo": "Bajar el tempo",
+    "subirTempo": "Subir el tempo",
+    "tempoValor": "♩ {{ppm}} · {{porcentaje}} %",
+    "estado": "Sin puntuación · compás {{compas}} de {{total}}",
+    "terminado": "¡Hecho! Has tocado todas las notas.",
+    "fallos_zero": "Sin ningún fallo.",
+    "fallos_one": "Fallaste una nota alguna vez.",
+    "fallos_other": "Fallaste {{count}} notas alguna vez.",
+    "repetir": "Repetir",
+    "volverLeccion": "Volver a la lección",
+    "noExiste": "Este ejercicio no existe.",
+    "girar": "Gira el móvil: la vista de juego se usa en horizontal."
   }
 }

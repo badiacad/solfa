@@ -122,6 +122,18 @@ describe('crearMotorPractica (R-PRAC-1)', () => {
     expect(motor.posicion(11)).toBe(-1)
   })
 
+  it('en pausa la pista se queda quieta y al reanudar sigue desde ahí', () => {
+    const motor = crearMotorPractica(LISTA, 10)
+
+    motor.pausar(11)
+    expect(motor.pausado()).toBe(true)
+    expect(motor.posicion(15)).toBe(-1)
+    motor.reanudar(15)
+
+    expect(motor.posicion(15.5)).toBe(-0.5)
+    expect(motor.pausado()).toBe(false)
+  })
+
   it('el tempo inicial se ajusta a la rejilla de pasos', () => {
     expect(crearMotorPractica(LISTA, 0, 87).tempoPorcentaje()).toBe(85)
   })
