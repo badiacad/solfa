@@ -1,11 +1,19 @@
 import urlProcesador from './procesador.worklet.ts?worker&url'
-import { NOMBRE_PROCESADOR } from './nombre.ts'
+import { sonarClics } from './metronomo.ts'
+import { NOMBRE_PROCESADOR, type MensajeBloque } from './contrato.ts'
 
 /** Sin cancelación de eco, supresión de ruido ni control de ganancia: deforman la nota y el ataque. */
 const AUDIO_SIN_PROCESAR: MediaTrackConstraints = { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
 
+/** Recibe cada bloque de audio y el instante de su primera muestra en el reloj del AudioContext. */
+export type AlBloque = (bloque: Float32Array, inicioS: number) => void
+
 export interface Captura {
   frecuenciaMuestreo: number
+  /** Instante actual del reloj del AudioContext (s): el mismo de los bloques y de los clics. */
+  ahoraS(): number
+  /** Programa los clics del metrónomo en esos instantes del reloj del AudioContext. */
+  sonarClics(instantesS: readonly number[]): void
   /** Para el micrófono y libera el audio; se puede llamar más de una vez. */
   detener(): Promise<void>
 }
@@ -62,22 +70,23 @@ async function conectar(
   entorno: EntornoAudio,
   flujo: MediaStream,
   contexto: AudioContext,
-  alBloque: (bloque: Float32Array) => void,
+  alBloque: AlBloque,
 ): Promise<AudioWorkletNode> {
   await contexto.audioWorklet.addModule(urlProcesador)
   const nodo = entorno.crearNodo(contexto, NOMBRE_PROCESADOR)
-  nodo.port.onmessage = (evento: MessageEvent<Float32Array>) => alBloque(evento.data)
+  nodo.port.onmessage = (evento: MessageEvent<MensajeBloque>) => alBloque(evento.data.bloque, evento.data.inicioS)
   contexto.createMediaStreamSource(flujo).connect(nodo)
   await contexto.resume()
   return nodo
 }
 
 /**
- * Pide el micrófono, arranca el AudioWorklet (`procesador.worklet.ts`) y entrega cada bloque de audio a `alBloque`.
+ * Pide el micrófono, arranca el AudioWorklet (`procesador.worklet.ts`) y entrega cada bloque de audio a `alBloque`
+ * con su instante; también toca los clics del metrónomo en el mismo reloj.
  * Lanza `ErrorCaptura` si no hay micrófono, permiso o soporte; si falla a medias, suelta el micrófono.
  */
 export async function iniciarCaptura(
-  alBloque: (bloque: Float32Array) => void,
+  alBloque: AlBloque,
   entorno: EntornoAudio = entornoNavegador,
 ): Promise<Captura> {
   if (!entorno.compatible()) throw new ErrorCaptura('noCompatible')
@@ -90,6 +99,8 @@ export async function iniciarCaptura(
     let detenida = false
     return {
       frecuenciaMuestreo: abierto.sampleRate,
+      ahoraS: () => abierto.currentTime,
+      sonarClics: (instantesS) => sonarClics(abierto, instantesS),
       async detener() {
         if (detenida) return
         detenida = true

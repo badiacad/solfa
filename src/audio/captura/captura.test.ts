@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { ErrorCaptura, iniciarCaptura, motivoDe, type EntornoAudio } from './captura.ts'
-import { NOMBRE_PROCESADOR } from './nombre.ts'
+import { NOMBRE_PROCESADOR } from './contrato.ts'
 
 const FS = 48_000
 
@@ -13,6 +13,10 @@ function entornoSimulado(cambios: Partial<EntornoAudio> = {}, opciones: { fallaA
   const fuente = { connect: vi.fn() }
   const contexto = {
     sampleRate: FS,
+    currentTime: 3.5,
+    destination: {},
+    createOscillator: vi.fn(() => ({ frequency: { value: 0 }, start: vi.fn(), stop: vi.fn(), connect: () => ({ connect: vi.fn() }) })),
+    createGain: vi.fn(() => ({ gain: { setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() } })),
     audioWorklet: { addModule: vi.fn(async () => (opciones.fallaAddModule ? Promise.reject(new Error('worklet')) : undefined)) },
     createMediaStreamSource: vi.fn(() => fuente),
     resume: vi.fn(async () => {}),
@@ -33,10 +37,10 @@ function entornoSimulado(cambios: Partial<EntornoAudio> = {}, opciones: { fallaA
 describe('iniciarCaptura', () => {
   it('pide el micrófono sin procesar, conecta el worklet y entrega sus bloques', async () => {
     const simulado = entornoSimulado()
-    const bloques: Float32Array[] = []
+    const bloques: [Float32Array, number][] = []
 
-    const captura = await iniciarCaptura((bloque) => bloques.push(bloque), simulado.entorno)
-    simulado.puerto.onmessage?.({ data: new Float32Array(4) } as MessageEvent)
+    const captura = await iniciarCaptura((bloque, inicioS) => bloques.push([bloque, inicioS]), simulado.entorno)
+    simulado.puerto.onmessage?.({ data: { bloque: new Float32Array(4), inicioS: 1.25 } } as MessageEvent)
 
     expect(captura.frecuenciaMuestreo).toBe(FS)
     expect(simulado.pedirMicrofono).toHaveBeenCalledWith({
@@ -44,7 +48,17 @@ describe('iniciarCaptura', () => {
     })
     expect(simulado.crearNodo).toHaveBeenCalledWith(simulado.contexto, NOMBRE_PROCESADOR)
     expect(simulado.fuente.connect).toHaveBeenCalledWith(simulado.nodo)
-    expect(bloques).toHaveLength(1)
+    expect(bloques).toEqual([[new Float32Array(4), 1.25]])
+  })
+
+  it('da la hora del reloj de audio y toca los clics en él', async () => {
+    const simulado = entornoSimulado()
+    const captura = await iniciarCaptura(() => {}, simulado.entorno)
+
+    captura.sonarClics([4, 4.5])
+
+    expect(captura.ahoraS()).toBe(3.5)
+    expect(simulado.contexto.createOscillator).toHaveBeenCalledTimes(2)
   })
 
   it('al detener suelta el micrófono y cierra el audio, y una segunda vez no hace nada', async () => {
