@@ -103,7 +103,7 @@ Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de to
 | V1.11 | Formato propio de lista de notas (M3) e IDs estables (M1), con su test | V1.1 | hecho | Test de formato y de IDs únicos |
 | V1.12 | Lecciones 1–3 del grado 1 de guitarra en español, redactadas por Claude y aprobadas por el usuario (R6) | V1.11 | en curso | Aprobación del usuario; test que valida el paquete `gtr.g1` |
 | **Audio** |  |  |  |  |
-| V1.13 | Grabaciones reales de guitarra para los tests (S11), que aporta el usuario según una lista de notas | — | pendiente | Ficheros en `tests/fixtures/audio/` con su descripción |
+| V1.13 | Generador de sonidos de guitarra para los tests de audio (S11.1: sustituye a las grabaciones del usuario) | — | en curso | Tests del generador: frecuencia y ataques donde se piden |
 | V1.14 | AudioWorklet y módulo `audio/pitch` con `pitchy` | V1.1, V1.13 | pendiente | Tests: cada grabación da su nota esperada |
 | V1.15 | Comprobar el origen y la licencia de `aubiojs`, y módulo `audio/onset` (si no está claro, se para y se pregunta) | V1.14 | pendiente | Tests: ataques detectados dentro del margen en las grabaciones |
 | V1.16 | Calibración del retardo (R-CAL), por dispositivo y equipo de audio | V1.7, V1.15 | pendiente | Tests de la lógica con clics simulados |
@@ -114,7 +114,7 @@ Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de to
 | **Pantallas** (copiadas de `design/mockups/primer-slice/`) |  |  |  |  |
 | V1.20 | Navegación: barra inferior en el móvil y menú lateral en el PC | V1.5, V1.6 | hecho | Test e2e de navegación en los dos tamaños |
 | V1.21 | P1 · Primer uso en 4 pasos | V1.20, V1.7 | hecho | Test e2e del primer uso; revisión visual con la maqueta |
-| V1.22 | P2 · Calibración y P3 · Afinador | V1.16, V1.20 | pendiente | Test e2e con audio inyectado; revisión visual |
+| V1.22 | Prueba de sonido y calibración en la app tras el primer uso (S11.1), y P3 · Afinador | V1.16, V1.20 | pendiente | Test e2e con audio inyectado; revisión visual |
 | V1.23 | P4 · Inicio, P5 · Temario y P6 · Lección | V1.12, V1.19, V1.20 | hecho | Test e2e: lección bloqueada y abierta; revisión visual |
 | V1.24 | P7 · Vista de juego con PixiJS, modo práctica | V1.18, V1.22 | pendiente | Test e2e con una grabación inyectada; 60 fps en el Android |
 | V1.25 | P7 · Vista de juego, modo actuación | V1.24, V1.19 | pendiente | Test e2e con una grabación inyectada |
@@ -124,7 +124,7 @@ Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de to
 | V1.28 | Prueba técnica del inicio de sesión con Google (R5); el usuario crea el proyecto de Firebase y su `.env` | V1.9 | pendiente | Entrar y salir en la PWA del iPhone, el Android y el PC |
 | V1.29 | Prueba del slice en los dispositivos (§2, V1) y ajuste de los valores iniciales de `business-logic.md` si hace falta | Todos | pendiente | Las 10 comprobaciones de la prueba de V1, hechas por el usuario |
 
-Lo que necesita al usuario: los secretos de Cloudflare y la configuración de Access (V1.9), las grabaciones (V1.13), la aprobación de las lecciones (V1.12), el proyecto de Firebase (V1.28) y la prueba final (V1.29).
+Lo que necesita al usuario: los secretos de Cloudflare y la configuración de Access (V1.9), la aprobación de las lecciones (V1.12), el proyecto de Firebase (V1.28) y la prueba final (V1.29).
 
 ## 4. Fases posteriores al MVP
 
