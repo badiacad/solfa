@@ -1,4 +1,5 @@
 import aubio from 'aubiojs'
+import { TAMANO_BLOQUE } from '../bloque.ts'
 
 /**
  * Módulo propio de detección de ataques (S5, S5.1): envuelve el `Onset` de aubio (`aubiojs`) para poder cambiar
@@ -8,7 +9,7 @@ import aubio from 'aubiojs'
 
 /** Ventana de análisis y salto: 1024/256 a 48 kHz dan ~5 ms de resolución, de sobra para R-RITMO (≥ 40 ms). */
 export const VENTANA_ATAQUES = 1024
-export const SALTO_ATAQUES = 256
+export const SALTO_ATAQUES = TAMANO_BLOQUE
 /** Silencio por debajo del cual aubio no busca ataques (dB, valor de aubio por defecto: −70). */
 export const SILENCIO_DB = -60
 
