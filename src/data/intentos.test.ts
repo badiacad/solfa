@@ -1,0 +1,233 @@
+import 'fake-indexeddb/auto'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import type { Puntuacion } from '../evaluacion/puntuacion.ts'
+import { crearBase, type BaseSolfa } from './base.ts'
+import type { Leccion } from './esquema.ts'
+import { guardarIntento, NOTAS_MAXIMAS_DETALLE, type NuevoIntento } from './intentos.ts'
+
+let contador = 0
+const abiertas: BaseSolfa[] = []
+
+function baseDePrueba(): BaseSolfa {
+  contador += 1
+  const base = crearBase(`solfa-intentos-${contador}`)
+  abiertas.push(base)
+  return base
+}
+
+afterEach(async () => {
+  await Promise.all(abiertas.splice(0).map((base) => base.delete()))
+})
+
+const AHORA = new Date('2026-11-27T10:05:00Z')
+const INICIO = new Date('2026-11-27T10:04:00Z')
+
+function leccion(id: string, orden: number, elementos: string[], objetivoEstrellas = 2): Leccion {
+  return { id, paquete: 'gtr.g1', instrumento: 'gtr', grado: 1, orden, claveTitulo: `${id}.titulo`, objetivoEstrellas, elementos }
+}
+
+function puntuacion(total: number, estrellas: number, ritmoPuntuado = true): Puntuacion {
+  return { total, notas: total, ritmo: total, ritmoPuntuado, estrellas }
+}
+
+function actuacion(elemento: string, p: Puntuacion, extra: Partial<NuevoIntento> = {}): NuevoIntento {
+  return {
+    elemento,
+    instrumento: 'gtr',
+    modo: 'actuacion',
+    inicio: INICIO,
+    duracionMs: 60_000,
+    tempoPorcentaje: 100,
+    puntuacion: p,
+    calibracionMs: 120,
+    notas: [{ i: 0, tono: 'correcta', ritmo: 'aTiempo', compas: 1 }],
+    ...extra,
+  }
+}
+
+function practica(elemento: string, extra: Partial<NuevoIntento> = {}): NuevoIntento {
+  return {
+    elemento,
+    instrumento: 'gtr',
+    modo: 'practica',
+    inicio: INICIO,
+    duracionMs: 240_000,
+    tempoPorcentaje: 70,
+    calibracionMs: null,
+    notas: [{ i: 3, tono: 'equivocada', ritmo: 'noExigido', compas: 2 }],
+    ...extra,
+  }
+}
+
+async function conLecciones(...lecciones: Leccion[]): Promise<BaseSolfa> {
+  const base = baseDePrueba()
+  await base.lecciones.bulkAdd(lecciones)
+  return base
+}
+
+let ids = 0
+const crearId = () => `intento-${++ids}`
+
+describe('guardarIntento (M4)', () => {
+  it('guarda el intento de actuación con su detalle y el dispositivo', async () => {
+    const base = await conLecciones(leccion('l1', 1, ['e1']))
+    const guardado = await guardarIntento(base, actuacion('e1', puntuacion(83, 2)), AHORA, crearId)
+
+    const intento = await base.intentos.get(guardado.id)
+    expect(intento).toMatchObject({
+      elemento: 'e1',
+      modo: 'actuacion',
+      inicio: INICIO.toISOString(),
+      duracionMs: 60_000,
+      tempoPorcentaje: 100,
+      puntuacion: 83,
+      estrellas: 2,
+      desglose: { notas: 83, ritmo: 83 },
+      calibracionMs: 120,
+    })
+    expect(intento?.dispositivo).toBe((await base.dispositivo.toCollection().first())?.id)
+    expect((await base.detalleIntentos.get(guardado.id))?.notas).toEqual([{ i: 0, tono: 'correcta', ritmo: 'aTiempo', compas: 1 }])
+  })
+
+  it('sin calibración no guarda retardo (R-CAL-4)', async () => {
+    const base = await conLecciones(leccion('l1', 1, ['e1']))
+    const guardado = await guardarIntento(base, actuacion('e1', puntuacion(100, 3, false), { calibracionMs: null }), AHORA, crearId)
+
+    expect((await base.intentos.get(guardado.id))?.calibracionMs).toBeUndefined()
+  })
+
+  it('guarda la mejor puntuación y las mejores estrellas, sin bajarlas con un intento peor', async () => {
+    const base = await conLecciones(leccion('l1', 1, ['e1', 'e2']))
+    await guardarIntento(base, actuacion('e1', puntuacion(90, 2)), AHORA, crearId)
+    const peor = await guardarIntento(base, actuacion('e1', puntuacion(40, 0)), AHORA, crearId)
+
+    expect(peor.estrellasAntes).toBe(2)
+    expect(peor.objetivoConseguido).toBe(false)
+    expect(await base.progresoElementos.get('e1')).toMatchObject({ mejorPuntuacion: 90, mejoresEstrellas: 2, superado: true, superadoEn: AHORA.toISOString() })
+    expect(await base.intentos.count()).toBe(2)
+  })
+
+  it('el ejercicio no queda superado por debajo del objetivo de su lección (R-PROG-2)', async () => {
+    const base = await conLecciones(leccion('l1', 1, ['e1'], 3))
+    const guardado = await guardarIntento(base, actuacion('e1', puntuacion(90, 2)), AHORA, crearId)
+
+    expect(guardado).toMatchObject({ objetivo: 3, objetivoConseguido: false, leccionesSuperadas: [] })
+    expect((await base.progresoElementos.get('e1'))?.superado).toBe(false)
+  })
+
+  it('supera la lección cuando todos sus ejercicios llegan al objetivo (R-PROG-1)', async () => {
+    const base = await conLecciones(leccion('l1', 1, ['e1', 'e2']), leccion('l2', 2, ['e3']))
+
+    const primero = await guardarIntento(base, actuacion('e1', puntuacion(85, 2)), AHORA, crearId)
+    expect(primero.leccionesSuperadas).toEqual([])
+    expect(await base.progresoLecciones.get('l1')).toBeUndefined()
+
+    const segundo = await guardarIntento(base, actuacion('e2', puntuacion(96, 3)), AHORA, crearId)
+    expect(segundo).toMatchObject({ objetivoConseguido: true, leccionesSuperadas: ['l1'] })
+    expect(await base.progresoLecciones.get('l1')).toEqual({ leccion: 'l1', instrumento: 'gtr', superada: true, superadaEn: AHORA.toISOString(), como: 'leccion' })
+    expect(await base.progresoLecciones.get('l2')).toBeUndefined()
+  })
+
+  it('una lección ya superada no se vuelve a superar ni cambia su fecha', async () => {
+    const base = await conLecciones(leccion('l1', 1, ['e1']))
+    await guardarIntento(base, actuacion('e1', puntuacion(85, 2)), AHORA, crearId)
+    const otra = await guardarIntento(base, actuacion('e1', puntuacion(99, 3)), new Date('2026-11-28T10:00:00Z'), crearId)
+
+    expect(otra.leccionesSuperadas).toEqual([])
+    expect((await base.progresoLecciones.get('l1'))?.superadaEn).toBe(AHORA.toISOString())
+  })
+
+  it('la práctica guarda el intento y sus fallos, pero no toca el progreso (R-PRAC-2)', async () => {
+    const base = await conLecciones(leccion('l1', 1, ['e1']))
+    const guardado = await guardarIntento(base, practica('e1'), AHORA, crearId)
+
+    expect(guardado).toMatchObject({ objetivoConseguido: false, leccionesSuperadas: [] })
+    const intento = await base.intentos.get(guardado.id)
+    expect(intento).toMatchObject({ modo: 'practica', tempoPorcentaje: 70, duracionMs: 240_000 })
+    expect(intento?.puntuacion).toBeUndefined()
+    expect((await base.detalleIntentos.get(guardado.id))?.notas).toHaveLength(1)
+    expect(await base.progresoElementos.count()).toBe(0)
+  })
+
+  it('un ejercicio sin lección usa el objetivo por defecto', async () => {
+    const base = baseDePrueba()
+    const guardado = await guardarIntento(base, actuacion('suelto', puntuacion(85, 2)), AHORA, crearId)
+
+    expect(guardado).toMatchObject({ objetivo: 2, objetivoConseguido: true, leccionesSuperadas: [] })
+  })
+
+  it('una lección con objetivo no válido no se supera, pero el intento se guarda', async () => {
+    const base = await conLecciones(leccion('l1', 1, ['e1'], 7))
+    const guardado = await guardarIntento(base, actuacion('e1', puntuacion(99, 3)), AHORA, crearId)
+
+    expect(guardado.leccionesSuperadas).toEqual([])
+    expect(await base.intentos.count()).toBe(1)
+  })
+
+  it.each<[string, NuevoIntento]>([
+    ['sin elemento', actuacion('', puntuacion(80, 2))],
+    ['inicio no válido', actuacion('e1', puntuacion(80, 2), { inicio: new Date(Number.NaN) })],
+    ['duración negativa', actuacion('e1', puntuacion(80, 2), { duracionMs: -1 })],
+    ['tempo fuera de rango', actuacion('e1', puntuacion(80, 2), { tempoPorcentaje: 0 })],
+    ['retardo no finito', actuacion('e1', puntuacion(80, 2), { calibracionMs: Number.NaN })],
+    ['actuación sin puntuación', actuacion('e1', puntuacion(80, 2), { puntuacion: undefined })],
+    ['puntuación fuera de rango', actuacion('e1', puntuacion(120, 3))],
+    ['estrellas no enteras', actuacion('e1', puntuacion(80, 1.5))],
+    ['estrellas que no cuadran con el total', actuacion('e1', puntuacion(40, 3))],
+    ['modo desconocido', actuacion('e1', puntuacion(80, 2), { modo: 'otro' as NuevoIntento['modo'] })],
+    ['instrumento desconocido', actuacion('e1', puntuacion(80, 2), { instrumento: 'arpa' as NuevoIntento['instrumento'] })],
+    ['retardo fuera de rango', actuacion('e1', puntuacion(80, 2), { calibracionMs: 5000 })],
+    ['notas que no son una lista', actuacion('e1', puntuacion(80, 2), { notas: null as unknown as NuevoIntento['notas'] })],
+    ['una nota mal formada', actuacion('e1', puntuacion(80, 2), { notas: [{ i: -1, tono: 'correcta', ritmo: 'aTiempo', compas: 1 }] })],
+    ['demasiadas notas', actuacion('e1', puntuacion(80, 2), { notas: Array.from({ length: NOTAS_MAXIMAS_DETALLE + 1 }, (_, i) => ({ i, tono: 'correcta', ritmo: 'aTiempo', compas: 1 })) })],
+    ['práctica con puntuación', practica('e1', { puntuacion: puntuacion(80, 2) })],
+  ])('rechaza un intento mal formado (%s) sin guardar nada', async (_, nuevo) => {
+    const base = baseDePrueba()
+
+    await expect(guardarIntento(base, nuevo, AHORA, crearId)).rejects.toThrow(RangeError)
+    expect(await base.intentos.count()).toBe(0)
+  })
+
+  it('si falla al final no deja nada guardado (transacción)', async () => {
+    const base = await conLecciones(leccion('l1', 1, ['e1']))
+    vi.spyOn(base.progresoLecciones, 'bulkPut').mockRejectedValueOnce(new Error('fallo de prueba'))
+
+    await expect(guardarIntento(base, actuacion('e1', puntuacion(99, 3)), AHORA, crearId)).rejects.toThrow('fallo de prueba')
+    expect(await base.intentos.count()).toBe(0)
+    expect(await base.detalleIntentos.count()).toBe(0)
+    expect(await base.progresoElementos.count()).toBe(0)
+    expect(await base.progresoLecciones.count()).toBe(0)
+  })
+
+  it('un progreso previo corrupto cuenta como 0 y se corrige', async () => {
+    const base = await conLecciones(leccion('l1', 1, ['e1']))
+    await base.progresoElementos.put({ elemento: 'e1', instrumento: 'gtr', mejorPuntuacion: Number.NaN, mejoresEstrellas: 9, superado: false, cambiadoEn: 'x' })
+    const guardado = await guardarIntento(base, actuacion('e1', puntuacion(85, 2)), AHORA, crearId)
+
+    expect(guardado.estrellasAntes).toBe(0)
+    expect(await base.progresoElementos.get('e1')).toMatchObject({ mejorPuntuacion: 85, mejoresEstrellas: 2 })
+  })
+
+  it('una lección corrupta se ignora sin perder el intento', async () => {
+    const rota = { ...leccion('rota', 2, []), elementos: 'e1' as unknown as string[] }
+    const base = await conLecciones(leccion('l1', 1, ['e1']), rota)
+    const guardado = await guardarIntento(base, actuacion('e1', puntuacion(85, 2)), AHORA, crearId)
+
+    expect(guardado.leccionesSuperadas).toEqual(['l1'])
+  })
+
+  it('un ejercicio en dos lecciones supera cada una con su propio objetivo', async () => {
+    const base = await conLecciones(leccion('l1', 1, ['e1'], 2), leccion('l2', 2, ['e1'], 3))
+    const guardado = await guardarIntento(base, actuacion('e1', puntuacion(85, 2)), AHORA, crearId)
+
+    expect(guardado).toMatchObject({ objetivo: 2, objetivoConseguido: true, leccionesSuperadas: ['l1'] })
+  })
+
+  it('guarda solo los campos conocidos de cada nota', async () => {
+    const base = baseDePrueba()
+    const notas = [{ i: 0, tono: 'correcta', ritmo: 'aTiempo', compas: 1, sobra: 'x' }]
+    const guardado = await guardarIntento(base, actuacion('e1', puntuacion(85, 2), { notas }), AHORA, crearId)
+
+    expect((await base.detalleIntentos.get(guardado.id))?.notas).toEqual([{ i: 0, tono: 'correcta', ritmo: 'aTiempo', compas: 1 }])
+  })
+})

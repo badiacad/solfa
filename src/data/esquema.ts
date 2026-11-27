@@ -106,8 +106,8 @@ export interface Intento {
   puntuacion?: number // solo actuación
   estrellas?: number
   desglose?: Desglose
-  /** Copia del retardo aplicado en ese intento: la calibración puede cambiar después. */
-  calibracionMs: number
+  /** Copia del retardo aplicado en ese intento (la calibración puede cambiar después); sin calibración válida, no hay (R-CAL-4). */
+  calibracionMs?: number
   dispositivo: string
 }
 
