@@ -4,10 +4,9 @@ import { PORCENTAJE } from '../../comun/numeros.ts'
 import { GRADO_ACTUAL } from '../../contenido/catalogoActual.ts'
 import { LEYENDA } from '../../juego/categoria.ts'
 import { BarraProgreso } from '../../ui/Bloques.tsx'
-import { Boton } from '../../ui/Boton.tsx'
-import { Cabecera, Centrado, EnlaceCalibrar, IconoCategoria, type ModoJuego } from './Comunes.tsx'
+import { Cabecera, EnlaceCalibrar, IconoCategoria, medidasDe, PantallaEmpezar, type ModoJuego } from './Comunes.tsx'
 import { Lienzo } from './Lienzo.tsx'
-import { useActuacion, type FinalActuacion, type VistaActuacion } from './useActuacion.ts'
+import { useActuacion, type FinalActuacion } from './useActuacion.ts'
 import type { DatosEjercicio } from './useEjercicio.ts'
 
 /** Sin calibración (R-CAL-4) el ✓ no dice "a tiempo", solo "acierto": la leyenda lo explica así. */
@@ -23,24 +22,6 @@ function Leyenda({ ritmoPuntuado }: { ritmoPuntuado: boolean | null }) {
         </li>
       ))}
     </ul>
-  )
-}
-
-function Empezar({ vista, alEmpezar }: { vista: VistaActuacion; alEmpezar: () => void }) {
-  const { t } = useTranslation()
-  return (
-    <Centrado>
-      <p className="m-0 text-cuerpo text-texto-suave">{t('juego.antesActuacion')}</p>
-      <p className="m-0 text-secundario text-texto-suave">{t('afinador.explicacion')}</p>
-      {vista.fase === 'error' && vista.motivo && (
-        <p role="alert" className="m-0 text-cuerpo font-semibold text-aviso">
-          {t(`afinador.error.${vista.motivo}`)}
-        </p>
-      )}
-      <Boton onClick={alEmpezar} disabled={vista.fase === 'pidiendo'}>
-        {t(vista.fase === 'pidiendo' ? 'afinador.pidiendo' : 'juego.empezar')}
-      </Boton>
-    </Centrado>
   )
 }
 
@@ -71,8 +52,7 @@ export function PartidaActuacion({ datos, alCambiarModo, alTerminar }: PropsActu
   useEffect(() => {
     if (final) alTerminar(final)
   }, [final, alTerminar])
-  const ppm = datos.lista.tempo[0]?.ppm ?? 0
-  const compases = Math.max(1, ...datos.lista.notas.map((nota) => nota.compas))
+  const { ppm, compases } = medidasDe(datos.lista)
 
   return (
     <>
@@ -83,7 +63,9 @@ export function PartidaActuacion({ datos, alCambiarModo, alTerminar }: PropsActu
       <div className="relative min-h-0 flex-1 overflow-hidden px-4">
         <Lienzo lista={datos.lista} leer={leerPista} etiqueta={t('juego.pista')} actuacion />
         {vista.ritmoPuntuado === false && vista.fase === 'tocando' && <AvisoCalibracion />}
-        {(vista.fase === 'inicio' || vista.fase === 'pidiendo' || vista.fase === 'error') && <Empezar vista={vista} alEmpezar={() => void empezar()} />}
+        {(vista.fase === 'inicio' || vista.fase === 'pidiendo' || vista.fase === 'error') && (
+          <PantallaEmpezar texto={t('juego.antesActuacion')} fase={vista.fase} motivo={vista.motivo} alEmpezar={() => void empezar()} />
+        )}
       </div>
 
       <footer className="flex h-16 shrink-0 items-center gap-5 border-t border-borde px-5">

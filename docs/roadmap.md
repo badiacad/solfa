@@ -130,8 +130,8 @@ Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de to
 | V1.26b | P8 · Resultado de la actuación (maqueta `Resultado`): estrellas, puntuación, desglose con pesos, recuento por resultado, objetivo y siguiente ejercicio; guarda el intento | V1.26a | hecho | Test e2e: el intento queda guardado y desbloquea la lección |
 | V1.26c | P8 · Resumen de práctica (maqueta `Resumen-Practica`, R-PRAC-4): tiempo, tempo sugerido, compases más fallados y error que más se repite; guarda el intento | V1.26a | hecho | Test e2e con micrófono simulado |
 | V1.L1 | Limpieza: utilidades compartidas (`PORCENTAJE`, `enRango`/`enteroEnRango` en `src/comun/numeros.ts`; `ESTRELLAS_MAXIMAS` y `PUNTUACION_MAXIMA` exportadas; `useNombresNotas`; `sentidoTempo` en `practica.ts`), sin cambiar el comportamiento | V1.26c | hecho | Unitarios y e2e de los tres navegadores en verde |
-| V1.L2 | Limpieza del juego: arranque común del micrófono y el oyente para práctica y actuación, pantalla de Empezar común, compases y ppm, notas del motor sin copiar en cada fotograma | V1.L1 | en curso | Unitarios y e2e de los tres navegadores en verde |
-| V1.L3 | Limpieza del afinador y la calibración: pasar a `useCaptura` como el juego | V1.L1 | pendiente | Unitarios y e2e de los tres navegadores en verde |
+| V1.L2 | Limpieza del juego: arranque común del micrófono y el oyente para práctica y actuación, pantalla de Empezar común, compases y ppm, notas del motor sin copiar en cada fotograma | V1.L1 | hecho | Unitarios y e2e de los tres navegadores en verde |
+| V1.L3 | Limpieza del afinador y la calibración: pasar a `useCaptura` como el juego | V1.L1 | en curso | Unitarios y e2e de los tres navegadores en verde |
 | V1.27 | P14 · Ajustes en mínimo: itinerario, objetivo, idioma, tema y calibración | V1.21, V1.22 | hecho | Test e2e de cada ajuste |
 | **Cierre** |  |  |  |  |
 | V1.28 | Prueba técnica del inicio de sesión con Google (R5); el usuario crea el proyecto de Firebase y su `.env` | V1.9 | pendiente | Entrar y salir en la PWA del iPhone, el Android y el PC |

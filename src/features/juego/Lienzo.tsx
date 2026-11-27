@@ -1,10 +1,18 @@
 import { useEffect, useRef } from 'react'
 import { PORCENTAJE } from '../../comun/numeros.ts'
 import type { ListaNotas } from '../../data/esquema.ts'
+import type { CategoriaResultado } from '../../juego/categoria.ts'
+import { PULSOS_PREPARACION } from '../../juego/motorPractica.ts'
 import { coloresDelTema, crearDibujoPista, type ColoresPista } from '../../juego/pista/dibujo.ts'
 import { disponerPista, MARGEN_VERTICAL, PULSOS_VISIBLES } from '../../juego/pista/disposicion.ts'
-import { PULSOS_PREPARACION } from '../../juego/motorPractica.ts'
-import type { EstadoPista } from './usePractica.ts'
+
+/** Lo que el lienzo lee en cada fotograma: dónde va la pista y qué nota se espera. */
+export interface EstadoPista {
+  posicion: number
+  esperada: number | null
+  /** Solo en actuación: resultado de cada nota decidida. */
+  categorias?: ReadonlyMap<number, CategoriaResultado>
+}
 
 /** Nombres de las cuerdas al aire, de la 1.ª (arriba) a la 6.ª (ui.md §4). */
 const NOMBRES_CUERDAS = ['e', 'B', 'G', 'D', 'A', 'E'] as const

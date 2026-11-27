@@ -1,18 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ErrorCaptura, type Captura, type MotivoFallo } from '../../audio/captura/captura.ts'
+import type { Captura, MotivoFallo } from '../../audio/captura/captura.ts'
 import type { BaseSolfa } from '../../data/base.ts'
 import { useBase } from '../../data/BaseContexto.tsx'
 import { leerCalibracion } from '../../data/calibraciones.ts'
-import type { ListaNotas } from '../../data/esquema.ts'
+import type { ListaNotas, NotaEsperada } from '../../data/esquema.ts'
 import { idDispositivo, idEquipoAudio } from '../../data/dispositivo.ts'
 import { guardarIntento, type IntentoGuardado, type NuevoIntento } from '../../data/intentos.ts'
 import { INSTRUMENTO_ACTUAL } from '../../contenido/catalogoActual.ts'
 import type { Puntuacion } from '../../evaluacion/puntuacion.ts'
 import { categoriaDe, recuento, type CategoriaResultado } from '../../juego/categoria.ts'
 import { crearMotorActuacion, type MotorActuacion } from '../../juego/motorActuacion.ts'
-import { crearOyente, type Oyente } from '../../juego/oyente.ts'
-import { useCaptura } from '../comun/useCaptura.ts'
-import type { EstadoPista } from './usePractica.ts'
+import type { EstadoPista } from './Lienzo.tsx'
+import { useArranque } from './useArranque.ts'
 
 export type FaseActuacion = 'inicio' | 'pidiendo' | 'tocando' | 'guardando' | 'terminado' | 'error'
 
@@ -49,8 +48,7 @@ interface Inicio {
 }
 
 /** El intento que se guarda (M4): cada nota decidida con su compás, y el retardo solo si el ritmo puntuó. */
-function intentoDe(elemento: string, m: MotorActuacion, puntuacion: Puntuacion, inicio: Inicio): NuevoIntento {
-  const notas = m.notas()
+function intentoDe(elemento: string, m: MotorActuacion, notas: readonly NotaEsperada[], puntuacion: Puntuacion, inicio: Inicio): NuevoIntento {
   return {
     elemento,
     instrumento: INSTRUMENTO_ACTUAL,
@@ -73,12 +71,15 @@ function intentoDe(elemento: string, m: MotorActuacion, puntuacion: Puntuacion, 
  */
 export function useActuacion(elemento: string, lista: ListaNotas, grado: number) {
   const base = useBase()
-  const { abrir, soltar, actual, montado } = useCaptura()
   const motor = useRef<MotorActuacion | null>(null)
   const categorias = useRef(new Map<number, CategoriaResultado>())
   const inicio = useRef<Inicio | null>(null)
   const cerrado = useRef(false)
   const [vista, setVista] = useState<VistaActuacion>({ fase: 'inicio', ritmoPuntuado: null, compas: 1, final: null })
+  const alError = useCallback((motivo: MotivoFallo) => setVista((previa) => ({ ...previa, fase: 'error', motivo })), [])
+  const { arrancar, soltar, actual, montado } = useArranque(alError)
+  /** Notas del motor, leídas una vez al crearlo (no cambian): no se copian en cada fotograma. */
+  const notasMotor = useRef<readonly NotaEsperada[]>([])
 
   /** Guarda el intento (M4) y pasa al resultado; si no se puede guardar, el resultado sale igual, con su aviso. */
   const terminar = useCallback(
@@ -87,7 +88,7 @@ export function useActuacion(elemento: string, lista: ListaNotas, grado: number)
       try {
         const puntuacion = m.puntuacion()
         const empezado = inicio.current
-        const guardado = empezado ? await guardarIntento(base, intentoDe(elemento, m, puntuacion, empezado)).catch(() => null) : null
+        const guardado = empezado ? await guardarIntento(base, intentoDe(elemento, m, notasMotor.current, puntuacion, empezado)).catch(() => null) : null
         final = { puntuacion, cuentas: recuento(categorias.current.values()), guardado }
       } catch {
         if (montado()) setVista((previa) => ({ ...previa, fase: 'error', motivo: 'otro' }))
@@ -104,7 +105,7 @@ export function useActuacion(elemento: string, lista: ListaNotas, grado: number)
     const instante = actual()?.ahoraS()
     if (!m || instante === undefined || cerrado.current) return
     m.cerrarHasta(instante)
-    const notas = m.notas()
+    const notas = notasMotor.current
     m.resultados().forEach((resultado, indice) => {
       const nota = notas[indice]
       if (resultado && nota && !categorias.current.has(nota.i)) categorias.current.set(nota.i, categoriaDe(resultado, m.ritmoPuntuado))
@@ -141,35 +142,19 @@ export function useActuacion(elemento: string, lista: ListaNotas, grado: number)
     inicio.current = null
     cerrado.current = false
     setVista((previa) => ({ ...previa, fase: 'pidiendo', motivo: undefined, compas: 1, final: null }))
-    let oyente: Oyente | undefined
-    try {
-      const captura = await abrir((bloque, inicioS) => {
-        try {
-          oyente?.anadir(bloque, inicioS)
-        } catch {
-          oyente = undefined
-          soltar()
-          if (montado()) setVista((previa) => ({ ...previa, fase: 'error', motivo: 'otro' }))
-        }
-      })
-      if (!captura) return
-      const [listo, retardoMs] = await Promise.all([
-        crearOyente(captura.frecuenciaMuestreo, (nota) => motor.current?.oir(nota)),
-        // Si no se puede leer la calibración, se toca igual sin puntuar el ritmo (R-CAL-4), con su aviso.
-        retardoGuardado(base, captura).catch(() => null),
-      ])
-      if (!montado()) return
-      // La pista arranca cuando ya se puede oír, como en práctica.
-      const nuevo = crearMotorActuacion(lista, captura.ahoraS(), { grado, retardoMs })
-      motor.current = nuevo
-      inicio.current = { fecha: new Date(), retardoMs }
-      oyente = listo
-      setVista((previa) => ({ ...previa, fase: 'tocando', ritmoPuntuado: nuevo.ritmoPuntuado }))
-    } catch (error) {
-      soltar()
-      if (montado()) setVista((previa) => ({ ...previa, fase: 'error', motivo: error instanceof ErrorCaptura ? error.motivo : 'otro' }))
-    }
-  }, [abrir, base, grado, lista, montado, soltar])
+    await arrancar({
+      alNota: (nota) => motor.current?.oir(nota),
+      // Si no se puede leer la calibración, se toca igual sin puntuar el ritmo (R-CAL-4), con su aviso.
+      preparar: (captura) => retardoGuardado(base, captura).catch(() => null),
+      iniciar: (captura, retardoMs) => {
+        const nuevo = crearMotorActuacion(lista, captura.ahoraS(), { grado, retardoMs })
+        motor.current = nuevo
+        notasMotor.current = nuevo.notas()
+        inicio.current = { fecha: new Date(), retardoMs }
+        setVista((previa) => ({ ...previa, fase: 'tocando', ritmoPuntuado: nuevo.ritmoPuntuado }))
+      },
+    })
+  }, [arrancar, base, grado, lista])
 
   /** Para el lienzo, en cada fotograma: dónde va la pista y el resultado de cada nota decidida. */
   const leerPista = useCallback((): EstadoPista | null => {
@@ -177,7 +162,7 @@ export function useActuacion(elemento: string, lista: ListaNotas, grado: number)
     if (!m) return null
     const instante = actual()?.ahoraS()
     // Terminada (micrófono ya suelto), la pista se queda en el final de la última nota.
-    const ultima = m.notas().at(-1)
+    const ultima = notasMotor.current.at(-1)
     const posicion = instante === undefined ? (ultima ? ultima.inicio + ultima.duracion : 0) : m.posicion(instante)
     return { posicion, esperada: null, categorias: categorias.current }
   }, [actual])

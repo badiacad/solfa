@@ -1,9 +1,12 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { hashDe, hashDeLeccion } from '../../app/rutas.ts'
+import type { MotivoFallo } from '../../audio/captura/captura.ts'
 import { nombreEjercicio } from '../../contenido/textos.ts'
+import type { ListaNotas } from '../../data/esquema.ts'
 import { ICONO_CATEGORIA, TONO_CATEGORIA, type CategoriaResultado, type TonoCategoria } from '../../juego/categoria.ts'
 import { EtiquetaSeccion, Tarjeta } from '../../ui/Bloques.tsx'
+import { Boton } from '../../ui/Boton.tsx'
 import { FOCO, unirClases } from '../../ui/clases.ts'
 import { Icono } from '../../ui/Icono.tsx'
 import { Selector } from '../../ui/Selector.tsx'
@@ -52,6 +55,41 @@ export function EnlaceCalibrar() {
     <a href={hashDe('calibracion')} className={unirClases('font-semibold text-acento-texto underline', FOCO)}>
       {t('ajustes.calibrar')}
     </a>
+  )
+}
+
+/** Tempo (el primero de la lista) y número de compases, para la cabecera y el pie. */
+export function medidasDe(lista: ListaNotas): { ppm: number; compases: number } {
+  return { ppm: lista.tempo[0]?.ppm ?? 0, compases: Math.max(1, ...lista.notas.map((nota) => nota.compas)) }
+}
+
+interface PropsEmpezar {
+  /** Qué va a pasar en este modo. */
+  texto: string
+  /** Fase de la partida: pidiendo el micrófono, con error o sin empezar. */
+  fase: string
+  /** Por qué falló el micrófono (solo cuenta en la fase de error). */
+  motivo?: MotivoFallo
+  alEmpezar: () => void
+}
+
+/** Antes de tocar: qué va a pasar, para qué es el micrófono y, si falló, por qué (ui.md §7). */
+export function PantallaEmpezar({ texto, fase, motivo, alEmpezar }: PropsEmpezar) {
+  const { t } = useTranslation()
+  const pidiendo = fase === 'pidiendo'
+  return (
+    <Centrado>
+      <p className="m-0 text-cuerpo text-texto-suave">{texto}</p>
+      <p className="m-0 text-secundario text-texto-suave">{t('afinador.explicacion')}</p>
+      {fase === 'error' && motivo && (
+        <p role="alert" className="m-0 text-cuerpo font-semibold text-aviso">
+          {t(`afinador.error.${motivo}`)}
+        </p>
+      )}
+      <Boton onClick={alEmpezar} disabled={pidiendo}>
+        {t(pidiendo ? 'afinador.pidiendo' : 'juego.empezar')}
+      </Boton>
+    </Centrado>
   )
 }
 

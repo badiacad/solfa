@@ -1,14 +1,13 @@
 import { useCallback, useRef, useState } from 'react'
-import { ErrorCaptura, type MotivoFallo } from '../../audio/captura/captura.ts'
+import type { MotivoFallo } from '../../audio/captura/captura.ts'
 import { INSTRUMENTO_ACTUAL } from '../../contenido/catalogoActual.ts'
 import { useBase } from '../../data/BaseContexto.tsx'
 import type { ListaNotas, NotaEsperada } from '../../data/esquema.ts'
 import { guardarIntento } from '../../data/intentos.ts'
 import { errorMasRepetido, resumirPractica, type ErrorRepetido, type FalloPractica, type ResumenPractica } from '../../evaluacion/practica.ts'
 import { crearMotorPractica, type MotorPractica, type UltimaOida } from '../../juego/motorPractica.ts'
-import type { CategoriaResultado } from '../../juego/categoria.ts'
-import { crearOyente, type Oyente } from '../../juego/oyente.ts'
-import { useCaptura } from '../comun/useCaptura.ts'
+import type { EstadoPista } from './Lienzo.tsx'
+import { useArranque } from './useArranque.ts'
 
 export type FasePractica = 'inicio' | 'pidiendo' | 'tocando' | 'guardando' | 'terminado' | 'error'
 
@@ -39,13 +38,6 @@ export interface VistaPractica {
   final: FinalPractica | null
 }
 
-export interface EstadoPista {
-  posicion: number
-  esperada: number | null
-  /** Solo en actuación: resultado de cada nota decidida. */
-  categorias?: ReadonlyMap<number, CategoriaResultado>
-}
-
 const VISTA_INICIAL: Omit<VistaPractica, 'esperada' | 'tempoPorcentaje'> = { fase: 'inicio', ultimaOida: null, pausado: false, fallos: [], final: null }
 
 function vistaDe(motor: MotorPractica, fase: FasePractica): VistaPractica {
@@ -66,11 +58,12 @@ function vistaDe(motor: MotorPractica, fase: FasePractica): VistaPractica {
  */
 export function usePractica(elemento: string, lista: ListaNotas, tempoInicial: number) {
   const base = useBase()
-  const { abrir, soltar, actual, montado } = useCaptura()
   const motor = useRef<MotorPractica | null>(null)
   const inicio = useRef<Date | null>(null)
   const cerrado = useRef(false)
   const [vista, setVista] = useState<VistaPractica>(() => ({ ...VISTA_INICIAL, tempoPorcentaje: tempoInicial, esperada: lista.notas[0] ?? null }))
+  const alError = useCallback((motivo: MotivoFallo) => setVista((previa) => ({ ...previa, fase: 'error', motivo })), [])
+  const { arrancar, soltar, actual, montado } = useArranque(alError)
 
   /** Guarda el intento (M4, sin puntuación: R-PRAC-2) y pasa al resumen; si no se puede guardar, sale igual. */
   const terminar = useCallback(
@@ -127,34 +120,19 @@ export function usePractica(elemento: string, lista: ListaNotas, tempoInicial: n
     inicio.current = null
     cerrado.current = false
     setVista((previa) => ({ ...previa, fase: 'pidiendo', motivo: undefined }))
-    let oyente: Oyente | undefined
-    try {
-      const captura = await abrir((bloque, inicioS) => {
-        try {
-          oyente?.anadir(bloque, inicioS)
-        } catch {
-          // Un bloque roto no puede seguir llegando cada 5 ms: se suelta el micrófono y se avisa.
-          oyente = undefined
-          soltar()
-          if (montado()) setVista((previa) => ({ ...previa, fase: 'error', motivo: 'otro' }))
-        }
-      })
-      if (!captura) return
-      const listo = await crearOyente(captura.frecuenciaMuestreo, (nota) => {
+    await arrancar({
+      alNota: (nota) => {
         motor.current?.oir(nota)
         actualizar()
-      })
-      if (!montado()) return
-      // La pista arranca cuando ya se puede oír (aubio y pitchy cargados): ninguna nota se pierde en la espera.
-      motor.current = crearMotorPractica(lista, captura.ahoraS(), tempoInicial)
-      inicio.current = new Date()
-      oyente = listo
-      actualizar()
-    } catch (error) {
-      soltar()
-      if (montado()) setVista((previa) => ({ ...previa, fase: 'error', motivo: error instanceof ErrorCaptura ? error.motivo : 'otro' }))
-    }
-  }, [abrir, lista, actualizar, soltar, montado, tempoInicial])
+      },
+      preparar: () => Promise.resolve(),
+      iniciar: (captura) => {
+        motor.current = crearMotorPractica(lista, captura.ahoraS(), tempoInicial)
+        inicio.current = new Date()
+        actualizar()
+      },
+    })
+  }, [arrancar, lista, actualizar, tempoInicial])
 
   const cambiarTempo = useCallback(
     (pasos: number) => {

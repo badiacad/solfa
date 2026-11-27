@@ -12,7 +12,7 @@ import { EtiquetaSeccion, Tarjeta } from '../../ui/Bloques.tsx'
 import { Boton } from '../../ui/Boton.tsx'
 import { unirClases } from '../../ui/clases.ts'
 import { Icono } from '../../ui/Icono.tsx'
-import { BOTON_REDONDO, Cabecera, Centrado, type ModoJuego } from './Comunes.tsx'
+import { BOTON_REDONDO, Cabecera, medidasDe, PantallaEmpezar, type ModoJuego } from './Comunes.tsx'
 import { Lienzo } from './Lienzo.tsx'
 import { PartidaActuacion } from './PartidaActuacion.tsx'
 import { Resultado } from './Resultado.tsx'
@@ -52,18 +52,7 @@ function Superpuesto({ vista, alEmpezar }: { vista: VistaPractica; alEmpezar: ()
   if (vista.fase === 'tocando' && vista.esperada) return <TeEspero esperada={vista.esperada} ultimaOida={vista.ultimaOida} />
   if (vista.fase === 'tocando' || vista.fase === 'guardando' || vista.fase === 'terminado') return null
   return (
-    <Centrado>
-      <p className="m-0 text-cuerpo text-texto-suave">{t('juego.antes')}</p>
-      <p className="m-0 text-secundario text-texto-suave">{t('afinador.explicacion')}</p>
-      {vista.fase === 'error' && vista.motivo && (
-        <p role="alert" className="m-0 text-cuerpo font-semibold text-aviso">
-          {t(`afinador.error.${vista.motivo}`)}
-        </p>
-      )}
-      <Boton onClick={alEmpezar} disabled={vista.fase === 'pidiendo'}>
-        {t(vista.fase === 'pidiendo' ? 'afinador.pidiendo' : 'juego.empezar')}
-      </Boton>
-    </Centrado>
+    <PantallaEmpezar texto={t('juego.antes')} fase={vista.fase} motivo={vista.motivo} alEmpezar={alEmpezar} />
   )
 }
 
@@ -82,8 +71,7 @@ function PartidaPractica({ datos, tempoInicial, alCambiarModo, alTerminar }: Pro
   useEffect(() => {
     if (final) alTerminar(final)
   }, [final, alTerminar])
-  const ppm = datos.lista.tempo[0]?.ppm ?? 0
-  const compases = Math.max(1, ...datos.lista.notas.map((nota) => nota.compas))
+  const { ppm, compases } = medidasDe(datos.lista)
   const compasActual = vista.esperada?.compas ?? compases
   const tocando = vista.fase === 'tocando'
 
