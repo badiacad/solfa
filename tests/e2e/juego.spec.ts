@@ -29,10 +29,30 @@ test.describe('vista de juego en práctica', () => {
     await expect(page.getByText('Mi · cuerda 1 · traste 0')).toBeVisible({ timeout: 10_000 })
     await expect(page.getByText('Sin puntuación · compás 1 de 4')).toBeVisible()
 
-    await expect(page.getByText('¡Hecho! Has tocado todas las notas.')).toBeVisible({ timeout: ESPERA_FINAL_MS })
-    await expect(page.getByText('Sin ningún fallo.')).toBeVisible()
-    await page.getByRole('link', { name: 'Volver a la lección' }).click()
+    // P8: el resumen de práctica sustituye a la vista de juego, con el intento ya guardado.
+    await expect(page.getByRole('heading', { level: 1, name: 'Práctica terminada' })).toBeVisible({ timeout: ESPERA_FINAL_MS })
+    await expect(page.getByText('Sigue al 100 %')).toBeVisible()
+    await expect(page.getByText('No has fallado ninguna nota de 8: este tempo te va bien.')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Dónde más fallaste' })).toHaveCount(0)
+
+    await page.getByRole('button', { name: 'Pasar a actuación' }).click()
+    await expect(page.getByRole('radio', { name: 'Actuación' })).toBeChecked()
+    await page.getByRole('link', { name: 'Salir del ejercicio' }).click()
     await expect(page).toHaveURL(/#\/leccion\/gtr\.g1\.l01$/)
+  })
+
+  test('tras practicar más despacio sin fallos sugiere subir el tempo y deja practicar a ese tempo', async ({ page }) => {
+    await abrirApp(page, '/#/juego/gtr.g1.e01')
+    await page.getByRole('button', { name: 'Empezar' }).click()
+    await expect(page.getByText('Mi · cuerda 1 · traste 0')).toBeVisible({ timeout: 10_000 })
+    await page.getByRole('button', { name: 'Bajar el tempo' }).click()
+    await page.getByRole('button', { name: 'Bajar el tempo' }).click()
+    await expect(page.getByText('♩ 54 · 90 %')).toBeVisible()
+
+    await expect(page.getByText('Sube al 95 %')).toBeVisible({ timeout: ESPERA_FINAL_MS })
+    await page.getByRole('button', { name: 'Practicar al 95 %' }).click()
+    await expect(page.getByText('♩ 57 · 95 %')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Empezar' })).toBeVisible()
   })
 
   test('el tempo se cambia en pasos del 5 % y la pausa se alterna', async ({ page }) => {

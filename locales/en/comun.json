@@ -257,10 +257,6 @@
     "subirTempo": "Speed up",
     "tempoValor": "♩ {{ppm}} · {{porcentaje}} %",
     "estado": "No score · bar {{compas}} of {{total}}",
-    "terminado": "Done! You played every note.",
-    "fallos_zero": "No mistakes at all.",
-    "fallos_one": "You missed one note at some point.",
-    "fallos_other": "You missed {{count}} notes at some point.",
     "repetir": "Play again",
     "volverLeccion": "Back to the lesson",
     "noExiste": "This exercise doesn't exist.",
@@ -317,5 +313,39 @@
     "leccionSuperada": "Lesson passed",
     "sinGuardar": "This attempt couldn't be saved.",
     "siguiente": "Next: exercise {{numero}}"
+  },
+  "resumen": {
+    "titulo": "Practice · Exercise {{numero}}",
+    "terminada": "Practice finished",
+    "minutos_one": "{{count}} min playing",
+    "minutos_other": "{{count}} min playing",
+    "menosDeUnMinuto": "Under 1 min playing",
+    "sinNota": "practice has no score, just hints to improve.",
+    "tempoSugerido": "Suggested tempo",
+    "tempo": {
+      "baja": "Go down to {{porcentaje}} %",
+      "sube": "Go up to {{porcentaje}} %",
+      "mantiene": "Stay at {{porcentaje}} %"
+    },
+    "motivo": {
+      "baja_zero": "You missed none of the {{total}} notes: slower, steadier.",
+      "baja_one": "You missed {{count}} of {{total}} notes: slower, steadier.",
+      "baja_other": "You missed {{count}} of {{total}} notes: slower, steadier.",
+      "sube_zero": "You missed none of the {{total}} notes: you can go a little faster.",
+      "sube_one": "You missed {{count}} of {{total}} notes: you can go a little faster.",
+      "sube_other": "You missed {{count}} of {{total}} notes: you can go a little faster.",
+      "mantiene_zero": "You missed none of the {{total}} notes: this tempo suits you.",
+      "mantiene_one": "You missed {{count}} of {{total}} notes: this tempo suits you.",
+      "mantiene_other": "You missed {{count}} of {{total}} notes: this tempo suits you."
+    },
+    "dondeFallaste": "Where you missed most",
+    "compas": "Bar {{compas}}",
+    "fallos_one": "{{count}} miss",
+    "fallos_other": "{{count}} misses",
+    "seRepite": "What repeats most",
+    "tocas": "You play {{oida}} when it should be {{esperada}}",
+    "practicarAl": "Practise at {{porcentaje}} %",
+    "pasarActuacion": "Switch to performance",
+    "tocasEnTraste": "You play {{oida}} when it should be {{esperada}} (fret {{oido}} instead of {{esperado}})"
   }
 }

@@ -8,7 +8,23 @@ export interface FalloPractica {
   compas: number
   /** Tipo de fallo; lo usan las estadísticas y los puntos débiles (R-STAT). */
   tipo: Exclude<ResultadoTono, 'correcta'>
+  /** Nota esperada y nota que sonó (MIDI), para el error que más se repite (P8). */
+  midiEsperado: number
+  midiOido: number
+  /** Traste de la nota esperada (guitarra y bajo), para decir en qué traste sonó la otra. */
+  trasteEsperado?: number
 }
+
+export interface ErrorRepetido {
+  midiEsperado: number
+  midiOido: number
+  /** Traste de la nota esperada la primera vez que se falló así. */
+  trasteEsperado?: number
+  veces: number
+}
+
+/** Un error cuenta como "el que más se repite" desde 2 veces: una sola vez no es una costumbre. */
+export const VECES_ERROR_REPETIDO = 2
 
 export interface CompasFallado {
   compas: number
@@ -18,6 +34,8 @@ export interface CompasFallado {
 export interface ResumenPractica {
   /** Compases con más fallos, de más a menos (R-PRAC-4). */
   compasesMasFallados: CompasFallado[]
+  /** Notas distintas que tuvieron al menos un fallo. */
+  notasFalladas: number
   /** Notas que tuvieron al menos un fallo, sobre el total (0–1). */
   fraccionFallada: number
   /** Tempo sugerido para la próxima vez, en % del original. */
@@ -58,6 +76,25 @@ export function tempoSugerido(tempoActualPorcentaje: number, fraccionFallada: nu
 }
 
 /**
+ * El error que más se repite (P8, maqueta `Resumen-Practica`): la pareja nota esperada → nota que sonó más
+ * frecuente; a igualdad, la que pasó antes. `null` si ninguna se repite.
+ */
+export function errorMasRepetido(fallos: readonly FalloPractica[]): ErrorRepetido | null {
+  const veces = new Map<string, ErrorRepetido>()
+  for (const { midiEsperado, midiOido, trasteEsperado } of fallos) {
+    const clave = `${midiEsperado}>${midiOido}`
+    const previo = veces.get(clave)
+    if (previo) previo.veces += 1
+    else veces.set(clave, { midiEsperado, midiOido, trasteEsperado, veces: 1 })
+  }
+  let mejor: ErrorRepetido | null = null
+  for (const error of veces.values()) {
+    if (error.veces >= VECES_ERROR_REPETIDO && (!mejor || error.veces > mejor.veces)) mejor = error
+  }
+  return mejor
+}
+
+/**
  * Resumen sin nota del modo práctica (R-PRAC-2, R-PRAC-4). La fracción fallada cuenta notas distintas
  * con algún fallo: repetir una nota hasta acertarla no la cuenta dos veces. Sin notas, el tempo no cambia.
  */
@@ -71,6 +108,7 @@ export function resumirPractica(
   const fraccionFallada = totalNotas > 0 ? notasFalladas / totalNotas : 0
   return {
     compasesMasFallados: compasesMasFallados(fallos),
+    notasFalladas,
     fraccionFallada,
     tempoSugeridoPorcentaje:
       totalNotas > 0 ? tempoSugerido(tempoActualPorcentaje, fraccionFallada) : tempoActualPorcentaje,

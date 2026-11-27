@@ -257,10 +257,6 @@
     "subirTempo": "Puja el tempo",
     "tempoValor": "♩ {{ppm}} · {{porcentaje}} %",
     "estado": "Sense puntuació · compàs {{compas}} de {{total}}",
-    "terminado": "Fet! Has tocat totes les notes.",
-    "fallos_zero": "Sense cap error.",
-    "fallos_one": "Has fallat una nota alguna vegada.",
-    "fallos_other": "Has fallat {{count}} notes alguna vegada.",
     "repetir": "Repeteix",
     "volverLeccion": "Torna a la lliçó",
     "noExiste": "Aquest exercici no existeix.",
@@ -317,5 +313,39 @@
     "leccionSuperada": "Lliçó superada",
     "sinGuardar": "No s'ha pogut desar aquest intent.",
     "siguiente": "Següent: exercici {{numero}}"
+  },
+  "resumen": {
+    "titulo": "Pràctica · Exercici {{numero}}",
+    "terminada": "Pràctica acabada",
+    "minutos_one": "{{count}} min tocant",
+    "minutos_other": "{{count}} min tocant",
+    "menosDeUnMinuto": "Menys d'1 min tocant",
+    "sinNota": "en pràctica no hi ha nota, només pistes per millorar.",
+    "tempoSugerido": "Tempo suggerit",
+    "tempo": {
+      "baja": "Baixa al {{porcentaje}} %",
+      "sube": "Puja al {{porcentaje}} %",
+      "mantiene": "Segueix al {{porcentaje}} %"
+    },
+    "motivo": {
+      "baja_zero": "No has fallat cap nota de {{total}}: més a poc a poc, més segur.",
+      "baja_one": "Has fallat {{count}} de {{total}} notes: més a poc a poc, més segur.",
+      "baja_other": "Has fallat {{count}} de {{total}} notes: més a poc a poc, més segur.",
+      "sube_zero": "No has fallat cap nota de {{total}}: pots anar una mica més ràpid.",
+      "sube_one": "Has fallat {{count}} de {{total}} notes: pots anar una mica més ràpid.",
+      "sube_other": "Has fallat {{count}} de {{total}} notes: pots anar una mica més ràpid.",
+      "mantiene_zero": "No has fallat cap nota de {{total}}: aquest tempo et va bé.",
+      "mantiene_one": "Has fallat {{count}} de {{total}} notes: aquest tempo et va bé.",
+      "mantiene_other": "Has fallat {{count}} de {{total}} notes: aquest tempo et va bé."
+    },
+    "dondeFallaste": "On has fallat més",
+    "compas": "Compàs {{compas}}",
+    "fallos_one": "{{count}} errada",
+    "fallos_other": "{{count}} errades",
+    "seRepite": "El que més es repeteix",
+    "tocas": "Toques {{oida}} quan toca {{esperada}}",
+    "practicarAl": "Practicar al {{porcentaje}} %",
+    "pasarActuacion": "Passar a actuació",
+    "tocasEnTraste": "Toques {{oida}} quan toca {{esperada}} (trast {{oido}} en lloc del {{esperado}})"
   }
 }

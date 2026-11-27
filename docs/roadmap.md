@@ -128,7 +128,7 @@ Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de to
 | V1.25b | P7 · Vista de juego en actuación: elegir el modo, resultado de cada nota con color e icono (ui.md §4.1), progreso por compases y leyenda, aviso sin calibración | V1.25a, V1.24c | hecho | Test e2e en Chromium con micrófono simulado; revisión visual |
 | V1.26a | Guardado del intento (M4): intento y detalle; en actuación, mejor puntuación y estrellas del ejercicio y lección superada (R-PROG-1, R-PROG-2) | V1.25b | hecho | Tests unitarios con fake-indexeddb |
 | V1.26b | P8 · Resultado de la actuación (maqueta `Resultado`): estrellas, puntuación, desglose con pesos, recuento por resultado, objetivo y siguiente ejercicio; guarda el intento | V1.26a | hecho | Test e2e: el intento queda guardado y desbloquea la lección |
-| V1.26c | P8 · Resumen de práctica (maqueta `Resumen-Practica`, R-PRAC-4): tiempo, tempo sugerido, compases más fallados y error que más se repite; guarda el intento | V1.26a | en curso | Test e2e con micrófono simulado |
+| V1.26c | P8 · Resumen de práctica (maqueta `Resumen-Practica`, R-PRAC-4): tiempo, tempo sugerido, compases más fallados y error que más se repite; guarda el intento | V1.26a | hecho | Test e2e con micrófono simulado |
 | V1.27 | P14 · Ajustes en mínimo: itinerario, objetivo, idioma, tema y calibración | V1.21, V1.22 | hecho | Test e2e de cada ajuste |
 | **Cierre** |  |  |  |  |
 | V1.28 | Prueba técnica del inicio de sesión con Google (R5); el usuario crea el proyecto de Firebase y su `.env` | V1.9 | pendiente | Entrar y salir en la PWA del iPhone, el Android y el PC |

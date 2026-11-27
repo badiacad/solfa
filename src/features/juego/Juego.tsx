@@ -1,9 +1,10 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { hashDeLeccion } from '../../app/rutas.ts'
 import { nombreNota } from '../../contenido/notas.ts'
 import type { NotaEsperada } from '../../data/esquema.ts'
 import { consejoDe } from '../../juego/consejo.ts'
+import { TEMPO_MAXIMO } from '../../juego/motorPractica.ts'
 import type { UltimaOida } from '../../juego/motorPractica.ts'
 import { EtiquetaSeccion, Tarjeta } from '../../ui/Bloques.tsx'
 import { Boton } from '../../ui/Boton.tsx'
@@ -15,7 +16,8 @@ import { PartidaActuacion } from './PartidaActuacion.tsx'
 import { Resultado } from './Resultado.tsx'
 import type { FinalActuacion } from './useActuacion.ts'
 import { useEjercicio, type DatosEjercicio } from './useEjercicio.ts'
-import { usePractica, type VistaPractica } from './usePractica.ts'
+import { ResumenPractica } from './ResumenPractica.tsx'
+import { usePractica, type FinalPractica, type VistaPractica } from './usePractica.ts'
 
 const PORCENTAJE = 100
 function useNombres() {
@@ -49,29 +51,10 @@ function TeEspero({ esperada, ultimaOida }: { esperada: NotaEsperada; ultimaOida
   )
 }
 
-function Superpuesto({ vista, alEmpezar, alRepetir, leccion }: { vista: VistaPractica; alEmpezar: () => void; alRepetir: () => void; leccion: string }) {
+function Superpuesto({ vista, alEmpezar }: { vista: VistaPractica; alEmpezar: () => void }) {
   const { t } = useTranslation()
   if (vista.fase === 'tocando' && vista.esperada) return <TeEspero esperada={vista.esperada} ultimaOida={vista.ultimaOida} />
-  if (vista.fase === 'terminado') {
-    return (
-      <Centrado>
-        <Icono nombre="marca" tamano={32} trazo={2.4} className="text-correcto" />
-        <p role="status" className="m-0 font-titulos text-titulo2">
-          {t('juego.terminado')}
-        </p>
-        <p className="m-0 text-secundario text-texto-suave">{t('juego.fallos', { count: new Set(vista.fallos.map((f) => f.i)).size })}</p>
-        <div className="flex gap-3">
-          <Boton variante="secundario" onClick={alRepetir}>
-            {t('juego.repetir')}
-          </Boton>
-          <Boton asChild>
-            <a href={hashDeLeccion(leccion)}>{t('juego.volverLeccion')}</a>
-          </Boton>
-        </div>
-      </Centrado>
-    )
-  }
-  if (vista.fase === 'tocando') return null
+  if (vista.fase === 'tocando' || vista.fase === 'guardando' || vista.fase === 'terminado') return null
   return (
     <Centrado>
       <p className="m-0 text-cuerpo text-texto-suave">{t('juego.antes')}</p>
@@ -88,9 +71,21 @@ function Superpuesto({ vista, alEmpezar, alRepetir, leccion }: { vista: VistaPra
   )
 }
 
-function PartidaPractica({ datos, alRepetir, alCambiarModo }: { datos: DatosEjercicio; alRepetir: () => void; alCambiarModo: (modo: ModoJuego) => void }) {
+interface PropsPractica {
+  datos: DatosEjercicio
+  tempoInicial: number
+  alCambiarModo: (modo: ModoJuego) => void
+  /** Con el intento ya guardado (o sin poder guardarlo): la vista de juego pasa al resumen (P8). */
+  alTerminar: (final: FinalPractica) => void
+}
+
+function PartidaPractica({ datos, tempoInicial, alCambiarModo, alTerminar }: PropsPractica) {
   const { t } = useTranslation()
-  const { vista, empezar, cambiarTempo, alternarPausa, leerPista } = usePractica(datos.lista)
+  const { vista, empezar, cambiarTempo, alternarPausa, leerPista } = usePractica(datos.id, datos.lista, tempoInicial)
+  const final = vista.fase === 'terminado' ? vista.final : null
+  useEffect(() => {
+    if (final) alTerminar(final)
+  }, [final, alTerminar])
   const ppm = datos.lista.tempo[0]?.ppm ?? 0
   const compases = Math.max(1, ...datos.lista.notas.map((nota) => nota.compas))
   const compasActual = vista.esperada?.compas ?? compases
@@ -112,7 +107,7 @@ function PartidaPractica({ datos, alRepetir, alCambiarModo }: { datos: DatosEjer
 
       <div className="relative min-h-0 flex-1 overflow-hidden px-4">
         <Lienzo lista={datos.lista} leer={leerPista} etiqueta={t('juego.pista')} />
-        <Superpuesto vista={vista} alEmpezar={() => void empezar()} alRepetir={alRepetir} leccion={datos.leccion} />
+        <Superpuesto vista={vista} alEmpezar={() => void empezar()} />
       </div>
 
       <footer className="flex h-16 shrink-0 items-center gap-3.5 border-t border-borde px-5">
@@ -147,6 +142,8 @@ function Aviso({ datos, texto }: { datos: DatosEjercicio | null; texto: string }
   )
 }
 
+type Final = { modo: 'actuacion'; datos: FinalActuacion } | { modo: 'practica'; datos: FinalPractica }
+
 /** P7 · Vista de juego (ui.md §4, maquetas `Juego-Practica`, `Juego-Actuacion` y `Juego-PC`). Sin menú: solo salir. */
 export function Juego({ id, actuacion = false }: { id: string; actuacion?: boolean }) {
   const { t } = useTranslation()
@@ -154,16 +151,31 @@ export function Juego({ id, actuacion = false }: { id: string; actuacion?: boole
   // Repetir o cambiar de modo crea una partida nueva desde cero (motor, oyente y micrófono).
   const [partida, setPartida] = useState(0)
   const [modo, setModo] = useState<ModoJuego>(actuacion ? 'actuacion' : 'practica')
-  // Al acabar una actuación, la pantalla de resultado (P8) sustituye a la vista de juego, en cualquier orientación.
-  const [final, setFinal] = useState<FinalActuacion | null>(null)
-  const repetir = useCallback(() => {
+  const [tempoPractica, setTempoPractica] = useState(TEMPO_MAXIMO)
+  // Al acabar, el resultado o el resumen (P8) sustituyen a la vista de juego, en cualquier orientación.
+  const [final, setFinal] = useState<Final | null>(null)
+  const nuevaPartida = useCallback((nuevoModo: ModoJuego, tempo: number = TEMPO_MAXIMO) => {
+    setModo(nuevoModo)
+    setTempoPractica(tempo)
     setFinal(null)
     setPartida((n) => n + 1)
   }, [])
+  const alTerminarActuacion = useCallback((datosFinal: FinalActuacion) => setFinal({ modo: 'actuacion', datos: datosFinal }), [])
+  const alTerminarPractica = useCallback((datosFinal: FinalPractica) => setFinal({ modo: 'practica', datos: datosFinal }), [])
   if (datos === undefined) return null
   if (datos === null) return <Aviso datos={null} texto={t('juego.noExiste')} />
   if (datos.estadoLeccion === 'bloqueada') return <Aviso datos={datos} texto={t('leccion.bloqueada')} />
-  if (final) return <Resultado datos={datos} final={final} alRepetir={repetir} />
+  if (final?.modo === 'actuacion') return <Resultado datos={datos} final={final.datos} alRepetir={() => nuevaPartida('actuacion')} />
+  if (final?.modo === 'practica') {
+    return (
+      <ResumenPractica
+        datos={datos}
+        final={final.datos}
+        alPracticar={(tempo) => nuevaPartida('practica', tempo)}
+        alPasarActuacion={() => nuevaPartida('actuacion')}
+      />
+    )
+  }
 
   return (
     <>
@@ -174,9 +186,9 @@ export function Juego({ id, actuacion = false }: { id: string; actuacion?: boole
       </section>
       <section className="flex h-dvh flex-col portrait:max-lg:hidden">
         {modo === 'practica' ? (
-          <PartidaPractica key={partida} datos={datos} alRepetir={repetir} alCambiarModo={setModo} />
+          <PartidaPractica key={partida} datos={datos} tempoInicial={tempoPractica} alCambiarModo={setModo} alTerminar={alTerminarPractica} />
         ) : (
-          <PartidaActuacion key={partida} datos={datos} alCambiarModo={setModo} alTerminar={setFinal} />
+          <PartidaActuacion key={partida} datos={datos} alCambiarModo={setModo} alTerminar={alTerminarActuacion} />
         )}
       </section>
     </>

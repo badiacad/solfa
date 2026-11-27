@@ -52,8 +52,8 @@ describe('crearMotorPractica (R-PRAC-1)', () => {
 
     expect(motor.esperada()?.i).toBe(0)
     expect(motor.fallos()).toEqual([
-      { i: 0, compas: 1, tipo: 'equivocada' },
-      { i: 0, compas: 1, tipo: 'octava' },
+      { i: 0, compas: 1, tipo: 'equivocada', midiEsperado: MI, midiOido: SOL, trasteEsperado: 0 },
+      { i: 0, compas: 1, tipo: 'octava', midiEsperado: MI, midiOido: MI + 12, trasteEsperado: 0 },
     ])
     expect(motor.ultimaOida()).toMatchObject({ midi: MI + 12, resultado: 'octava' })
   })

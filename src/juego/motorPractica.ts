@@ -100,7 +100,14 @@ export function crearMotorPractica(lista: ListaNotas, inicioS: number, tempoPorc
         fijarBase(Math.max(nota.instanteS, baseS))
         indice += 1
       } else {
-        if (fallos.length < FALLOS_MAXIMOS) fallos.push({ i: esperada.i, compas: esperada.compas, tipo: resultado })
+        if (fallos.length < FALLOS_MAXIMOS) fallos.push({
+            i: esperada.i,
+            compas: esperada.compas,
+            tipo: resultado,
+            midiEsperado: esperada.midi,
+            midiOido: nota.midi,
+            ...(esperada.traste !== undefined && { trasteEsperado: esperada.traste }),
+          })
       }
       return resultado
     },

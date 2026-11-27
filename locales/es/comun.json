@@ -257,10 +257,6 @@
     "subirTempo": "Subir el tempo",
     "tempoValor": "♩ {{ppm}} · {{porcentaje}} %",
     "estado": "Sin puntuación · compás {{compas}} de {{total}}",
-    "terminado": "¡Hecho! Has tocado todas las notas.",
-    "fallos_zero": "Sin ningún fallo.",
-    "fallos_one": "Fallaste una nota alguna vez.",
-    "fallos_other": "Fallaste {{count}} notas alguna vez.",
     "repetir": "Repetir",
     "volverLeccion": "Volver a la lección",
     "noExiste": "Este ejercicio no existe.",
@@ -317,5 +313,39 @@
     "leccionSuperada": "Lección superada",
     "sinGuardar": "No se ha podido guardar este intento.",
     "siguiente": "Siguiente: ejercicio {{numero}}"
+  },
+  "resumen": {
+    "titulo": "Práctica · Ejercicio {{numero}}",
+    "terminada": "Práctica terminada",
+    "minutos_one": "{{count}} min tocando",
+    "minutos_other": "{{count}} min tocando",
+    "menosDeUnMinuto": "Menos de 1 min tocando",
+    "sinNota": "en práctica no hay nota, solo pistas para mejorar.",
+    "tempoSugerido": "Tempo sugerido",
+    "tempo": {
+      "baja": "Baja al {{porcentaje}} %",
+      "sube": "Sube al {{porcentaje}} %",
+      "mantiene": "Sigue al {{porcentaje}} %"
+    },
+    "motivo": {
+      "baja_zero": "No has fallado ninguna nota de {{total}}: más despacio, más seguro.",
+      "baja_one": "Has fallado {{count}} de {{total}} notas: más despacio, más seguro.",
+      "baja_other": "Has fallado {{count}} de {{total}} notas: más despacio, más seguro.",
+      "sube_zero": "No has fallado ninguna nota de {{total}}: puedes ir un poco más rápido.",
+      "sube_one": "Has fallado {{count}} de {{total}} notas: puedes ir un poco más rápido.",
+      "sube_other": "Has fallado {{count}} de {{total}} notas: puedes ir un poco más rápido.",
+      "mantiene_zero": "No has fallado ninguna nota de {{total}}: este tempo te va bien.",
+      "mantiene_one": "Has fallado {{count}} de {{total}} notas: este tempo te va bien.",
+      "mantiene_other": "Has fallado {{count}} de {{total}} notas: este tempo te va bien."
+    },
+    "dondeFallaste": "Dónde más fallaste",
+    "compas": "Compás {{compas}}",
+    "fallos_one": "{{count}} fallo",
+    "fallos_other": "{{count}} fallos",
+    "seRepite": "Lo que más se repite",
+    "tocas": "Tocas {{oida}} cuando toca {{esperada}}",
+    "practicarAl": "Practicar al {{porcentaje}} %",
+    "pasarActuacion": "Pasar a actuación",
+    "tocasEnTraste": "Tocas {{oida}} cuando toca {{esperada}} (traste {{oido}} en vez de {{esperado}})"
   }
 }

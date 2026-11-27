@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { compasesMasFallados, resumirPractica, tempoSugerido, type FalloPractica } from './practica.ts'
+import { compasesMasFallados, errorMasRepetido, resumirPractica, tempoSugerido, type FalloPractica } from './practica.ts'
 
-function fallo(i: number, compas: number, tipo: FalloPractica['tipo'] = 'equivocada'): FalloPractica {
-  return { i, compas, tipo }
+const MI = 64
+const FA = 65
+const SOL = 67
+
+function fallo(i: number, compas: number, tipo: FalloPractica['tipo'] = 'equivocada', midiOido = FA, midiEsperado = SOL): FalloPractica {
+  return { i, compas, tipo, midiEsperado, midiOido }
 }
 
 describe('compasesMasFallados (R-PRAC-4)', () => {
@@ -87,5 +91,33 @@ describe('resumirPractica', () => {
 
   it.each([-1, 1.5, Number.NaN])('rechaza un total de notas no válido (%s)', (total) => {
     expect(() => resumirPractica([], total, 100)).toThrow(RangeError)
+  })
+})
+
+describe('errorMasRepetido (P8)', () => {
+  it('devuelve la pareja esperada → oída más repetida', () => {
+    const fallos = [fallo(0, 1, 'equivocada', FA), fallo(1, 1, 'equivocada', MI), fallo(2, 2, 'equivocada', MI), fallo(3, 2, 'equivocada', FA), fallo(4, 3, 'equivocada', MI)]
+
+    expect(errorMasRepetido(fallos)).toEqual({ midiEsperado: SOL, midiOido: MI, veces: 3 })
+  })
+
+  it('a igualdad gana la que pasó antes', () => {
+    expect(errorMasRepetido([fallo(0, 1, 'equivocada', FA), fallo(1, 1, 'equivocada', MI), fallo(2, 1, 'equivocada', MI), fallo(3, 1, 'equivocada', FA)])).toMatchObject({ midiOido: FA, veces: 2 })
+  })
+
+  it('sin fallos o sin ninguno repetido no hay error repetido', () => {
+    expect(errorMasRepetido([])).toBeNull()
+    expect(errorMasRepetido([fallo(0, 1, 'equivocada', FA), fallo(1, 1, 'equivocada', MI)])).toBeNull()
+  })
+})
+
+describe('resumirPractica · notas falladas', () => {
+  it('cuenta notas distintas dentro de la lista', () => {
+    expect(resumirPractica([fallo(0, 1), fallo(0, 1), fallo(2, 1), fallo(9, 3)], 4, 100).notasFalladas).toBe(2)
+  })
+
+  it('el error repetido conserva el traste de la nota esperada', () => {
+    const conTraste = { ...fallo(0, 1), trasteEsperado: 3 }
+    expect(errorMasRepetido([conTraste, conTraste])?.trasteEsperado).toBe(3)
   })
 })

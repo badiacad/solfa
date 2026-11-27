@@ -3,12 +3,11 @@ import { hashDeJuego, hashDeLeccion } from '../../app/rutas.ts'
 import type { Puntuacion } from '../../evaluacion/puntuacion.ts'
 import { PESOS_INSTRUMENTO, UMBRALES_ESTRELLAS } from '../../evaluacion/reglas.ts'
 import { ORDEN_RECUENTO } from '../../juego/categoria.ts'
-import { BarraProgreso, EtiquetaSeccion, Estrellas, Tarjeta } from '../../ui/Bloques.tsx'
+import { BarraProgreso, Estrellas, Tarjeta } from '../../ui/Bloques.tsx'
 import { Boton } from '../../ui/Boton.tsx'
-import { FOCO, unirClases } from '../../ui/clases.ts'
 import { etiquetaEstrellas } from '../../ui/estrellas.ts'
 import { Icono } from '../../ui/Icono.tsx'
-import { EnlaceCalibrar, IconoCategoria } from './Comunes.tsx'
+import { CabeceraCierre, EnlaceCalibrar, IconoCategoria } from './Comunes.tsx'
 import type { FinalActuacion } from './useActuacion.ts'
 import type { DatosEjercicio } from './useEjercicio.ts'
 
@@ -142,12 +141,7 @@ export function Resultado({ datos, final, alRepetir }: { datos: DatosEjercicio; 
 
   return (
     <section className="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-margen-movil pt-5 pb-7">
-      <div className="flex h-tactil items-center justify-between">
-        <EtiquetaSeccion>{t('resultado.titulo', { numero: datos.numero })}</EtiquetaSeccion>
-        <a href={hashDeLeccion(datos.leccion)} aria-label={t('juego.volverLeccion')} className={unirClases('-mr-2.5 flex size-tactil items-center justify-center text-texto', FOCO)}>
-          <Icono nombre="cerrar" tamano={20} trazo={1.8} />
-        </a>
-      </div>
+      <CabeceraCierre etiqueta={t('resultado.titulo', { numero: datos.numero })} leccion={datos.leccion} />
 
       <div className="mt-5 flex flex-col items-center gap-2.5 text-center">
         <Estrellas conseguidas={puntuacion.estrellas} tamano={TAMANO_ESTRELLA_RESULTADO} etiqueta={etiquetaEstrellas(t)} />

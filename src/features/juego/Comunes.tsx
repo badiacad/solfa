@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { hashDe, hashDeLeccion } from '../../app/rutas.ts'
 import { nombreEjercicio } from '../../contenido/textos.ts'
 import { ICONO_CATEGORIA, TONO_CATEGORIA, type CategoriaResultado, type TonoCategoria } from '../../juego/categoria.ts'
-import { Tarjeta } from '../../ui/Bloques.tsx'
+import { EtiquetaSeccion, Tarjeta } from '../../ui/Bloques.tsx'
 import { FOCO, unirClases } from '../../ui/clases.ts'
 import { Icono } from '../../ui/Icono.tsx'
 import { Selector } from '../../ui/Selector.tsx'
@@ -29,6 +29,19 @@ export function IconoCategoria({ categoria }: { categoria: CategoriaResultado })
     <span aria-hidden="true" className={unirClases('font-semibold', CLASE_TONO[TONO_CATEGORIA[categoria]])}>
       {ICONO_CATEGORIA[categoria]}
     </span>
+  )
+}
+
+/** Cabecera de las pantallas de fin de ejercicio (P8): qué fue y cerrar, que vuelve a la lección. */
+export function CabeceraCierre({ etiqueta, leccion }: { etiqueta: string; leccion: string }) {
+  const { t } = useTranslation()
+  return (
+    <div className="flex h-tactil items-center justify-between">
+      <EtiquetaSeccion>{etiqueta}</EtiquetaSeccion>
+      <a href={hashDeLeccion(leccion)} aria-label={t('juego.volverLeccion')} className={unirClases('-mr-2.5 flex size-tactil items-center justify-center text-texto', FOCO)}>
+        <Icono nombre="cerrar" tamano={20} trazo={1.8} />
+      </a>
+    </div>
   )
 }
 

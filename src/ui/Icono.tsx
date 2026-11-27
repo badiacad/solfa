@@ -63,6 +63,12 @@ const ICONOS = {
       <path d="M12 7.5v5.5M12 16.5v.01" />
     </>
   ),
+  reloj: (
+    <>
+      <path d="M12 8v5l3 2" />
+      <circle cx="12" cy="12" r="9" />
+    </>
+  ),
 } satisfies Record<string, ReactNode>
 
 export type NombreIcono = keyof typeof ICONOS
