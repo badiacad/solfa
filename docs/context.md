@@ -46,7 +46,8 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 - **V1.15 hecho** el 2026-11-27: módulo `src/audio/onset/ataques.ts` sobre `aubiojs` 0.2.1 (versión fija, inyectable; el usuario decidió usarlo: envoltorio MIT, aubio dentro GPL-3.0, sin scripts de instalación ni dependencias, wasm incrustado sin red). Bloques de 256 muestras, ventana 1024, silencio −60 dB; descarta el ataque falso de aubio en la primera ventana (~21 ms). Mi-Fa-Sol y 8 palmadas exactas con error < 15 ms; silencio y ruido suave, sin ataques. Los instantes cuentan desde que se crea el detector: uno por ejercicio.
 - **V1.16 hecho** el 2026-11-27: lógica de calibración (`src/audio/calibracion/calibracion.ts`, R-CAL-3): cada clic se empareja con la primera palmada que llega después (hasta 500 ms, sin reutilizarlas); retardo = mediana; se repite si hay menos de 6 de 8 parejas o la dispersión pasa de 30 ms. Guardado por dispositivo y equipo de audio (`src/data/calibraciones.ts`, R-CAL-2), validado al leer y al guardar (identificadores de 1–256 caracteres). Prueba de punta a punta: palmadas generadas con 180 ms de retardo dan 180 ± 15 ms con aubio.
 - **V1.22a hecho** el 2026-11-27: captura del micrófono (`src/audio/captura/`): AudioWorklet que junta el primer canal en bloques de 256 muestras (`src/audio/bloque.ts`, sin dependencias para que el worklet no arrastre aubio) y los transfiere a la app; `iniciarCaptura` pide el micrófono sin eco, ruido ni ganancia automática, avisa con un motivo (sin micrófono, permiso denegado, no compatible) y suelta el micrófono si falla a medias o al detener. Navegador inyectable: 21 tests de captura, acumulador y worklet. V1.22 se parte en 22a (captura), 22b (afinador) y 22c (prueba de sonido y calibración).
-- **Siguiente paso:** V1.22b (P3 · Afinador con el micrófono; su e2e en Chromium con micrófono simulado prueba también la captura real).
+- **V1.22b hecho** el 2026-11-27: lógica del afinador (`src/audio/afinador/afinador.ts`): cuerda al aire más cercana (o la elegida), cents con redondeo simétrico, estado (afinada ±5 cents, un poco hasta 20, bastante más) y posición en la escala de −50 a +50. Seguidor de tono en directo (`src/audio/pitch/seguidor.ts`): ventana de 4096 muestras sobre los bloques de la captura, una lectura cada 4 bloques (~21 ms). La pantalla pasa a V1.22c y la prueba de sonido con calibración a V1.22d.
+- **Siguiente paso:** V1.22c (P3 · Afinador con el micrófono; su e2e en Chromium con micrófono simulado prueba también la captura real).
 
 ## Decisiones
 
@@ -166,8 +167,10 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 | V1.16 | Decisiones propias para la revisión de business-logic (R-CAL-3 no las fija): dispersión = desviación absoluta mediana, mínimo 6 de 8 parejas, palmada hasta 500 ms tras el clic, ataques dobles descartados | Revisión al cerrar V1 |
 | V1.16 | Resultado no válido con retardo y dispersión a 0 (centinelas): pasar a unión discriminada; la capa de datos importa los límites desde audio; clave {dispositivo, equipoAudio} como objeto | Si crece |
 | V1.16 | Identificadores de dispositivo y equipo: no usar el deviceId en bruto (huella), no registrarlos en logs | V1.22 |
-| V1.22a | Comprobar con el e2e y en el Android que el worklet empaquetado (`?worker&url`, IIFE) carga con `addModule`, no lleva aubio y recibe audio sin salidas (`numberOfOutputs: 0`) | V1.22b y V1.29 |
-| V1.22a | `iniciarCaptura` no se puede cancelar mientras se espera el permiso: si la pantalla se cierra antes, la app debe detener la captura que llegue tarde | V1.22b |
+| V1.22a | Comprobar con el e2e y en el Android que el worklet empaquetado (`?worker&url`, IIFE) carga con `addModule`, no lleva aubio y recibe audio sin salidas (`numberOfOutputs: 0`) | V1.22c y V1.29 |
+| V1.22a | `iniciarCaptura` no se puede cancelar mientras se espera el permiso: si la pantalla se cierra antes, la app debe detener la captura que llegue tarde | V1.22c |
+| V1.22b | Decisión propia para la revisión de business-logic: afinada ±5 cents y "un poco" hasta 20 cents (el afinador no tiene regla) | Revisión al cerrar V1 |
+| V1.22b | `midiDeFrecuencia` vive en `evaluacion/nota.ts` y la importa audio; moverla a un módulo neutro si crece la dependencia | Si crece |
 | V1.1 (calidad, sugerencia) | `.gitignore` incluye entradas de editores y de macOS (`.DS_Store`, `.idea/`, `.vscode/`) que quizá sobren | Revisar si molestan |
 
 ## Dudas abiertas
