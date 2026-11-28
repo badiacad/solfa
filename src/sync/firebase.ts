@@ -1,7 +1,11 @@
+import type { Auth } from 'firebase/auth'
 import type { ConfiguracionFirebase } from './configuracion.ts'
 import type { Cuenta, ProveedorSesion } from './sesion.ts'
 
-/** Firebase Auth solo se inicializa una vez por página (si no, `initializeAuth` falla al volver a la pantalla). */
+/**
+ * Firebase Auth solo se inicializa una vez por página. La configuración sale del `.env` del build, así que la
+ * primera llamada es la que cuenta: las siguientes devuelven el mismo proveedor.
+ */
 let proveedor: Promise<ProveedorSesion> | undefined
 
 /**
@@ -16,20 +20,35 @@ export function proveedorFirebase(configuracion: ConfiguracionFirebase): Promise
   return proveedor
 }
 
+/** Solo para los tests: olvida el proveedor creado. */
+export function olvidarProveedorFirebase() {
+  proveedor = undefined
+}
+
 async function crear(configuracion: ConfiguracionFirebase): Promise<ProveedorSesion> {
-  const [{ initializeApp }, auth] = await Promise.all([import('firebase/app'), import('firebase/auth')])
-  const instancia = auth.initializeAuth(initializeApp(configuracion), {
-    persistence: [auth.indexedDBLocalPersistence, auth.browserLocalPersistence],
-    popupRedirectResolver: auth.browserPopupRedirectResolver,
-  })
+  const [{ getApps, initializeApp }, auth] = await Promise.all([import('firebase/app'), import('firebase/auth')])
+  const app = getApps()[0] ?? initializeApp(configuracion)
+  let instancia: Auth
+  try {
+    instancia = auth.initializeAuth(app, {
+      persistence: [auth.indexedDBLocalPersistence, auth.browserLocalPersistence],
+      popupRedirectResolver: auth.browserPopupRedirectResolver,
+    })
+  } catch (error) {
+    // Al recargar el módulo en desarrollo, Auth ya existe en la app: se reutiliza.
+    if ((error as { code?: unknown } | null)?.code !== 'auth/already-initialized') throw error
+    instancia = auth.getAuth(app)
+  }
   const google = new auth.GoogleAuthProvider()
+  // Si se vuelve de una redirección fallida, el error llega aquí (una vez por página); si salió bien, la cuenta
+  // llega por `onAuthStateChanged`.
+  const resultadoRedireccion = auth.getRedirectResult(instancia).then(() => undefined)
   const cuentaDe = (usuario: { displayName: string | null; email: string | null } | null): Cuenta | null =>
-    usuario && { nombre: usuario.displayName, correo: usuario.email }
+    usuario ? { nombre: usuario.displayName, correo: usuario.email } : null
 
   return {
     observar: (alCambiar, alFallar) => {
-      // Si se volvió de una redirección fallida, el error llega aquí; si salió bien, por `onAuthStateChanged`.
-      auth.getRedirectResult(instancia).catch(alFallar)
+      resultadoRedireccion.catch(alFallar)
       return auth.onAuthStateChanged(instancia, (usuario) => alCambiar(cuentaDe(usuario)), alFallar)
     },
     entrarConVentana: async () => {

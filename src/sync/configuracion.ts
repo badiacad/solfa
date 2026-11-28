@@ -9,20 +9,17 @@ export interface ConfiguracionFirebase {
 /** Variables de entorno tal como las da Vite (`import.meta.env`). */
 export type Entorno = Readonly<Record<string, unknown>>
 
-const VARIABLES = {
-  apiKey: 'VITE_FIREBASE_API_KEY',
-  authDomain: 'VITE_FIREBASE_AUTH_DOMAIN',
-  projectId: 'VITE_FIREBASE_PROJECT_ID',
-  appId: 'VITE_FIREBASE_APP_ID',
-} as const satisfies Record<keyof ConfiguracionFirebase, string>
+/** El valor de `variable` sin espacios en los extremos, o `null` si falta, está vacía o no es texto. */
+function valorDe(entorno: Entorno, variable: string): string | null {
+  const valor = entorno[variable]
+  return typeof valor === 'string' && valor.trim() !== '' ? valor.trim() : null
+}
 
 /** La configuración si están todas las variables con valor; si falta alguna, `null` (la app funciona sin cuenta). */
 export function leerConfiguracion(entorno: Entorno): ConfiguracionFirebase | null {
-  const valores: Partial<ConfiguracionFirebase> = {}
-  for (const [campo, variable] of Object.entries(VARIABLES) as [keyof ConfiguracionFirebase, string][]) {
-    const valor = entorno[variable]
-    if (typeof valor !== 'string' || valor.trim() === '') return null
-    valores[campo] = valor.trim()
-  }
-  return valores as ConfiguracionFirebase
+  const apiKey = valorDe(entorno, 'VITE_FIREBASE_API_KEY')
+  const authDomain = valorDe(entorno, 'VITE_FIREBASE_AUTH_DOMAIN')
+  const projectId = valorDe(entorno, 'VITE_FIREBASE_PROJECT_ID')
+  const appId = valorDe(entorno, 'VITE_FIREBASE_APP_ID')
+  return apiKey && authDomain && projectId && appId ? { apiKey, authDomain, projectId, appId } : null
 }

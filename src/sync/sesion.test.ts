@@ -18,7 +18,8 @@ function proveedorFalso(cambios: Partial<ProveedorSesion> = {}): ProveedorSesion
 describe('sesión con Google', () => {
   it('entra con la ventana emergente', async () => {
     const proveedor = proveedorFalso()
-    await expect(crearSesion(proveedor).entrar()).resolves.toBe(true)
+    await crearSesion(proveedor).entrar()
+    expect(proveedor.entrarConVentana).toHaveBeenCalledOnce()
     expect(proveedor.entrarConRedireccion).not.toHaveBeenCalled()
   })
 
@@ -26,14 +27,14 @@ describe('sesión con Google', () => {
     'si la ventana no puede abrirse (%s), usa la redirección',
     async (codigo) => {
       const proveedor = proveedorFalso({ entrarConVentana: vi.fn(async () => Promise.reject(errorFirebase(codigo))) })
-      await expect(crearSesion(proveedor).entrar()).resolves.toBe(true)
+      await crearSesion(proveedor).entrar()
       expect(proveedor.entrarConRedireccion).toHaveBeenCalledOnce()
     },
   )
 
   it.each(['auth/popup-closed-by-user', 'auth/cancelled-popup-request'])('cerrar la ventana (%s) no es un error', async (codigo) => {
     const proveedor = proveedorFalso({ entrarConVentana: vi.fn(async () => Promise.reject(errorFirebase(codigo))) })
-    await expect(crearSesion(proveedor).entrar()).resolves.toBe(false)
+    await expect(crearSesion(proveedor).entrar()).resolves.toBeUndefined()
     expect(proveedor.entrarConRedireccion).not.toHaveBeenCalled()
   })
 
