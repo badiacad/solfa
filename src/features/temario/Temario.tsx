@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { hashDeLeccion } from '../../app/rutas.ts'
 import { PORCENTAJE } from '../../comun/numeros.ts'
-import { textosLeccion } from '../../contenido/textos.ts'
+import { useTextosLecciones } from '../../contenido/useTextosLecciones.ts'
 import { BarraProgreso, Estrellas, Tarjeta } from '../../ui/Bloques.tsx'
 import { FOCO, unirClases } from '../../ui/clases.ts'
 import { Icono } from '../../ui/Icono.tsx'
@@ -40,6 +40,7 @@ function IndicadorEstado({ fila }: { fila: LeccionEnTemario }) {
 
 function FilaLeccion({ fila }: { fila: LeccionEnTemario }) {
   const { t } = useTranslation()
+  const { textosLeccion } = useTextosLecciones()
   const titulo = textosLeccion(fila.leccion.id)?.titulo ?? fila.leccion.id
   const numero = t('temario.leccion', { numero: fila.leccion.orden })
   const contenido = (

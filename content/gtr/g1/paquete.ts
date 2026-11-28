@@ -1,6 +1,6 @@
 /**
- * Guitarra · Grado 1 · lecciones 1 a 3 (primer slice, R3). Contenido propio (D3), en borrador hasta que el
- * usuario lo apruebe (R6). Los textos están en `textos.es.json`; catalán e inglés llegan al cerrar cada lección (R4).
+ * Guitarra · Grado 1 · lecciones 1 a 3 (primer slice, R3). Contenido propio (D3), aprobado por el usuario el
+ * 2026-11-28 (R6). Los textos están en `textos.<idioma>.json` (es, ca y en; R4).
  *
  * Notación: [cuerda, traste, duración en pulsos]. Cuerda 1 = Mi agudo. 1 pulso = negra; 2 = blanca.
  */

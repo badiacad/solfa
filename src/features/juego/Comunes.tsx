@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { hashDe, hashDeLeccion } from '../../app/rutas.ts'
 import type { MotivoFallo } from '../../audio/captura/captura.ts'
-import { nombreEjercicio } from '../../contenido/textos.ts'
+import { useTextosLecciones } from '../../contenido/useTextosLecciones.ts'
 import type { ListaNotas } from '../../data/esquema.ts'
 import { ICONO_CATEGORIA, TONO_CATEGORIA, type CategoriaResultado, type TonoCategoria } from '../../juego/categoria.ts'
 import { EtiquetaSeccion, Tarjeta } from '../../ui/Bloques.tsx'
@@ -105,6 +105,7 @@ interface PropsCabecera {
 /** Cabecera de la vista de juego: salir, nombre del ejercicio, modo (práctica o actuación) y lo que añada cada modo. */
 export function Cabecera({ datos, modo, alCambiarModo, children }: PropsCabecera) {
   const { t } = useTranslation()
+  const { nombreEjercicio } = useTextosLecciones()
   return (
     <header className="flex h-14 shrink-0 items-center gap-3 border-b border-borde px-4">
       <a href={hashDeLeccion(datos.leccion)} aria-label={t('juego.salir')} className={unirClases('flex size-tactil items-center justify-center text-texto', FOCO)}>

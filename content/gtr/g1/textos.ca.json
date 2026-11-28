@@ -1,0 +1,29 @@
+{
+  "gtr.g1.l01": {
+    "titulo": "La guitarra i la postura",
+    "explicacion": "Seu amb l'esquena recta i recolza la guitarra a la cama dreta, com en la postura habitual de la guitarra moderna. Les cordes es compten de baix a dalt: la 1a és la més fina i la 6a, la més gruixuda. Toca la 1a corda a l'aire, sense prémer cap trast, amb el polze o amb una pua, cap avall: sona Mi.",
+    "ejercicios": {
+      "gtr.g1.e01": "Mi a l'aire, en blanques",
+      "gtr.g1.e02": "Mi a l'aire, en negres",
+      "gtr.g1.e03": "Mi a l'aire, una mica més ràpid"
+    }
+  },
+  "gtr.g1.l02": {
+    "titulo": "Les cordes a l'aire",
+    "explicacion": "La 2a corda a l'aire és Si i la 3a, Sol. Toca cada corda sense fregar les del costat i deixa-la sonar tota la seva durada.",
+    "ejercicios": {
+      "gtr.g1.e04": "Si a l'aire, en blanques",
+      "gtr.g1.e05": "Mi i Si, alternant",
+      "gtr.g1.e06": "Les tres cordes agudes"
+    }
+  },
+  "gtr.g1.l03": {
+    "titulo": "Mi, Fa i Sol a la primera corda",
+    "explicacion": "La corda més fina, la 1a, a l'aire és Mi. Prem el trast 1 amb el dit 1 per a Fa i el trast 3 amb el dit 3 per a Sol, just darrere del metall.",
+    "ejercicios": {
+      "gtr.g1.e07": "Les tres notes, a poc a poc",
+      "gtr.g1.e08": "Mi, Fa, Sol i tornada",
+      "gtr.g1.e09": "Les tres notes, en negres"
+    }
+  }
+}

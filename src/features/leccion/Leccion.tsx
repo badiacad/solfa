@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { hashDe, hashDeJuego } from '../../app/rutas.ts'
 import { nombreNota, posicionesDeLeccion, type PosicionNota } from '../../contenido/notas.ts'
-import { nombreEjercicio, textosLeccion } from '../../contenido/textos.ts'
+import { useTextosLecciones } from '../../contenido/useTextosLecciones.ts'
 import { useNombresNotas } from '../../i18n/useNombresNotas.ts'
 import { EtiquetaSeccion, Estrellas, Tarjeta } from '../../ui/Bloques.tsx'
 import { Boton } from '../../ui/Boton.tsx'
@@ -50,6 +50,7 @@ function Diagrama({ posiciones }: { posiciones: PosicionNota[] }) {
 
 function ListaEjercicios({ datos, siguiente }: { datos: DatosLeccion; siguiente: string | undefined }) {
   const { t } = useTranslation()
+  const { nombreEjercicio } = useTextosLecciones()
   const { leccion } = datos.fila
   return (
     <ol className="m-0 list-none p-0">
@@ -74,6 +75,7 @@ function ListaEjercicios({ datos, siguiente }: { datos: DatosLeccion; siguiente:
 
 function ContenidoLeccion({ datos }: { datos: DatosLeccion }) {
   const { t } = useTranslation()
+  const { textosLeccion } = useTextosLecciones()
   const { leccion, estado } = datos.fila
   const textos = textosLeccion(leccion.id)
   const siguiente = siguienteEjercicio(leccion, datos.progreso)

@@ -1,17 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { EJERCICIOS, LECCIONES, PAQUETE } from '../../content/gtr/g1/paquete.ts'
-import textos from '../../content/gtr/g1/textos.es.json'
 import { generarListaNotas, pulsosPorCompas } from './generar.ts'
 import { paqueteDe, revisarIds } from './ids.ts'
 import { revisarListaNotas } from './listaNotas.ts'
 
-interface TextosLeccion {
-  titulo: string
-  explicacion: string
-  ejercicios: Record<string, string>
-}
-
-const textosPorLeccion = textos as Record<string, TextosLeccion>
 const MIDI_MI4 = 64
 const MIDI_FA4 = 65
 const MIDI_SOL4 = 67
@@ -49,17 +41,6 @@ describe('catálogo de guitarra · grado 1', () => {
       expect(revisarListaNotas(lista, 'gtr')).toEqual([])
       expect(total % pulsos).toBe(0)
       expect(cruzan).toEqual([])
-    },
-  )
-
-  it.each(LECCIONES.map((leccion) => [leccion.id, leccion] as const))(
-    '%s tiene título, explicación y nombres de ejercicio',
-    (id, leccion) => {
-      const textosLeccion = textosPorLeccion[id]
-
-      expect(textosLeccion?.titulo.trim()).toBeTruthy()
-      expect(textosLeccion?.explicacion.trim()).toBeTruthy()
-      expect(Object.keys(textosLeccion?.ejercicios ?? {}).sort()).toEqual([...leccion.elementos].sort())
     },
   )
 

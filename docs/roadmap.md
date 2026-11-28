@@ -101,7 +101,7 @@ Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de to
 | V1.10 | Servidor de desarrollo con HTTPS en la wifi de casa, para el micrófono del móvil (tech-stack §7; se pregunta cómo) | V1.1 | hecho | El móvil abre la app de desarrollo y pide el micrófono |
 | **Contenido** |  |  |  |  |
 | V1.11 | Formato propio de lista de notas (M3) e IDs estables (M1), con su test | V1.1 | hecho | Test de formato y de IDs únicos |
-| V1.12 | Lecciones 1–3 del grado 1 de guitarra en español, redactadas por Claude y aprobadas por el usuario (R6) | V1.11 | en curso | Aprobación del usuario; test que valida el paquete `gtr.g1` |
+| V1.12 | Lecciones 1–3 del grado 1 de guitarra en español, redactadas por Claude y aprobadas por el usuario (R6); traducidas al catalán y al inglés (R4) | V1.11 | hecho | Aprobación del usuario; test que valida el paquete `gtr.g1` |
 | **Audio** |  |  |  |  |
 | V1.13 | Generador de sonidos de guitarra para los tests de audio (S11.1: sustituye a las grabaciones del usuario) | — | hecho | Tests del generador: frecuencia y ataques donde se piden |
 | V1.14 | Módulo `audio/pitch` con `pitchy` (el AudioWorklet llega con V1.22) | V1.1, V1.13 | hecho | Tests con sonidos generados (S11.1): cada nota da su altura |
@@ -137,7 +137,7 @@ Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de to
 | V1.28 | Prueba técnica del inicio de sesión con Google (R5); el usuario crea el proyecto de Firebase y su `.env` | V1.9 | pendiente | Entrar y salir en la PWA del iPhone, el Android y el PC |
 | V1.29 | Prueba del slice en los dispositivos (§2, V1) y ajuste de los valores iniciales de `business-logic.md` si hace falta | Todos | pendiente | Las 10 comprobaciones de la prueba de V1, hechas por el usuario |
 
-Lo que necesita al usuario: los secretos de Cloudflare y la configuración de Access (V1.9), la aprobación de las lecciones (V1.12), el proyecto de Firebase (V1.28) y la prueba final (V1.29).
+Lo que necesita al usuario: los secretos de Cloudflare y la configuración de Access (V1.9), el proyecto de Firebase (V1.28) y la prueba final (V1.29).
 
 ## 4. Fases posteriores al MVP
 

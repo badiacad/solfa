@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { hashDe, hashDeLeccion } from '../../app/rutas.ts'
-import { textosLeccion } from '../../contenido/textos.ts'
+import { useTextosLecciones } from '../../contenido/useTextosLecciones.ts'
 import { useAjustes } from '../../data/useAjustes.ts'
 import { EtiquetaSeccion, Estrellas, FilaLista, Tarjeta } from '../../ui/Bloques.tsx'
 import { Boton } from '../../ui/Boton.tsx'
@@ -35,6 +35,7 @@ function CabeceraMovil() {
 
 function TarjetaLeccion({ fila, total }: { fila: LeccionEnTemario; total: number }) {
   const { t } = useTranslation()
+  const { textosLeccion } = useTextosLecciones()
   const { leccion } = fila
   return (
     <Tarjeta className="flex flex-col gap-2.5 p-5">
