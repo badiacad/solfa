@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Documento | Modelo de datos |
-| Estado | APROBADO (2026-11-26) |
+| Estado | APROBADO (2026-11-26) · rev. 1 APROBADA (2026-11-28) |
 | Rama | `docs/spec-modelo` |
 | Depende de | `docs/specs/modelo-datos.md` (dudas M1–M10 resueltas el 2026-11-26), `docs/business-logic.md` |
-| Fecha | 2026-11-26 |
+| Fecha | 2026-11-26 · rev. 1: 2026-11-28 |
 
 ## 1. Visión general
 
@@ -53,6 +53,8 @@ Los identificadores son legibles y estables: **no cambian nunca**, aunque se cor
   - su **lista de notas esperadas**, en formato propio, que usa la evaluación.
 
   La lista se genera siempre desde el original al preparar el paquete. Nunca se edita a mano.
+
+  *(rev. 1)* **En el grado 1 de V1** los ejercicios no tienen archivo original: se escriben en una descripción compacta (cuerda, traste y duración de cada nota, en `content/<instrumento>/<grado>/`) y la lista de notas se genera desde ella al arrancar la app. Así el primer slice no depende de alphaTab. Al llegar alphaTab (V4) se revisa si pasan a MusicXML.
 
 ### Lista de notas esperadas
 
@@ -103,9 +105,9 @@ La base se llama `solfa`. Cada tabla aparece con su clave (la primera columna de
 
 | Tabla | Clave e índices | Campos principales | Se sincroniza |
 |---|---|---|---|
-| `intentos` | `id`; `elemento`, `inicio`, `[elemento+modo]` | elemento, instrumento, modo (práctica o actuación), inicio, duración, tempo usado (%), puntuación, estrellas, desglose (notas, ritmo y afinación), calibración usada y dispositivo (M4) | No |
-| `detalleIntentos` | `intento`; `inicio` | resultado de cada nota: índice, resultado de tono, resultado de ritmo, fracción afinada (voz) y compás. Se borra a los **90 días** (valor inicial; M9) | No |
-| `progresoElementos` | `elemento`; `instrumento` | mejor puntuación, mejores estrellas, superado, fecha de superación y fecha de cambio | Sí |
+| `intentos` | `id`; `elemento`, `inicio`, `[elemento+modo]` | elemento, instrumento, modo (práctica o actuación), inicio, duración, tempo usado (%), puntuación, estrellas, desglose (notas, ritmo y afinación), calibración usada y dispositivo (M4). *(rev. 1)* La calibración usada es una copia del retardo en ms; sin calibración válida no se guarda. La práctica no lleva puntuación, estrellas ni desglose | No |
+| `detalleIntentos` | `intento`; `inicio` | resultado de cada nota: índice, resultado de tono, resultado de ritmo, fracción afinada (voz) y compás. Se borra a los **90 días** (valor inicial; M9). *(rev. 1)* En actuación, una entrada por nota decidida; en práctica, una por **cada fallo** (una nota puede fallarse varias veces), con el ritmo `noExigido`. Como mucho **5000** entradas por intento | No |
+| `progresoElementos` | `elemento`; `instrumento` | mejor puntuación, mejores estrellas, superado, fecha de superación y fecha de cambio. *(rev. 1)* Solo lo cambia la actuación; la mejor puntuación y las estrellas nunca bajan | Sí |
 | `progresoLecciones` | `leccion`; `instrumento` | superada, fecha y cómo (lección o prueba de nivel) | Sí |
 | `estadisticasDia` | `[fecha+dispositivo]`; `fecha` | minutos de práctica de ese dispositivo ese día (`R-STAT-1`) | Sí |
 | `puntosDebiles` | `id` (= `instrumento.tipo.elemento`); `instrumento` | tipo de fallo, elemento, veces en las últimas 5 sesiones y última vez (`R-STAT-3`) | Sí, resumido |
@@ -115,8 +117,8 @@ La base se llama `solfa`. Cada tabla aparece con su clave (la primera columna de
 | Tabla | Clave | Campos | Se sincroniza |
 |---|---|---|---|
 | `ajustes` | `clave` | valor y fecha de cambio. Claves: `itinerario`, `objetivoDiario`, `idioma` | Sí |
-| `calibraciones` | `[dispositivo+equipoAudio]` | retardo (ms), dispersión (ms) y fecha (`R-CAL`) | No |
-| `dispositivo` | `id` | identificador de este dispositivo | No |
+| `calibraciones` | `[dispositivo+equipoAudio]` | retardo (ms), dispersión (ms) y fecha (`R-CAL`). *(rev. 1)* El equipo de audio es una huella corta del nombre del micrófono (SHA-256, 16 caracteres hexadecimales), o `predeterminado` si el navegador no da el nombre; nunca el `deviceId`, que identifica el hardware | No |
+| `dispositivo` | `id` | identificador de este dispositivo. *(rev. 1)* Un UUID aleatorio creado la primera vez | No |
 | `sincronizacion` | `clave` | última sincronización y cola de cambios pendientes | No |
 
 ### 4.5 Limpieza y espacio
@@ -186,6 +188,7 @@ Cada regla da el mismo resultado sea cual sea el orden en que sincronicen los di
 |---|---|
 | `paquetes`, `lecciones`, `elementos`, `listasNotas`, `archivos` | Un ejercicio de grado 1 de guitarra |
 | `intentos`, `detalleIntentos`, `progresoElementos` | Modo práctica y actuación |
+| `progresoLecciones` *(rev. 1)* | Desbloquear la lección siguiente (se adelantó al primer slice) |
 | `calibraciones`, `dispositivo`, `ajustes` | Calibración e idioma |
 
 Firestore, la exportación y las importadas llegan en sus propios slices.
@@ -201,3 +204,4 @@ Firestore, la exportación y las importadas llegan en sus propios slices.
 | Fecha | Parte | Cambio |
 |---|---|---|
 | 2026-11-26 | Todo | Primera versión |
+| 2026-11-28 | rev. 1 (APROBADA) | §3: ejercicios del grado 1 en descripción compacta, sin archivo original; §4.3: calibración usada opcional, detalle de práctica por fallo con tope de 5000, progreso solo desde actuación; §4.4: forma del dispositivo y del equipo de audio; §9: `progresoLecciones` en el primer slice |

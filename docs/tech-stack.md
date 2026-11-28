@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Documento | Stack tecnológico |
-| Estado | APROBADO (2026-11-25) · rev. 1 APROBADA (2026-11-26) |
+| Estado | APROBADO (2026-11-25) · rev. 1 APROBADA (2026-11-26) · rev. 2 APROBADA (2026-11-28) |
 | Rama | `docs/spec-stack` |
 | Depende de | `docs/specs/stack-tecnologico.md` (dudas S1–S13 resueltas el 2026-11-25) |
 | Fecha | 2026-11-25 |
@@ -27,14 +27,16 @@ Versiones consultadas en el registro de npm el 2026-11-25. Se fijan exactas al i
 | Vista de juego | `pixi.js` | 8.23.0 | MIT | Notas que avanzan, a 60 fps, con Canvas 2D de respaldo | S2 |
 | Partituras e importación | `@coderline/alphatab` | 1.9.0 | MPL-2.0 | Guitar Pro 3–7, MusicXML y MIDI; partitura, tablatura, letra y acompañamiento | S3 |
 | Tono | `pitchy` | 4.1.0 | MIT | Notas sueltas (MPM) dentro del AudioWorklet | S4 |
-| Ataques | `aubiojs` | 0.2.1 | sin declarar en npm (aubio es GPL-3.0) | Ritmo: cuándo empieza cada nota | S5, S5.1 |
+| Ataques | `aubiojs` | 0.2.1 | sin declarar en npm (envoltorio MIT; aubio dentro, GPL-3.0) | Ritmo: cuándo empieza cada nota. *(rev. 2)* Instalado en V1.15 por tu decisión: sin scripts de instalación ni dependencias y con el wasm incrustado (no descarga nada) | S5, S5.1 |
 | Acordes | `@spotify/basic-pitch` | 1.0.1 | Apache-2.0 | Varias notas a la vez (slice posterior) | S6 |
 | Datos locales | `dexie`, `dexie-react-hooks` | 4.4.7 / 4.4.0 | Apache-2.0 | Catálogo, importadas, progreso y ajustes en IndexedDB | S7 |
 | Sesión y sincronización | `firebase` | 13.4.0 | Apache-2.0 | Cuenta de Google (Authentication) y progreso entre dispositivos (Cloud Firestore) | P1, S8, S14 |
 | PWA | `vite-plugin-pwa` | 2.0.0 | MIT | Manifiesto, *service worker*, modo sin conexión y avisos de actualización | S9 |
 | Traducciones | `i18next`, `react-i18next`, `i18next-browser-languagedetector` | 27.2.9 / 18.0.3 / 8.3.1 | MIT | Interfaz y temario en es, ca y en | P4, S10 |
 | Tests de lógica | `vitest` | 5.1.2 | MIT | Evaluación, puntuación, detección y temario | S11 |
-| Tests en navegador | `@playwright/test` | 1.65.1 | Apache-2.0 | Flujos en Chromium, WebKit y Firefox, con audio grabado | S11 |
+| Tests en navegador | `@playwright/test` | 1.65.1 | Apache-2.0 | Flujos en Chromium, WebKit y Firefox. *(rev. 2)* El audio son sonidos generados por código que el micrófono simulado de Chromium reproduce (S11.1) | S11 |
+| Base de datos en los tests *(rev. 2)* | `fake-indexeddb` | 6.2.8 | Apache-2.0 | IndexedDB en memoria para los tests de Vitest | S11 |
+| HTTPS en desarrollo *(rev. 2)* | `@vitejs/plugin-basic-ssl` | 2.3.0 | MIT | Certificado propio para probar en el móvil con micrófono (§7) | S9 |
 | Publicación | `wrangler` | 4.168.0 | MIT o Apache-2.0 | Subir la compilación a Cloudflare Pages desde GitHub Actions | P5, S12 |
 
 **Entorno del equipo:** Node.js 24.22.3 y npm 11.19.1. En GitHub Actions se usa la misma versión de Node.
@@ -42,6 +44,11 @@ Versiones consultadas en el registro de npm el 2026-11-25. Se fijan exactas al i
 ## 3. Cómo encajan
 
 - **Audio:** el micrófono entra por la Web Audio API en un AudioWorklet, que corre aparte de la interfaz. Allí `pitchy` saca el tono y aubio los ataques. Cada librería va envuelta en un módulo propio (`audio/pitch`, `audio/onset`, más adelante `audio/chords`), para poder cambiarla sin tocar el resto. La calibración del retardo se aplica en ese mismo punto.
+  - *(rev. 2)* cómo quedó en V1:
+    - el AudioWorklet solo junta el sonido en **bloques de 256 muestras** y marca cada uno con el reloj de audio del instante de su primera muestra; los bloques pasan a la app;
+    - `pitchy` y aubio corren en la app, no en el worklet: así el worklet no carga librerías y los dos módulos se prueban sin navegador. Con bloques de 256 muestras van de sobra; si en el Android no llegan, se pasan al worklet o a un *worker*;
+    - el micrófono se pide sin cancelación de eco, sin supresión de ruido y sin ganancia automática, para no deformar el sonido de la guitarra;
+    - el retardo calibrado se descuenta en el motor del modo actuación, al comparar cada nota con su instante esperado.
 - **MIDI:** con la Web MIDI API del navegador, sin librería, en Android y Windows. En iOS no existe (D6), y allí el piano va por micrófono.
 - **Juego y partitura:** PixiJS dibuja la vista de juego. alphaTab lee los archivos, dibuja la partitura y la tablatura y suena el acompañamiento. Los dos comparten el mismo reloj de la canción.
 - **Datos:** todo vive en IndexedDB (Dexie). Firebase solo recibe el progreso, en Cloud Firestore, en un documento raíz por usuario con subcolecciones (M7; detalle en `docs/domain-model.md` §5); la app funciona igual sin conexión y sincroniza al volver.
@@ -59,20 +66,25 @@ solfa/
   src/
     app/               arranque, rutas y proveedores
     ui/                sistema de diseño: variables y componentes adaptados de shadcn/ui
-    features/          pantallas por funcionalidad (afinador, calibración, práctica, temario...)
-    game/              vista de juego con PixiJS
-    notation/          envoltorio de alphaTab
+    features/          pantallas por funcionalidad (afinador, calibración, juego, temario...)
+    juego/             lógica de la vista de juego: escucha, motores de práctica y actuación, pista con PixiJS (rev. 2: antes `game/`)
+    contenido/         carga y validación del temario (rev. 2)
+    evaluacion/        reglas de business-logic: nota, ritmo, puntuación, práctica y progreso (rev. 2)
+    comun/             utilidades pequeñas sin dependencias (rev. 2)
+    pwa/               aviso de versión nueva (rev. 2)
+    notation/          envoltorio de alphaTab (llega en su slice)
     audio/
-      worklet/         código que corre en el AudioWorklet
+      captura/         micrófono y AudioWorklet (rev. 2: antes `worklet/`)
       pitch/           módulo propio de tono (pitchy)
       onset/           módulo propio de ataques (aubio)
-    midi/              entrada por Web MIDI
+      afinador/        lectura del afinador (rev. 2)
+      calibracion/     calibración del retardo (rev. 2)
+    midi/              entrada por Web MIDI (llega en su slice)
     data/              esquema de Dexie y acceso a datos
-    sync/              Firebase: sesión y sincronización del progreso
+    sync/              Firebase: sesión y sincronización del progreso (llega en V1.28)
     i18n/              configuración de i18next
   tests/
-    e2e/               tests de Playwright
-    fixtures/audio/    grabaciones reales de guitarra, bajo, piano y voz
+    e2e/               tests de Playwright (rev. 2: con sonidos generados por código, S11.1; no hay grabaciones)
   .env.example         nombres de las variables, sin valores
 ```
 
@@ -86,7 +98,7 @@ Todos se lanzan desde la raíz del repositorio.
 |---|---|
 | `npm ci` | Instala exactamente las versiones de `package-lock.json` |
 | `npm run dev` | Servidor de desarrollo con recarga al guardar |
-| `npm run dev -- --host` | Igual, accesible desde el móvil en la misma wifi (el micrófono exige HTTPS; ver §7) |
+| `npm run dev:movil` | *(rev. 2)* Igual, por HTTPS y accesible desde el móvil en la misma wifi (§7) |
 | `npm run typecheck` | Comprueba los tipos de TypeScript |
 | `npm test` | Tests de lógica con Vitest |
 | `npm run test:e2e` | Tests en navegador con Playwright (Chromium, WebKit y Firefox) |
@@ -94,6 +106,8 @@ Todos se lanzan desde la raíz del repositorio.
 | `npm run preview` | Sirve la compilación en local, con la PWA y el modo sin conexión activos |
 
 La primera vez, Playwright necesita sus navegadores: `npx playwright install`.
+
+*(rev. 2)* En este PC, los e2e de WebKit se lanzan con un solo proceso (`npx playwright test --project=webkit --workers=1`): con varios se queda sin memoria.
 
 ## 6. Integración continua y publicación
 
@@ -106,7 +120,7 @@ La primera vez, Playwright necesita sus navegadores: `npx playwright install`.
 
 - La configuración web de Firebase se pasa con variables `VITE_FIREBASE_*` en un `.env` local, que está en `.gitignore`. El repositorio lleva un `.env.example` con los nombres y sin valores.
 - Esa configuración no es secreta (acaba en el navegador): lo que protege tus datos son las reglas de seguridad de Firebase, que solo dejan entrar a tu cuenta.
-- **Probar en el móvil en desarrollo:** el micrófono solo funciona con HTTPS. En el primer slice se decide cómo servir el servidor de desarrollo con HTTPS en la wifi de casa.
+- **Probar en el móvil en desarrollo:** el micrófono solo funciona con HTTPS. *(rev. 2)* Decidido en V1.10: `npm run dev:movil` sirve por HTTPS con un certificado propio (`@vitejs/plugin-basic-ssl`), solo en ese modo. El móvil pide aceptar el certificado la primera vez. **Úsalo solo en la wifi de casa:** escucha en todas las redes del PC.
 
 ## 8. Riesgos y comprobaciones del primer slice
 
@@ -117,6 +131,8 @@ La primera vez, Playwright necesita sus navegadores: `npx playwright install`.
 - **TypeScript 7** es el compilador nuevo y reescrito. Al instalar se comprueba que Vite, Vitest y el resto de herramientas lo aceptan. Si alguna no lo hace, se para y se pregunta.
 - **Cloudflare Access con la PWA:** que no rompa la app instalada ni el modo sin conexión (P5).
 - **Inicio de sesión con Google en la PWA de iOS** (S8).
+- *(rev. 2)* **Licencia de aubio:** aubio es GPL-3.0. Para uso personal no hay problema, pero **antes de publicar la app** hay que decidir si se cumple la GPL o se cambia de detector de ataques.
+- *(rev. 2)* **Política de seguridad de contenido (CSP):** el renderizador WebGL de PixiJS usa `new Function`. Si se añade una CSP, hay que importar `pixi.js/unsafe-eval`.
 
 ## 9. Dudas surgidas al escribir este documento
 
@@ -129,3 +145,4 @@ La primera vez, Playwright necesita sus navegadores: `npx playwright install`.
 | Rev. | Fecha | Cambio | Motivo |
 |---|---|---|---|
 | 1 | 2026-11-26 | §3: el progreso va en un documento raíz por usuario con subcolecciones, no en un único documento | M7: un documento de Firestore admite como máximo 1 MiB |
+| 2 (APROBADA) | 2026-11-28 | §2: `aubiojs` instalado, `fake-indexeddb` y `@vitejs/plugin-basic-ssl` añadidos, tests con sonidos generados; §3: cómo quedó el audio (bloques en el worklet, análisis en la app, micrófono sin procesar, retardo en el motor); §4: estructura real del repositorio; §5 y §7: `dev:movil` por HTTPS y WebKit con un proceso; §8: riesgos de la GPL de aubio y de la CSP con PixiJS | Lo aprendido al programar el primer slice (V1) |
