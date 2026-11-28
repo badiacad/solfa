@@ -155,7 +155,17 @@
     "incluido": "Inclòs · sense connexió",
     "sincronizacion": "Còpies i sincronització",
     "pie": "Solfa · ús personal",
-    "calibrar": "Calibra"
+    "calibrar": "Calibra",
+    "cuenta": {
+      "titulo": "Compte",
+      "google": "Compte de Google",
+      "sinConfigurar": "Sense configurar",
+      "cargando": "Comprovant…",
+      "noDisponible": "No es pot connectar ara",
+      "entrar": "Entra amb Google",
+      "salir": "Surt",
+      "fallo": "No s'ha pogut completar. Torna-ho a provar."
+    }
   },
   "afinador": {
     "titulo": "Afinador",

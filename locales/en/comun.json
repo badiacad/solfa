@@ -155,7 +155,17 @@
     "incluido": "Included · offline",
     "sincronizacion": "Backups and sync",
     "pie": "Solfa · personal use",
-    "calibrar": "Calibrate"
+    "calibrar": "Calibrate",
+    "cuenta": {
+      "titulo": "Account",
+      "google": "Google account",
+      "sinConfigurar": "Not set up",
+      "cargando": "Checking…",
+      "noDisponible": "Can't connect right now",
+      "entrar": "Sign in with Google",
+      "salir": "Sign out",
+      "fallo": "That didn't work. Please try again."
+    }
   },
   "afinador": {
     "titulo": "Tuner",

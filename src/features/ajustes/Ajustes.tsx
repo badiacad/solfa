@@ -1,33 +1,14 @@
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { GRADO_ACTUAL, INSTRUMENTO_ACTUAL } from '../../contenido/catalogoActual.ts'
 import { guardarAjustes, IDIOMAS_AJUSTE, OBJETIVOS_DIARIOS_MIN, TEMAS, type Ajustes as ValoresAjustes } from '../../data/ajustes.ts'
 import { useBase } from '../../data/BaseContexto.tsx'
 import { useAjustes } from '../../data/useAjustes.ts'
-import { EtiquetaSeccion, Tarjeta } from '../../ui/Bloques.tsx'
 import { Selector } from '../../ui/Selector.tsx'
 import { Boton } from '../../ui/Boton.tsx'
 import { hashDe } from '../../app/rutas.ts'
-
-function Seccion({ titulo, children }: { titulo: string; children: ReactNode }) {
-  return (
-    <section className="flex flex-col gap-1.5">
-      <h2 className="m-0">
-        <EtiquetaSeccion>{titulo}</EtiquetaSeccion>
-      </h2>
-      <Tarjeta className="flex flex-col divide-y divide-borde">{children}</Tarjeta>
-    </section>
-  )
-}
-
-function Fila({ etiqueta, children, apagada = false }: { etiqueta: string; children: ReactNode; apagada?: boolean }) {
-  return (
-    <div className={`flex min-h-14 flex-wrap items-center justify-between gap-3 px-4 py-2 ${apagada ? 'text-texto-inactivo' : ''}`}>
-      <span className="text-cuerpo">{etiqueta}</span>
-      {children}
-    </div>
-  )
-}
+import { FilaCuenta } from './Cuenta.tsx'
+import { Fila, Seccion } from './Filas.tsx'
 
 /** P14 · Ajustes en mínimo (maqueta `Ajustes`): lo que el primer slice puede cambiar, guardado al momento. */
 export function Ajustes() {
@@ -110,6 +91,10 @@ export function Ajustes() {
         <Fila etiqueta={t('ajustes.sincronizacion')} apagada>
           <span className="text-secundario">{t('comun.llegaMasAdelante')}</span>
         </Fila>
+      </Seccion>
+
+      <Seccion titulo={t('ajustes.cuenta.titulo')}>
+        <FilaCuenta />
       </Seccion>
 
       <p className="m-0 text-center text-secundario text-texto-suave">{t('ajustes.pie')}</p>

@@ -45,4 +45,16 @@ test.describe('ajustes (P14)', () => {
     await page.reload()
     await expect(page.getByRole('radio', { name: '30 min' })).toBeChecked()
   })
+
+  test('sin Firebase configurado, la cuenta lo dice y no descarga el SDK', async ({ page }) => {
+    const peticiones: string[] = []
+    page.on('request', (peticion) => peticiones.push(peticion.url()))
+    await abrirApp(page, '/#/ajustes')
+
+    await expect(page.getByRole('heading', { level: 2, name: 'Cuenta' })).toBeVisible()
+    await expect(page.getByText('Cuenta de Google')).toBeVisible()
+    await expect(page.getByText('Sin configurar')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Entrar con Google' })).toHaveCount(0)
+    expect(peticiones.filter((url) => /googleapis|firebase|gstatic/.test(url))).toEqual([])
+  })
 })
