@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-const app = vi.hoisted(() => ({ getApps: vi.fn(() => [] as unknown[]), initializeApp: vi.fn(() => ({ nombre: 'app' })) }))
+const app = vi.hoisted(() => ({ getApps: vi.fn(() => [] as unknown[]), initializeApp: vi.fn(() => ({ nombre: 'app' })), setLogLevel: vi.fn() }))
 const auth = vi.hoisted(() => ({
   initializeAuth: vi.fn(() => ({ nombre: 'auth' })),
   getAuth: vi.fn(() => ({ nombre: 'auth existente' })),
@@ -18,6 +18,10 @@ vi.mock('firebase/app', () => app)
 vi.mock('firebase/auth', () => auth)
 
 const { olvidarProveedorFirebase, proveedorFirebase } = await import('./firebase.ts')
+
+/** El `process` de Node, donde corre Vitest (los tipos de la app son los del navegador). */
+type Evento = (motivo: unknown) => void
+const nodo = (globalThis as unknown as { process: { on: (e: string, f: Evento) => void; off: (e: string, f: Evento) => void } }).process
 
 const CONFIGURACION = { apiKey: 'clave', authDomain: 'prueba.example.test', projectId: 'proyecto', appId: 'app' }
 
@@ -61,6 +65,19 @@ describe('proveedor de Firebase', () => {
     avisar?.({ displayName: 'Ana', email: 'ana@example.test', uid: 'secreto', accessToken: 'token' })
     avisar?.(null)
     expect(alCambiar.mock.calls).toEqual([[{ nombre: 'Ana', correo: 'ana@example.test' }], [null]])
+  })
+
+  it('un fallo al volver de la redirección sin nadie que observe no queda sin manejar', async () => {
+    const sinManejar = vi.fn()
+    nodo.on('unhandledRejection', sinManejar)
+    try {
+      auth.getRedirectResult.mockRejectedValueOnce(new Error('dominio'))
+      await proveedorFirebase(CONFIGURACION)
+      await new Promise((resolver) => setTimeout(resolver, 0))
+    } finally {
+      nodo.off('unhandledRejection', sinManejar)
+    }
+    expect(sinManejar).not.toHaveBeenCalled()
   })
 
   it('un fallo al volver de la redirección llega a quien observa', async () => {

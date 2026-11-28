@@ -14,6 +14,8 @@ export type EstadoSesion =
   | { fase: 'fuera' }
   | { fase: 'dentro'; cuenta: Cuenta }
 
+const FALLO_SESION = 'Fallo en la sesión de Google'
+
 /** Solo el código: el error de Firebase puede llevar el correo de la cuenta (`customData.email`). */
 function registrar(mensaje: string, error: unknown) {
   console.error(mensaje, codigoDe(error) ?? 'sin código')
@@ -21,6 +23,7 @@ function registrar(mensaje: string, error: unknown) {
 
 /** Lo que el hook usa de fuera; se inyecta para probarlo sin Firebase. */
 export interface DependenciasSesion {
+  /** Si se pasa (también `null`, que es "sin configurar"), sustituye a la del `.env`. */
   configuracion: ConfiguracionFirebase | null
   cargarProveedor: (configuracion: ConfiguracionFirebase) => Promise<ProveedorSesion>
 }
@@ -40,33 +43,48 @@ export function useSesion(dependencias?: Partial<DependenciasSesion>) {
   /** Evita dos inicios de sesión a la vez (doble clic antes de que el botón se desactive). */
   const enCurso = useRef(false)
 
+  // `montado` lo usan las acciones (entrar, salir), que pueden acabar después de salir de la pantalla.
   useEffect(() => {
     montado.current = true
-    const salirDePantalla = () => {
+    return () => {
       montado.current = false
     }
-    if (!configuracion) return salirDePantalla
+  }, [])
+
+  useEffect(() => {
+    if (!configuracion) return
+    // Cada montaje tiene su marca: si se sale (o React monta dos veces en desarrollo) antes de que cargue
+    // Firebase, esa carga no se suscribe y no deja un observador sin baja.
+    let activo = true
     let dejarDeObservar: (() => void) | undefined
-    const avisarFallo = (error: unknown) => {
-      registrar('Fallo en la sesión de Google', error)
-      if (montado.current) setFallo(true)
-    }
     cargarProveedor(configuracion).then(
       (proveedor) => {
-        if (!montado.current) return
-        sesion.current = crearSesion(proveedor)
-        dejarDeObservar = sesion.current.observar(
-          (cuenta) => montado.current && setEstado(cuenta ? { fase: 'dentro', cuenta } : { fase: 'fuera' }),
-          avisarFallo,
-        )
+        if (!activo) return
+        const nueva = crearSesion(proveedor)
+        sesion.current = nueva
+        try {
+          dejarDeObservar = nueva.observar(
+            (cuenta) => activo && setEstado(cuenta ? { fase: 'dentro', cuenta } : { fase: 'fuera' }),
+            (error) => {
+              if (!activo) return
+              registrar(FALLO_SESION, error)
+              setFallo(true)
+              // Si falla antes de saber si hay sesión, no se queda en "Comprobando…".
+              setEstado((previo) => (previo.fase === 'cargando' ? { fase: 'noDisponible' } : previo))
+            },
+          )
+        } catch (error) {
+          registrar(FALLO_SESION, error)
+          setEstado({ fase: 'noDisponible' })
+        }
       },
       (error: unknown) => {
         registrar('No se ha podido cargar Firebase', error)
-        if (montado.current) setEstado({ fase: 'noDisponible' })
+        if (activo) setEstado({ fase: 'noDisponible' })
       },
     )
     return () => {
-      salirDePantalla()
+      activo = false
       dejarDeObservar?.()
       sesion.current = null
     }
@@ -81,7 +99,7 @@ export function useSesion(dependencias?: Partial<DependenciasSesion>) {
     try {
       await accion(actual)
     } catch (error) {
-      registrar('Fallo en la sesión de Google', error)
+      registrar(FALLO_SESION, error)
       if (montado.current) setFallo(true)
     } finally {
       enCurso.current = false

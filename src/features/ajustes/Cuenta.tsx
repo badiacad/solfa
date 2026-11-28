@@ -1,7 +1,14 @@
 import { useTranslation } from 'react-i18next'
 import { Boton } from '../../ui/Boton.tsx'
 import { Fila } from './Filas.tsx'
-import { useSesion } from './useSesion.ts'
+import { useSesion, type EstadoSesion } from './useSesion.ts'
+
+/** Fases en las que la fila solo muestra un texto; las que aún no se pueden usar salen atenuadas. */
+const SOLO_TEXTO = {
+  sinConfigurar: { clave: 'ajustes.cuenta.sinConfigurar', atenuada: true },
+  noDisponible: { clave: 'ajustes.cuenta.noDisponible', atenuada: true },
+  cargando: { clave: 'ajustes.cuenta.cargando', atenuada: false },
+} as const satisfies Partial<Record<EstadoSesion['fase'], { clave: string; atenuada: boolean }>>
 
 /** Fila de la cuenta de Google en Ajustes (R5): entrar, ver con qué cuenta y salir. */
 export function FilaCuenta() {
@@ -14,8 +21,8 @@ export function FilaCuenta() {
       case 'noDisponible':
       case 'cargando':
         return (
-          <Fila etiqueta={t('ajustes.cuenta.google')} apagada={estado.fase !== 'cargando'}>
-            <span className="text-secundario">{t(`ajustes.cuenta.${estado.fase}`)}</span>
+          <Fila etiqueta={t('ajustes.cuenta.google')} apagada={SOLO_TEXTO[estado.fase].atenuada}>
+            <span className="text-secundario">{t(SOLO_TEXTO[estado.fase].clave)}</span>
           </Fila>
         )
       case 'fuera':

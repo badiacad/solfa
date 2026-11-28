@@ -135,6 +135,9 @@ Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de to
 | V1.27 | P14 · Ajustes en mínimo: itinerario, objetivo, idioma, tema y calibración | V1.21, V1.22 | hecho | Test e2e de cada ajuste |
 | **Cierre** |  |  |  |  |
 | V1.28 | Prueba técnica del inicio de sesión con Google (R5); el usuario crea el proyecto de Firebase y su `.env` | V1.9 | pendiente | Entrar y salir en la PWA del iPhone, el Android y el PC |
+| V1.28a | Sesión con Google sobre Firebase Auth (`src/sync/`): configuración de `VITE_FIREBASE_*`, SDK diferido, ventana o redirección; `.env.example` | V1.27 | hecho | Tests de `src/sync` con Firebase simulado |
+| V1.28b | Sección Cuenta en Ajustes (`useSesion`, `Cuenta.tsx`), textos es/ca/en; los e2e ignoran el `.env` | V1.28a | hecho | e2e: sin configurar, sin peticiones a Google |
+| V1.28c | Prueba del usuario: crear el proyecto de Firebase y el `.env`; entrar y salir en el PC; con la web publicada (V1.9), en el iPhone y el Android | V1.28b, V1.9 | pendiente | Entrar, recargar (sigue dentro) y salir en los tres |
 | V1.29 | Prueba del slice en los dispositivos (§2, V1) y ajuste de los valores iniciales de `business-logic.md` si hace falta | Todos | pendiente | Las 10 comprobaciones de la prueba de V1, hechas por el usuario |
 
 Lo que necesita al usuario: los secretos de Cloudflare y la configuración de Access (V1.9), el proyecto de Firebase (V1.28) y la prueba final (V1.29).

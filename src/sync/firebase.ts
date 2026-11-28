@@ -26,7 +26,8 @@ export function olvidarProveedorFirebase() {
 }
 
 async function crear(configuracion: ConfiguracionFirebase): Promise<ProveedorSesion> {
-  const [{ getApps, initializeApp }, auth] = await Promise.all([import('firebase/app'), import('firebase/auth')])
+  const [{ getApps, initializeApp, setLogLevel }, auth] = await Promise.all([import('firebase/app'), import('firebase/auth')])
+  setLogLevel('error') // los avisos del SDK no hacen falta en la consola
   const app = getApps()[0] ?? initializeApp(configuracion)
   let instancia: Auth
   try {
@@ -43,6 +44,8 @@ async function crear(configuracion: ConfiguracionFirebase): Promise<ProveedorSes
   // Si se vuelve de una redirección fallida, el error llega aquí (una vez por página); si salió bien, la cuenta
   // llega por `onAuthStateChanged`.
   const resultadoRedireccion = auth.getRedirectResult(instancia).then(() => undefined)
+  // Manejada aquí también: si nadie llega a observar, el error (que puede llevar el correo) no sale a la consola.
+  resultadoRedireccion.catch(() => {})
   const cuentaDe = (usuario: { displayName: string | null; email: string | null } | null): Cuenta | null =>
     usuario ? { nombre: usuario.displayName, correo: usuario.email } : null
 

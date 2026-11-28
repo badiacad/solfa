@@ -63,7 +63,8 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 - **V1.L2 hecho** el 2026-11-27: limpieza del juego sin cambio de comportamiento: `useArranque` (micrófono → oyente en paralelo con `preparar` → `iniciar` el motor; errores y bloques rotos sueltan el micrófono) usado por práctica y actuación; `PantallaEmpezar` y `medidasDe` en `Comunes.tsx`; `EstadoPista` en `Lienzo.tsx`; las notas del motor de actuación se leen una vez (no en cada fotograma). 679 tests y los e2e de los tres navegadores en verde.
 - **V1.L3 hecho** el 2026-11-27: el afinador y la calibración usan el ciclo común del micrófono (`useCaptura`) sin cambiar el comportamiento; la calibración reutiliza la captura entre la prueba de sonido y la calibración y para clics y refresco antes de soltar el micrófono (también al salir). 679 tests y los e2e de los tres navegadores en verde. **Limpieza completa (V1.L1–V1.L3).**
 - **Revisiones de cierre de V1 aprobadas** el 2026-11-28: `business-logic.md` rev. 1, `domain-model.md` rev. 1 y `tech-stack.md` rev. 2 recogen las decisiones tomadas al programar V1 (con su HTML). Sin commit: van en la PR de V1.
-- **Siguiente paso:** V1.28 (Firebase), V1.29 (prueba en tus dispositivos) y V1.9 (Cloudflare); al cerrar V1, push y PR
+- **V1.28a y V1.28b hechos** el 2026-11-28: sesión con Google sobre Firebase Auth (`src/sync/`, `firebase` 13.4.0 con el SDK diferido) y sección Cuenta en Ajustes. Sin `.env` dice "Sin configurar" y no se conecta. Decisiones (con tu autorización): la cuenta va en Ajustes; ventana emergente y, si no se puede abrir, redirección; la consola solo recibe el código del error. 708 tests y 79 e2e en verde. **Falta V1.28c:** tu proyecto de Firebase y la prueba en tus dispositivos.
+- **Siguiente paso:** V1.28c (crear el proyecto de Firebase y el `.env`, y probar en el PC), V1.9 (Cloudflare), después V1.28c en el iPhone y el Android y V1.29 (prueba en tus dispositivos); al cerrar V1, push y PR
 
 ## Decisiones
 
@@ -222,6 +223,16 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 | V1.1 (calidad, sugerencia) | `.gitignore` incluye entradas de editores y de macOS (`.DS_Store`, `.idea/`, `.vscode/`) que quizá sobren | Revisar si molestan |
 | V1.12 (correctitud, medio) | `useTextosLecciones` no tiene test propio (cambio de idioma y repintado); lo cubren los tests de `textos.ts`. Necesita `@testing-library/react`, como el resto de hooks | Con los tests de hooks |
 | V1.12 (seguridad, INFO) | `TEXTOS_POR_IDIOMA` no está congelado (`Object.freeze`); solo se lee | Si algún día se escribe en él |
+| V1.28a (seguridad, MEDIO) | Cualquier cuenta de Google puede crear usuario en Firebase Auth (la configuración web es pública). En V1 no hay datos; en V3 las reglas de Firestore deben comprobar tu `uid` (no solo `request.auth != null`) | V3 (criterio de aceptación) |
+| V1.28a (seguridad, MEDIO) | Restringir la clave de API en Google Cloud (referentes: `localhost` y el dominio de Cloudflare; solo Identity Toolkit y Token Service) y dejar en "Dominios autorizados" solo esos | V1.28c, con la web publicada |
+| V1.28a (seguridad, INFO) | En iOS la redirección puede romperse si `authDomain` es `*.firebaseapp.com` y la app está en otro dominio; si se sirve `/__/auth/*` desde el propio dominio, añadir `navigateFallbackDenylist: [/^\/__\//]` al service worker y dejar pasar esa ruta en Access | V1.28c, prueba en el iPhone |
+| V1.28a (seguridad, INFO) | Con una CSP habrá que permitir `apis.google.com`, `*.firebaseapp.com`, `identitytoolkit.googleapis.com` y `securetoken.googleapis.com` | Con la CSP |
+| V1.28a (seguridad, INFO) | `npm audit`: 4 altas en `@grpc/grpc-js` vía `@firebase/firestore` (solo la entrada Node; el navegador no usa gRPC). No usar `npm audit fix --force` (baja a firebase 9). Repetir `grep -rl grpc dist` al conectar Firestore | V3 |
+| V1.28a (seguridad, INFO) | Valorar `ignore-scripts=true` en `.npmrc` (`@firebase/util` y `protobufjs` traen scripts de instalación que no hacen falta) | Opcional |
+| V1.28b (correctitud, medio) | `useSesion` no tiene test propio: las fases `fuera`, `dentro` y `noDisponible` y el doble clic solo se probarán a mano (V1.28c). Necesita `@testing-library/react`, como el resto de hooks | Con los tests de hooks |
+| V1.28b (correctitud, medio) | Sin límite de tiempo: si la descarga del SDK se cuelga, la cuenta se queda en "Comprobando…" | Si pasa en la prueba |
+| V1.28b (calidad, mejora) | El patrón "una acción a la vez" (`enCurso` + `try/finally`) está en `useSesion` y en `useCalibracion`; extraerlo a `features/comun/` si aparece un tercero | Al tercer uso |
+| V1.28b (seguridad, INFO) | El `npm run build` de los e2e deja en `dist/` un build sin Firebase: no publicar `dist/` a mano tras los e2e (el despliegue de V1.9 compila el suyo) | V1.9 |
 
 ## Dudas abiertas
 

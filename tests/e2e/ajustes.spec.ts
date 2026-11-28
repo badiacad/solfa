@@ -46,7 +46,7 @@ test.describe('ajustes (P14)', () => {
     await expect(page.getByRole('radio', { name: '30 min' })).toBeChecked()
   })
 
-  test('sin Firebase configurado, la cuenta lo dice y no descarga el SDK', async ({ page }) => {
+  test('sin Firebase configurado, la cuenta lo dice y no se conecta con Google', async ({ page }) => {
     const peticiones: string[] = []
     page.on('request', (peticion) => peticiones.push(peticion.url()))
     await abrirApp(page, '/#/ajustes')
