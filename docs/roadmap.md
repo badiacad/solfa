@@ -97,7 +97,7 @@ Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de to
 | V1.6 | i18next con `locales/` (es, ca y en) y detección del idioma | V1.1 | hecho | Test que falla si falta una clave en algún idioma |
 | V1.7 | Esquema de Dexie del primer slice: ajustes, calibración, progreso e intentos (`docs/domain-model.md`) | V1.1 | hecho | Tests de lectura y escritura con IndexedDB simulado |
 | V1.8 | PWA con `vite-plugin-pwa`: manifiesto, iconos, caché y aviso de actualización | V1.1 | hecho | `npm run preview` y test e2e sin conexión |
-| V1.9 | `deploy.yml` a Cloudflare Pages; el usuario crea los secretos y configura Access | V1.3, V1.8 | pendiente | La URL abre tras Access e instala la PWA en el Android; sin conexión sigue funcionando |
+| V1.9 | `deploy.yml` a Cloudflare Pages; el usuario crea los secretos y configura Access | V1.3, V1.8 | en curso (deploy.yml hecho el 2026-11-30; faltan tus pasos en Cloudflare, GitHub y Firebase) | La URL abre tras Access e instala la PWA en el Android; sin conexión sigue funcionando |
 | V1.10 | Servidor de desarrollo con HTTPS en la wifi de casa, para el micrófono del móvil (tech-stack §7; se pregunta cómo) | V1.1 | hecho | El móvil abre la app de desarrollo y pide el micrófono |
 | **Contenido** |  |  |  |  |
 | V1.11 | Formato propio de lista de notas (M3) e IDs estables (M1), con su test | V1.1 | hecho | Test de formato y de IDs únicos |
@@ -137,7 +137,7 @@ Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de to
 | V1.28 | Prueba técnica del inicio de sesión con Google (R5); el usuario crea el proyecto de Firebase y su `.env` | V1.9 | pendiente | Entrar y salir en la PWA del iPhone, el Android y el PC |
 | V1.28a | Sesión con Google sobre Firebase Auth (`src/sync/`): configuración de `VITE_FIREBASE_*`, SDK diferido, ventana o redirección; `.env.example` | V1.27 | hecho | Tests de `src/sync` con Firebase simulado |
 | V1.28b | Sección Cuenta en Ajustes (`useSesion`, `Cuenta.tsx`), textos es/ca/en; los e2e ignoran el `.env` | V1.28a | hecho | e2e: sin configurar, sin peticiones a Google |
-| V1.28c | Prueba del usuario: crear el proyecto de Firebase y el `.env`; entrar y salir en el PC; con la web publicada (V1.9), en el iPhone y el Android | V1.28b, V1.9 | pendiente | Entrar, recargar (sigue dentro) y salir en los tres |
+| V1.28c | Prueba del usuario: crear el proyecto de Firebase y el `.env`; entrar y salir en el PC; con la web publicada (V1.9), en el iPhone y el Android | V1.28b, V1.9 | en curso (PC hecho el 2026-11-30) | Entrar, recargar (sigue dentro) y salir en los tres |
 | V1.30 | P14 · Ajustes: filas «Instrumento» e «Itinerario» que se pueden cambiar, con las opciones del primer uso; los no disponibles como «Llega más adelante» (U11) | V1.27 | hecho | Test de Ajustes y e2e: se ve la guitarra elegida, los demás apagados, y el cambio se guarda al momento |
 | V1.29 | Prueba del slice en los dispositivos (§2, V1) y ajuste de los valores iniciales de `business-logic.md` si hace falta | Todos | pendiente | Las 10 comprobaciones de la prueba de V1, hechas por el usuario |
 
