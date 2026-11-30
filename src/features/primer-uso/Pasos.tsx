@@ -7,7 +7,7 @@ import {
   OBJETIVOS_DIARIOS_MIN,
   type Ajustes,
 } from '../../data/ajustes.ts'
-import { INSTRUMENTO_ACTUAL } from '../../contenido/catalogoActual.ts'
+import { INSTRUMENTOS_DISPONIBLES, ITINERARIOS_DISPONIBLES } from '../../contenido/catalogoActual.ts'
 import { Icono } from '../../ui/Icono.tsx'
 import { Opciones } from './Opciones.tsx'
 
@@ -15,10 +15,6 @@ export type Idioma = NonNullable<Ajustes['idioma']>
 export type Instrumento = NonNullable<Ajustes['instrumento']>
 export type Itinerario = NonNullable<Ajustes['itinerario']>
 export type Objetivo = Ajustes['objetivoDiario']
-
-/** En el primer slice solo hay guitarra y el itinerario de exámenes graduados (R1; conservatorio en su fase). */
-export const INSTRUMENTOS_DISPONIBLES: readonly Instrumento[] = [INSTRUMENTO_ACTUAL]
-export const ITINERARIOS_DISPONIBLES: readonly Itinerario[] = ['graduados']
 
 const TAMANO_LOGO_BIENVENIDA = 40
 const TAMANO_DIBUJO_INSTRUMENTO = 56

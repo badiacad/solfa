@@ -145,6 +145,7 @@
     "app": "App",
     "audio": "Audio",
     "contenido": "Content",
+    "apagadosLlegaran": "Greyed-out options are coming later. Switching instrument keeps what you have passed.",
     "tema": {
       "etiqueta": "Theme",
       "auto": "Auto",

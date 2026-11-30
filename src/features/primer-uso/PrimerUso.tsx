@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { guardarAjustes, IDIOMAS_AJUSTE, OBJETIVO_DIARIO_RECOMENDADO } from '../../data/ajustes.ts'
-import { INSTRUMENTO_ACTUAL } from '../../contenido/catalogoActual.ts'
+import { INSTRUMENTO_ACTUAL, INSTRUMENTOS_DISPONIBLES, ITINERARIO_ACTUAL, ITINERARIOS_DISPONIBLES } from '../../contenido/catalogoActual.ts'
 import { useBase } from '../../data/BaseContexto.tsx'
 import { idiomaEnUso } from '../../i18n/idiomas.ts'
 import { hashDe } from '../../app/rutas.ts'
@@ -9,8 +9,6 @@ import { Boton } from '../../ui/Boton.tsx'
 import { PantallaPaso } from './PantallaPaso.tsx'
 import {
   Bienvenida,
-  INSTRUMENTOS_DISPONIBLES,
-  ITINERARIOS_DISPONIBLES,
   OpcionesIdioma,
   OpcionesInstrumento,
   OpcionesItinerario,
@@ -38,7 +36,7 @@ export function PrimerUso() {
   const [paso, setPaso] = useState(PASO_IDIOMA)
   const [idioma, setIdioma] = useState<Idioma>(detectado)
   const [instrumento, setInstrumento] = useState<Instrumento>(INSTRUMENTOS_DISPONIBLES[0] ?? INSTRUMENTO_ACTUAL)
-  const [itinerario, setItinerario] = useState<Itinerario>(ITINERARIOS_DISPONIBLES[0] ?? 'graduados')
+  const [itinerario, setItinerario] = useState<Itinerario>(ITINERARIOS_DISPONIBLES[0] ?? ITINERARIO_ACTUAL)
   const [objetivo, setObjetivo] = useState<Objetivo>(OBJETIVO_DIARIO_RECOMENDADO)
   const [guardando, setGuardando] = useState(false)
   const [errorAlGuardar, setErrorAlGuardar] = useState(false)

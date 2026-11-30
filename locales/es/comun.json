@@ -145,6 +145,7 @@
     "app": "App",
     "audio": "Audio",
     "contenido": "Contenido",
+    "apagadosLlegaran": "Lo apagado llega más adelante. Cambiar de instrumento no borra lo que hayas superado.",
     "tema": {
       "etiqueta": "Tema",
       "auto": "Auto",

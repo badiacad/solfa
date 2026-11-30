@@ -145,6 +145,7 @@
     "app": "App",
     "audio": "Àudio",
     "contenido": "Contingut",
+    "apagadosLlegaran": "El que està apagat arribarà més endavant. Canviar d'instrument no esborra el que hagis superat.",
     "tema": {
       "etiqueta": "Tema",
       "auto": "Auto",

@@ -1,7 +1,21 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { GRADO_ACTUAL, INSTRUMENTO_ACTUAL } from '../../contenido/catalogoActual.ts'
-import { guardarAjustes, IDIOMAS_AJUSTE, OBJETIVOS_DIARIOS_MIN, TEMAS, type Ajustes as ValoresAjustes } from '../../data/ajustes.ts'
+import {
+  GRADO_ACTUAL,
+  INSTRUMENTO_ACTUAL,
+  INSTRUMENTOS_DISPONIBLES,
+  ITINERARIO_ACTUAL,
+  ITINERARIOS_DISPONIBLES,
+} from '../../contenido/catalogoActual.ts'
+import {
+  guardarAjustes,
+  IDIOMAS_AJUSTE,
+  INSTRUMENTOS_AJUSTE,
+  ITINERARIOS,
+  OBJETIVOS_DIARIOS_MIN,
+  TEMAS,
+  type Ajustes as ValoresAjustes,
+} from '../../data/ajustes.ts'
 import { useBase } from '../../data/BaseContexto.tsx'
 import { useAjustes } from '../../data/useAjustes.ts'
 import { Selector } from '../../ui/Selector.tsx'
@@ -9,6 +23,11 @@ import { Boton } from '../../ui/Boton.tsx'
 import { hashDe } from '../../app/rutas.ts'
 import { FilaCuenta } from './Cuenta.tsx'
 import { Fila, Seccion } from './Filas.tsx'
+
+/** Lo guardado, si aún se puede elegir; si no (escrito a mano o de otra versión), lo que usa la app. */
+function elegible<V>(guardado: V | undefined, disponibles: readonly V[], actual: V): V {
+  return guardado !== undefined && disponibles.includes(guardado) ? guardado : actual
+}
 
 /** P14 · Ajustes en mínimo (maqueta `Ajustes`): lo que el primer slice puede cambiar, guardado al momento. */
 export function Ajustes() {
@@ -38,11 +57,33 @@ export function Ajustes() {
       )}
 
       <Seccion titulo={t('ajustes.aprendizaje')}>
-        <Fila etiqueta={t('primerUso.itinerario.etiqueta')}>
-          <span className="text-secundario text-texto-suave">
-            {ajustes.itinerario ? t(`primerUso.itinerario.${ajustes.itinerario}.nombre`) : ''}
-          </span>
+        <Fila etiqueta={t('primerUso.instrumento.etiqueta')}>
+          <Selector
+            forma="pastillas"
+            etiqueta={t('primerUso.instrumento.etiqueta')}
+            valor={elegible(ajustes.instrumento, INSTRUMENTOS_DISPONIBLES, INSTRUMENTO_ACTUAL)}
+            alCambiar={(instrumento) => guardar({ instrumento })}
+            opciones={INSTRUMENTOS_AJUSTE.map((instrumento) => ({
+              valor: instrumento,
+              etiqueta: t(`primerUso.instrumento.nombres.${instrumento}`),
+              desactivada: !INSTRUMENTOS_DISPONIBLES.includes(instrumento),
+            }))}
+          />
         </Fila>
+        <Fila etiqueta={t('primerUso.itinerario.etiqueta')}>
+          <Selector
+            forma="pastillas"
+            etiqueta={t('primerUso.itinerario.etiqueta')}
+            valor={elegible(ajustes.itinerario, ITINERARIOS_DISPONIBLES, ITINERARIO_ACTUAL)}
+            alCambiar={(itinerario) => guardar({ itinerario })}
+            opciones={ITINERARIOS.map((itinerario) => ({
+              valor: itinerario,
+              etiqueta: t(`primerUso.itinerario.${itinerario}.nombre`),
+              desactivada: !ITINERARIOS_DISPONIBLES.includes(itinerario),
+            }))}
+          />
+        </Fila>
+        <p className="m-0 px-4 py-2 text-secundario text-texto-suave">{t('ajustes.apagadosLlegaran')}</p>
         <Fila etiqueta={t('primerUso.objetivo.etiqueta')}>
           <Selector
             forma="pastillas"

@@ -6,6 +6,8 @@ export type FormaSelector = 'segmentado' | 'pastillas'
 export interface OpcionSelector<V extends string> {
   valor: V
   etiqueta: string
+  /** Opción que aún no existe ("Llega más adelante"): se ve apagada y no se puede elegir. */
+  desactivada?: boolean
 }
 
 export interface SelectorProps<V extends string> {
@@ -22,7 +24,7 @@ const GRUPO: Record<FormaSelector, string> = {
   pastillas: 'flex flex-wrap gap-2',
 }
 
-const OPCION_BASE = unirClases('text-cuerpo', TRANSICION, FOCO)
+const OPCION_BASE = unirClases('text-cuerpo disabled:cursor-not-allowed disabled:text-texto-inactivo', TRANSICION, FOCO)
 
 const OPCION: Record<FormaSelector, string> = {
   segmentado:
@@ -47,13 +49,18 @@ export function Selector<V extends string>({
       value={valor}
       onValueChange={(nuevo) => {
         // Radix envía "" al pulsar la opción activa: el selector nunca se queda vacío.
-        const elegida = opciones.find((opcion) => opcion.valor === nuevo)
+        const elegida = opciones.find((opcion) => opcion.valor === nuevo && !opcion.desactivada)
         if (elegida) alCambiar(elegida.valor)
       }}
       className={GRUPO[forma]}
     >
       {opciones.map((opcion) => (
-        <ToggleGroup.Item key={opcion.valor} value={opcion.valor} className={unirClases(OPCION_BASE, OPCION[forma])}>
+        <ToggleGroup.Item
+          key={opcion.valor}
+          value={opcion.valor}
+          disabled={opcion.desactivada}
+          className={unirClases(OPCION_BASE, OPCION[forma])}
+        >
           {opcion.etiqueta}
         </ToggleGroup.Item>
       ))}

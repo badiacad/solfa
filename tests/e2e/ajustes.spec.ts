@@ -6,10 +6,23 @@ test.describe('ajustes (P14)', () => {
     await abrirApp(page, '/#/ajustes')
 
     await expect(page.getByRole('heading', { level: 1, name: 'Ajustes' })).toBeVisible()
-    await expect(page.getByText('Exámenes graduados')).toBeVisible()
     await expect(page.getByText('Guitarra · Grado 1')).toBeVisible()
-    await expect(page.getByText('Llega más adelante')).toHaveCount(1)
+    await expect(page.getByText('Llega más adelante', { exact: true })).toHaveCount(1)
     await expect(page.getByRole('link', { name: 'Calibrar' })).toHaveAttribute('href', '#/calibracion')
+  })
+
+  test('instrumento e itinerario: lo elegido marcado y lo que no existe, apagado (U11)', async ({ page }) => {
+    await abrirApp(page, '/#/ajustes')
+
+    const instrumento = page.getByRole('radiogroup', { name: 'Instrumento' })
+    await expect(instrumento.getByRole('radio', { name: 'Guitarra' })).toBeChecked()
+    for (const nombre of ['Bajo', 'Piano', 'Voz']) {
+      await expect(instrumento.getByRole('radio', { name: nombre })).toBeDisabled()
+    }
+    const itinerario = page.getByRole('radiogroup', { name: 'Itinerario' })
+    await expect(itinerario.getByRole('radio', { name: 'Exámenes graduados' })).toBeChecked()
+    await expect(itinerario.getByRole('radio', { name: 'Conservatorio' })).toBeDisabled()
+    await expect(page.getByText('Lo apagado llega más adelante.')).toBeVisible()
   })
 
   test('el tema oscuro se aplica al momento y se guarda', async ({ page }) => {

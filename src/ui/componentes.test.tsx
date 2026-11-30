@@ -99,6 +99,22 @@ describe('Selector', () => {
 
     expect(html).toContain('rounded-full')
   })
+
+  it('apaga las opciones desactivadas', () => {
+    const html = renderToString(
+      <Selector
+        etiqueta="Modo"
+        opciones={[opciones[0], { ...opciones[1], desactivada: true }]}
+        valor="practica"
+        alCambiar={() => {}}
+      />,
+    )
+
+    const botones = html.split('<button').slice(1)
+    expect(botones[0]).not.toContain('disabled=""')
+    expect(botones[1]).toContain('disabled=""')
+    expect(botones[1]).toContain('disabled:text-texto-inactivo')
+  })
 })
 
 describe('Bloques', () => {
