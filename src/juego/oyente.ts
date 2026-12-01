@@ -1,4 +1,4 @@
-import { TAMANO_BLOQUE } from '../audio/bloque.ts'
+import { decibeliosDe, TAMANO_BLOQUE } from '../audio/bloque.ts'
 import { crearDetectorAtaques, type CrearOnset } from '../audio/onset/ataques.ts'
 import { crearSeguidorTono } from '../audio/pitch/seguidor.ts'
 import { TAMANO_VENTANA, type DetectorTono } from '../audio/pitch/tono.ts'
@@ -32,6 +32,7 @@ export async function crearOyente(
       procesadasS += duracionBloqueS
       // El seguidor lee la altura dentro de `anadir` (síncrono): esa lectura es la de la ventana que acaba aquí.
       finBloqueS = inicioS + duracionBloqueS
+      escucha.nivel(decibeliosDe(bloque), finBloqueS)
       seguidor.anadir(bloque)
     },
   }

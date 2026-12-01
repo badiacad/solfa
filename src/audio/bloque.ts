@@ -3,3 +3,10 @@
  * Va aparte, sin dependencias, porque lo importa el AudioWorklet y su ámbito no tiene DOM ni puede cargar aubio.
  */
 export const TAMANO_BLOQUE = 256
+
+/** Volumen de un bloque en dB (RMS); el silencio absoluto da −Infinity. */
+export function decibeliosDe(bloque: Float32Array): number {
+  let suma = 0
+  for (const muestra of bloque) suma += muestra * muestra
+  return 10 * Math.log10(suma / bloque.length)
+}
