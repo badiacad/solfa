@@ -97,7 +97,7 @@ Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de to
 | V1.6 | i18next con `locales/` (es, ca y en) y detección del idioma | V1.1 | hecho | Test que falla si falta una clave en algún idioma |
 | V1.7 | Esquema de Dexie del primer slice: ajustes, calibración, progreso e intentos (`docs/domain-model.md`) | V1.1 | hecho | Tests de lectura y escritura con IndexedDB simulado |
 | V1.8 | PWA con `vite-plugin-pwa`: manifiesto, iconos, caché y aviso de actualización | V1.1 | hecho | `npm run preview` y test e2e sin conexión |
-| V1.9 | `deploy.yml` a Cloudflare Pages; el usuario crea los secretos y configura Access | V1.3, V1.8 | en curso (deploy.yml hecho el 2026-11-30; faltan tus pasos en Cloudflare, GitHub y Firebase) | La URL abre tras Access e instala la PWA en el Android; sin conexión sigue funcionando |
+| V1.9 | `deploy.yml` a Cloudflare Pages; el usuario crea los secretos y configura Access | V1.3, V1.8 | en curso (publicado el 2026-12-01 sin Access, P5.1; falta tu prueba en el Android) | La URL abre tras Access e instala la PWA en el Android; sin conexión sigue funcionando |
 | V1.10 | Servidor de desarrollo con HTTPS en la wifi de casa, para el micrófono del móvil (tech-stack §7; se pregunta cómo) | V1.1 | hecho | El móvil abre la app de desarrollo y pide el micrófono |
 | **Contenido** |  |  |  |  |
 | V1.11 | Formato propio de lista de notas (M3) e IDs estables (M1), con su test | V1.1 | hecho | Test de formato y de IDs únicos |
