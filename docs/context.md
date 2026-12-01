@@ -67,7 +67,9 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 - **V1.30 hecho** el 2026-11-30: en Ajustes → Aprendizaje se elige instrumento e itinerario (U11); lo que aún no existe sale apagado. 709 tests y 81 e2e en verde; revisiones sin críticos ni bloqueantes.
 - **V1.28c en el PC hecho** el 2026-11-30: con tu proyecto de Firebase y tu `.env`, entrar, recargar (sigue dentro) y salir funcionan en `localhost` (lo probaste tú).
 - **V1.9: `deploy.yml` hecho** el 2026-11-30: compila sin secretos en un job y publica en otro con wrangler; producción desde `main` y vista previa por rama (S12.1). Faltan tus pasos: proyecto `solfa` en Pages, token, secretos y variables en GitHub, Access y dominios en Firebase; luego el push de la rama.
-- **Siguiente paso:** terminar V1.9 (tus pasos y el push), después V1.28c en el iPhone y el Android y V1.29 (prueba en tus dispositivos); al cerrar V1, push y PR
+- **V1.9, pasos hechos** el 2026-11-30 (con tu permiso): proyecto `solfa` creado en Pages (`--force`, porque wrangler 4.168 intenta llevar Pages a Workers; ya no hace falta), en **https://solfa-955.pages.dev**; la vista previa de V1 será `https://feat-v1-guitarra-notas.solfa-955.pages.dev`. En GitHub ya están el secreto `CLOUDFLARE_ACCOUNT_ID` y las 4 variables `VITE_FIREBASE_*`.
+- **Checkpoint (2026-12-01).** Falta, en este orden: (1) **tú** creas el token de Cloudflare (solo *Pages: Edit*, con caducidad) y lo guardas con `gh secret set CLOUDFLARE_API_TOKEN --repo badiacad/solfa`; (2) Access en Zero Trust para `solfa-955.pages.dev` y `*.solfa-955.pages.dev`, solo tu correo; (3) en Firebase, dominios autorizados `solfa-955.pages.dev` y `feat-v1-guitarra-notas.solfa-955.pages.dev`; (4) con tu OK, push de la rama, que publica la vista previa.
+- **Siguiente paso:** terminar V1.9 (pasos de arriba), después V1.28c en el iPhone y el Android y V1.29 (prueba en tus dispositivos); al cerrar V1, push y PR
 
 ## Decisiones
 
