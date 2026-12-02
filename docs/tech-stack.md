@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Documento | Stack tecnológico |
-| Estado | APROBADO (2026-11-25) · rev. 1 APROBADA (2026-11-26) · rev. 2 APROBADA (2026-11-28) · rev. 3 APROBADA (2026-12-02) |
+| Estado | APROBADO (2026-11-25) · rev. 1 APROBADA (2026-11-26) · rev. 2 APROBADA (2026-11-28) · rev. 3 APROBADA (2026-12-02) · rev. 4 APROBADA (2026-12-02) |
 | Rama | `docs/spec-stack` |
 | Depende de | `docs/specs/stack-tecnologico.md` (dudas S1–S13 resueltas el 2026-11-25) |
 | Fecha | 2026-11-25 |
@@ -137,7 +137,7 @@ La primera vez, Playwright necesita sus navegadores: `npx playwright install`.
 - **TypeScript 7** es el compilador nuevo y reescrito. Al instalar se comprueba que Vite, Vitest y el resto de herramientas lo aceptan. Si alguna no lo hace, se para y se pregunta.
 - ~~**Cloudflare Access con la PWA**~~ *(rev. 3)* Sin Access (P5.1): **la web es pública**. Lo que protege tus datos son las reglas de Firestore (solo tu `uid`, V3), la clave de Firebase restringida a tus dominios y una alerta de presupuesto en Google Cloud.
 - **Inicio de sesión con Google en la PWA de iOS** (S8).
-- *(rev. 2)* **Licencia de aubio:** aubio es GPL-3.0. Para uso personal no hay problema, pero **antes de publicar la app** hay que decidir si se cumple la GPL o se cambia de detector de ataques.
+- *(rev. 2)* **Licencia de aubio:** aubio es GPL-3.0. Para uso personal no hay problema, pero **antes de publicar la app** hay que decidir si se cumple la GPL o se cambia de detector de ataques. *(rev. 4, S5.2)* **Solfa es GPL-3.0-or-later** (`LICENSE` y `package.json`). Se puede vender, pero quien reciba la app tiene derecho al código y a redistribuirlo. Falta ofrecer el código (el repositorio es privado) y un aviso de licencia en la app. Todas las demás dependencias (MIT y Apache-2.0) son compatibles con GPL-3.
 - *(rev. 2)* **Política de seguridad de contenido (CSP):** el renderizador WebGL de PixiJS usa `new Function`. Si se añade una CSP, hay que importar `pixi.js/unsafe-eval`. *(rev. 3)* Hay una CSP en modo solo informe con `'unsafe-eval'` (PixiJS) y `'wasm-unsafe-eval'` (aubio). En la vista previa no da avisos en el primer uso, Ajustes ni el juego; falta comprobarla al entrar con Google y con el micrófono antes de hacerla obligatoria.
 
 ## 9. Dudas surgidas al escribir este documento
@@ -151,5 +151,6 @@ La primera vez, Playwright necesita sus navegadores: `npx playwright install`.
 | Rev. | Fecha | Cambio | Motivo |
 |---|---|---|---|
 | 1 | 2026-11-26 | §3: el progreso va en un documento raíz por usuario con subcolecciones, no en un único documento | M7: un documento de Firestore admite como máximo 1 MiB |
+| 4 (APROBADA) | 2026-12-02 | §8: Solfa pasa a GPL-3.0-or-later por aubio (S5.2) | Decisión de licencia al cerrar V1 |
 | 3 (APROBADA) | 2026-12-02 | §2: `@testing-library/react`, `@testing-library/dom` y `jsdom` para tests de pantallas y hooks; §6: publicación por rama (S12.1), compilar sin secretos, acciones por SHA y Dependabot, Firebase en variables, sin Access (P5.1) con cabeceras y CSP en modo informe; §8: riesgos de la web pública y de la CSP | Lo decidido al publicar V1 y en su limpieza (V1.9, V1.L4–V1.L6) |
 | 2 (APROBADA) | 2026-11-28 | §2: `aubiojs` instalado, `fake-indexeddb` y `@vitejs/plugin-basic-ssl` añadidos, tests con sonidos generados; §3: cómo quedó el audio (bloques en el worklet, análisis en la app, micrófono sin procesar, retardo en el motor); §4: estructura real del repositorio; §5 y §7: `dev:movil` por HTTPS y WebKit con un proceso; §8: riesgos de la GPL de aubio y de la CSP con PixiJS | Lo aprendido al programar el primer slice (V1) |
