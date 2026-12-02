@@ -148,7 +148,7 @@ Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de to
 | V1.L2 | Limpieza del juego: arranque común del micrófono y el oyente para práctica y actuación, pantalla de Empezar común, compases y ppm, notas del motor sin copiar en cada fotograma | V1.L1 | hecho | Unitarios y e2e de los tres navegadores en verde |
 | V1.L3 | Limpieza del afinador y la calibración: pasar a `useCaptura` como el juego | V1.L1 | hecho | Unitarios y e2e de los tres navegadores en verde |
 | V1.L4 | Limpieza de la CI: acciones de `ci.yml` fijadas por SHA y Dependabot para `github-actions` | V1.9 | hecho | YAML válido; la CI de la PR pasa |
-| V1.L5 | CSP en modo `Report-Only` en `public/_headers` (PixiJS, Firebase, micrófono) | V1.9 | pendiente | La vista previa carga sin avisos de CSP en la consola, o se anotan |
+| V1.L5 | CSP en modo `Report-Only` en `public/_headers` (PixiJS, Firebase, micrófono) | V1.9 | hecho (falta ver el informe en la vista previa) | La vista previa carga sin avisos de CSP en la consola, o se anotan |
 | V1.L6 | Tests de pantallas y hooks con `@testing-library/react`: `Resultado`, `useActuacion`, `usePractica` y `useSesion` | V1.L2 | pendiente | Unitarios nuevos en verde |
 | V1.L7 | Retoques: textos `afinador.*` del juego a `comun`, medidas de `Juego.tsx` con token, selector común en Ajustes, umbral de silencio en un módulo neutro | V1.L1 | pendiente | Unitarios y e2e en verde |
 | V1.27 | P14 · Ajustes en mínimo: itinerario, objetivo, idioma, tema y calibración | V1.21, V1.22 | hecho | Test e2e de cada ajuste |
