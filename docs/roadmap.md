@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Documento | Roadmap del MVP por vertical slices (documento final) |
-| Estado | APROBADO (2026-11-26) |
+| Estado | APROBADO (2026-11-26) · rev. 1 APROBADA (2026-12-02) |
 | Rama | `docs/spec-roadmap` (se crea al subirlo) |
 | Depende de | `docs/specs/roadmap.md` (dudas R1–R7 resueltas) y los documentos aprobados de producto, stack, lógica, datos e interfaz |
 | Fecha | 2026-11-26 |
@@ -11,7 +11,8 @@
 ## 1. Cómo se usa
 
 - **MVP = V1 a V5** (R1): una guitarra completa en grado 1. Lo demás está en §4 como fases posteriores, sin orden fijo.
-- **Orden: temario primero** (R2): V1 → V2 → V3 → V4 → V5.
+- *(rev. 1)* **El piano se adelanta** (spec `docs/specs/piano.md`, PN1): el slice **P1 · Piano por micrófono** va justo después de V1 y forma parte del MVP.
+- **Orden** (R2, *rev. 1*): V1 → **P1** → V2 → V3 → V4 → V5. Los slices de guitarra conservan su nombre.
 - **Cada slice empieza en la puerta 2:** prompt de feature C.O.D.I.G.O, después el troceado (ya escrito para V1; los demás se trocean al empezarlos, con su aprobación), después un prompt por troceo y la implementación con sus revisiones.
 - **Ramas y PR** (R7): una rama `feat/V<n>-<slug>` desde `origin/main` y una PR por slice, con **un commit por troceo**. La PR se fusiona cuando el slice entero se puede probar.
 - **Contenido** (R6): Claude redacta cada lección en borrador y el usuario la revisa y aprueba antes de cerrar el slice.
@@ -24,6 +25,7 @@
 | # | Slice | Rama | Depende de | Estado |
 |---|---|---|---|---|
 | V1 | Guitarra, notas sueltas | `feat/V1-guitarra-notas` | — | en curso |
+| P1 *(rev. 1)* | Piano por micrófono | `feat/P1-piano` (desde `main` con V1 fusionada) | V1 | pendiente |
 | V2 | Grado 1 de guitarra completo | `feat/V2-grado1-guitarra` | V1 | pendiente |
 | V3 | Progreso en la nube | `feat/V3-nube` | V1 | pendiente |
 | V4 | Partitura, tablatura y repertorio | `feat/V4-partitura-repertorio` | V2 | pendiente |
@@ -50,6 +52,19 @@
   8. Cambiar el idioma a catalán y a inglés: ningún texto se rompe.
   9. En el PC, repetir los pasos 1, 4 y 5 con el menú lateral y los atajos.
   10. En el iPhone, instalar la PWA y entrar y salir con Google.
+
+### P1 · Piano por micrófono *(rev. 1)*
+
+- **Objetivo:** elegir piano y tocar sus primeras lecciones del grado 1 en práctica y actuación, viendo las notas sobre un teclado, con la misma experiencia de punta a punta que V1.
+- **Alcance** (spec `docs/specs/piano.md`):
+  - piano elegible en el primer uso y en Ajustes (hoy sale apagado);
+  - entrada por **micrófono**, reutilizando la escucha de V1 (PN2); vale también en el iPhone;
+  - lecciones de **mano derecha y de mano izquierda por separado**, notas sueltas (PN3), redactadas por Claude y aprobadas por el usuario (R6), en es, ca y en;
+  - vista de juego con **notas que bajan hacia un teclado**, color por mano, con maqueta aprobada antes de programarla (PN4);
+  - la calibración de V1 sirve; con piano no hay afinador (PN5).
+- **No alcance:** MIDI (slice posterior), las dos manos a la vez, acordes, grados 2–8 de piano, partitura.
+- **Antes de la rama** (PN6): mientras V1 se cierra, se pueden hacer la maqueta de la vista y el contenido de las lecciones.
+- **Prueba:** en el Android y en el iPhone, elegir piano en Ajustes, abrir la lección 1 de mano derecha, tocarla en práctica y en actuación con un piano real (o uno digital por el altavoz), y repetir con una lección de mano izquierda.
 
 ### V2 · Grado 1 de guitarra completo
 
@@ -152,8 +167,15 @@ Sin orden fijo: se ordenan después de usar el MVP (R1).
 |---|---|
 | Acordes en guitarra | `basic-pitch` (S6), medido en los móviles; lecciones de acordes (R-ACORDE) |
 | Bajo | Vista de juego y grado 1 de bajo |
-| Piano | Vista sobre las teclas, MIDI en Android y Windows, micrófono en iOS; grado 1 |
+| Piano | *(rev. 1)* El primer slice se adelanta como **P1** (§2). Queda para después: MIDI en Android y Windows, las dos manos a la vez y el resto del grado 1 |
 | Voz | Curva de altura, afinación (R-VOZ), resultado "desafinada"; grado 1 |
 | Importador | Guitar Pro, MusicXML y MIDI, con grado propuesto, versiones y letra (R-IMP, M10) |
 | Itinerario de conservatorio | El segundo itinerario (P2, R-ITIN) sobre el contenido ya hecho |
 | Grados 2–8 | Contenido por instrumento y grado |
+
+## 5. Cambios
+
+| Fecha | Versión | Cambio |
+|---|---|---|
+| 2026-11-26 | — | Primera versión |
+| 2026-12-02 | rev. 1 (APROBADA) | El piano se adelanta como slice **P1 · Piano por micrófono**, justo después de V1 (spec del piano, PN1–PN6); §1 orden, §2 tabla y sección P1, §4 fila de piano |
