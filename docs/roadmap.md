@@ -160,7 +160,7 @@ Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de to
 | V1.28c | Prueba del usuario: crear el proyecto de Firebase y el `.env`; entrar y salir en el PC; con la web publicada (V1.9), en el iPhone y el Android | V1.28b, V1.9 | en curso (PC hecho el 2026-11-30) | Entrar, recargar (sigue dentro) y salir en los tres |
 | V1.31 | Fix: una pulsación fuerte no cuenta varias veces la misma nota; repetirla exige subida de volumen (6 dB, valor inicial) mientras la anterior suena | V1.22 | hecho (falta tu prueba en el Android) | Tests de la escucha; e2e; tu prueba en el Android |
 | V1.30 | P14 · Ajustes: filas «Instrumento» e «Itinerario» que se pueden cambiar, con las opciones del primer uso; los no disponibles como «Llega más adelante» (U11) | V1.27 | hecho | Test de Ajustes y e2e: se ve la guitarra elegida, los demás apagados, y el cambio se guarda al momento |
-| V1.29 | Prueba del slice en los dispositivos (§2, V1) y ajuste de los valores iniciales de `business-logic.md` si hace falta | Todos | pendiente | Las 10 comprobaciones de la prueba de V1, hechas por el usuario |
+| V1.29 | Prueba del slice en los dispositivos (§2, V1) y ajuste de los valores iniciales de `business-logic.md` si hace falta | Todos | hecho (2026-12-03) | Las 10 comprobaciones de la prueba de V1, hechas por el usuario: móvil, PC e iPhone, todo bien |
 
 Lo que necesita al usuario: los secretos de Cloudflare y la configuración de Access (V1.9), el proyecto de Firebase (V1.28) y la prueba final (V1.29).
 
