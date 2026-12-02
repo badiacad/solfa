@@ -29,7 +29,7 @@ function TeEspero({ esperada, ultimaOida }: { esperada: NotaEsperada; ultimaOida
   const consejo = fallida && consejoDe(esperada.midi, fallida.midi)
   return (
     // En el móvil, como en la maqueta, bajo la 1.ª cuerda; en el PC, abajo a la derecha (allí iría el panel lateral).
-    <Tarjeta className="absolute top-24 left-48 flex w-80 flex-col gap-1.5 px-4 py-3.5 shadow-sm lg:top-auto lg:right-6 lg:bottom-6 lg:left-auto">
+    <Tarjeta className="absolute top-te-espero-arriba left-te-espero-izquierda flex w-te-espero flex-col gap-1.5 px-4 py-3.5 shadow-sm lg:top-auto lg:right-6 lg:bottom-6 lg:left-auto">
       <EtiquetaSeccion>{t('juego.teEspero')}</EtiquetaSeccion>
       <span className="font-titulos text-titulo2">
         {t('juego.nota', { nota: nombreNota(esperada.midi, nombres), cuerda: esperada.cuerda, traste: esperada.traste })}

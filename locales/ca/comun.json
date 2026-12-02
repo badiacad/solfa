@@ -23,7 +23,13 @@
   "comun": {
     "llegaMasAdelante": "Arriba més endavant",
     "estrellas_one": "{{count}} estrella de 3",
-    "estrellas_other": "{{count}} estrelles de 3"
+    "estrellas_other": "{{count}} estrelles de 3",
+    "microfono": {
+      "explicacion": "Solfa escolta la teva guitarra pel micròfon. El so s'analitza en aquest dispositiu: no es desa ni s'envia.",
+      "pidiendo": "Esperant el permís…",
+      "reintentar": "Torna-ho a provar",
+      "empezar": "Fes servir el micròfon"
+    }
   },
   "primerUso": {
     "paso": "Pas {{paso}} de {{total}}",
@@ -197,9 +203,6 @@
     "cuerdaAfinada": "Corda {{cuerda}}, {{nota}}, afinada",
     "ordenCuerdas": "De la 6a (més greu) a la 1a (més aguda)",
     "explicacion": "L'afinador escolta la teva guitarra pel micròfon. El so s'analitza en aquest dispositiu: no es desa ni s'envia.",
-    "empezar": "Fes servir el micròfon",
-    "pidiendo": "Esperant el permís…",
-    "reintentar": "Torna-ho a provar",
     "error": {
       "permisoDenegado": "No hi ha permís per fer servir el micròfon. Dona'l a la configuració del navegador per a aquesta pàgina i torna-ho a provar.",
       "sinMicrofono": "No es troba cap micròfon. Connecta'n un i torna-ho a provar.",

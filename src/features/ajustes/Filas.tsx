@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { EtiquetaSeccion, Tarjeta } from '../../ui/Bloques.tsx'
+import { Selector, type SelectorProps } from '../../ui/Selector.tsx'
 
 /** Bloque de Ajustes con su título. */
 export function Seccion({ titulo, children }: { titulo: string; children: ReactNode }) {
@@ -20,5 +21,14 @@ export function Fila({ etiqueta, children, apagada = false }: { etiqueta: string
       <span className="text-cuerpo">{etiqueta}</span>
       {children}
     </div>
+  )
+}
+
+/** Fila con un selector: la misma etiqueta nombra la fila y el grupo de opciones (lector de pantalla). */
+export function FilaSelector<V extends string>(props: SelectorProps<V>) {
+  return (
+    <Fila etiqueta={props.etiqueta}>
+      <Selector {...props} />
+    </Fila>
   )
 }

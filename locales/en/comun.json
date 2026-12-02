@@ -23,7 +23,13 @@
   "comun": {
     "llegaMasAdelante": "Coming later",
     "estrellas_one": "{{count}} star of 3",
-    "estrellas_other": "{{count}} stars of 3"
+    "estrellas_other": "{{count}} stars of 3",
+    "microfono": {
+      "explicacion": "Solfa listens to your guitar through the microphone. The sound is analysed on this device: it is not saved or sent.",
+      "pidiendo": "Waiting for permission…",
+      "reintentar": "Try again",
+      "empezar": "Use the microphone"
+    }
   },
   "primerUso": {
     "paso": "Step {{paso}} of {{total}}",
@@ -197,9 +203,6 @@
     "cuerdaAfinada": "String {{cuerda}}, {{nota}}, in tune",
     "ordenCuerdas": "From the 6th (lowest) to the 1st (highest)",
     "explicacion": "The tuner listens to your guitar through the microphone. The sound is analysed on this device: it is not saved or sent.",
-    "empezar": "Use the microphone",
-    "pidiendo": "Waiting for permission…",
-    "reintentar": "Try again",
     "error": {
       "permisoDenegado": "There is no permission to use the microphone. Allow it in the browser settings for this page and try again.",
       "sinMicrofono": "No microphone found. Connect one and try again.",

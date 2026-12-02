@@ -1,4 +1,5 @@
 import { PitchDetector } from 'pitchy'
+import { VOLUMEN_MINIMO_DB } from '../bloque.ts'
 
 /**
  * Módulo propio de detección de tono (S4): envuelve `pitchy` (algoritmo MPM) para poder cambiar la librería sin
@@ -12,8 +13,6 @@ import { PitchDetector } from 'pitchy'
 export const TAMANO_VENTANA = 4096
 /** Claridad mínima (0–1) para dar una altura por buena. */
 export const CLARIDAD_MINIMA = 0.9
-/** Por debajo de este volumen se considera silencio. */
-export const VOLUMEN_MINIMO_DB = -45
 /** Rango útil: algo por debajo del Mi grave del bajo y por encima del traste 24 de la guitarra. */
 export const HZ_MINIMO = 35
 export const HZ_MAXIMO = 1400

@@ -1,4 +1,4 @@
-import { VOLUMEN_MINIMO_DB } from '../audio/pitch/tono.ts'
+import { VOLUMEN_MINIMO_DB } from '../audio/bloque.ts'
 import { midiDeFrecuencia } from '../evaluacion/nota.ts'
 
 /**

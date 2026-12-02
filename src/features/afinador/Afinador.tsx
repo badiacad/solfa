@@ -159,7 +159,7 @@ function PedirMicrofono({ pidiendo, motivo, alPedir }: { pidiendo: boolean; moti
         </p>
       )}
       <Boton onClick={alPedir} disabled={pidiendo}>
-        {t(pidiendo ? 'afinador.pidiendo' : motivo ? 'afinador.reintentar' : 'afinador.empezar')}
+        {t(pidiendo ? 'comun.microfono.pidiendo' : motivo ? 'comun.microfono.reintentar' : 'comun.microfono.empezar')}
       </Boton>
     </section>
   )

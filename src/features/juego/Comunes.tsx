@@ -80,14 +80,14 @@ export function PantallaEmpezar({ texto, fase, motivo, alEmpezar }: PropsEmpezar
   return (
     <Centrado>
       <p className="m-0 text-cuerpo text-texto-suave">{texto}</p>
-      <p className="m-0 text-secundario text-texto-suave">{t('afinador.explicacion')}</p>
+      <p className="m-0 text-secundario text-texto-suave">{t('comun.microfono.explicacion')}</p>
       {fase === 'error' && motivo && (
         <p role="alert" className="m-0 text-cuerpo font-semibold text-aviso">
           {t(`afinador.error.${motivo}`)}
         </p>
       )}
       <Boton onClick={alEmpezar} disabled={pidiendo}>
-        {t(pidiendo ? 'afinador.pidiendo' : 'juego.empezar')}
+        {t(pidiendo ? 'comun.microfono.pidiendo' : 'juego.empezar')}
       </Boton>
     </Centrado>
   )

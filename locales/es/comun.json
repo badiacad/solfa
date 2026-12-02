@@ -23,7 +23,13 @@
   "comun": {
     "llegaMasAdelante": "Llega más adelante",
     "estrellas_one": "{{count}} estrella de 3",
-    "estrellas_other": "{{count}} estrellas de 3"
+    "estrellas_other": "{{count}} estrellas de 3",
+    "microfono": {
+      "explicacion": "Solfa escucha tu guitarra por el micrófono. El sonido se analiza en este dispositivo: no se guarda ni se envía.",
+      "pidiendo": "Esperando el permiso…",
+      "reintentar": "Probar otra vez",
+      "empezar": "Usar el micrófono"
+    }
   },
   "primerUso": {
     "paso": "Paso {{paso}} de {{total}}",
@@ -197,9 +203,6 @@
     "cuerdaAfinada": "Cuerda {{cuerda}}, {{nota}}, afinada",
     "ordenCuerdas": "De la 6.ª (más grave) a la 1.ª (más aguda)",
     "explicacion": "El afinador escucha tu guitarra por el micrófono. El sonido se analiza en este dispositivo: no se guarda ni se envía.",
-    "empezar": "Usar el micrófono",
-    "pidiendo": "Esperando el permiso…",
-    "reintentar": "Probar otra vez",
     "error": {
       "permisoDenegado": "No hay permiso para usar el micrófono. Dalo en los ajustes del navegador para esta página y vuelve a probar.",
       "sinMicrofono": "No se encuentra ningún micrófono. Conecta uno y vuelve a probar.",

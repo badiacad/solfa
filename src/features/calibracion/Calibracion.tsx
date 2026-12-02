@@ -45,7 +45,7 @@ function Inicio({ pidiendo, motivo, alEmpezar }: { pidiendo: boolean; motivo?: s
     <>
       <Cabecera titulo={t('calibracion.titulo')} texto={t('calibracion.porQue')} />
       <p className="mt-4 mb-0 text-cuerpo text-texto-suave">{t('calibracion.pasos')}</p>
-      <p className="mt-4 mb-0 text-secundario text-texto-suave">{t('afinador.explicacion')}</p>
+      <p className="mt-4 mb-0 text-secundario text-texto-suave">{t('comun.microfono.explicacion')}</p>
       {motivo && (
         <p role="alert" className="mt-4 mb-0 text-cuerpo font-semibold text-aviso">
           {t(motivo === 'guardar' ? 'calibracion.errorGuardar' : `afinador.error.${motivo}`)}
@@ -53,7 +53,7 @@ function Inicio({ pidiendo, motivo, alEmpezar }: { pidiendo: boolean; motivo?: s
       )}
       <Pie>
         <Boton onClick={alEmpezar} disabled={pidiendo}>
-          {t(pidiendo ? 'afinador.pidiendo' : motivo ? 'afinador.reintentar' : 'afinador.empezar')}
+          {t(pidiendo ? 'comun.microfono.pidiendo' : motivo ? 'comun.microfono.reintentar' : 'comun.microfono.empezar')}
         </Boton>
         <Boton variante="texto" asChild>
           <a href={hashDe('inicio')}>{t('calibracion.ahoraNo')}</a>
