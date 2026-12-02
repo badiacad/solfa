@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Documento | Stack tecnológico |
-| Estado | APROBADO (2026-11-25) · rev. 1 APROBADA (2026-11-26) · rev. 2 APROBADA (2026-11-28) |
+| Estado | APROBADO (2026-11-25) · rev. 1 APROBADA (2026-11-26) · rev. 2 APROBADA (2026-11-28) · rev. 3 APROBADA (2026-12-02) |
 | Rama | `docs/spec-stack` |
 | Depende de | `docs/specs/stack-tecnologico.md` (dudas S1–S13 resueltas el 2026-11-25) |
 | Fecha | 2026-11-25 |
@@ -37,6 +37,8 @@ Versiones consultadas en el registro de npm el 2026-11-25. Se fijan exactas al i
 | Tests en navegador | `@playwright/test` | 1.65.1 | Apache-2.0 | Flujos en Chromium, WebKit y Firefox. *(rev. 2)* El audio son sonidos generados por código que el micrófono simulado de Chromium reproduce (S11.1) | S11 |
 | Base de datos en los tests *(rev. 2)* | `fake-indexeddb` | 6.2.8 | Apache-2.0 | IndexedDB en memoria para los tests de Vitest | S11 |
 | HTTPS en desarrollo *(rev. 2)* | `@vitejs/plugin-basic-ssl` | 2.3.0 | MIT | Certificado propio para probar en el móvil con micrófono (§7) | S9 |
+| Tests de pantallas y hooks *(rev. 3)* | `@testing-library/react` y `@testing-library/dom` | 16.3.3 y 10.4.2 | MIT | Montar hooks y pantallas en los tests de Vitest | S11 |
+| DOM en los tests *(rev. 3)* | `jsdom` | 31.0.1 | MIT | Navegador simulado para esos tests | S11 |
 | Publicación | `wrangler` | 4.168.0 | MIT o Apache-2.0 | Subir la compilación a Cloudflare Pages desde GitHub Actions | P5, S12 |
 
 **Entorno del equipo:** Node.js 24.22.3 y npm 11.19.1. En GitHub Actions se usa la misma versión de Node.
@@ -113,8 +115,12 @@ La primera vez, Playwright necesita sus navegadores: `npx playwright install`.
 
 - **`ci.yml`, en cada PR:** `npm ci`, `typecheck`, `npm test`, `npm run build` y `test:e2e`. Si algo falla, la PR no se fusiona.
 - **`deploy.yml`, al fusionar en `main`:** repite los tests y publica `dist/` en Cloudflare Pages con `wrangler`.
-- **Secretos de GitHub** (los creas tú; nunca van en el código ni en `docs/`): `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`.
-- **Cloudflare Access** protege la web publicada para que solo entres tú (P5).
+  *(rev. 3, S12.1)* Cómo quedó:
+  - `main` se publica en producción y **cada rama que se sube**, como vista previa (`<rama>.solfa-955.pages.dev`), para probar un slice en los móviles antes de fusionarlo;
+  - compila en una máquina **sin secretos** (tipos, Vitest y `vite build`) y publica desde otra que solo recibe la compilación y el token;
+  - las acciones de GitHub van fijadas por SHA, también en `ci.yml`, y Dependabot propone una PR al mes con las nuevas; npm y `wrangler` se suben a mano.
+- **Secretos de GitHub** (los creas tú; nunca van en el código ni en `docs/`): `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`. *(rev. 3)* El token solo tiene *Cloudflare Pages: Edit* y caduca. La configuración web de Firebase va en **variables** del repositorio (`VITE_FIREBASE_*`), porque no es secreta (§7).
+- ~~**Cloudflare Access** protege la web publicada para que solo entres tú (P5).~~ *(rev. 3, P5.1)* **Sin Access:** pedía activar Zero Trust con una tarjeta. La web se publica abierta, sin indexar, y `public/_headers` añade cabeceras de seguridad (`nosniff`, `X-Frame-Options`, `Permissions-Policy` con el micrófono solo para la app, COOP compatible con la ventana de Google) y una CSP en modo solo informe.
 
 ## 7. Configuración y secretos
 
@@ -129,10 +135,10 @@ La primera vez, Playwright necesita sus navegadores: `npx playwright install`.
 - **`pitchy`:** sin cambios desde 2024. Es pequeño y estable, pero se mide con grabaciones reales (S4).
 - **`basic-pitch`** depende de TensorFlow.js 3, más antiguo que la versión actual. Se revisa al empezar su slice, junto con su rendimiento en móviles (S6).
 - **TypeScript 7** es el compilador nuevo y reescrito. Al instalar se comprueba que Vite, Vitest y el resto de herramientas lo aceptan. Si alguna no lo hace, se para y se pregunta.
-- **Cloudflare Access con la PWA:** que no rompa la app instalada ni el modo sin conexión (P5).
+- ~~**Cloudflare Access con la PWA**~~ *(rev. 3)* Sin Access (P5.1): **la web es pública**. Lo que protege tus datos son las reglas de Firestore (solo tu `uid`, V3), la clave de Firebase restringida a tus dominios y una alerta de presupuesto en Google Cloud.
 - **Inicio de sesión con Google en la PWA de iOS** (S8).
 - *(rev. 2)* **Licencia de aubio:** aubio es GPL-3.0. Para uso personal no hay problema, pero **antes de publicar la app** hay que decidir si se cumple la GPL o se cambia de detector de ataques.
-- *(rev. 2)* **Política de seguridad de contenido (CSP):** el renderizador WebGL de PixiJS usa `new Function`. Si se añade una CSP, hay que importar `pixi.js/unsafe-eval`.
+- *(rev. 2)* **Política de seguridad de contenido (CSP):** el renderizador WebGL de PixiJS usa `new Function`. Si se añade una CSP, hay que importar `pixi.js/unsafe-eval`. *(rev. 3)* Hay una CSP en modo solo informe con `'unsafe-eval'` (PixiJS) y `'wasm-unsafe-eval'` (aubio). En la vista previa no da avisos en el primer uso, Ajustes ni el juego; falta comprobarla al entrar con Google y con el micrófono antes de hacerla obligatoria.
 
 ## 9. Dudas surgidas al escribir este documento
 
@@ -145,4 +151,5 @@ La primera vez, Playwright necesita sus navegadores: `npx playwright install`.
 | Rev. | Fecha | Cambio | Motivo |
 |---|---|---|---|
 | 1 | 2026-11-26 | §3: el progreso va en un documento raíz por usuario con subcolecciones, no en un único documento | M7: un documento de Firestore admite como máximo 1 MiB |
+| 3 (APROBADA) | 2026-12-02 | §2: `@testing-library/react`, `@testing-library/dom` y `jsdom` para tests de pantallas y hooks; §6: publicación por rama (S12.1), compilar sin secretos, acciones por SHA y Dependabot, Firebase en variables, sin Access (P5.1) con cabeceras y CSP en modo informe; §8: riesgos de la web pública y de la CSP | Lo decidido al publicar V1 y en su limpieza (V1.9, V1.L4–V1.L6) |
 | 2 (APROBADA) | 2026-11-28 | §2: `aubiojs` instalado, `fake-indexeddb` y `@vitejs/plugin-basic-ssl` añadidos, tests con sonidos generados; §3: cómo quedó el audio (bloques en el worklet, análisis en la app, micrófono sin procesar, retardo en el motor); §4: estructura real del repositorio; §5 y §7: `dev:movil` por HTTPS y WebKit con un proceso; §8: riesgos de la GPL de aubio y de la CSP con PixiJS | Lo aprendido al programar el primer slice (V1) |

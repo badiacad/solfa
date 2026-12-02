@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Documento | Lógica de negocio |
-| Estado | APROBADO (2026-11-25) · rev. 1 APROBADA (2026-11-28) |
+| Estado | APROBADO (2026-11-25) · rev. 1 APROBADA (2026-11-28) · rev. 2 APROBADA (2026-12-02) |
 | Rama | `docs/spec-logica` |
 | Depende de | `docs/specs/logica-negocio.md` (dudas L1–L14 resueltas el 2026-11-25) |
-| Fecha | 2026-11-25 · rev. 1: 2026-11-28 |
+| Fecha | 2026-11-25 · rev. 1: 2026-11-28 · rev. 2: 2026-12-02 |
 
 ## 1. Cómo leer este documento
 
@@ -40,6 +40,7 @@ Una nota puede tener a la vez un resultado de tono y uno de ritmo (por ejemplo, 
 - **R-NOTA-4:** con teclado MIDI no hay detección: la nota recibida es la que cuenta.
 - **R-NOTA-5** *(rev. 1)*: por micrófono, una **nota oída** es un ataque (el golpe de la cuerda) seguido de **2 lecturas seguidas del mismo semitono**, tomadas solo de lo que suena después del ataque. Si en **0,4 s** (valor inicial) no hay dos lecturas iguales, ese ataque no da nota. Así una palmada o un roce no cuentan como nota, y dos notas iguales seguidas cuentan dos veces.
 - **R-NOTA-6** *(rev. 1)*: una lectura de tono solo vale si es clara (claridad ≥ **0,9**), tiene volumen suficiente (≥ **−45 dB**) y está entre **35 y 1400 Hz** (valores iniciales). Si no, cuenta como silencio.
+- **R-NOTA-7** *(rev. 2)*: mientras la última nota oída **sigue sonando** (no ha bajado de **−45 dB**), otro ataque con la **misma nota** solo cuenta como nota nueva si el volumen **sube al menos 6 dB** (valor inicial) respecto a los **30 ms** anteriores al ataque. Una cuerda pulsada muy fuerte vibra con altibajos que parecen ataques; una pulsación nueva sube el volumen y un altibajo, no. Si la nota se ha apagado o es otra nota, cuenta como siempre (`R-NOTA-5`). El valor de 6 dB se ajusta con la prueba en los dispositivos.
 
 ### Afinador y prueba de sonido *(rev. 1)*
 
@@ -172,4 +173,5 @@ Una nota puede tener a la vez un resultado de tono y uno de ritmo (por ejemplo, 
 | Fecha | Regla | Cambio |
 |---|---|---|
 | 2026-11-25 | Todas | Primera versión |
+| 2026-12-02 | rev. 2 (APROBADA) | R-NOTA-7: una nota repetida mientras la anterior suena solo cuenta con 6 dB de subida (fallo visto en el Android: una pulsación fuerte contaba varias notas; V1.31) |
 | 2026-11-28 | rev. 1 (APROBADA) | Decisiones del primer slice: R-NOTA-5 y R-NOTA-6 (nota oída y lectura válida), R-AFIN-1 y R-AFIN-2 (afinador y prueba de sonido), R-RITMO-4 aclarada, R-RITMO-5 y R-RITMO-6 (asignación y cierre en actuación), R-CAL-3 y R-CAL-4 detalladas, R-PRAC-4 detallada, R-PRAC-5 y R-PRAC-6 (tempo, preparación y consejo), R-PROG-2 aclarada |

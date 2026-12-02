@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Documento | Modelo de datos |
-| Estado | APROBADO (2026-11-26) · rev. 1 APROBADA (2026-11-28) |
+| Estado | APROBADO (2026-11-26) · rev. 1 APROBADA (2026-11-28) · rev. 2 APROBADA (2026-12-02) |
 | Rama | `docs/spec-modelo` |
 | Depende de | `docs/specs/modelo-datos.md` (dudas M1–M10 resueltas el 2026-11-26), `docs/business-logic.md` |
-| Fecha | 2026-11-26 · rev. 1: 2026-11-28 |
+| Fecha | 2026-11-26 · rev. 1: 2026-11-28 · rev. 2: 2026-12-02 |
 
 ## 1. Visión general
 
@@ -116,7 +116,7 @@ La base se llama `solfa`. Cada tabla aparece con su clave (la primera columna de
 
 | Tabla | Clave | Campos | Se sincroniza |
 |---|---|---|---|
-| `ajustes` | `clave` | valor y fecha de cambio. Claves: `itinerario`, `objetivoDiario`, `idioma` | Sí |
+| `ajustes` | `clave` | valor y fecha de cambio. Claves: `itinerario`, `objetivoDiario`, `idioma`. *(rev. 2)* También `instrumento` (el que se aprende: se elige en el primer uso y se cambia en Ajustes, U11; el progreso va aparte por instrumento) y `tema` (`auto`, `claro` u `oscuro`). Un valor guardado que no sea válido se lee como el de por defecto | Sí |
 | `calibraciones` | `[dispositivo+equipoAudio]` | retardo (ms), dispersión (ms) y fecha (`R-CAL`). *(rev. 1)* El equipo de audio es una huella corta del nombre del micrófono (SHA-256, 16 caracteres hexadecimales), o `predeterminado` si el navegador no da el nombre; nunca el `deviceId`, que identifica el hardware | No |
 | `dispositivo` | `id` | identificador de este dispositivo. *(rev. 1)* Un UUID aleatorio creado la primera vez | No |
 | `sincronizacion` | `clave` | última sincronización y cola de cambios pendientes | No |
@@ -204,4 +204,5 @@ Firestore, la exportación y las importadas llegan en sus propios slices.
 | Fecha | Parte | Cambio |
 |---|---|---|
 | 2026-11-26 | Todo | Primera versión |
+| 2026-12-02 | rev. 2 (APROBADA) | §4.4: claves de ajustes `instrumento` y `tema`, que ya usan las pantallas P1 y P14 |
 | 2026-11-28 | rev. 1 (APROBADA) | §3: ejercicios del grado 1 en descripción compacta, sin archivo original; §4.3: calibración usada opcional, detalle de práctica por fallo con tope de 5000, progreso solo desde actuación; §4.4: forma del dispositivo y del equipo de audio; §9: `progresoLecciones` en el primer slice |
