@@ -1,6 +1,7 @@
 {
   "name": "solfa",
   "private": true,
+  "license": "GPL-3.0-or-later",
   "version": "0.0.0",
   "type": "module",
   "engines": {
