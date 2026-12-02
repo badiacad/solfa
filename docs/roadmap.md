@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Documento | Roadmap del MVP por vertical slices (documento final) |
-| Estado | APROBADO (2026-11-26) · rev. 1 APROBADA (2026-12-02) |
+| Estado | APROBADO (2026-11-26) · rev. 1 APROBADA (2026-12-02) · rev. 2 APROBADA (2026-12-03) |
 | Rama | `docs/spec-roadmap` (se crea al subirlo) |
 | Depende de | `docs/specs/roadmap.md` (dudas R1–R7 resueltas) y los documentos aprobados de producto, stack, lógica, datos e interfaz |
 | Fecha | 2026-11-26 |
@@ -11,8 +11,8 @@
 ## 1. Cómo se usa
 
 - **MVP = V1 a V5** (R1): una guitarra completa en grado 1. Lo demás está en §4 como fases posteriores, sin orden fijo.
-- *(rev. 1)* **El piano se adelanta** (spec `docs/specs/piano.md`, PN1): el slice **P1 · Piano por micrófono** va justo después de V1 y forma parte del MVP.
-- **Orden** (R2, *rev. 1*): V1 → **P1** → V2 → V3 → V4 → V5. Los slices de guitarra conservan su nombre.
+- *(rev. 1)* **El piano se adelanta** (spec `docs/specs/piano.md`, PN1): el slice **P1 · Piano por micrófono** va justo después de V1 y forma parte del MVP. *(rev. 2, R9)* Al cerrar V1 decides **acabar antes la guitarra**: P1 pasa detrás de V5 y sigue en el MVP.
+- **Orden** (R2, *rev. 2*): V1 → V2 → V3 → V4 → V5 → **P1**. Los slices conservan su nombre.
 - **Cada slice empieza en la puerta 2:** prompt de feature C.O.D.I.G.O, después el troceado (ya escrito para V1; los demás se trocean al empezarlos, con su aprobación), después un prompt por troceo y la implementación con sus revisiones.
 - **Ramas y PR** (R7): una rama `feat/V<n>-<slug>` desde `origin/main` y una PR por slice, con **un commit por troceo**. La PR se fusiona cuando el slice entero se puede probar.
 - **Contenido** (R6): Claude redacta cada lección en borrador y el usuario la revisa y aprueba antes de cerrar el slice.
@@ -25,11 +25,11 @@
 | # | Slice | Rama | Depende de | Estado |
 |---|---|---|---|---|
 | V1 | Guitarra, notas sueltas | `feat/V1-guitarra-notas` | — | en curso |
-| P1 *(rev. 1)* | Piano por micrófono | `feat/P1-piano` (desde `main` con V1 fusionada) | V1 | pendiente |
 | V2 | Grado 1 de guitarra completo | `feat/V2-grado1-guitarra` | V1 | pendiente |
 | V3 | Progreso en la nube | `feat/V3-nube` | V1 | pendiente |
 | V4 | Partitura, tablatura y repertorio | `feat/V4-partitura-repertorio` | V2 | pendiente |
 | V5 | Herramientas y estadísticas | `feat/V5-herramientas` | V2 | pendiente |
+| P1 *(rev. 1, rev. 2)* | Piano por micrófono | `feat/P1-piano` (desde `main`) | V1 (va tras V5, R9) | pendiente |
 
 ### V1 · Guitarra, notas sueltas
 
@@ -172,7 +172,7 @@ Sin orden fijo: se ordenan después de usar el MVP (R1).
 |---|---|
 | Acordes en guitarra | `basic-pitch` (S6), medido en los móviles; lecciones de acordes (R-ACORDE) |
 | Bajo | Vista de juego y grado 1 de bajo |
-| Piano | *(rev. 1)* El primer slice se adelanta como **P1** (§2). Queda para después: MIDI en Android y Windows, las dos manos a la vez y el resto del grado 1 |
+| Piano | *(rev. 1)* El primer slice se adelanta como **P1** (§2; *rev. 2*: detrás de V5). Queda para después: MIDI en Android y Windows, las dos manos a la vez y el resto del grado 1 |
 | Voz | Curva de altura, afinación (R-VOZ), resultado "desafinada"; grado 1 |
 | Importador | Guitar Pro, MusicXML y MIDI, con grado propuesto, versiones y letra (R-IMP, M10) |
 | Itinerario de conservatorio | El segundo itinerario (P2, R-ITIN) sobre el contenido ya hecho |
@@ -183,4 +183,5 @@ Sin orden fijo: se ordenan después de usar el MVP (R1).
 | Fecha | Versión | Cambio |
 |---|---|---|
 | 2026-11-26 | — | Primera versión |
+| 2026-12-03 | rev. 2 (APROBADA) | R9: se acaba antes la guitarra; P1 pasa de justo detrás de V1 a detrás de V5, sigue en el MVP; §1 orden y §2 tabla (la sección P1 no cambia) |
 | 2026-12-02 | rev. 1 (APROBADA) | El piano se adelanta como slice **P1 · Piano por micrófono**, justo después de V1 (spec del piano, PN1–PN6); §1 orden, §2 tabla y sección P1, §4 fila de piano |
