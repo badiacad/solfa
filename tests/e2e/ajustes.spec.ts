@@ -11,6 +11,18 @@ test.describe('ajustes (P14)', () => {
     await expect(page.getByRole('link', { name: 'Calibrar' })).toHaveAttribute('href', '#/calibracion')
   })
 
+  test('acerca de: licencia GPL y enlace al código en otra pestaña', async ({ page }) => {
+    await abrirApp(page, '/#/ajustes')
+
+    await expect(page.getByRole('heading', { level: 2, name: 'Acerca de' })).toBeVisible()
+    await expect(page.getByText('GPL-3.0 o posterior', { exact: true })).toBeVisible()
+    await expect(page.getByText(/aubio \(GPL-3\.0\)/)).toBeVisible()
+    const enlace = page.getByRole('link', { name: 'Ver en GitHub' })
+    await expect(enlace).toHaveAttribute('href', 'https://github.com/badiacad/solfa')
+    await expect(enlace).toHaveAttribute('target', '_blank')
+    await expect(enlace).toHaveAttribute('rel', 'noopener noreferrer')
+  })
+
   test('instrumento e itinerario: lo elegido marcado y lo que no existe, apagado (U11)', async ({ page }) => {
     await abrirApp(page, '/#/ajustes')
 

@@ -162,6 +162,14 @@
     "incluido": "Included · offline",
     "sincronizacion": "Backups and sync",
     "pie": "Solfa · personal use",
+    "acercaDe": {
+      "titulo": "About",
+      "licencia": "License",
+      "licenciaNombre": "GPL-3.0 or later",
+      "codigo": "Source code",
+      "verCodigo": "View on GitHub",
+      "nota": "Solfa is free software: you can use, study, share and change it under the GPL-3.0 or later. It includes aubio (GPL-3.0) to detect when each note starts."
+    },
     "calibrar": "Calibrate",
     "cuenta": {
       "titulo": "Account",

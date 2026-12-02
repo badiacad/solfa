@@ -23,6 +23,9 @@ import { hashDe } from '../../app/rutas.ts'
 import { FilaCuenta } from './Cuenta.tsx'
 import { Fila, FilaSelector, Seccion } from './Filas.tsx'
 
+/** Repositorio público con el código de Solfa (GPL: quien recibe la app puede conseguirlo). */
+const URL_CODIGO_FUENTE = 'https://github.com/badiacad/solfa'
+
 /** Lo guardado, si aún se puede elegir; si no (escrito a mano o de otra versión), lo que usa la app. */
 function elegible<V>(guardado: V | undefined, disponibles: readonly V[], actual: V): V {
   return guardado !== undefined && disponibles.includes(guardado) ? guardado : actual
@@ -128,6 +131,20 @@ export function Ajustes() {
 
       <Seccion titulo={t('ajustes.cuenta.titulo')}>
         <FilaCuenta />
+      </Seccion>
+
+      <Seccion titulo={t('ajustes.acercaDe.titulo')}>
+        <Fila etiqueta={t('ajustes.acercaDe.licencia')}>
+          <span className="text-secundario">{t('ajustes.acercaDe.licenciaNombre')}</span>
+        </Fila>
+        <Fila etiqueta={t('ajustes.acercaDe.codigo')}>
+          <Boton variante="texto" asChild>
+            <a href={URL_CODIGO_FUENTE} target="_blank" rel="noopener noreferrer">
+              {t('ajustes.acercaDe.verCodigo')}
+            </a>
+          </Boton>
+        </Fila>
+        <p className="m-0 px-4 py-2 text-secundario text-texto-suave">{t('ajustes.acercaDe.nota')}</p>
       </Seccion>
 
       <p className="m-0 text-center text-secundario text-texto-suave">{t('ajustes.pie')}</p>

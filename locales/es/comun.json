@@ -162,6 +162,14 @@
     "incluido": "Incluido · sin conexión",
     "sincronizacion": "Copias y sincronización",
     "pie": "Solfa · uso personal",
+    "acercaDe": {
+      "titulo": "Acerca de",
+      "licencia": "Licencia",
+      "licenciaNombre": "GPL-3.0 o posterior",
+      "codigo": "Código fuente",
+      "verCodigo": "Ver en GitHub",
+      "nota": "Solfa es software libre: puedes usarlo, estudiarlo, compartirlo y cambiarlo según la GPL-3.0 o posterior. Incluye aubio (GPL-3.0) para detectar cuándo empieza cada nota."
+    },
     "calibrar": "Calibrar",
     "cuenta": {
       "titulo": "Cuenta",
