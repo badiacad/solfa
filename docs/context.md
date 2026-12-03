@@ -117,7 +117,11 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
   - Lectura de estadísticas: los 120 meses más recientes (`id >= mes mínimo`, porque Firestore no admite orden descendente por id).
 - **V3-D13 (decidida por ti, 2026-12-03):** los puntos débiles de otros dispositivos no caducan: se muestran todos juntos (M6) y gana el que más veces se repite.
 - **Para V3.7b:** si falla la lectura local, la sincronización aborta (nunca sube una lista vacía por error).
-- **Siguiente paso:** V3.7b (sincronizar), luego V3.8a y V3.8b.
+- **V3.7b hecho** el 2026-12-04 (commit `2267c57`): `src/sync/sincronizar.ts` (`crearSincronizador`). Cinco rondas de revisión (ninguna con críticos ni bloqueantes); los fallos reales corregidos: subir una foto vieja, `pendiente` mal puesto, borrar en la nube filas o documentos que esta versión no entiende, escribir meses no leídos, bloqueos por tamaño. Verificado: 1334 unitarios, 34 de reglas, 127 e2e, build sin gRPC; mutaciones de cada arreglo detectadas (un test de la ventana de meses no protegía nada y se rehízo).
+- **V3-D14 (Claude, vetable):** nunca se escribe en la nube lo que no se ha leído y entendido. Al reescribir un documento se conservan tal cual las filas no entendidas (inválidas, con campos desconocidos o de otro tipo) y los campos de primer nivel desconocidos; nunca entran en la base. Los documentos con forma no entendida (otra versión de esquema, sin listas, por encima de los topes, fuera de la ventana de meses o que no caben) son intocables y no marcan `pendiente`. Un documento propio que no cabe tras fusionar se guarda en local y deja `pendiente` con `demasiadoGrande`. Las filas locales que no se pueden subir (p. ej. reloj adelantado) se quedan en local, con aviso, y no marcan `pendiente`.
+- Otros detalles de V3.7b: como mucho 50 dispositivos ajenos en `puntosDebilesOtros` (se quitan los más antiguos); candado `navigator.locks` con plazo de 60 s; la última llamada en cola gana; tamaño medido con la tabla de Firestore.
+- **Para V3.8:** marcar `pendiente` en la misma transacción al guardar intentos y ajustes; al salir de la cuenta, vaciar el estado bajo el mismo candado (`NOMBRE_CANDADO_SINCRONIZAR`) y no reutilizar la cola de la cuenta anterior; un intervalo mínimo entre sincronizaciones.
+- **Siguiente paso:** V3.8a (sesión desde el arranque) y V3.8b (disparadores).
 
 - **Piano (2026-12-01):** pides adelantar el piano y dejar la voz. Spec en DRAFT en `docs/specs/piano.md`; dudas de una en una. **PN1 (2026-12-02):** el piano va justo después de cerrar V1; V2–V5 de guitarra se corren detrás (cambia R1/R2 al aprobar la spec). **PN2:** el piano empieza por micrófono (no tienes teclado MIDI); MIDI en un slice posterior. **PN3:** las dos manos por separado (lecciones de mano derecha y de izquierda, notas sueltas, nunca a la vez). **PN4:** vista de notas que bajan hacia un teclado, con color por mano y maqueta antes de programar. **PN5:** se reutiliza la calibración de V1 y con piano no hay afinador. **PN6:** la rama del piano sale de `main` cuando V1 esté fusionada; mientras, maqueta y contenido. Spec **APROBADA** el 2026-12-02 (rev. 1: el slice se llama P1, sin renumerar). Revisión 1 del roadmap **APROBADA** el 2026-12-02: P1 va justo detrás de V1.
 
@@ -336,6 +340,8 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 | V3.5–V3.6 (seguridad, INFO) | Documentos `puntosDebiles/{dispositivo}` de instalaciones antiguas se acumulan sin borrarse; con más de 120, la lista de los demás se descarta entera (no borra local) | Decidir poda en su momento |
 | V3.6 (seguridad, INFO) | Reglas: `write` incluye `delete` y no validan el contenido (solo el propietario); sin App Check (las peticiones denegadas gastan cuota); CSP aún en modo informe | Al cerrar V3 / P5.1 |
 | V3.5 (calidad) | `INSTRUMENTOS` en validar.ts repite `INSTRUMENTOS_AJUSTE` | Al tocar validar.ts |
+| V3.7b (seguridad, INFO) | No se relee la nube tras escribir (V3-D12): dos dispositivos que escriben a la vez pueden pisarse en la nube hasta que el otro vuelva a sincronizar; un documento remoto manipulado con el token del propietario puede marcar como superadas lecciones con ids válidos que no existen en el catálogo | Aceptado |
+| V3.7b (INFO) | Memoria: se pueden leer hasta 121 documentos de 1 MiB por colección | Si molesta |
 
 ## Dudas abiertas
 
