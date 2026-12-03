@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { EJERCICIOS, LECCIONES, PAQUETE } from '../../content/gtr/g1/paquete.ts'
+import { EJERCICIOS, LECCIONES, PAQUETE, PRUEBA } from '../../content/gtr/g1/paquete.ts'
 import { generarListaNotas, pulsosPorCompas } from './generar.ts'
 import { paqueteDe, revisarIds } from './ids.ts'
 import { revisarListaNotas } from './listaNotas.ts'
@@ -238,5 +238,14 @@ describe('lecciones 4 a 12 · notas y tempo', () => {
       expect(compases, ejercicio.id).toBeGreaterThanOrEqual(4)
       expect(compases, ejercicio.id).toBeLessThanOrEqual(8)
     }
+  })
+
+  it('la prueba de nivel usa el último ejercicio de las lecciones 3, 7, 8 y 12 con objetivo ★★ (R-PROG-3)', () => {
+    const ultimoDe = (orden: number) => LECCIONES.find((leccion) => leccion.orden === orden)!.elementos.at(-1)
+    expect(PRUEBA).toMatchObject({ id: 'gtr.g1.prueba', paquete: PAQUETE, instrumento: 'gtr', grado: 1, objetivoEstrellas: 2 })
+    expect(PRUEBA.elementos).toEqual([3, 7, 8, 12].map(ultimoDe))
+    expect(PRUEBA.elementos).toEqual(['gtr.g1.e09', 'gtr.g1.e21', 'gtr.g1.e24', 'gtr.g1.e36'])
+    expect(revisarIds([PRUEBA.id])).toEqual([])
+    expect(PRUEBA.elementos.every((id) => EJERCICIOS.some((ejercicio) => ejercicio.id === id))).toBe(true)
   })
 })

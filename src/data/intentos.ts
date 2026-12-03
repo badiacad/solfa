@@ -169,6 +169,29 @@ async function superarLecciones(base: BaseSolfa, lecciones: readonly Leccion[], 
   return nuevas.map((leccion) => leccion.id)
 }
 
+/**
+ * R-PROG-3: si el ejercicio está en una prueba de nivel y todos los de la prueba tienen el objetivo en estrellas,
+ * se superan las lecciones del paquete que no lo estuvieran (`como: 'prueba'`). Se llama con el progreso ya guardado.
+ */
+async function superarPorPrueba(base: BaseSolfa, nuevo: NuevoIntento, ahora: string): Promise<string[]> {
+  const pruebas = await base.pruebasNivel
+    .filter((p) => p.instrumento === nuevo.instrumento && Array.isArray(p.elementos) && p.elementos.includes(nuevo.elemento) && objetivoValido(p.objetivoEstrellas))
+    .toArray()
+  const superadas: string[] = []
+  for (const prueba of pruebas) {
+    const progresos = await base.progresoElementos.bulkGet(prueba.elementos)
+    if (!leccionSuperada(prueba.objetivoEstrellas, progresos.map(estrellasGuardadas))) continue
+    const lecciones = await base.lecciones.where('paquete').equals(prueba.paquete).toArray()
+    const yaGuardadas = await base.progresoLecciones.bulkGet(lecciones.map((leccion) => leccion.id))
+    const nuevas = lecciones.filter((_, i) => yaGuardadas[i]?.superada !== true)
+    await base.progresoLecciones.bulkPut(
+      nuevas.map((leccion) => ({ leccion: leccion.id, instrumento: leccion.instrumento, superada: true, superadaEn: ahora, como: 'prueba' as const })),
+    )
+    superadas.push(...nuevas.map((leccion) => leccion.id))
+  }
+  return superadas
+}
+
 function intentoDe(nuevo: NuevoIntento, id: string, dispositivo: string): Intento {
   const { puntuacion, calibracionMs } = nuevo
   return {
@@ -201,7 +224,7 @@ export async function guardarIntento(
   const intento = intentoDe(nuevo, crearId(), await idDispositivo(base))
   const ahoraIso = ahora.toISOString()
 
-  const tablas = [base.intentos, base.detalleIntentos, base.progresoElementos, base.progresoLecciones, base.lecciones, base.estadisticasDia, base.elementos, base.listasNotas, base.puntosDebiles]
+  const tablas = [base.intentos, base.detalleIntentos, base.progresoElementos, base.progresoLecciones, base.lecciones, base.estadisticasDia, base.pruebasNivel, base.elementos, base.listasNotas, base.puntosDebiles]
   return base.transaction('rw', tablas, async () => {
     await base.intentos.add(intento)
     await base.detalleIntentos.add({ intento: intento.id, inicio: intento.inicio, notas: nuevo.notas.map(copiaDeNota) })
@@ -216,10 +239,12 @@ export async function guardarIntento(
     if (!nuevo.puntuacion) return sinProgreso
 
     await base.progresoElementos.put(progresoNuevo(previo, nuevo, nuevo.puntuacion, objetivo, ahoraIso))
+    const porLeccion = await superarLecciones(base, lecciones, ahoraIso)
+    const porPrueba = await superarPorPrueba(base, nuevo, ahoraIso)
     return {
       ...sinProgreso,
       objetivoConseguido: nuevo.puntuacion.estrellas >= objetivo,
-      leccionesSuperadas: await superarLecciones(base, lecciones, ahoraIso),
+      leccionesSuperadas: [...porLeccion, ...porPrueba],
     }
   })
 }

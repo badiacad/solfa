@@ -5,11 +5,11 @@
  * Notación: [cuerda, traste, duración en pulsos]. Cuerda 1 = Mi agudo. 1 pulso = negra; 2 = blanca; 3 = blanca con puntillo; 4 = redonda.
  */
 import type { EjercicioFuente, NotaFuente } from '../../../src/contenido/generar.ts'
-import type { Leccion } from '../../../src/data/esquema.ts'
+import type { Leccion, PruebaNivel } from '../../../src/data/esquema.ts'
 
 export const PAQUETE = 'gtr.g1'
 /** Versión del contenido del paquete (M2); se guarda en la tabla `paquetes` al cargarlo. */
-export const VERSION_CONTENIDO = '2026-12-03.3'
+export const VERSION_CONTENIDO = '2026-12-03.4'
 /** Objetivo por defecto de cada lección (R-PROG-2). */
 const OBJETIVO_ESTRELLAS = 2
 
@@ -341,3 +341,13 @@ export const LECCIONES: readonly Leccion[] = LECCIONES_FUENTE.map((leccion) => (
   claveTitulo: `${leccion.id}.titulo`,
   objetivoEstrellas: OBJETIVO_ESTRELLAS,
 }))
+
+/** Prueba de nivel del grado entero (R-PROG-3, V2-D1): el último ejercicio de las lecciones 3, 7, 8 y 12; se supera con ★★ en todos. */
+export const PRUEBA: PruebaNivel = {
+  id: `${PAQUETE}.prueba`,
+  paquete: PAQUETE,
+  instrumento: 'gtr',
+  grado: 1,
+  elementos: ['gtr.g1.e09', 'gtr.g1.e21', 'gtr.g1.e24', 'gtr.g1.e36'],
+  objetivoEstrellas: OBJETIVO_ESTRELLAS,
+}

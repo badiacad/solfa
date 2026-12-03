@@ -180,7 +180,7 @@ Rama de todos: `feat/V2-grado1-guitarra`, un commit por troceo. Temario propuest
 | V2.6 | Tiempo de práctica (R-STAT-1): sumar minutos solo con un ejercicio en marcha | V2.5 | hecho | 815 unitarios y 118 e2e en verde |
 | V2.7 | Objetivo de hoy y racha en Inicio con datos reales (R-STAT-2, medianoche del dispositivo) | V2.6 | hecho | 841 unitarios y 121 e2e en verde; tres rondas de corrección |
 | V2.8 | Punto débil (R-STAT-3) calculado de los intentos (V2.8a) y mostrado en Inicio («Para practicar», V2.8b) | V2.5 | hecho | 869 unitarios y 121 e2e en verde |
-| V2.9 | Prueba de nivel del grado 1 (R-PROG-3): la prueba `gtr.g1.prueba` en el paquete, enlace en el Temario, sus ejercicios en actuación y superar todas las lecciones | V2.3, V2.5 | en curso | Unitarios de progreso y e2e del Temario |
+| V2.9 | Prueba de nivel del grado 1 (R-PROG-3): la prueba `gtr.g1.prueba` en el paquete, enlace en el Temario, sus ejercicios en actuación y superar todas las lecciones (V2.9a datos y regla, hecho; V2.9b pantalla) | V2.3, V2.5 | en curso | Unitarios de progreso y e2e del Temario |
 | V2.10 | Prueba del slice en el móvil (§2, V2) y aprobación del temario (R6) | Todos | pendiente | La prueba de V2 hecha por el usuario |
 
 ## 4. Fases posteriores al MVP

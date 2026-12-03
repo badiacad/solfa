@@ -129,6 +129,73 @@ describe('guardarIntento (M4)', () => {
     expect(await base.progresoLecciones.get('l2')).toBeUndefined()
   })
 
+  describe('prueba de nivel (R-PROG-3)', () => {
+    const EJERCICIOS_PRUEBA = ['e1', 'e2', 'e3', 'e4']
+
+    async function conPrueba(...lecciones: Leccion[]): Promise<BaseSolfa> {
+      const base = await conLecciones(...lecciones)
+      await base.pruebasNivel.put({ id: 'gtr.g1.prueba', paquete: 'gtr.g1', instrumento: 'gtr', grado: 1, elementos: EJERCICIOS_PRUEBA, objetivoEstrellas: 2 })
+      return base
+    }
+    const grado = () => [leccion('l1', 1, ['a1']), leccion('l2', 2, ['a2']), leccion('l3', 3, ['a3'])]
+
+    it('con 3 de 4 ejercicios no supera nada', async () => {
+      const base = await conPrueba(...grado())
+      for (const id of EJERCICIOS_PRUEBA.slice(0, 3)) await guardarIntento(base, actuacion(id, puntuacion(85, 2)), AHORA, crearId)
+
+      expect(await base.progresoLecciones.count()).toBe(0)
+    })
+
+    it('con los 4 en ★★ supera todas las lecciones del grado como prueba', async () => {
+      const base = await conPrueba(...grado())
+      for (const id of EJERCICIOS_PRUEBA.slice(0, 3)) await guardarIntento(base, actuacion(id, puntuacion(85, 2)), AHORA, crearId)
+
+      const ultimo = await guardarIntento(base, actuacion('e4', puntuacion(85, 2)), AHORA, crearId)
+
+      expect([...ultimo.leccionesSuperadas].sort()).toEqual(['l1', 'l2', 'l3'])
+      expect(await base.progresoLecciones.get('l2')).toEqual({ leccion: 'l2', instrumento: 'gtr', superada: true, superadaEn: AHORA.toISOString(), como: 'prueba' })
+    })
+
+    it('una lección ya superada por lección conserva su origen y no se repite', async () => {
+      const base = await conPrueba(...grado())
+      await base.progresoLecciones.put({ leccion: 'l1', instrumento: 'gtr', superada: true, superadaEn: '2026-01-01T00:00:00.000Z', como: 'leccion' })
+      for (const id of EJERCICIOS_PRUEBA) await guardarIntento(base, actuacion(id, puntuacion(85, 2)), AHORA, crearId)
+
+      expect((await base.progresoLecciones.get('l1'))?.como).toBe('leccion')
+      expect((await base.progresoLecciones.get('l3'))?.como).toBe('prueba')
+    })
+
+    it('la práctica no cuenta y la actuación por debajo del objetivo tampoco', async () => {
+      const base = await conPrueba(...grado())
+      for (const id of EJERCICIOS_PRUEBA.slice(0, 3)) await guardarIntento(base, actuacion(id, puntuacion(85, 2)), AHORA, crearId)
+
+      await guardarIntento(base, practica('e4'), AHORA, crearId)
+      await guardarIntento(base, actuacion('e4', puntuacion(60, 1)), AHORA, crearId)
+
+      expect(await base.progresoLecciones.count()).toBe(0)
+    })
+
+    it('un ejercicio ajeno a la prueba no la evalúa', async () => {
+      const base = await conPrueba(...grado())
+      await base.progresoElementos.bulkPut(EJERCICIOS_PRUEBA.map((elemento) => ({ elemento, instrumento: 'gtr' as const, mejorPuntuacion: 90, mejoresEstrellas: 3, superado: true, cambiadoEn: AHORA.toISOString() })))
+
+      await guardarIntento(base, actuacion('a1', puntuacion(85, 2)), AHORA, crearId)
+
+      expect((await base.progresoLecciones.toArray()).map((p) => p.leccion)).toEqual(['l1'])
+    })
+
+    it('si el guardado falla no cambia nada (transacción)', async () => {
+      const base = await conPrueba(...grado())
+      for (const id of EJERCICIOS_PRUEBA.slice(0, 3)) await guardarIntento(base, actuacion(id, puntuacion(85, 2)), AHORA, crearId)
+      vi.spyOn(base.progresoLecciones, 'bulkPut').mockRejectedValueOnce(new Error('fallo de prueba'))
+
+      await expect(guardarIntento(base, actuacion('e4', puntuacion(85, 2)), AHORA, crearId)).rejects.toThrow('fallo de prueba')
+
+      expect(await base.progresoLecciones.count()).toBe(0)
+      expect(await base.progresoElementos.get('e4')).toBeUndefined()
+    })
+  })
+
   it('una lección ya superada no se vuelve a superar ni cambia su fecha', async () => {
     const base = await conLecciones(leccion('l1', 1, ['e1']))
     await guardarIntento(base, actuacion('e1', puntuacion(85, 2)), AHORA, crearId)

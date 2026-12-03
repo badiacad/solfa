@@ -1,4 +1,4 @@
-import { EJERCICIOS, LECCIONES, PAQUETE, VERSION_CONTENIDO } from '../../content/gtr/g1/paquete.ts'
+import { EJERCICIOS, LECCIONES, PAQUETE, PRUEBA, VERSION_CONTENIDO } from '../../content/gtr/g1/paquete.ts'
 import type { BaseSolfa } from '../data/base.ts'
 import type { Elemento, ListaNotas } from '../data/esquema.ts'
 import { GRADO_ACTUAL as GRADO, INSTRUMENTO_ACTUAL as INSTRUMENTO } from './catalogoActual.ts'
@@ -23,12 +23,14 @@ export async function cargarCatalogoIncluido(base: BaseSolfa, ahora: Date = new 
     listaNotas: ejercicio.id,
   }))
 
-  await base.transaction('rw', [base.paquetes, base.lecciones, base.elementos, base.listasNotas], async () => {
+  await base.transaction('rw', [base.paquetes, base.lecciones, base.pruebasNivel, base.elementos, base.listasNotas], async () => {
     const anteriores = await base.elementos.where('paquete').equals(PAQUETE).primaryKeys()
     await base.listasNotas.bulkDelete(anteriores)
     await base.elementos.where('paquete').equals(PAQUETE).delete()
     await base.lecciones.where('paquete').equals(PAQUETE).delete()
+    await base.pruebasNivel.filter((prueba) => prueba.paquete === PAQUETE).delete()
     await base.lecciones.bulkPut([...LECCIONES])
+    await base.pruebasNivel.put({ ...PRUEBA, elementos: [...PRUEBA.elementos] })
     await base.elementos.bulkPut(elementos)
     await base.listasNotas.bulkPut(listas)
     await base.paquetes.put({
