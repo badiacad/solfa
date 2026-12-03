@@ -178,8 +178,8 @@ Rama de todos: `feat/V2-grado1-guitarra`, un commit por troceo. Temario propuest
 | ~~V2.4~~ | ~~Traducción a catalán e inglés de las lecciones 4–12~~: va dentro de V2.1–V2.3, porque el test de textos exige los tres idiomas a la vez (R4) | — | hecho dentro de V2.1–V2.3 | — |
 | V2.5 | Tablas `pruebasNivel`, `estadisticasDia` y `puntosDebiles` (esquema Dexie v2) | V1 | hecho | 801 unitarios (con la migración de v1 a v2) y 118 e2e en verde |
 | V2.6 | Tiempo de práctica (R-STAT-1): sumar minutos solo con un ejercicio en marcha | V2.5 | hecho | 815 unitarios y 118 e2e en verde |
-| V2.7 | Objetivo de hoy y racha en Inicio con datos reales (R-STAT-2, medianoche del dispositivo) | V2.6 | en curso | Unitarios de la racha (días seguidos, cambio de día) y e2e de Inicio |
-| V2.8 | Punto débil (R-STAT-3) calculado de los intentos y mostrado en Inicio («Para practicar») | V2.5 | pendiente | Unitarios (3 veces en las últimas 5 sesiones) y e2e de Inicio |
+| V2.7 | Objetivo de hoy y racha en Inicio con datos reales (R-STAT-2, medianoche del dispositivo) | V2.6 | hecho | 841 unitarios y 121 e2e en verde; tres rondas de corrección |
+| V2.8 | Punto débil (R-STAT-3) calculado de los intentos y mostrado en Inicio («Para practicar») | V2.5 | en curso | Unitarios (3 veces en las últimas 5 sesiones) y e2e de Inicio |
 | V2.9 | Prueba de nivel del grado 1 (R-PROG-3): la prueba `gtr.g1.prueba` en el paquete, enlace en el Temario, sus ejercicios en actuación y superar todas las lecciones | V2.3, V2.5 | pendiente | Unitarios de progreso y e2e del Temario |
 | V2.10 | Prueba del slice en el móvil (§2, V2) y aprobación del temario (R6) | Todos | pendiente | La prueba de V2 hecha por el usuario |
 

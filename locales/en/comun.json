@@ -139,6 +139,15 @@
     "objetivo_other": "{{count}} exercises · goal",
     "continuar": "Continue",
     "gradoTerminado": "You have passed every lesson in this grade. The next ones are coming soon.",
+    "hoy": {
+      "etiqueta": "Today’s goal",
+      "de": "of {{objetivo}} min"
+    },
+    "racha": {
+      "etiqueta": "Streak",
+      "dias_one": "day",
+      "dias_other": "days"
+    },
     "paraPracticar": "To practise",
     "afinar": {
       "titulo": "Tune the guitar",

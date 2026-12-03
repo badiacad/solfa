@@ -22,11 +22,16 @@ export function minutosDe(duracionMs: number): number {
 }
 
 /**
- * Suma `minutos` al día y dispositivo (crea la fila si no existe). Solo escribe: ha de llamarse dentro de la
- * transacción que incluya `estadisticasDia`, si se quiere atomicidad con otros guardados.
+ * Suma `minutos` al día y dispositivo (crea la fila si no existe). Lee y escribe `estadisticasDia` en su propia
+ * transacción `rw`; si ya hay una abierta (la de `guardarIntento`), Dexie la une a ella y el guardado es atómico.
  */
 export async function sumarMinutos(base: BaseSolfa, fecha: string, dispositivo: string, minutos: number): Promise<void> {
-  const previo = await base.estadisticasDia.get([fecha, dispositivo])
-  const anteriores = Number.isFinite(previo?.minutos) ? (previo?.minutos ?? 0) : 0
-  await base.estadisticasDia.put({ fecha, dispositivo, minutos: anteriores + minutos })
+  await base.transaction('rw', base.estadisticasDia, async () => {
+    const previo = await base.estadisticasDia.get([fecha, dispositivo])
+    const anteriores = previo && Number.isFinite(previo.minutos) ? previo.minutos : 0
+    // Las duraciones son milisegundos enteros: redondear a esa resolución evita el error de la suma en coma flotante.
+    // El redondeo hacia abajo a minutos enteros se hace solo al mostrar.
+    const total = Math.round((anteriores + minutos) * MS_POR_MINUTO) / MS_POR_MINUTO
+    await base.estadisticasDia.put({ fecha, dispositivo, minutos: total })
+  })
 }

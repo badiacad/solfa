@@ -139,6 +139,15 @@
     "objetivo_other": "{{count}} exercicis · objectiu",
     "continuar": "Continua",
     "gradoTerminado": "Has superat totes les lliçons d’aquest grau. Les següents arriben aviat.",
+    "hoy": {
+      "etiqueta": "Objectiu d’avui",
+      "de": "de {{objetivo}} min"
+    },
+    "racha": {
+      "etiqueta": "Ratxa",
+      "dias_one": "dia",
+      "dias_other": "dies"
+    },
     "paraPracticar": "Per practicar",
     "afinar": {
       "titulo": "Afinar la guitarra",

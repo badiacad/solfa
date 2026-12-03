@@ -45,6 +45,9 @@ export default defineConfig(({ mode, command }) => ({
   ],
   test: {
     include: ['src/**/*.test.{ts,tsx}'],
+    // Zona horaria fija para los tests de fechas (R-STAT-2): sin ella, el caso de las 00:30 locales no distingue
+    // la hora local de UTC cuando el equipo o la CI ya van en UTC.
+    env: { TZ: 'Europe/Madrid' },
     // Sin procesar CSS, Vitest devuelve vacío el `?raw` de theme.css que usa theme.test.ts.
     css: true,
   },

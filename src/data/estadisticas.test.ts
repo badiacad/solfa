@@ -31,6 +31,12 @@ describe('fechaLocal (R-STAT-2)', () => {
   })
 })
 
+describe('zona horaria de los tests', () => {
+  it('va en Europe/Madrid: las 00:30 locales de diciembre son del día anterior en UTC', () => {
+    expect(new Date(2026, 11, 3, 0, 30).toISOString().slice(0, 10)).toBe('2026-12-02')
+  })
+})
+
 describe('minutosDe', () => {
   it('pasa milisegundos a minutos con decimales', () => {
     expect(minutosDe(90_000)).toBe(1.5)
@@ -56,6 +62,30 @@ describe('sumarMinutos', () => {
     expect(await base.estadisticasDia.get(['2026-12-03', 'a'])).toMatchObject({ minutos: 3 })
     expect(await base.estadisticasDia.get(['2026-12-03', 'b'])).toMatchObject({ minutos: 4 })
     expect(await base.estadisticasDia.get(['2026-12-04', 'a'])).toMatchObject({ minutos: 8 })
+  })
+
+  it('60 intentos de 1 segundo suman 1 minuto', async () => {
+    const base = baseDePrueba()
+    for (let i = 0; i < 60; i += 1) await sumarMinutos(base, '2026-12-03', 'a', 1 / 60)
+
+    const fila = await base.estadisticasDia.get(['2026-12-03', 'a'])
+    expect(fila?.minutos).toBe(1)
+  })
+
+  it('90 intentos de 10 segundos suman exactamente 15 minutos', async () => {
+    const base = baseDePrueba()
+    for (let i = 0; i < 90; i += 1) await sumarMinutos(base, '2026-12-03', 'a', minutosDe(10_000))
+
+    const fila = await base.estadisticasDia.get(['2026-12-03', 'a'])
+    expect(fila?.minutos).toBe(15)
+  })
+
+  it('los aportes muy pequeños no se pierden', async () => {
+    const base = baseDePrueba()
+    for (let i = 0; i < 5; i += 1) await sumarMinutos(base, '2026-12-03', 'a', 0.004)
+
+    const fila = await base.estadisticasDia.get(['2026-12-03', 'a'])
+    expect(fila?.minutos).toBeCloseTo(0.02, 10)
   })
 
   it('un valor previo corrupto cuenta como 0', async () => {
