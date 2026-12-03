@@ -152,6 +152,14 @@
     "afinar": {
       "titulo": "Afinar la guitarra",
       "detalle": "Abans de començar · 1 min"
+    },
+    "puntoDebil": {
+      "titulo": "Punt feble: {{nota}}, corda {{cuerda}}",
+      "detalle": {
+        "nota": "Sols tocar una altra nota",
+        "octava": "Sols tocar l'octava equivocada",
+        "ritmo": "Se't va el ritme"
+      }
     }
   },
   "ajustes": {

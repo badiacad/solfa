@@ -152,6 +152,14 @@
     "afinar": {
       "titulo": "Tune the guitar",
       "detalle": "Before you start · 1 min"
+    },
+    "puntoDebil": {
+      "titulo": "Weak spot: {{nota}}, string {{cuerda}}",
+      "detalle": {
+        "nota": "You tend to play another note",
+        "octava": "You tend to play the wrong octave",
+        "ritmo": "Your rhythm slips"
+      }
     }
   },
   "ajustes": {
