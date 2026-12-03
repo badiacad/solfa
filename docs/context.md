@@ -106,7 +106,17 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
   - **V3-D7:** topes por tabla al validar: 10 000 filas en las sincronizadas, 200 000 en `intentos` y `detalleIntentos` (solo llegan por importación); por encima se descarta la lista entera.
   - **V3-D8:** fechas canónicas (`toISOString()`) entre `FECHA_MINIMA` (2025-01-01) y ahora + 1 día; un dispositivo con el reloj fuera de ese rango ve descartadas sus filas en los demás.
 - **Prompts de V3.5–V3.8** APROBADOS el 2026-12-03 en `docs/prompts/V3-progreso-nube/` (V3.7 y V3.8 en dos partes cada uno). Proponen V3-D9 (documentos de Firestore con listas, no mapas), V3-D10 (tabla local `puntosDebilesOtros`, esquema v4) y V3-D11 (la sesión se observa desde el arranque de la app); vetables.
-- **Siguiente paso:** V3.5 y V3.7a en paralelo; luego V3.6, V3.7b, V3.8a y V3.8b.
+- **V3.5, V3.6 y V3.7a hechos** el 2026-12-03 (commits `3f37d06`, `cea2da8`, `2617382`). Verificado por el orquestador: tipos, 1243 unitarios, 34 tests de reglas contra el emulador, 127 e2e y build sin gRPC; mutaciones de los arreglos clave (registro de Firestore en silencio, documento con filas descartadas no borra, filtro del propio dispositivo) detectadas por los tests.
+  - **V3.5** `src/sync/documentos.ts`: progreso local ⇄ documentos de Firestore.
+  - **V3.6** `src/sync/nube.ts`: cliente de Firestore; reglas con ids válidos (instrumento, mes `AAAA-MM`, UUID) en `get`/`write` y `list` solo para el propietario; CSP con `firestore.googleapis.com`.
+  - **V3.7a:** tabla `puntosDebilesOtros` (base v4) e Inicio elige entre todos.
+- **Decisiones técnicas de Claude en V3.5–V3.7a (vetables):**
+  - **V3-D9:** documentos con listas, no mapas; un documento con forma inválida, o una lista de puntos débiles con cualquier fila descartada, cuenta como «no traído» (nunca borra); solo se sube la lista propia, siempre (vacía si no hay puntos).
+  - **V3-D10:** tabla local `puntosDebilesOtros` para los de otros dispositivos.
+  - **V3-D12:** la escritura se parte en lotes (500 operaciones, 9 MiB) sin atomicidad entre lotes: las fusiones son idempotentes y la siguiente sincronización converge. Un `red` no garantiza que la escritura no se aplicara: se reintenta siempre con el estado fusionado completo.
+  - Lectura de estadísticas: los 120 meses más recientes (`id >= mes mínimo`, porque Firestore no admite orden descendente por id).
+- **Para V3.7b:** si falla la lectura local, la sincronización aborta (nunca sube una lista vacía por error).
+- **Siguiente paso:** V3.7b (sincronizar), luego V3.8a y V3.8b.
 
 - **Piano (2026-12-01):** pides adelantar el piano y dejar la voz. Spec en DRAFT en `docs/specs/piano.md`; dudas de una en una. **PN1 (2026-12-02):** el piano va justo después de cerrar V1; V2–V5 de guitarra se corren detrás (cambia R1/R2 al aprobar la spec). **PN2:** el piano empieza por micrófono (no tienes teclado MIDI); MIDI en un slice posterior. **PN3:** las dos manos por separado (lecciones de mano derecha y de izquierda, notas sueltas, nunca a la vez). **PN4:** vista de notas que bajan hacia un teclado, con color por mano y maqueta antes de programar. **PN5:** se reutiliza la calibración de V1 y con piano no hay afinador. **PN6:** la rama del piano sale de `main` cuando V1 esté fusionada; mientras, maqueta y contenido. Spec **APROBADA** el 2026-12-02 (rev. 1: el slice se llama P1, sin renumerar). Revisión 1 del roadmap **APROBADA** el 2026-12-02: P1 va justo detrás de V1.
 
@@ -322,6 +332,9 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 | V3.4 (seguridad, INFO) | Una fecha hasta 24 h en el futuro gana a los cambios locales durante ese día (V3-D8); el tope de 50 dispositivos se comprueba tras enumerar las claves | Aceptado |
 | V3.4 (menor) | `superada: true` sin `superadaEn` se acepta en lecciones; `VECES_MAXIMAS = 5` repite `SESIONES_CONSIDERADAS`; listas `TONOS_NOTA`/`RITMOS_NOTA` sin comprobación de que estén completas; el test de contrato no cubre `ritmo: 'noExigido'` de la práctica real y usa `toEqual`; filas de minutos > 1440 guardadas antes del tope se descartarían | V3.5–V3.7 |
 | V3 (docs) | `domain-model.md` rev. 3: §4.4 «marca de pendiente» (V3-D4) y §6 puntos débiles por dispositivo (V3-D6 rev.); `ids` de importadas `imp.<huella>.e<nn>` que `tipoDeId` aún no reconoce | Al cerrar V3 (rev. con tu aprobación) / V10 |
+| V3.5–V3.6 (seguridad, INFO) | Documentos `puntosDebiles/{dispositivo}` de instalaciones antiguas se acumulan sin borrarse; con más de 120, la lista de los demás se descarta entera (no borra local) | Decidir poda en su momento |
+| V3.6 (seguridad, INFO) | Reglas: `write` incluye `delete` y no validan el contenido (solo el propietario); sin App Check (las peticiones denegadas gastan cuota); CSP aún en modo informe | Al cerrar V3 / P5.1 |
+| V3.5 (calidad) | `INSTRUMENTOS` en validar.ts repite `INSTRUMENTOS_AJUSTE` | Al tocar validar.ts |
 
 ## Dudas abiertas
 
