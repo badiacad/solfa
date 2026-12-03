@@ -1,3 +1,4 @@
+import type { FirebaseApp } from 'firebase/app'
 import type { Auth } from 'firebase/auth'
 import type { ConfiguracionFirebase } from './configuracion.ts'
 import type { Cuenta, ProveedorSesion } from './sesion.ts'
@@ -25,10 +26,17 @@ export function olvidarProveedorFirebase() {
   proveedor = undefined
 }
 
-async function crear(configuracion: ConfiguracionFirebase): Promise<ProveedorSesion> {
-  const [{ getApps, initializeApp, setLogLevel }, auth] = await Promise.all([import('firebase/app'), import('firebase/auth')])
+/** La app de Firebase de la página, compartida por Auth y Firestore. Importación diferida. */
+export async function appFirebase(configuracion: ConfiguracionFirebase): Promise<FirebaseApp> {
+  const { getApps, initializeApp, setLogLevel } = await import('firebase/app')
+  const existente = getApps()[0]
+  if (existente) return existente
   setLogLevel('error') // los avisos del SDK no hacen falta en la consola
-  const app = getApps()[0] ?? initializeApp(configuracion)
+  return initializeApp(configuracion)
+}
+
+async function crear(configuracion: ConfiguracionFirebase): Promise<ProveedorSesion> {
+  const [app, auth] = await Promise.all([appFirebase(configuracion), import('firebase/auth')])
   let instancia: Auth
   try {
     instancia = auth.initializeAuth(app, {

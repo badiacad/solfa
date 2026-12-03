@@ -12,10 +12,15 @@ const MARCADOR = '__UID_PROPIETARIO__'
 const PROPIETARIO = 'uid-propietario-de-prueba'
 const OTRO = 'uid-otra-cuenta-de-prueba'
 const PROYECTO = 'demo-solfa'
-const RUTAS_BAJO_USUARIO = [
+const DISPOSITIVO = '123e4567-e89b-42d3-a456-426614174000'
+const RUTAS_BAJO_USUARIO = ['progreso/gtr', 'estadisticas/2026-12', `puntosDebiles/${DISPOSITIVO}`]
+const RUTAS_CON_ID_INVALIDO = [
   'progreso/guitarra',
-  'estadisticas/2026-12',
+  'progreso/GTR',
+  'estadisticas/2026-13',
+  'estadisticas/2026-12-01',
   'puntosDebiles/dispositivo-1',
+  `puntosDebiles/${DISPOSITIVO.toUpperCase()}`,
 ]
 
 let entorno: RulesTestEnvironment
@@ -87,6 +92,12 @@ describe('reglas de Firestore', () => {
     const db = entorno.unauthenticatedContext().firestore()
     await assertFails(getDoc(doc(db, `usuarios/${PROPIETARIO}/${ruta}`)))
     await assertFails(setDoc(doc(db, `usuarios/${PROPIETARIO}/${ruta}`), { a: 2 }))
+  })
+
+  it.each(RUTAS_CON_ID_INVALIDO)('el propietario recibe rechazo con un id inválido en usuarios/{uid}/%s', async (ruta) => {
+    const db = entorno.authenticatedContext(PROPIETARIO).firestore()
+    await assertFails(setDoc(doc(db, `usuarios/${PROPIETARIO}/${ruta}`), { a: 1 }))
+    await assertFails(getDoc(doc(db, `usuarios/${PROPIETARIO}/${ruta}`)))
   })
 
   it('una ruta fuera de usuarios se rechaza, también al propietario', async () => {
