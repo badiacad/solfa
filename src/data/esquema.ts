@@ -1,8 +1,8 @@
 /**
  * Tablas de Dexie (docs/domain-model.md §4 y §9).
  * `progresoLecciones` se adelantó a V1 porque el primer slice incluye el desbloqueo de lecciones (R3).
- * La versión 2 añade `pruebasNivel`, `estadisticasDia` y `puntosDebiles`.
- * Llegan en sus slices: importadas y generados, y sincronización.
+ * La versión 2 añade `pruebasNivel`, `estadisticasDia` y `puntosDebiles`; la 3, `sincronizacion`.
+ * Llegan en sus slices: importadas y generados.
  */
 
 export type Instrumento = 'gtr' | 'baj' | 'pno' | 'voz'
@@ -193,6 +193,20 @@ export interface Dispositivo {
   id: string
 }
 
+export const CLAVE_ESTADO_SINCRONIZACION = 'estado'
+
+/** Códigos cerrados de error de sincronización; nunca un mensaje con datos del usuario. */
+export type CodigoErrorSincronizacion = 'red' | 'permiso' | 'cuota' | 'desconocido'
+
+/** Estado de la sincronización: una sola fila (clave 'estado'). Marca de cambios pendientes, no cola (V3-D4). */
+export interface EstadoSincronizacion {
+  clave: typeof CLAVE_ESTADO_SINCRONIZACION
+  pendiente: boolean
+  ultimaSincronizacion?: string // ISO 8601
+  ultimoError?: CodigoErrorSincronizacion
+  cambiadoEn: string // ISO 8601
+}
+
 /** Claves e índices de cada tabla, en la sintaxis de Dexie. La primera es la clave. */
 export const ESQUEMA_V1 = {
   paquetes: 'id, instrumento',
@@ -215,4 +229,10 @@ export const ESQUEMA_V2 = {
   pruebasNivel: 'id, [instrumento+grado], curso',
   estadisticasDia: '[fecha+dispositivo], fecha',
   puntosDebiles: 'id, instrumento',
+} as const
+
+/** Versión 3: añade `sincronizacion` sin tocar las tablas anteriores. */
+export const ESQUEMA_V3 = {
+  ...ESQUEMA_V2,
+  sincronizacion: 'clave',
 } as const
