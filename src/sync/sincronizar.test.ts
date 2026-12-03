@@ -864,6 +864,117 @@ describe('cambios mientras se espera a la red', () => {
     })
   })
 
+  describe('vigencia', () => {
+    const estadoSync = (base: BaseSolfa) => base.sincronizacion.get(CLAVE_ESTADO_SINCRONIZACION)
+
+    it('si no es vigente al empezar, no toca la nube ni la fila de estado', async () => {
+      const nube = nubeEnMemoria()
+      const a = await dispositivo(ID_A)
+      await a.ajustes.put({ clave: 'tema', valor: 'oscuro', cambiadoEn: FECHA })
+
+      const resultado = await sincronizar({ base: a, nube: nube.cliente, uid: UID, ahora, vigente: () => false })
+
+      expect(resultado).toEqual({ resultado: 'cancelado' })
+      expect(nube.estado.lecturas).toBe(0)
+      expect(nube.estado.escrituras).toEqual([])
+      expect(await estadoSync(a)).toBeUndefined()
+    })
+
+    it('si deja de ser vigente mientras espera a la nube, no escribe ni guarda la fila de estado', async () => {
+      const nube = nubeEnMemoria()
+      const a = await dispositivo(ID_A)
+      await a.ajustes.put({ clave: 'tema', valor: 'oscuro', cambiadoEn: FECHA })
+      let vigente = true
+      nube.estado.alLeer = async () => {
+        vigente = false
+      }
+
+      const resultado = await sincronizar({ base: a, nube: nube.cliente, uid: UID, ahora, vigente: () => vigente })
+
+      expect(resultado).toEqual({ resultado: 'cancelado' })
+      expect(nube.estado.escrituras).toEqual([])
+      expect(await estadoSync(a)).toBeUndefined()
+    })
+
+    it('si deja de ser vigente tras guardar en local, no escribe en la nube', async () => {
+      const nube = nubeEnMemoria()
+      const a = await dispositivo(ID_A)
+      await a.ajustes.put({ clave: 'tema', valor: 'oscuro', cambiadoEn: FECHA })
+      const comprobaciones = vi.fn<() => boolean>().mockReturnValueOnce(true).mockReturnValueOnce(true).mockReturnValueOnce(true).mockReturnValue(false)
+
+      const resultado = await sincronizar({ base: a, nube: nube.cliente, uid: UID, ahora, vigente: comprobaciones })
+
+      expect(resultado).toEqual({ resultado: 'cancelado' })
+      expect(nube.estado.escrituras).toEqual([])
+      expect(await estadoSync(a)).toBeUndefined()
+    })
+
+    it('si deja de ser vigente al guardar en local (dentro de la transacción), no escribe nada local', async () => {
+      const nube = nubeEnMemoria()
+      const a = await dispositivo(ID_A)
+      const b = await dispositivo(ID_B)
+      await a.ajustes.put({ clave: 'tema', valor: 'oscuro', cambiadoEn: FECHA })
+      await sincronizar({ base: a, nube: nube.cliente, uid: UID, ahora })
+      nube.estado.escrituras.length = 0
+      // Sí al empezar y antes de guardar; no dentro de la transacción de guardarLocal.
+      const comprobaciones = vi.fn<() => boolean>().mockReturnValueOnce(true).mockReturnValueOnce(true).mockReturnValue(false)
+
+      const resultado = await sincronizar({ base: b, nube: nube.cliente, uid: UID, ahora, vigente: comprobaciones })
+
+      expect(resultado).toEqual({ resultado: 'cancelado' })
+      expect(await b.ajustes.toArray()).toEqual([])
+      expect(nube.estado.escrituras).toEqual([])
+      expect(await estadoSync(b)).toBeUndefined()
+    })
+
+    it('si deja de ser vigente tras escribir en la nube, no cierra ni toca la fila de estado', async () => {
+      const nube = nubeEnMemoria()
+      const a = await dispositivo(ID_A)
+      await a.ajustes.put({ clave: 'tema', valor: 'oscuro', cambiadoEn: FECHA })
+      const comprobaciones = vi.fn<() => boolean>().mockReturnValueOnce(true).mockReturnValueOnce(true).mockReturnValueOnce(true).mockReturnValueOnce(true).mockReturnValue(false)
+
+      const resultado = await sincronizar({ base: a, nube: nube.cliente, uid: UID, ahora, vigente: comprobaciones })
+
+      expect(resultado).toEqual({ resultado: 'cancelado' })
+      expect(nube.estado.escrituras).not.toEqual([])
+      expect(await estadoSync(a)).toBeUndefined()
+    })
+
+    it('si falla y ya no es vigente, devuelve cancelado sin guardar el error en la fila de estado', async () => {
+      const nube = nubeEnMemoria()
+      const a = await dispositivo(ID_A)
+      nube.estado.fallaLeer = new ErrorNube('red')
+      const comprobaciones = vi.fn<() => boolean>().mockReturnValueOnce(true).mockReturnValue(false)
+
+      const resultado = await sincronizar({ base: a, nube: nube.cliente, uid: UID, ahora, vigente: comprobaciones })
+
+      expect(resultado).toEqual({ resultado: 'cancelado' })
+      expect(await estadoSync(a)).toBeUndefined()
+    })
+
+    it('vigente se evalúa dentro del candado, cuando le toca a la tarea', async () => {
+      const nube = nubeEnMemoria()
+      const a = await dispositivo(ID_A)
+      let vigente = true
+      const candado: Candado = async (tarea) => {
+        vigente = false // mientras espera el candado la sesión deja de valer
+        return tarea()
+      }
+
+      const resultado = await crearSincronizador(candado).sincronizar({ base: a, nube: nube.cliente, uid: UID, ahora, vigente: () => vigente })
+
+      expect(resultado).toEqual({ resultado: 'cancelado' })
+      expect(nube.estado.lecturas).toBe(0)
+    })
+
+    it('siendo vigente sincroniza igual', async () => {
+      const nube = nubeEnMemoria()
+      const a = await dispositivo(ID_A)
+
+      expect(await sincronizar({ base: a, nube: nube.cliente, uid: UID, ahora, vigente: () => true })).toEqual({ resultado: 'ok' })
+    })
+  })
+
   describe('crearSincronizador', () => {
     it('dos llamadas a la vez no se solapan y las dos terminan', async () => {
       const nube = nubeEnMemoria()
@@ -957,6 +1068,35 @@ describe('cambios mientras se espera a la red', () => {
 
       await expect(sincronizador.sincronizar({ base: a, nube: nube.cliente, uid: UID, ahora })).resolves.toEqual({ resultado: 'error', codigo: 'desconocido' })
       expect(await sincronizador.sincronizar({ base: a, nube: nube.cliente, uid: UID, ahora })).toEqual({ resultado: 'ok' })
+    })
+
+    it('descartar vacía el turno en espera: lo resuelve como cancelado sin ejecutarlo, y la en curso termina', async () => {
+      const nube = nubeEnMemoria()
+      const a = await dispositivo(ID_A)
+      const sincronizador = crearSincronizador()
+
+      const primera = sincronizador.sincronizar({ base: a, nube: nube.cliente, uid: UID, ahora })
+      const segunda = sincronizador.sincronizar({ base: a, nube: nube.cliente, uid: 'otro', ahora })
+      sincronizador.descartar()
+
+      expect(await Promise.all([primera, segunda])).toEqual([{ resultado: 'ok' }, { resultado: 'cancelado' }])
+      expect(nube.estado.uids).toEqual([UID])
+      expect(await sincronizador.sincronizar({ base: a, nube: nube.cliente, uid: UID, ahora })).toEqual({ resultado: 'ok' })
+    })
+
+    it('descartar sin turno en espera no hace nada, y después de descartar se puede volver a esperar', async () => {
+      const nube = nubeEnMemoria()
+      const a = await dispositivo(ID_A)
+      const sincronizador = crearSincronizador()
+      sincronizador.descartar()
+
+      const primera = sincronizador.sincronizar({ base: a, nube: nube.cliente, uid: 'uid1', ahora })
+      const descartada = sincronizador.sincronizar({ base: a, nube: nube.cliente, uid: 'uid2', ahora })
+      sincronizador.descartar()
+      const nueva = sincronizador.sincronizar({ base: a, nube: nube.cliente, uid: 'uid3', ahora })
+
+      expect(await Promise.all([primera, descartada, nueva])).toEqual([{ resultado: 'ok' }, { resultado: 'cancelado' }, { resultado: 'ok' }])
+      expect(nube.estado.uids).toEqual(['uid1', 'uid3'])
     })
 
     it('por defecto usa navigator.locks cuando existe y la cola en memoria cuando no', async () => {

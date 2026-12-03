@@ -40,14 +40,23 @@ export interface DependenciasSincronizacion {
   ahora?: () => Date
   /** Aviso de filas o documentos descartados (solo cantidades). Sin avisos por defecto. */
   avisar?: AvisoDescartes
+  /**
+   * ¿Sigue valiendo esta sincronización (la sesión que la pidió sigue abierta)? Se evalúa al empezar la tarea (ya dentro
+   * del candado) y otra vez antes de guardar en local, de escribir en la nube, de cerrar y de guardar un error. Si es falsa no toca ni la nube ni la fila
+   * de estado y devuelve `cancelado`. Sin ella, siempre vale.
+   */
+  vigente?: () => boolean
 }
 
 export interface ResultadoSincronizacion {
-  resultado: 'ok' | 'error'
+  /** `cancelado`: la sesión ya no era la vigente y no se tocó nada (ni la nube ni la fila de estado). */
+  resultado: 'ok' | 'error' | 'cancelado'
   codigo?: CodigoErrorSincronizacion
 }
 
 const sinAvisos = () => undefined
+const siempreVigente = () => true
+const CANCELADO: ResultadoSincronizacion = { resultado: 'cancelado' }
 const iguales = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 
 /** `ErrorDocumentos` (documento demasiado grande o demasiadas filas) es `demasiadoGrande`; cualquier otra excepción que no sea `ErrorNube`, `desconocido`. */
@@ -154,6 +163,8 @@ interface EntradaGuardarLocal {
   /** Documentos que no se escribirán: no importa si lo local cabe en ellos. */
   esIntocable: EsIntocable
   momento: Date
+  /** Se comprueba dentro de la transacción, antes de escribir: si ya no lo es, no se guarda nada. */
+  vigente: () => boolean
 }
 
 /** Rutas de los documentos que se escribirán y que lo local por sí solo (sin lo conservado de la nube) ya no cabe en ellos. */
@@ -170,11 +181,13 @@ function rutasQueNoCaben(estado: EstadoSincronizable, propio: string, momento: D
  * `acotarAjenos` quita), nunca para el propio; la lista propia de `puntosDebiles` no se toca (la recalcula el guardado
  * de intentos). Si lo fusionado no cabe por sí solo en algún documento que se escribiría, no lanza: lo local se guarda
  * igual y esas rutas se devuelven en `noCaben` (pasan a intocables; V3-D14). Devuelve el estado local anterior y el
- * final, releídos dentro de la transacción.
+ * final, releídos dentro de la transacción; `undefined` si la sesión dejó de ser vigente (no escribe).
  */
-async function guardarLocal({ base, propio, remoto, esIntocable, momento }: EntradaGuardarLocal): Promise<{ actual: EstadoSincronizable; final: EstadoSincronizable; noCaben: Set<string> }> {
+async function guardarLocal({ base, propio, remoto, esIntocable, momento, vigente }: EntradaGuardarLocal): Promise<{ actual: EstadoSincronizable; final: EstadoSincronizable; noCaben: Set<string> } | undefined> {
   return base.transaction('rw', TABLAS_LECTURA(base), async () => {
     const actual = await leerEstado(base, propio)
+    // Si la sesión ya no es la vigente, no se escribe nada.
+    if (!vigente()) return undefined
     const fusionado = fusionar(actual, remoto, propio)
     const noCaben = rutasQueNoCaben(fusionado, propio, momento, esIntocable)
     await guardarDiferencias(base.ajustes, fusionado.ajustes, actual.ajustes, (f) => f.clave)
@@ -286,8 +299,9 @@ function cerrar({ base, propio, final, esIntocable, cambioMientras, momento, aho
 }
 
 /** Una sincronización. No lanza: devuelve el resultado y deja el estado guardado en `sincronizacion`. */
-async function sincronizar({ base, nube, uid, ahora = () => new Date(), avisar = sinAvisos }: DependenciasSincronizacion): Promise<ResultadoSincronizacion> {
+async function sincronizar({ base, nube, uid, ahora = () => new Date(), avisar = sinAvisos, vigente = siempreVigente }: DependenciasSincronizacion): Promise<ResultadoSincronizacion> {
   try {
+    if (!vigente()) return CANCELADO
     const propio = await idDispositivo(base)
     const leido = await leerLocal(base, propio)
 
@@ -301,21 +315,28 @@ async function sincronizar({ base, nube, uid, ahora = () => new Date(), avisar =
     const leidos = aDocumentos(remoto, propio, sinAvisos, momento, crudas, { extras, excedidos: excedidosRemotos })
     const esIntocableRemoto = crearEsIntocable(new Set([...intocables, ...excedidosRemotos]), ventana)
 
-    const { actual, final, noCaben } = await guardarLocal({ base, propio, remoto, esIntocable: esIntocableRemoto, momento })
+    if (!vigente()) return CANCELADO
+    const guardado = await guardarLocal({ base, propio, remoto, esIntocable: esIntocableRemoto, momento, vigente })
+    if (!guardado) return CANCELADO
+    const { actual, final, noCaben } = guardado
 
     // Un documento que solo pasa del tope por lo conservado (crudas o campos extra) tampoco se escribe.
     const excedidos = new Set<string>()
     const nuevos = aDocumentos(final, propio, avisar, momento, crudas, { extras, excedidos })
     const esIntocable = crearEsIntocable(new Set([...intocables, ...excedidosRemotos, ...noCaben, ...excedidos]), ventana)
     const cambios = documentosCambiados(nuevos, leidos, esIntocable)
+    if (!vigente()) return CANCELADO
     if (Object.keys(cambios).length > 0) await nube.escribir(uid, cambios)
 
     const cambioMientras = cambiaLoSubible(actual, leido, propio, momento, esIntocable)
     // Lo local que no cabe en su documento se guardó y el resto se sincronizó; queda pendiente con el aviso.
     const error: CodigoErrorSincronizacion | undefined = noCaben.size > 0 ? 'demasiadoGrande' : undefined
+    if (!vigente()) return CANCELADO
     await cerrar({ base, propio, final, esIntocable, cambioMientras, momento, ahora: ahora(), error })
     return error ? { resultado: 'error', codigo: error } : { resultado: 'ok' }
   } catch (error) {
+    // Si la sesión ya no es la vigente, la fila de estado no es suya: no se toca.
+    if (!vigente()) return CANCELADO
     const codigo = codigoDe(error)
     try {
       await guardarEstado(base, ahora(), codigo)
@@ -342,6 +363,13 @@ export const candadoDelNavegador: Candado = (tarea) => {
   return candados ? candados.request(NOMBRE_CANDADO_SINCRONIZAR, { signal: AbortSignal.timeout(PLAZO_CANDADO_MS) }, tarea) : tarea()
 }
 
+/** La sincronización que espera su turno: sus dependencias (la última llamada gana) y la promesa que ven todos los que esperan. */
+interface Turno {
+  dependencias: DependenciasSincronizacion
+  resultado: Promise<ResultadoSincronizacion>
+  resolver: (valor: ResultadoSincronizacion | Promise<ResultadoSincronizacion>) => void
+}
+
 const ERROR_DESCONOCIDO: ResultadoSincronizacion = { resultado: 'error', codigo: 'desconocido' }
 
 /**
@@ -351,9 +379,11 @@ const ERROR_DESCONOCIDO: ResultadoSincronizacion = { resultado: 'error', codigo:
  */
 export function crearSincronizador(candado: Candado = candadoDelNavegador): {
   sincronizar: (dependencias: DependenciasSincronizacion) => Promise<ResultadoSincronizacion>
+  /** Vacía el turno en espera sin ejecutarlo y lo resuelve con `cancelado`. La que está en curso sigue (se corta con `vigente`). */
+  descartar: () => void
 } {
   let enCurso: Promise<ResultadoSincronizacion> | undefined
-  let esperando: { dependencias: DependenciasSincronizacion; resultado: Promise<ResultadoSincronizacion> } | undefined
+  let esperando: Turno | undefined
 
   /** Un candado que lanza de forma síncrona también cuenta como error desconocido: la sincronización nunca lanza. */
   function conCandado(dependencias: DependenciasSincronizacion): Promise<ResultadoSincronizacion> {
@@ -381,13 +411,21 @@ export function crearSincronizador(candado: Candado = candadoDelNavegador): {
         esperando.dependencias = dependencias
         return esperando.resultado
       }
-      const turno = { dependencias, resultado: Promise.resolve(ERROR_DESCONOCIDO) }
-      turno.resultado = enCurso.then(() => {
+      let resolver: Turno['resolver'] = () => {}
+      const resultado = new Promise<ResultadoSincronizacion>((resolverTurno) => (resolver = resolverTurno))
+      const turno: Turno = { dependencias, resultado, resolver }
+      void enCurso.then(() => {
+        if (esperando !== turno) return // descartado
         esperando = undefined
-        return ejecutar(turno.dependencias)
+        resolver(ejecutar(turno.dependencias))
       })
       esperando = turno
-      return turno.resultado
+      return resultado
+    },
+    descartar() {
+      const turno = esperando
+      esperando = undefined
+      turno?.resolver(CANCELADO)
     },
   }
 }
