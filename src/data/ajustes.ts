@@ -1,5 +1,6 @@
 import type { BaseSolfa } from './base.ts'
 import type { Instrumento } from './esquema.ts'
+import { marcarPendiente } from './pendiente.ts'
 
 /**
  * Ajustes del usuario (docs/domain-model.md §4.4). Cada valor se valida al leerlo: lo guardado en el navegador
@@ -62,13 +63,26 @@ export async function leerAjustes(base: BaseSolfa): Promise<Ajustes> {
   return ajustes
 }
 
-/** Guarda varios ajustes a la vez con su fecha de cambio (para la fusión de M6). Si uno no es válido, no guarda nada. */
-export async function guardarAjustes(base: BaseSolfa, cambios: Partial<Ajustes>, ahora: Date = new Date()): Promise<void> {
+/**
+ * Guarda varios ajustes a la vez con su fecha de cambio (para la fusión de M6). Si uno no es válido, no guarda nada.
+ * Solo escribe (y marca `pendiente`) las claves cuyo valor difiere de lo guardado, comparado dentro de la transacción.
+ * Devuelve si hubo cambios.
+ */
+export async function guardarAjustes(base: BaseSolfa, cambios: Partial<Ajustes>, ahora: Date = new Date()): Promise<boolean> {
   const definidos = Object.entries(cambios).filter(([, valor]) => valor !== undefined)
   const noValido = definidos.find(([clave, valor]) => !esValido(clave, valor))
   if (noValido) throw new RangeError(`Ajuste no válido: ${noValido[0]}`)
+  // Sin cambios no hay nada que guardar ni que sincronizar.
+  if (definidos.length === 0) return false
   const cambiadoEn = ahora.toISOString()
-  await base.ajustes.bulkPut(definidos.map(([clave, valor]) => ({ clave, valor, cambiadoEn })))
+  return base.transaction('rw', [base.ajustes, base.sincronizacion], async () => {
+    const guardados = await base.ajustes.bulkGet(definidos.map(([clave]) => clave))
+    const distintos = definidos.filter(([, valor], posicion) => guardados[posicion]?.valor !== valor)
+    if (distintos.length === 0) return false
+    await base.ajustes.bulkPut(distintos.map(([clave, valor]) => ({ clave, valor, cambiadoEn })))
+    await marcarPendiente(base, ahora)
+    return true
+  })
 }
 
 /** Valores por defecto, por si la base no se puede leer (modo privado, almacenamiento lleno). */

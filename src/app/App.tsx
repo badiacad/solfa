@@ -11,6 +11,7 @@ import { Inicio } from '../features/inicio/Inicio.tsx'
 import { Leccion } from '../features/leccion/Leccion.tsx'
 import { Prueba } from '../features/prueba/Prueba.tsx'
 import { Temario } from '../features/temario/Temario.tsx'
+import { useSincronizarAlVolverOnline } from '../sync/usePedirSincronizacion.ts'
 import { aplicarTema } from '../ui/tema.ts'
 import { BarraInferior, MenuLateral } from './Navegacion.tsx'
 import { useRuta, type Pantalla, type Ruta } from './rutas.ts'
@@ -82,6 +83,7 @@ export function App() {
   const ajustes = useAjustes()
   useIdiomaGuardado(ajustes?.idioma)
   useTemaGuardado(ajustes?.tema)
+  useSincronizarAlVolverOnline()
 
   if (ajustes === undefined) return null
   return primerUsoHecho(ajustes) ? <Marco /> : <PrimerUso />

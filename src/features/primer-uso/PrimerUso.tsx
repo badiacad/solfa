@@ -5,6 +5,7 @@ import { INSTRUMENTO_ACTUAL, INSTRUMENTOS_DISPONIBLES, ITINERARIO_ACTUAL, ITINER
 import { useBase } from '../../data/BaseContexto.tsx'
 import { idiomaEnUso } from '../../i18n/idiomas.ts'
 import { hashDe } from '../../app/rutas.ts'
+import { usePedirSincronizacion } from '../../sync/usePedirSincronizacion.ts'
 import { Boton } from '../../ui/Boton.tsx'
 import { PantallaPaso } from './PantallaPaso.tsx'
 import {
@@ -31,6 +32,7 @@ function comoIdioma(idioma: string): Idioma {
 export function PrimerUso() {
   const { t, i18n } = useTranslation()
   const base = useBase()
+  const pedirSincronizacion = usePedirSincronizacion()
   // El idioma "detectado" es el del dispositivo al abrir la app; no cambia al elegir otro.
   const [detectado] = useState(() => comoIdioma(idiomaEnUso(i18n)))
   const [paso, setPaso] = useState(PASO_IDIOMA)
@@ -49,6 +51,7 @@ export function PrimerUso() {
     setErrorAlGuardar(false)
     try {
       await guardarAjustes(base, { idioma, instrumento, itinerario, objetivoDiario: objetivo })
+      pedirSincronizacion()
       // Después del primer uso, la prueba de sonido y la calibración (S11.1); se pueden dejar para luego.
       window.location.hash = hashDe('calibracion')
     } catch {

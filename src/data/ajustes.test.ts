@@ -2,6 +2,7 @@ import 'fake-indexeddb/auto'
 import { afterEach, describe, expect, it } from 'vitest'
 import { guardarAjustes, leerAjustes, primerUsoHecho } from './ajustes.ts'
 import { crearBase, type BaseSolfa } from './base.ts'
+import { CLAVE_ESTADO_SINCRONIZACION } from './esquema.ts'
 
 let contador = 0
 const abiertas: BaseSolfa[] = []
@@ -54,6 +55,69 @@ describe('ajustes', () => {
 
     await expect(guardarAjustes(base, { idioma: 'es', objetivoDiario: 7 as never })).rejects.toThrow(RangeError)
     expect(await base.ajustes.count()).toBe(0)
+  })
+
+  it('guardar ajustes marca la sincronización como pendiente y conserva lo anterior', async () => {
+    const base = baseDePrueba()
+    await base.sincronizacion.put({
+      clave: CLAVE_ESTADO_SINCRONIZACION,
+      pendiente: false,
+      ultimaSincronizacion: '2026-12-01T00:00:00.000Z',
+      ultimoError: 'red',
+      cambiadoEn: '2026-12-01T00:00:00.000Z',
+    })
+
+    await guardarAjustes(base, { tema: 'oscuro' }, new Date('2026-12-02T00:00:00Z'))
+
+    expect(await base.sincronizacion.get(CLAVE_ESTADO_SINCRONIZACION)).toEqual({
+      clave: CLAVE_ESTADO_SINCRONIZACION,
+      pendiente: true,
+      ultimaSincronizacion: '2026-12-01T00:00:00.000Z',
+      ultimoError: 'red',
+      cambiadoEn: '2026-12-02T00:00:00.000Z',
+    })
+  })
+
+  it('sin estado previo lo crea pendiente, y un ajuste no válido no lo toca', async () => {
+    const base = baseDePrueba()
+    await expect(guardarAjustes(base, { objetivoDiario: 7 as never })).rejects.toThrow(RangeError)
+    expect(await base.sincronizacion.count()).toBe(0)
+
+    await guardarAjustes(base, { tema: 'claro' })
+
+    expect(await base.sincronizacion.get(CLAVE_ESTADO_SINCRONIZACION)).toMatchObject({ pendiente: true })
+  })
+
+  it('sin cambios definidos no guarda nada ni marca pendiente', async () => {
+    const base = baseDePrueba()
+
+    await guardarAjustes(base, {})
+    await guardarAjustes(base, { tema: undefined })
+
+    expect(await base.ajustes.count()).toBe(0)
+    expect(await base.sincronizacion.count()).toBe(0)
+  })
+
+  it('devuelve si hubo cambios y solo escribe y marca pendiente las claves que cambian', async () => {
+    const base = baseDePrueba()
+    const antes = new Date('2026-12-01T00:00:00Z')
+    const despues = new Date('2026-12-02T00:00:00Z')
+
+    expect(await guardarAjustes(base, { tema: 'oscuro', idioma: 'es' }, antes)).toBe(true)
+    await base.sincronizacion.put({ clave: CLAVE_ESTADO_SINCRONIZACION, pendiente: false, cambiadoEn: antes.toISOString() })
+
+    expect(await guardarAjustes(base, { tema: 'oscuro', idioma: 'es' }, despues)).toBe(false)
+    expect(await base.sincronizacion.get(CLAVE_ESTADO_SINCRONIZACION)).toMatchObject({ pendiente: false })
+    expect(await base.ajustes.get('tema')).toMatchObject({ cambiadoEn: antes.toISOString() })
+
+    expect(await guardarAjustes(base, { tema: 'oscuro', idioma: 'ca' }, despues)).toBe(true)
+    expect(await base.ajustes.get('tema')).toMatchObject({ valor: 'oscuro', cambiadoEn: antes.toISOString() })
+    expect(await base.ajustes.get('idioma')).toMatchObject({ valor: 'ca', cambiadoEn: despues.toISOString() })
+    expect(await base.sincronizacion.get(CLAVE_ESTADO_SINCRONIZACION)).toMatchObject({ pendiente: true })
+  })
+
+  it('sin cambios definidos devuelve false', async () => {
+    expect(await guardarAjustes(baseDePrueba(), {})).toBe(false)
   })
 
   it('el primer uso está hecho con idioma, instrumento e itinerario', async () => {

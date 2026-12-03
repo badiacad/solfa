@@ -48,6 +48,9 @@ vi.mock('../../data/calibraciones.ts', () => ({ leerCalibracion: (...args: unkno
 const guardarIntento = vi.fn()
 vi.mock('../../data/intentos.ts', () => ({ guardarIntento: (...args: unknown[]) => guardarIntento(...args) }))
 
+const pedirSincronizacion = vi.fn()
+vi.mock('../../sync/usePedirSincronizacion.ts', () => ({ usePedirSincronizacion: () => pedirSincronizacion }))
+
 const GUARDADO = { estrellas: 3 } as unknown as IntentoGuardado
 
 /** Arranca, toca la nota a tiempo y deja pasar el tiempo hasta que la pista termina. */
@@ -68,6 +71,7 @@ beforeEach(() => {
   arranque.abierta = false
   leerCalibracion.mockReset()
   guardarIntento.mockReset()
+  pedirSincronizacion.mockReset()
 })
 
 describe('useActuacion', () => {
@@ -106,6 +110,24 @@ describe('useActuacion', () => {
 
     expect(result.current.vista.ritmoPuntuado).toBe(false)
     expect(result.current.vista.fase).toBe('terminado')
+  })
+
+  it('tras guardar el intento pide una sincronización, una sola vez', async () => {
+    leerCalibracion.mockResolvedValue({ retardoMs: 0 })
+    guardarIntento.mockResolvedValue(GUARDADO)
+
+    await tocarEntero()
+
+    expect(pedirSincronizacion).toHaveBeenCalledTimes(1)
+  })
+
+  it('si el guardado falla, no pide sincronización', async () => {
+    leerCalibracion.mockResolvedValue({ retardoMs: 0 })
+    guardarIntento.mockRejectedValue(new Error('cuota llena'))
+
+    await tocarEntero()
+
+    expect(pedirSincronizacion).not.toHaveBeenCalled()
   })
 
   it('si el guardado falla, el resultado se enseña igual, sin intento guardado', async () => {

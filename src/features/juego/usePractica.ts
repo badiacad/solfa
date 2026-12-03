@@ -3,6 +3,7 @@ import type { MotivoFallo } from '../../audio/captura/captura.ts'
 import { INSTRUMENTO_ACTUAL } from '../../contenido/catalogoActual.ts'
 import { useBase } from '../../data/BaseContexto.tsx'
 import type { ListaNotas, NotaEsperada } from '../../data/esquema.ts'
+import { usePedirSincronizacion } from '../../sync/usePedirSincronizacion.ts'
 import { guardarIntento } from '../../data/intentos.ts'
 import { errorMasRepetido, resumirPractica, type ErrorRepetido, type FalloPractica, type ResumenPractica } from '../../evaluacion/practica.ts'
 import { crearMotorPractica, type MotorPractica, type UltimaOida } from '../../juego/motorPractica.ts'
@@ -58,6 +59,7 @@ function vistaDe(motor: MotorPractica, fase: FasePractica): VistaPractica {
  */
 export function usePractica(elemento: string, lista: ListaNotas, tempoInicial: number) {
   const base = useBase()
+  const pedirSincronizacion = usePedirSincronizacion()
   const motor = useRef<MotorPractica | null>(null)
   const inicio = useRef<Date | null>(null)
   const cerrado = useRef(false)
@@ -90,6 +92,7 @@ export function usePractica(elemento: string, lista: ListaNotas, tempoInicial: n
           () => true,
           () => false,
         )
+        if (guardado) pedirSincronizacion()
         final = { resumen, totalNotas, repetido: errorMasRepetido(fallos), duracionMs, tempoPorcentaje, guardado }
       } catch {
         if (montado()) setVista((previa) => ({ ...previa, fase: 'error', motivo: 'otro' }))
@@ -97,7 +100,7 @@ export function usePractica(elemento: string, lista: ListaNotas, tempoInicial: n
       }
       if (montado()) setVista((previa) => ({ ...previa, fase: 'terminado', final }))
     },
-    [base, elemento, lista, montado],
+    [base, elemento, lista, montado, pedirSincronizacion],
   )
 
   const actualizar = useCallback(() => {

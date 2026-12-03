@@ -42,6 +42,9 @@ vi.mock('../../data/BaseContexto.tsx', () => ({ useBase: () => ({}) }))
 const guardarIntento = vi.fn()
 vi.mock('../../data/intentos.ts', () => ({ guardarIntento: (...args: unknown[]) => guardarIntento(...args) }))
 
+const pedirSincronizacion = vi.fn()
+vi.mock('../../sync/usePedirSincronizacion.ts', () => ({ usePedirSincronizacion: () => pedirSincronizacion }))
+
 /** Tempo al 100 %: 60 ppm y 2 pulsos de preparación, así que las notas tocan en 12 s y 13 s. */
 const TEMPO_PRUEBA = 100
 
@@ -69,6 +72,7 @@ beforeEach(() => {
   reloj.s = 0
   arranque.abierta = false
   guardarIntento.mockReset()
+  pedirSincronizacion.mockReset()
 })
 
 describe('usePractica', () => {
@@ -103,6 +107,22 @@ describe('usePractica', () => {
 
     expect(hook.result.current.vista.final?.resumen).toMatchObject({ notasFalladas: 1, fraccionFallada: 0.5 })
     expect(hook.result.current.vista.final?.repetido).toBeNull()
+  })
+
+  it('tras guardar el intento pide una sincronización, una sola vez', async () => {
+    guardarIntento.mockResolvedValue({})
+
+    await practicarConUnFallo()
+
+    expect(pedirSincronizacion).toHaveBeenCalledTimes(1)
+  })
+
+  it('si el guardado falla, no pide sincronización', async () => {
+    guardarIntento.mockRejectedValue(new Error('cuota llena'))
+
+    await practicarConUnFallo()
+
+    expect(pedirSincronizacion).not.toHaveBeenCalled()
   })
 
   it('si el guardado falla, el resumen sale igual con su aviso', async () => {

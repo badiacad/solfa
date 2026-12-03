@@ -18,6 +18,7 @@ import {
 } from '../../data/ajustes.ts'
 import { useBase } from '../../data/BaseContexto.tsx'
 import { useAjustes } from '../../data/useAjustes.ts'
+import { usePedirSincronizacion } from '../../sync/usePedirSincronizacion.ts'
 import { Boton } from '../../ui/Boton.tsx'
 import { hashDe } from '../../app/rutas.ts'
 import { FilaCuenta } from './Cuenta.tsx'
@@ -35,6 +36,7 @@ function elegible<V>(guardado: V | undefined, disponibles: readonly V[], actual:
 export function Ajustes() {
   const { t } = useTranslation()
   const base = useBase()
+  const pedirSincronizacion = usePedirSincronizacion()
   const ajustes = useAjustes()
   const [errorAlGuardar, setErrorAlGuardar] = useState(false)
   if (ajustes === undefined) return null
@@ -43,10 +45,15 @@ export function Ajustes() {
   // si el guardado falla, la app no cambia y se avisa.
   const guardar = (cambios: Partial<ValoresAjustes>) => {
     setErrorAlGuardar(false)
-    guardarAjustes(base, cambios).catch((error: unknown) => {
-      console.error('No se han podido guardar los ajustes', error)
-      setErrorAlGuardar(true)
-    })
+    guardarAjustes(base, cambios).then(
+      (hubo) => {
+        if (hubo) pedirSincronizacion()
+      },
+      (error: unknown) => {
+        console.error('No se han podido guardar los ajustes', error)
+        setErrorAlGuardar(true)
+      },
+    )
   }
 
   return (
