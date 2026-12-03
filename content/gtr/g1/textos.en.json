@@ -1,0 +1,29 @@
+{
+  "gtr.g1.l01": {
+    "titulo": "The guitar and your posture",
+    "explicacion": "Sit with your back straight and rest the guitar on your right leg, as in the usual posture for modern guitar. Strings are counted from the bottom up: the 1st is the thinnest and the 6th, the thickest. Play the open 1st string, without pressing any fret, with your thumb or a pick, downwards: that note is E.",
+    "ejercicios": {
+      "gtr.g1.e01": "Open E, in half notes",
+      "gtr.g1.e02": "Open E, in quarter notes",
+      "gtr.g1.e03": "Open E, a little faster"
+    }
+  },
+  "gtr.g1.l02": {
+    "titulo": "The open strings",
+    "explicacion": "The open 2nd string is B and the open 3rd, G. Play each string without touching the ones next to it and let it ring for its full length.",
+    "ejercicios": {
+      "gtr.g1.e04": "Open B, in half notes",
+      "gtr.g1.e05": "E and B, alternating",
+      "gtr.g1.e06": "The three high strings"
+    }
+  },
+  "gtr.g1.l03": {
+    "titulo": "E, F and G on the first string",
+    "explicacion": "The thinnest string, the 1st, is E when played open. Press fret 1 with finger 1 for F and fret 3 with finger 3 for G, just behind the metal fret wire.",
+    "ejercicios": {
+      "gtr.g1.e07": "The three notes, slowly",
+      "gtr.g1.e08": "E, F, G and back",
+      "gtr.g1.e09": "The three notes, in quarter notes"
+    }
+  }
+}

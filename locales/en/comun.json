@@ -1,0 +1,373 @@
+{
+  "app": {
+    "titulo": "Solfa"
+  },
+  "idioma": {
+    "nombre": "English"
+  },
+  "actualizacion": {
+    "disponible": "A new version of Solfa is available.",
+    "actualizar": "Update",
+    "despues": "Not now"
+  },
+  "navegacion": {
+    "etiqueta": "Sections",
+    "inicio": "Home",
+    "temario": "Syllabus",
+    "repertorio": "Repertoire",
+    "herramientas": "Tools",
+    "progreso": "Progress",
+    "ajustes": "Profile and settings",
+    "juego": "Exercise"
+  },
+  "comun": {
+    "llegaMasAdelante": "Coming later",
+    "estrellas_one": "{{count}} star of 3",
+    "estrellas_other": "{{count}} stars of 3",
+    "microfono": {
+      "explicacion": "Solfa listens to your guitar through the microphone. The sound is analysed on this device: it is not saved or sent.",
+      "pidiendo": "Waiting for permission…",
+      "reintentar": "Try again",
+      "empezar": "Use the microphone"
+    }
+  },
+  "primerUso": {
+    "paso": "Step {{paso}} of {{total}}",
+    "atras": "Back",
+    "continuar": "Continue",
+    "empezar": "Start",
+    "idioma": {
+      "titulo": "Which language do you want the app in?",
+      "texto": "We detected it on your device. You can change it any time in settings.",
+      "etiqueta": "Language",
+      "detectado": "Detected",
+      "nombres": {
+        "es": "Español",
+        "ca": "Català",
+        "en": "English"
+      }
+    },
+    "instrumento": {
+      "titulo": "What do you want to learn?",
+      "texto": "Start with one. You can add the others when they arrive.",
+      "etiqueta": "Instrument",
+      "nombres": {
+        "gtr": "Guitar",
+        "baj": "Bass",
+        "pno": "Piano",
+        "voz": "Voice"
+      }
+    },
+    "itinerario": {
+      "titulo": "Which path do you follow?",
+      "texto": "Both go from zero to advanced with the same level of demand. You can switch later without losing what you have passed.",
+      "etiqueta": "Path",
+      "graduados": {
+        "etiqueta": "8 grades",
+        "nombre": "Graded exams",
+        "texto": "In the style of international grades. On guitar, a modern approach: technique, repertoire, reading, rhythm and ear in every grade."
+      },
+      "conservatorio": {
+        "etiqueta": "4 + 6 years",
+        "nombre": "Conservatory",
+        "texto": "Following the structure of Spain’s Elementary and Professional music studies."
+      }
+    },
+    "objetivo": {
+      "titulo": "How much do you want to practise each day?",
+      "texto": "Every day you reach your goal adds to your streak. Little and often beats a lot now and then.",
+      "etiqueta": "Daily goal",
+      "minutos": "{{minutos}} min",
+      "nivel": {
+        "5": "to get started",
+        "10": "light",
+        "15": "recommended",
+        "30": "intense"
+      },
+      "nota": "Only time spent playing counts, not time in menus."
+    },
+    "bienvenida": "Benvingut · Bienvenido · Welcome",
+    "errorAlGuardar": "It could not be saved. Please try again."
+  },
+  "temario": {
+    "subtitulo": "Guitar · Graded exams",
+    "grados": "Grades",
+    "grado": "Grade {{numero}}",
+    "progresoGrado": "Lessons passed in this grade",
+    "superadas": "{{superadas}} of {{total}} lessons passed",
+    "leccion": "Lesson {{numero}}",
+    "enCurso": "{{leccion}} · in progress",
+    "superada": "Passed",
+    "bloqueada": "Locked"
+  },
+  "leccion": {
+    "numero": "Lesson {{numero}} of {{total}}",
+    "volver": "Back to the syllabus",
+    "ejercicios": "Exercises",
+    "sinHacer": "not done",
+    "objetivo_one": "Goal in the exercise, in performance mode:",
+    "objetivo_other": "Goal in all {{count}}, in performance mode:",
+    "seguir": "Continue with exercise {{numero}}",
+    "bloqueada": "This lesson opens when you pass the previous one.",
+    "noExiste": "This lesson does not exist.",
+    "posicion": "string {{cuerda}}, fret {{traste}}: {{nota}}",
+    "repasar": "Review exercise {{numero}}"
+  },
+  "notas": {
+    "nombres": [
+      "C",
+      "C♯",
+      "D",
+      "D♯",
+      "E",
+      "F",
+      "F♯",
+      "G",
+      "G♯",
+      "A",
+      "A♯",
+      "B"
+    ]
+  },
+  "inicio": {
+    "saludo": {
+      "manana": "Good morning",
+      "tarde": "Good afternoon",
+      "noche": "Good evening"
+    },
+    "objetivo_one": "Goal:",
+    "objetivo_other": "{{count}} exercises · goal",
+    "continuar": "Continue",
+    "gradoTerminado": "You have passed every lesson in this grade. The next ones are coming soon.",
+    "paraPracticar": "To practise",
+    "afinar": {
+      "titulo": "Tune the guitar",
+      "detalle": "Before you start · 1 min"
+    }
+  },
+  "ajustes": {
+    "titulo": "Settings",
+    "aprendizaje": "Learning",
+    "app": "App",
+    "audio": "Audio",
+    "contenido": "Content",
+    "apagadosLlegaran": "Greyed-out options are coming later. Switching instrument keeps what you have passed.",
+    "tema": {
+      "etiqueta": "Theme",
+      "auto": "Auto",
+      "claro": "Light",
+      "oscuro": "Dark"
+    },
+    "calibracion": "Latency calibration",
+    "incluido": "Included · offline",
+    "sincronizacion": "Backups and sync",
+    "pie": "Solfa · personal use",
+    "acercaDe": {
+      "titulo": "About",
+      "licencia": "License",
+      "licenciaNombre": "GPL-3.0 or later",
+      "codigo": "Source code",
+      "verCodigo": "View on GitHub",
+      "nota": "Solfa is free software: you can use, study, share and change it under the GPL-3.0 or later. It includes aubio (GPL-3.0) to detect when each note starts."
+    },
+    "calibrar": "Calibrate",
+    "cuenta": {
+      "titulo": "Account",
+      "google": "Google account",
+      "sinConfigurar": "Not set up",
+      "cargando": "Checking…",
+      "noDisponible": "Can't connect right now",
+      "entrar": "Sign in with Google",
+      "salir": "Sign out",
+      "fallo": "That didn't work. Please try again."
+    }
+  },
+  "afinador": {
+    "titulo": "Tuner",
+    "deteccion": "Detection",
+    "automatico": "Automatic",
+    "porCuerda": "By string",
+    "instrumento": "Guitar · standard tuning · A = 440 Hz",
+    "detalle": "{{nota}} · string {{cuerda}} · {{hz}} Hz",
+    "desviacion_one": "Deviation: {{count}} cent, {{estado}}",
+    "desviacion_other": "Deviation: {{count}} cents, {{estado}}",
+    "sinNota": "Deviation: no note playing",
+    "lectura": "{{estado}} · {{cents}} cents",
+    "estado": {
+      "afinada": "In tune",
+      "unPocoGrave": "Slightly flat",
+      "graveBastante": "Quite flat",
+      "unPocoAguda": "Slightly sharp",
+      "agudaBastante": "Quite sharp"
+    },
+    "consejo": {
+      "afinada": "Done: move on to the next string",
+      "grave": "Tighten the peg little by little",
+      "aguda": "Loosen the peg little by little"
+    },
+    "tocaUnaCuerda": "Play an open string",
+    "cuerdas": "Strings",
+    "cuerda": "String {{cuerda}}, {{nota}}",
+    "cuerdaAfinada": "String {{cuerda}}, {{nota}}, in tune",
+    "ordenCuerdas": "From the 6th (lowest) to the 1st (highest)",
+    "explicacion": "The tuner listens to your guitar through the microphone. The sound is analysed on this device: it is not saved or sent.",
+    "error": {
+      "permisoDenegado": "There is no permission to use the microphone. Allow it in the browser settings for this page and try again.",
+      "sinMicrofono": "No microphone found. Connect one and try again.",
+      "noCompatible": "This browser can't use the microphone here. Open the app over HTTPS in an up-to-date browser.",
+      "otro": "The microphone couldn't be used. Try again."
+    }
+  },
+  "calibracion": {
+    "antesDeTocar": "Before you play",
+    "cerrar": "Close",
+    "titulo": "Let's tune Solfa's ear",
+    "porQue": "Your device takes a moment to hear what you play. We measure it once to score your rhythm fairly.",
+    "pasos": "First, a sound check with the open strings; then play along with 8 metronome clicks. It takes less than a minute.",
+    "ahoraNo": "Not now",
+    "pruebaSonido": {
+      "titulo": "Sound check",
+      "texto": "Play each open string, from the 6th to the 1st. This checks that the microphone hears you well.",
+      "oida": "String {{cuerda}}, {{nota}}: heard",
+      "pendiente": "String {{cuerda}}, {{nota}}: not heard yet",
+      "cuenta": "{{oidas}} of {{total}} strings heard",
+      "seguir": "Next: measure the delay"
+    },
+    "preparate": "Get ready: the clicks start shortly",
+    "clicDe": "Click {{clic}} of {{total}}, now",
+    "listos": "Ready",
+    "ahora": "Now",
+    "recogidas": "{{recogidas}} of {{total}} hits picked up",
+    "instruccion": "Play the open high E string right on each click",
+    "palmada": "A clap works too",
+    "repetir": "Start again",
+    "resultado": {
+      "valida": "Done: your setup takes {{ms}} ms",
+      "guardada": "Saved for this device and this microphone.",
+      "pocasPalmadas": "Not enough hits were heard. Move closer to the microphone and try again.",
+      "irregular": "The hits were a bit uneven. Try again, following the click.",
+      "terminar": "Finish"
+    },
+    "microfono": "Device microphone",
+    "seGuarda": "No headphones · saved for this setup",
+    "errorGuardar": "The calibration couldn't be saved. Try again."
+  },
+  "juego": {
+    "salir": "Leave the exercise",
+    "donde": "Lesson {{leccion}} · Exercise {{numero}} of {{total}}",
+    "modo": "Mode",
+    "practica": "Practice",
+    "actuacion": "Performance",
+    "pausa": "Pause",
+    "seguir": "Resume",
+    "pista": "Track with the exercise notes on the strings",
+    "teEspero": "Waiting for you",
+    "nota": "{{nota}} · string {{cuerda}} · fret {{traste}}",
+    "haSonado": "You played {{nota}}",
+    "consejo": {
+      "subir_one": "go up one fret",
+      "subir_other": "go up {{count}} frets",
+      "bajar_one": "go down one fret",
+      "bajar_other": "go down {{count}} frets",
+      "octavaMasAguda": "same note, one octave higher",
+      "octavaMasGrave": "same note, one octave lower"
+    },
+    "antes": "Play each note when it reaches the gold line: the track waits for you.",
+    "empezar": "Start",
+    "tempo": "Tempo",
+    "bajarTempo": "Slow down",
+    "subirTempo": "Speed up",
+    "tempoValor": "♩ {{ppm}} · {{porcentaje}} %",
+    "estado": "No score · bar {{compas}} of {{total}}",
+    "repetir": "Play again",
+    "volverLeccion": "Back to the lesson",
+    "noExiste": "This exercise doesn't exist.",
+    "girar": "Turn your phone: the game view is used in landscape.",
+    "leyenda": "Legend",
+    "resultado": {
+      "aTiempo": "On time",
+      "acierto": "Correct",
+      "adelantada": "Early",
+      "atrasada": "Late",
+      "fallo": "Miss",
+      "noTocada": "Not played"
+    },
+    "antesActuacion": "The track doesn't stop: play each note when it reaches the gold line. Notes and rhythm are scored.",
+    "sinCalibrar": "Not calibrated: rhythm isn't scored.",
+    "tempoActuacion": "♩ = {{ppm}} · 100 %",
+    "compasDe": "Bar {{compas}} of {{total}}",
+    "progreso": "Progress by bars"
+  },
+  "resultado": {
+    "titulo": "Performance · Exercise {{numero}}",
+    "puntuacion": "Score",
+    "de100": "out of 100",
+    "de100Siguiente": "out of 100 · {{estrellas}} from {{umbral}}",
+    "valoracion": {
+      "0": "Not yet. Try it in practice, more slowly, and come back.",
+      "1": "Good: you're on the right track.",
+      "2": "Very good.",
+      "3": "Perfect!"
+    },
+    "afinarRitmo": "Almost all the notes; the rhythm can be tightened.",
+    "afinarNotas": "The rhythm is good; go over the notes.",
+    "notas": "Notes",
+    "ritmo": "Rhythm",
+    "peso": "{{peso}} %",
+    "ritmoSinCalibrar": "Rhythm wasn't scored: calibration needed.",
+    "recuento": "Note count",
+    "cuenta": {
+      "aTiempo_one": "{{count}} on time",
+      "aTiempo_other": "{{count}} on time",
+      "acierto_one": "{{count}} hit",
+      "acierto_other": "{{count}} hits",
+      "atrasada_one": "{{count}} late",
+      "atrasada_other": "{{count}} late",
+      "adelantada_one": "{{count}} early",
+      "adelantada_other": "{{count}} early",
+      "fallo_one": "{{count}} wrong note",
+      "fallo_other": "{{count}} wrong notes",
+      "noTocada_one": "{{count}} not played",
+      "noTocada_other": "{{count}} not played"
+    },
+    "objetivoConseguido": "Goal {{estrellas}} reached in this exercise",
+    "objetivoPendiente": "Goal {{estrellas}}: not reached yet in this exercise",
+    "leccionSuperada": "Lesson passed",
+    "sinGuardar": "This attempt couldn't be saved.",
+    "siguiente": "Next: exercise {{numero}}"
+  },
+  "resumen": {
+    "titulo": "Practice · Exercise {{numero}}",
+    "terminada": "Practice finished",
+    "minutos_one": "{{count}} min playing",
+    "minutos_other": "{{count}} min playing",
+    "menosDeUnMinuto": "Under 1 min playing",
+    "sinNota": "practice has no score, just hints to improve.",
+    "tempoSugerido": "Suggested tempo",
+    "tempo": {
+      "baja": "Go down to {{porcentaje}} %",
+      "sube": "Go up to {{porcentaje}} %",
+      "mantiene": "Stay at {{porcentaje}} %"
+    },
+    "motivo": {
+      "baja_zero": "You missed none of the {{total}} notes: slower, steadier.",
+      "baja_one": "You missed {{count}} of {{total}} notes: slower, steadier.",
+      "baja_other": "You missed {{count}} of {{total}} notes: slower, steadier.",
+      "sube_zero": "You missed none of the {{total}} notes: you can go a little faster.",
+      "sube_one": "You missed {{count}} of {{total}} notes: you can go a little faster.",
+      "sube_other": "You missed {{count}} of {{total}} notes: you can go a little faster.",
+      "mantiene_zero": "You missed none of the {{total}} notes: this tempo suits you.",
+      "mantiene_one": "You missed {{count}} of {{total}} notes: this tempo suits you.",
+      "mantiene_other": "You missed {{count}} of {{total}} notes: this tempo suits you."
+    },
+    "dondeFallaste": "Where you missed most",
+    "compas": "Bar {{compas}}",
+    "fallos_one": "{{count}} miss",
+    "fallos_other": "{{count}} misses",
+    "seRepite": "What repeats most",
+    "tocas": "You play {{oida}} when it should be {{esperada}}",
+    "practicarAl": "Practise at {{porcentaje}} %",
+    "pasarActuacion": "Switch to performance",
+    "tocasEnTraste": "You play {{oida}} when it should be {{esperada}} (fret {{oido}} instead of {{esperado}})"
+  }
+}

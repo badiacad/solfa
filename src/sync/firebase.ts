@@ -1,0 +1,63 @@
+import type { Auth } from 'firebase/auth'
+import type { ConfiguracionFirebase } from './configuracion.ts'
+import type { Cuenta, ProveedorSesion } from './sesion.ts'
+
+/**
+ * Firebase Auth solo se inicializa una vez por página. La configuración sale del `.env` del build, así que la
+ * primera llamada es la que cuenta: las siguientes devuelven el mismo proveedor.
+ */
+let proveedor: Promise<ProveedorSesion> | undefined
+
+/**
+ * Firebase Auth real. Se importa de forma diferida: el SDK solo se descarga al abrir la pantalla que lo usa.
+ * La sesión la guarda Firebase en IndexedDB; la app no toca tokens.
+ */
+export function proveedorFirebase(configuracion: ConfiguracionFirebase): Promise<ProveedorSesion> {
+  proveedor ??= crear(configuracion).catch((error: unknown) => {
+    proveedor = undefined // un fallo de red al descargar el SDK no deja la cuenta rota hasta recargar
+    throw error
+  })
+  return proveedor
+}
+
+/** Solo para los tests: olvida el proveedor creado. */
+export function olvidarProveedorFirebase() {
+  proveedor = undefined
+}
+
+async function crear(configuracion: ConfiguracionFirebase): Promise<ProveedorSesion> {
+  const [{ getApps, initializeApp, setLogLevel }, auth] = await Promise.all([import('firebase/app'), import('firebase/auth')])
+  setLogLevel('error') // los avisos del SDK no hacen falta en la consola
+  const app = getApps()[0] ?? initializeApp(configuracion)
+  let instancia: Auth
+  try {
+    instancia = auth.initializeAuth(app, {
+      persistence: [auth.indexedDBLocalPersistence, auth.browserLocalPersistence],
+      popupRedirectResolver: auth.browserPopupRedirectResolver,
+    })
+  } catch (error) {
+    // Al recargar el módulo en desarrollo, Auth ya existe en la app: se reutiliza.
+    if ((error as { code?: unknown } | null)?.code !== 'auth/already-initialized') throw error
+    instancia = auth.getAuth(app)
+  }
+  const google = new auth.GoogleAuthProvider()
+  // Si se vuelve de una redirección fallida, el error llega aquí (una vez por página); si salió bien, la cuenta
+  // llega por `onAuthStateChanged`.
+  const resultadoRedireccion = auth.getRedirectResult(instancia).then(() => undefined)
+  // Manejada aquí también: si nadie llega a observar, el error (que puede llevar el correo) no sale a la consola.
+  resultadoRedireccion.catch(() => {})
+  const cuentaDe = (usuario: { displayName: string | null; email: string | null } | null): Cuenta | null =>
+    usuario ? { nombre: usuario.displayName, correo: usuario.email } : null
+
+  return {
+    observar: (alCambiar, alFallar) => {
+      resultadoRedireccion.catch(alFallar)
+      return auth.onAuthStateChanged(instancia, (usuario) => alCambiar(cuentaDe(usuario)), alFallar)
+    },
+    entrarConVentana: async () => {
+      await auth.signInWithPopup(instancia, google)
+    },
+    entrarConRedireccion: () => auth.signInWithRedirect(instancia, google),
+    salir: () => auth.signOut(instancia),
+  }
+}

@@ -1,0 +1,15 @@
+# Cabeceras de Cloudflare Pages. Web de uso personal, publicada sin Access (P5.1 en docs/context.md):
+# - X-Robots-Tag: que no la indexe ningún buscador (no hay robots.txt que bloquee, para que lean esta cabecera).
+# - X-Frame-Options: nadie puede meter la app en un iframe (protege el permiso del micrófono).
+# - Cross-Origin-Opener-Policy: same-origin-allow-popups, porque el inicio de sesión de Google usa una ventana emergente.
+# - CSP en modo solo informe: no bloquea nada; lo que bloquearía solo se ve en la consola del navegador.
+#   'unsafe-eval' lo pide PixiJS y 'wasm-unsafe-eval', aubio (WebAssembly). apis.google.com y el iframe del authDomain
+#   de Firebase (VITE_FIREBASE_AUTH_DOMAIN; si cambia el proyecto, cambiarlo aquí) son del inicio de sesión con Google.
+/*
+  X-Robots-Tag: noindex, nofollow
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: microphone=(self), camera=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://solfa-191e0.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'

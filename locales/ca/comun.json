@@ -1,0 +1,373 @@
+{
+  "app": {
+    "titulo": "Solfa"
+  },
+  "idioma": {
+    "nombre": "Català"
+  },
+  "actualizacion": {
+    "disponible": "Hi ha una versió nova de Solfa.",
+    "actualizar": "Actualitza",
+    "despues": "Ara no"
+  },
+  "navegacion": {
+    "etiqueta": "Seccions",
+    "inicio": "Inici",
+    "temario": "Temari",
+    "repertorio": "Repertori",
+    "herramientas": "Eines",
+    "progreso": "Progrés",
+    "ajustes": "Perfil i ajustos",
+    "juego": "Exercici"
+  },
+  "comun": {
+    "llegaMasAdelante": "Arriba més endavant",
+    "estrellas_one": "{{count}} estrella de 3",
+    "estrellas_other": "{{count}} estrelles de 3",
+    "microfono": {
+      "explicacion": "Solfa escolta la teva guitarra pel micròfon. El so s'analitza en aquest dispositiu: no es desa ni s'envia.",
+      "pidiendo": "Esperant el permís…",
+      "reintentar": "Torna-ho a provar",
+      "empezar": "Fes servir el micròfon"
+    }
+  },
+  "primerUso": {
+    "paso": "Pas {{paso}} de {{total}}",
+    "atras": "Enrere",
+    "continuar": "Continua",
+    "empezar": "Comença",
+    "idioma": {
+      "titulo": "En quina llengua vols l’app?",
+      "texto": "L’hem detectada al teu dispositiu. Pots canviar-la quan vulguis als ajustos.",
+      "etiqueta": "Llengua",
+      "detectado": "Detectada",
+      "nombres": {
+        "es": "Español",
+        "ca": "Català",
+        "en": "English"
+      }
+    },
+    "instrumento": {
+      "titulo": "Què vols aprendre?",
+      "texto": "Comença per un. Podràs afegir els altres quan arribin.",
+      "etiqueta": "Instrument",
+      "nombres": {
+        "gtr": "Guitarra",
+        "baj": "Baix",
+        "pno": "Piano",
+        "voz": "Veu"
+      }
+    },
+    "itinerario": {
+      "titulo": "Quin camí segueixes?",
+      "texto": "Tots dos van de zero a avançat amb el mateix nivell d’exigència. Pots canviar després sense perdre el que hagis superat.",
+      "etiqueta": "Itinerari",
+      "graduados": {
+        "etiqueta": "8 graus",
+        "nombre": "Exàmens graduats",
+        "texto": "A l’estil dels graus internacionals. A la guitarra, enfocament modern: tècnica, repertori, lectura, ritme i oïda a cada grau."
+      },
+      "conservatorio": {
+        "etiqueta": "4 + 6 cursos",
+        "nombre": "Conservatori",
+        "texto": "Amb l’estructura dels Ensenyaments Elementals i Professionals d’Espanya."
+      }
+    },
+    "objetivo": {
+      "titulo": "Quant vols practicar cada dia?",
+      "texto": "Cada dia que arribis al teu objectiu suma a la ratxa. Millor poc i constant que molt de tant en tant.",
+      "etiqueta": "Objectiu diari",
+      "minutos": "{{minutos}} min",
+      "nivel": {
+        "5": "per començar",
+        "10": "lleuger",
+        "15": "recomanat",
+        "30": "intens"
+      },
+      "nota": "Només compta el temps tocant, no el dels menús."
+    },
+    "bienvenida": "Benvingut · Bienvenido · Welcome",
+    "errorAlGuardar": "No s’ha pogut desar. Torna-ho a provar."
+  },
+  "temario": {
+    "subtitulo": "Guitarra · Exàmens graduats",
+    "grados": "Graus",
+    "grado": "Grau {{numero}}",
+    "progresoGrado": "Lliçons superades del grau",
+    "superadas": "{{superadas}} de {{total}} lliçons superades",
+    "leccion": "Lliçó {{numero}}",
+    "enCurso": "{{leccion}} · en curs",
+    "superada": "Superada",
+    "bloqueada": "Bloquejada"
+  },
+  "leccion": {
+    "numero": "Lliçó {{numero}} de {{total}}",
+    "volver": "Tornar al temari",
+    "ejercicios": "Exercicis",
+    "sinHacer": "per fer",
+    "objetivo_one": "Objectiu a l’exercici, en mode actuació:",
+    "objetivo_other": "Objectiu als {{count}}, en mode actuació:",
+    "seguir": "Continua amb l’exercici {{numero}}",
+    "bloqueada": "Aquesta lliçó s’obre quan superes l’anterior.",
+    "noExiste": "Aquesta lliçó no existeix.",
+    "posicion": "corda {{cuerda}}, trast {{traste}}: {{nota}}",
+    "repasar": "Repassa l’exercici {{numero}}"
+  },
+  "notas": {
+    "nombres": [
+      "Do",
+      "Do♯",
+      "Re",
+      "Re♯",
+      "Mi",
+      "Fa",
+      "Fa♯",
+      "Sol",
+      "Sol♯",
+      "La",
+      "La♯",
+      "Si"
+    ]
+  },
+  "inicio": {
+    "saludo": {
+      "manana": "Bon dia",
+      "tarde": "Bona tarda",
+      "noche": "Bona nit"
+    },
+    "objetivo_one": "Objectiu:",
+    "objetivo_other": "{{count}} exercicis · objectiu",
+    "continuar": "Continua",
+    "gradoTerminado": "Has superat totes les lliçons d’aquest grau. Les següents arriben aviat.",
+    "paraPracticar": "Per practicar",
+    "afinar": {
+      "titulo": "Afinar la guitarra",
+      "detalle": "Abans de començar · 1 min"
+    }
+  },
+  "ajustes": {
+    "titulo": "Ajustos",
+    "aprendizaje": "Aprenentatge",
+    "app": "App",
+    "audio": "Àudio",
+    "contenido": "Contingut",
+    "apagadosLlegaran": "El que està apagat arribarà més endavant. Canviar d'instrument no esborra el que hagis superat.",
+    "tema": {
+      "etiqueta": "Tema",
+      "auto": "Auto",
+      "claro": "Clar",
+      "oscuro": "Fosc"
+    },
+    "calibracion": "Calibratge del retard",
+    "incluido": "Inclòs · sense connexió",
+    "sincronizacion": "Còpies i sincronització",
+    "pie": "Solfa · ús personal",
+    "acercaDe": {
+      "titulo": "Quant a",
+      "licencia": "Llicència",
+      "licenciaNombre": "GPL-3.0 o posterior",
+      "codigo": "Codi font",
+      "verCodigo": "Veure a GitHub",
+      "nota": "Solfa és programari lliure: pots usar-lo, estudiar-lo, compartir-lo i canviar-lo segons la GPL-3.0 o posterior. Inclou aubio (GPL-3.0) per detectar quan comença cada nota."
+    },
+    "calibrar": "Calibra",
+    "cuenta": {
+      "titulo": "Compte",
+      "google": "Compte de Google",
+      "sinConfigurar": "Sense configurar",
+      "cargando": "Comprovant…",
+      "noDisponible": "No es pot connectar ara",
+      "entrar": "Entra amb Google",
+      "salir": "Surt",
+      "fallo": "No s'ha pogut completar. Torna-ho a provar."
+    }
+  },
+  "afinador": {
+    "titulo": "Afinador",
+    "deteccion": "Detecció",
+    "automatico": "Automàtic",
+    "porCuerda": "Per corda",
+    "instrumento": "Guitarra · afinació estàndard · La = 440 Hz",
+    "detalle": "{{nota}} · corda {{cuerda}} · {{hz}} Hz",
+    "desviacion_one": "Desviació: {{count}} cent, {{estado}}",
+    "desviacion_other": "Desviació: {{count}} cents, {{estado}}",
+    "sinNota": "Desviació: no sona cap nota",
+    "lectura": "{{estado}} · {{cents}} cents",
+    "estado": {
+      "afinada": "Afinada",
+      "unPocoGrave": "Una mica greu",
+      "graveBastante": "Força greu",
+      "unPocoAguda": "Una mica aguda",
+      "agudaBastante": "Força aguda"
+    },
+    "consejo": {
+      "afinada": "A punt: passa a la corda següent",
+      "grave": "Tensa la clavilla a poc a poc",
+      "aguda": "Afluixa la clavilla a poc a poc"
+    },
+    "tocaUnaCuerda": "Toca una corda a l'aire",
+    "cuerdas": "Cordes",
+    "cuerda": "Corda {{cuerda}}, {{nota}}",
+    "cuerdaAfinada": "Corda {{cuerda}}, {{nota}}, afinada",
+    "ordenCuerdas": "De la 6a (més greu) a la 1a (més aguda)",
+    "explicacion": "L'afinador escolta la teva guitarra pel micròfon. El so s'analitza en aquest dispositiu: no es desa ni s'envia.",
+    "error": {
+      "permisoDenegado": "No hi ha permís per fer servir el micròfon. Dona'l a la configuració del navegador per a aquesta pàgina i torna-ho a provar.",
+      "sinMicrofono": "No es troba cap micròfon. Connecta'n un i torna-ho a provar.",
+      "noCompatible": "Aquest navegador no pot fer servir el micròfon aquí. Obre l'app per HTTPS amb un navegador actualitzat.",
+      "otro": "No s'ha pogut fer servir el micròfon. Torna-ho a provar."
+    }
+  },
+  "calibracion": {
+    "antesDeTocar": "Abans de tocar",
+    "cerrar": "Tanca",
+    "titulo": "Ajustem l'oïda de Solfa",
+    "porQue": "El teu dispositiu triga una mica a sentir el que toques. Ho mesurem un cop per puntuar bé el ritme.",
+    "pasos": "Primer, una prova de so amb les cordes a l'aire; després, toca amb 8 clics del metrònom. Es triga menys d'un minut.",
+    "ahoraNo": "Ara no",
+    "pruebaSonido": {
+      "titulo": "Prova de so",
+      "texto": "Toca cada corda a l'aire, de la 6a a la 1a. Així comprovem que el micròfon et sent bé.",
+      "oida": "Corda {{cuerda}}, {{nota}}: se sent",
+      "pendiente": "Corda {{cuerda}}, {{nota}}: encara no s'ha sentit",
+      "cuenta": "Se senten {{oidas}} de {{total}} cordes",
+      "seguir": "Continua: mesurar el retard"
+    },
+    "preparate": "Prepara't: els clics comencen de seguida",
+    "clicDe": "Clic {{clic}} de {{total}}, ara",
+    "listos": "A punt",
+    "ahora": "Ara",
+    "recogidas": "{{recogidas}} cops recollits de {{total}}",
+    "instruccion": "Toca la corda Mi aguda a l'aire just amb cada clic",
+    "palmada": "També val un picament de mans",
+    "repetir": "Torna a començar",
+    "resultado": {
+      "valida": "Fet: el teu equip triga {{ms}} ms",
+      "guardada": "Es desa per a aquest dispositiu i aquest micròfon.",
+      "pocasPalmadas": "No s'han sentit prou cops. Acosta't al micròfon i torna-ho a provar.",
+      "irregular": "Els cops han anat una mica irregulars. Torna-ho a provar seguint el clic.",
+      "terminar": "Acaba"
+    },
+    "microfono": "Micròfon del dispositiu",
+    "seGuarda": "Sense auriculars · es desa per a aquest equip",
+    "errorGuardar": "No s'ha pogut desar el calibratge. Torna-ho a provar."
+  },
+  "juego": {
+    "salir": "Surt de l'exercici",
+    "donde": "Lliçó {{leccion}} · Exercici {{numero}} de {{total}}",
+    "modo": "Mode",
+    "practica": "Pràctica",
+    "actuacion": "Actuació",
+    "pausa": "Pausa",
+    "seguir": "Continua",
+    "pista": "Pista amb les notes de l'exercici sobre les cordes",
+    "teEspero": "T'espero",
+    "nota": "{{nota}} · corda {{cuerda}} · trast {{traste}}",
+    "haSonado": "Ha sonat {{nota}}",
+    "consejo": {
+      "subir_one": "puja un trast",
+      "subir_other": "puja {{count}} trastos",
+      "bajar_one": "baixa un trast",
+      "bajar_other": "baixa {{count}} trastos",
+      "octavaMasAguda": "la mateixa nota, una octava més aguda",
+      "octavaMasGrave": "la mateixa nota, una octava més greu"
+    },
+    "antes": "Toca cada nota quan arribi a la línia daurada: la pista t'espera.",
+    "empezar": "Comença",
+    "tempo": "Tempo",
+    "bajarTempo": "Abaixa el tempo",
+    "subirTempo": "Puja el tempo",
+    "tempoValor": "♩ {{ppm}} · {{porcentaje}} %",
+    "estado": "Sense puntuació · compàs {{compas}} de {{total}}",
+    "repetir": "Repeteix",
+    "volverLeccion": "Torna a la lliçó",
+    "noExiste": "Aquest exercici no existeix.",
+    "girar": "Gira el mòbil: la vista de joc es fa servir en horitzontal.",
+    "leyenda": "Llegenda",
+    "resultado": {
+      "aTiempo": "A temps",
+      "acierto": "Encert",
+      "adelantada": "Avançada",
+      "atrasada": "Endarrerida",
+      "fallo": "Error",
+      "noTocada": "No tocada"
+    },
+    "antesActuacion": "La pista no s'atura: toca cada nota quan arribi a la línia daurada. Es puntuen les notes i el ritme.",
+    "sinCalibrar": "Sense calibrar: el ritme no puntua.",
+    "tempoActuacion": "♩ = {{ppm}} · 100 %",
+    "compasDe": "Compàs {{compas}} de {{total}}",
+    "progreso": "Progrés per compassos"
+  },
+  "resultado": {
+    "titulo": "Actuació · Exercici {{numero}}",
+    "puntuacion": "Puntuació",
+    "de100": "de 100",
+    "de100Siguiente": "de 100 · {{estrellas}} des de {{umbral}}",
+    "valoracion": {
+      "0": "Encara no. Prova-ho en pràctica, més a poc a poc, i torna.",
+      "1": "Bé: vas per bon camí.",
+      "2": "Molt bé.",
+      "3": "Perfecte!"
+    },
+    "afinarRitmo": "Les notes, gairebé totes; el ritme es pot afinar.",
+    "afinarNotas": "El ritme va bé; repassa les notes.",
+    "notas": "Notes",
+    "ritmo": "Ritme",
+    "peso": "{{peso}} %",
+    "ritmoSinCalibrar": "El ritme no ha puntuat: cal calibrar.",
+    "recuento": "Recompte de notes",
+    "cuenta": {
+      "aTiempo_one": "{{count}} a temps",
+      "aTiempo_other": "{{count}} a temps",
+      "acierto_one": "{{count}} encert",
+      "acierto_other": "{{count}} encerts",
+      "atrasada_one": "{{count}} endarrerida",
+      "atrasada_other": "{{count}} endarrerides",
+      "adelantada_one": "{{count}} avançada",
+      "adelantada_other": "{{count}} avançades",
+      "fallo_one": "{{count}} nota equivocada",
+      "fallo_other": "{{count}} notes equivocades",
+      "noTocada_one": "{{count}} no tocada",
+      "noTocada_other": "{{count}} no tocades"
+    },
+    "objetivoConseguido": "Objectiu {{estrellas}} aconseguit en aquest exercici",
+    "objetivoPendiente": "Objectiu {{estrellas}}: encara no el tens en aquest exercici",
+    "leccionSuperada": "Lliçó superada",
+    "sinGuardar": "No s'ha pogut desar aquest intent.",
+    "siguiente": "Següent: exercici {{numero}}"
+  },
+  "resumen": {
+    "titulo": "Pràctica · Exercici {{numero}}",
+    "terminada": "Pràctica acabada",
+    "minutos_one": "{{count}} min tocant",
+    "minutos_other": "{{count}} min tocant",
+    "menosDeUnMinuto": "Menys d'1 min tocant",
+    "sinNota": "en pràctica no hi ha nota, només pistes per millorar.",
+    "tempoSugerido": "Tempo suggerit",
+    "tempo": {
+      "baja": "Baixa al {{porcentaje}} %",
+      "sube": "Puja al {{porcentaje}} %",
+      "mantiene": "Segueix al {{porcentaje}} %"
+    },
+    "motivo": {
+      "baja_zero": "No has fallat cap nota de {{total}}: més a poc a poc, més segur.",
+      "baja_one": "Has fallat {{count}} de {{total}} notes: més a poc a poc, més segur.",
+      "baja_other": "Has fallat {{count}} de {{total}} notes: més a poc a poc, més segur.",
+      "sube_zero": "No has fallat cap nota de {{total}}: pots anar una mica més ràpid.",
+      "sube_one": "Has fallat {{count}} de {{total}} notes: pots anar una mica més ràpid.",
+      "sube_other": "Has fallat {{count}} de {{total}} notes: pots anar una mica més ràpid.",
+      "mantiene_zero": "No has fallat cap nota de {{total}}: aquest tempo et va bé.",
+      "mantiene_one": "Has fallat {{count}} de {{total}} notes: aquest tempo et va bé.",
+      "mantiene_other": "Has fallat {{count}} de {{total}} notes: aquest tempo et va bé."
+    },
+    "dondeFallaste": "On has fallat més",
+    "compas": "Compàs {{compas}}",
+    "fallos_one": "{{count}} errada",
+    "fallos_other": "{{count}} errades",
+    "seRepite": "El que més es repeteix",
+    "tocas": "Toques {{oida}} quan toca {{esperada}}",
+    "practicarAl": "Practicar al {{porcentaje}} %",
+    "pasarActuacion": "Passar a actuació",
+    "tocasEnTraste": "Toques {{oida}} quan toca {{esperada}} (trast {{oido}} en lloc del {{esperado}})"
+  }
+}

@@ -1,0 +1,85 @@
+name: Publicar
+
+# Producción al fusionar en main; las demás ramas, al subirlas, como vista previa de Cloudflare Pages (S12.1).
+# A mano (workflow_dispatch) solo se puede lanzar cuando este fichero ya está en main.
+# Pasa tipos y Vitest; los e2e ya corren en la PR (ci.yml).
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Una publicación a la vez por rama; la que está en curso no se corta a medias.
+concurrency:
+  group: publicar-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PROYECTO_PAGES: solfa
+  WRANGLER: wrangler@4.168.0
+
+jobs:
+  # Compila sin secretos: el código del repositorio no llega a ver el token de Cloudflare.
+  compilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # La configuración web de Firebase no es secreta (acaba en el navegador): va en variables del repositorio.
+    env:
+      VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
+      VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
+      VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
+      VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24.22.3
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Comprobar tipos
+        run: npm run typecheck
+
+      - name: Tests de lógica
+        run: npm test
+
+      # Sin ella la web saldría con la cuenta "sin configurar", así que se para antes de compilar.
+      - name: Comprobar la configuración de Firebase
+        run: |
+          for nombre in VITE_FIREBASE_API_KEY VITE_FIREBASE_AUTH_DOMAIN VITE_FIREBASE_PROJECT_ID VITE_FIREBASE_APP_ID; do
+            if [ -z "${!nombre}" ]; then echo "::error::Falta la variable del repositorio $nombre"; exit 1; fi
+          done
+
+      # El typecheck ya se ha hecho arriba; `npm run build` lo repetiría.
+      - name: Compilar
+        run: npx vite build
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist
+          retention-days: 1
+
+  # Publica en un runner limpio: sin el código del repositorio, solo la compilación y wrangler.
+  publicar:
+    needs: compilar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist
+
+      - name: Publicar en Cloudflare Pages
+        run: npx --yes "$WRANGLER" pages deploy dist --project-name="$PROYECTO_PAGES" --branch="$RAMA"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          RAMA: ${{ github.ref_name }}

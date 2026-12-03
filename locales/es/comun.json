@@ -1,0 +1,373 @@
+{
+  "app": {
+    "titulo": "Solfa"
+  },
+  "idioma": {
+    "nombre": "Español"
+  },
+  "actualizacion": {
+    "disponible": "Hay una versión nueva de Solfa.",
+    "actualizar": "Actualizar",
+    "despues": "Ahora no"
+  },
+  "navegacion": {
+    "etiqueta": "Secciones",
+    "inicio": "Inicio",
+    "temario": "Temario",
+    "repertorio": "Repertorio",
+    "herramientas": "Herramientas",
+    "progreso": "Progreso",
+    "ajustes": "Perfil y ajustes",
+    "juego": "Ejercicio"
+  },
+  "comun": {
+    "llegaMasAdelante": "Llega más adelante",
+    "estrellas_one": "{{count}} estrella de 3",
+    "estrellas_other": "{{count}} estrellas de 3",
+    "microfono": {
+      "explicacion": "Solfa escucha tu guitarra por el micrófono. El sonido se analiza en este dispositivo: no se guarda ni se envía.",
+      "pidiendo": "Esperando el permiso…",
+      "reintentar": "Probar otra vez",
+      "empezar": "Usar el micrófono"
+    }
+  },
+  "primerUso": {
+    "paso": "Paso {{paso}} de {{total}}",
+    "atras": "Atrás",
+    "continuar": "Continuar",
+    "empezar": "Empezar",
+    "idioma": {
+      "titulo": "¿En qué idioma quieres la app?",
+      "texto": "Lo hemos detectado en tu dispositivo. Puedes cambiarlo cuando quieras en ajustes.",
+      "etiqueta": "Idioma",
+      "detectado": "Detectado",
+      "nombres": {
+        "es": "Español",
+        "ca": "Català",
+        "en": "English"
+      }
+    },
+    "instrumento": {
+      "titulo": "¿Qué quieres aprender?",
+      "texto": "Empieza por uno. Podrás añadir los demás cuando lleguen.",
+      "etiqueta": "Instrumento",
+      "nombres": {
+        "gtr": "Guitarra",
+        "baj": "Bajo",
+        "pno": "Piano",
+        "voz": "Voz"
+      }
+    },
+    "itinerario": {
+      "titulo": "¿Qué camino sigues?",
+      "texto": "Los dos van de cero a avanzado con el mismo nivel de exigencia. Puedes cambiar después sin perder lo que hayas superado.",
+      "etiqueta": "Itinerario",
+      "graduados": {
+        "etiqueta": "8 grados",
+        "nombre": "Exámenes graduados",
+        "texto": "Al estilo de los grados internacionales. En guitarra, enfoque moderno: técnica, repertorio, lectura, ritmo y oído en cada grado."
+      },
+      "conservatorio": {
+        "etiqueta": "4 + 6 cursos",
+        "nombre": "Conservatorio",
+        "texto": "Con la estructura de las Enseñanzas Elementales y Profesionales de España."
+      }
+    },
+    "objetivo": {
+      "titulo": "¿Cuánto quieres practicar al día?",
+      "texto": "Cada día que llegues a tu objetivo suma a la racha. Mejor poco y constante que mucho de vez en cuando.",
+      "etiqueta": "Objetivo diario",
+      "minutos": "{{minutos}} min",
+      "nivel": {
+        "5": "para empezar",
+        "10": "ligero",
+        "15": "recomendado",
+        "30": "intenso"
+      },
+      "nota": "Solo cuenta el tiempo tocando, no el de los menús."
+    },
+    "bienvenida": "Benvingut · Bienvenido · Welcome",
+    "errorAlGuardar": "No se ha podido guardar. Inténtalo de nuevo."
+  },
+  "temario": {
+    "subtitulo": "Guitarra · Exámenes graduados",
+    "grados": "Grados",
+    "grado": "Grado {{numero}}",
+    "progresoGrado": "Lecciones superadas del grado",
+    "superadas": "{{superadas}} de {{total}} lecciones superadas",
+    "leccion": "Lección {{numero}}",
+    "enCurso": "{{leccion}} · en curso",
+    "superada": "Superada",
+    "bloqueada": "Bloqueada"
+  },
+  "leccion": {
+    "numero": "Lección {{numero}} de {{total}}",
+    "volver": "Volver al temario",
+    "ejercicios": "Ejercicios",
+    "sinHacer": "sin hacer",
+    "objetivo_one": "Objetivo en el ejercicio, en modo actuación:",
+    "objetivo_other": "Objetivo en los {{count}}, en modo actuación:",
+    "seguir": "Seguir con el ejercicio {{numero}}",
+    "bloqueada": "Esta lección se abre al superar la anterior.",
+    "noExiste": "Esta lección no existe.",
+    "posicion": "cuerda {{cuerda}}, traste {{traste}}: {{nota}}",
+    "repasar": "Repasar el ejercicio {{numero}}"
+  },
+  "notas": {
+    "nombres": [
+      "Do",
+      "Do♯",
+      "Re",
+      "Re♯",
+      "Mi",
+      "Fa",
+      "Fa♯",
+      "Sol",
+      "Sol♯",
+      "La",
+      "La♯",
+      "Si"
+    ]
+  },
+  "inicio": {
+    "saludo": {
+      "manana": "Buenos días",
+      "tarde": "Buenas tardes",
+      "noche": "Buenas noches"
+    },
+    "objetivo_one": "Objetivo:",
+    "objetivo_other": "{{count}} ejercicios · objetivo",
+    "continuar": "Continuar",
+    "gradoTerminado": "Has superado todas las lecciones de este grado. Las siguientes llegan pronto.",
+    "paraPracticar": "Para practicar",
+    "afinar": {
+      "titulo": "Afinar la guitarra",
+      "detalle": "Antes de empezar · 1 min"
+    }
+  },
+  "ajustes": {
+    "titulo": "Ajustes",
+    "aprendizaje": "Aprendizaje",
+    "app": "App",
+    "audio": "Audio",
+    "contenido": "Contenido",
+    "apagadosLlegaran": "Lo apagado llega más adelante. Cambiar de instrumento no borra lo que hayas superado.",
+    "tema": {
+      "etiqueta": "Tema",
+      "auto": "Auto",
+      "claro": "Claro",
+      "oscuro": "Oscuro"
+    },
+    "calibracion": "Calibración del retardo",
+    "incluido": "Incluido · sin conexión",
+    "sincronizacion": "Copias y sincronización",
+    "pie": "Solfa · uso personal",
+    "acercaDe": {
+      "titulo": "Acerca de",
+      "licencia": "Licencia",
+      "licenciaNombre": "GPL-3.0 o posterior",
+      "codigo": "Código fuente",
+      "verCodigo": "Ver en GitHub",
+      "nota": "Solfa es software libre: puedes usarlo, estudiarlo, compartirlo y cambiarlo según la GPL-3.0 o posterior. Incluye aubio (GPL-3.0) para detectar cuándo empieza cada nota."
+    },
+    "calibrar": "Calibrar",
+    "cuenta": {
+      "titulo": "Cuenta",
+      "google": "Cuenta de Google",
+      "sinConfigurar": "Sin configurar",
+      "cargando": "Comprobando…",
+      "noDisponible": "No se puede conectar ahora",
+      "entrar": "Entrar con Google",
+      "salir": "Salir",
+      "fallo": "No se ha podido completar. Inténtalo otra vez."
+    }
+  },
+  "afinador": {
+    "titulo": "Afinador",
+    "deteccion": "Detección",
+    "automatico": "Automático",
+    "porCuerda": "Por cuerda",
+    "instrumento": "Guitarra · afinación estándar · La = 440 Hz",
+    "detalle": "{{nota}} · cuerda {{cuerda}} · {{hz}} Hz",
+    "desviacion_one": "Desviación: {{count}} cent, {{estado}}",
+    "desviacion_other": "Desviación: {{count}} cents, {{estado}}",
+    "sinNota": "Desviación: no suena ninguna nota",
+    "lectura": "{{estado}} · {{cents}} cents",
+    "estado": {
+      "afinada": "Afinada",
+      "unPocoGrave": "Un poco grave",
+      "graveBastante": "Bastante grave",
+      "unPocoAguda": "Un poco aguda",
+      "agudaBastante": "Bastante aguda"
+    },
+    "consejo": {
+      "afinada": "Lista: pasa a la siguiente cuerda",
+      "grave": "Tensa la clavija poco a poco",
+      "aguda": "Afloja la clavija poco a poco"
+    },
+    "tocaUnaCuerda": "Toca una cuerda al aire",
+    "cuerdas": "Cuerdas",
+    "cuerda": "Cuerda {{cuerda}}, {{nota}}",
+    "cuerdaAfinada": "Cuerda {{cuerda}}, {{nota}}, afinada",
+    "ordenCuerdas": "De la 6.ª (más grave) a la 1.ª (más aguda)",
+    "explicacion": "El afinador escucha tu guitarra por el micrófono. El sonido se analiza en este dispositivo: no se guarda ni se envía.",
+    "error": {
+      "permisoDenegado": "No hay permiso para usar el micrófono. Dalo en los ajustes del navegador para esta página y vuelve a probar.",
+      "sinMicrofono": "No se encuentra ningún micrófono. Conecta uno y vuelve a probar.",
+      "noCompatible": "Este navegador no puede usar el micrófono aquí. Abre la app por HTTPS con un navegador actualizado.",
+      "otro": "No se ha podido usar el micrófono. Vuelve a probar."
+    }
+  },
+  "calibracion": {
+    "antesDeTocar": "Antes de tocar",
+    "cerrar": "Cerrar",
+    "titulo": "Ajustemos el oído de Solfa",
+    "porQue": "Tu dispositivo tarda un poco en oír lo que tocas. Lo medimos una vez para puntuar bien el ritmo.",
+    "pasos": "Primero, una prueba de sonido con las cuerdas al aire; después, toca con 8 clics del metrónomo. Se tarda menos de un minuto.",
+    "ahoraNo": "Ahora no",
+    "pruebaSonido": {
+      "titulo": "Prueba de sonido",
+      "texto": "Toca cada cuerda al aire, de la 6.ª a la 1.ª. Así comprobamos que el micrófono te oye bien.",
+      "oida": "Cuerda {{cuerda}}, {{nota}}: se oye",
+      "pendiente": "Cuerda {{cuerda}}, {{nota}}: aún no se ha oído",
+      "cuenta": "Se oyen {{oidas}} de {{total}} cuerdas",
+      "seguir": "Seguir: medir el retardo"
+    },
+    "preparate": "Prepárate: los clics empiezan enseguida",
+    "clicDe": "Clic {{clic}} de {{total}}, ahora",
+    "listos": "Listos",
+    "ahora": "Ahora",
+    "recogidas": "{{recogidas}} golpes recogidos de {{total}}",
+    "instruccion": "Toca la cuerda Mi aguda al aire justo con cada clic",
+    "palmada": "También vale una palmada",
+    "repetir": "Empezar de nuevo",
+    "resultado": {
+      "valida": "Listo: tu equipo tarda {{ms}} ms",
+      "guardada": "Se guarda para este dispositivo y este micrófono.",
+      "pocasPalmadas": "No se han oído bastantes golpes. Acércate al micrófono y vuelve a probar.",
+      "irregular": "Los golpes han ido algo irregulares. Vuelve a probar siguiendo el clic.",
+      "terminar": "Terminar"
+    },
+    "microfono": "Micrófono del dispositivo",
+    "seGuarda": "Sin auriculares · se guarda para este equipo",
+    "errorGuardar": "No se ha podido guardar la calibración. Vuelve a probar."
+  },
+  "juego": {
+    "salir": "Salir del ejercicio",
+    "donde": "Lección {{leccion}} · Ejercicio {{numero}} de {{total}}",
+    "modo": "Modo",
+    "practica": "Práctica",
+    "actuacion": "Actuación",
+    "pausa": "Pausa",
+    "seguir": "Seguir",
+    "pista": "Pista con las notas del ejercicio sobre las cuerdas",
+    "teEspero": "Te espero",
+    "nota": "{{nota}} · cuerda {{cuerda}} · traste {{traste}}",
+    "haSonado": "Ha sonado {{nota}}",
+    "consejo": {
+      "subir_one": "sube un traste",
+      "subir_other": "sube {{count}} trastes",
+      "bajar_one": "baja un traste",
+      "bajar_other": "baja {{count}} trastes",
+      "octavaMasAguda": "la misma nota, una octava más aguda",
+      "octavaMasGrave": "la misma nota, una octava más grave"
+    },
+    "antes": "Toca cada nota cuando llegue a la línea dorada: la pista te espera.",
+    "empezar": "Empezar",
+    "tempo": "Tempo",
+    "bajarTempo": "Bajar el tempo",
+    "subirTempo": "Subir el tempo",
+    "tempoValor": "♩ {{ppm}} · {{porcentaje}} %",
+    "estado": "Sin puntuación · compás {{compas}} de {{total}}",
+    "repetir": "Repetir",
+    "volverLeccion": "Volver a la lección",
+    "noExiste": "Este ejercicio no existe.",
+    "girar": "Gira el móvil: la vista de juego se usa en horizontal.",
+    "leyenda": "Leyenda",
+    "resultado": {
+      "aTiempo": "A tiempo",
+      "acierto": "Acierto",
+      "adelantada": "Adelantada",
+      "atrasada": "Atrasada",
+      "fallo": "Fallo",
+      "noTocada": "No tocada"
+    },
+    "antesActuacion": "La pista no se para: toca cada nota cuando llegue a la línea dorada. Se puntúan las notas y el ritmo.",
+    "sinCalibrar": "Sin calibrar: el ritmo no puntúa.",
+    "tempoActuacion": "♩ = {{ppm}} · 100 %",
+    "compasDe": "Compás {{compas}} de {{total}}",
+    "progreso": "Progreso por compases"
+  },
+  "resultado": {
+    "titulo": "Actuación · Ejercicio {{numero}}",
+    "puntuacion": "Puntuación",
+    "de100": "de 100",
+    "de100Siguiente": "de 100 · {{estrellas}} desde {{umbral}}",
+    "valoracion": {
+      "0": "Todavía no. Prueba en práctica, más despacio, y vuelve.",
+      "1": "Bien: vas por buen camino.",
+      "2": "Muy bien.",
+      "3": "¡Perfecto!"
+    },
+    "afinarRitmo": "Las notas, casi todas; el ritmo se puede afinar.",
+    "afinarNotas": "El ritmo va bien; repasa las notas.",
+    "notas": "Notas",
+    "ritmo": "Ritmo",
+    "peso": "{{peso}} %",
+    "ritmoSinCalibrar": "El ritmo no ha puntuado: falta calibrar.",
+    "recuento": "Recuento de notas",
+    "cuenta": {
+      "aTiempo_one": "{{count}} a tiempo",
+      "aTiempo_other": "{{count}} a tiempo",
+      "acierto_one": "{{count}} acierto",
+      "acierto_other": "{{count}} aciertos",
+      "atrasada_one": "{{count}} atrasada",
+      "atrasada_other": "{{count}} atrasadas",
+      "adelantada_one": "{{count}} adelantada",
+      "adelantada_other": "{{count}} adelantadas",
+      "fallo_one": "{{count}} nota equivocada",
+      "fallo_other": "{{count}} notas equivocadas",
+      "noTocada_one": "{{count}} no tocada",
+      "noTocada_other": "{{count}} no tocadas"
+    },
+    "objetivoConseguido": "Objetivo {{estrellas}} conseguido en este ejercicio",
+    "objetivoPendiente": "Objetivo {{estrellas}}: aún no lo tienes en este ejercicio",
+    "leccionSuperada": "Lección superada",
+    "sinGuardar": "No se ha podido guardar este intento.",
+    "siguiente": "Siguiente: ejercicio {{numero}}"
+  },
+  "resumen": {
+    "titulo": "Práctica · Ejercicio {{numero}}",
+    "terminada": "Práctica terminada",
+    "minutos_one": "{{count}} min tocando",
+    "minutos_other": "{{count}} min tocando",
+    "menosDeUnMinuto": "Menos de 1 min tocando",
+    "sinNota": "en práctica no hay nota, solo pistas para mejorar.",
+    "tempoSugerido": "Tempo sugerido",
+    "tempo": {
+      "baja": "Baja al {{porcentaje}} %",
+      "sube": "Sube al {{porcentaje}} %",
+      "mantiene": "Sigue al {{porcentaje}} %"
+    },
+    "motivo": {
+      "baja_zero": "No has fallado ninguna nota de {{total}}: más despacio, más seguro.",
+      "baja_one": "Has fallado {{count}} de {{total}} notas: más despacio, más seguro.",
+      "baja_other": "Has fallado {{count}} de {{total}} notas: más despacio, más seguro.",
+      "sube_zero": "No has fallado ninguna nota de {{total}}: puedes ir un poco más rápido.",
+      "sube_one": "Has fallado {{count}} de {{total}} notas: puedes ir un poco más rápido.",
+      "sube_other": "Has fallado {{count}} de {{total}} notas: puedes ir un poco más rápido.",
+      "mantiene_zero": "No has fallado ninguna nota de {{total}}: este tempo te va bien.",
+      "mantiene_one": "Has fallado {{count}} de {{total}} notas: este tempo te va bien.",
+      "mantiene_other": "Has fallado {{count}} de {{total}} notas: este tempo te va bien."
+    },
+    "dondeFallaste": "Dónde más fallaste",
+    "compas": "Compás {{compas}}",
+    "fallos_one": "{{count}} fallo",
+    "fallos_other": "{{count}} fallos",
+    "seRepite": "Lo que más se repite",
+    "tocas": "Tocas {{oida}} cuando toca {{esperada}}",
+    "practicarAl": "Practicar al {{porcentaje}} %",
+    "pasarActuacion": "Pasar a actuación",
+    "tocasEnTraste": "Tocas {{oida}} cuando toca {{esperada}} (traste {{oido}} en vez de {{esperado}})"
+  }
+}

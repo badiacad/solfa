@@ -1,0 +1,142 @@
+import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
+import { hashDe, hashDeLeccion } from '../../app/rutas.ts'
+import type { MotivoFallo } from '../../audio/captura/captura.ts'
+import { useTextosLecciones } from '../../contenido/useTextosLecciones.ts'
+import type { ListaNotas } from '../../data/esquema.ts'
+import { ICONO_CATEGORIA, TONO_CATEGORIA, type CategoriaResultado, type TonoCategoria } from '../../juego/categoria.ts'
+import { EtiquetaSeccion, Tarjeta } from '../../ui/Bloques.tsx'
+import { Boton } from '../../ui/Boton.tsx'
+import { FOCO, unirClases } from '../../ui/clases.ts'
+import { Icono } from '../../ui/Icono.tsx'
+import { Selector } from '../../ui/Selector.tsx'
+import type { DatosEjercicio } from './useEjercicio.ts'
+
+/** Piezas comunes a los dos modos de la vista de juego. */
+
+export const BOTON_REDONDO = unirClases(
+  'flex size-tactil items-center justify-center rounded-full border border-borde-fuerte bg-superficie text-titulo2 text-texto',
+  FOCO,
+)
+
+/** Clase de color de cada tono (ui.md §4.1), el mismo que usa la pista. */
+const CLASE_TONO: Readonly<Record<TonoCategoria, string>> = {
+  correcto: 'text-correcto',
+  aviso: 'text-aviso',
+  inactivo: 'text-texto-inactivo',
+}
+
+/** Icono de un resultado con su color (leyenda y pantalla de resultado); el texto lo pone quien lo usa. */
+export function IconoCategoria({ categoria }: { categoria: CategoriaResultado }) {
+  return (
+    <span aria-hidden="true" className={unirClases('font-semibold', CLASE_TONO[TONO_CATEGORIA[categoria]])}>
+      {ICONO_CATEGORIA[categoria]}
+    </span>
+  )
+}
+
+/** Cabecera de las pantallas de fin de ejercicio (P8): qué fue y cerrar, que vuelve a la lección. */
+export function CabeceraCierre({ etiqueta, leccion }: { etiqueta: string; leccion: string }) {
+  const { t } = useTranslation()
+  return (
+    <div className="flex h-tactil items-center justify-between">
+      <EtiquetaSeccion>{etiqueta}</EtiquetaSeccion>
+      <a href={hashDeLeccion(leccion)} aria-label={t('juego.volverLeccion')} className={unirClases('-mr-2.5 flex size-tactil items-center justify-center text-texto', FOCO)}>
+        <Icono nombre="cerrar" tamano={20} trazo={1.8} />
+      </a>
+    </div>
+  )
+}
+
+/** Enlace a la calibración, para los avisos de "sin calibrar" (R-CAL-4). */
+export function EnlaceCalibrar() {
+  const { t } = useTranslation()
+  return (
+    <a href={hashDe('calibracion')} className={unirClases('font-semibold text-acento-texto underline', FOCO)}>
+      {t('ajustes.calibrar')}
+    </a>
+  )
+}
+
+/** Tempo (el primero de la lista) y número de compases, para la cabecera y el pie. */
+export function medidasDe(lista: ListaNotas): { ppm: number; compases: number } {
+  return { ppm: lista.tempo[0]?.ppm ?? 0, compases: Math.max(1, ...lista.notas.map((nota) => nota.compas)) }
+}
+
+interface PropsEmpezar {
+  /** Qué va a pasar en este modo. */
+  texto: string
+  /** Fase de la partida: pidiendo el micrófono, con error o sin empezar. */
+  fase: string
+  /** Por qué falló el micrófono (solo cuenta en la fase de error). */
+  motivo?: MotivoFallo
+  alEmpezar: () => void
+}
+
+/** Antes de tocar: qué va a pasar, para qué es el micrófono y, si falló, por qué (ui.md §7). */
+export function PantallaEmpezar({ texto, fase, motivo, alEmpezar }: PropsEmpezar) {
+  const { t } = useTranslation()
+  const pidiendo = fase === 'pidiendo'
+  return (
+    <Centrado>
+      <p className="m-0 text-cuerpo text-texto-suave">{texto}</p>
+      <p className="m-0 text-secundario text-texto-suave">{t('comun.microfono.explicacion')}</p>
+      {fase === 'error' && motivo && (
+        <p role="alert" className="m-0 text-cuerpo font-semibold text-aviso">
+          {t(`afinador.error.${motivo}`)}
+        </p>
+      )}
+      <Boton onClick={alEmpezar} disabled={pidiendo}>
+        {t(pidiendo ? 'comun.microfono.pidiendo' : 'juego.empezar')}
+      </Boton>
+    </Centrado>
+  )
+}
+
+export type ModoJuego = 'practica' | 'actuacion'
+
+interface PropsCabecera {
+  datos: Pick<DatosEjercicio, 'id' | 'leccion' | 'numeroLeccion' | 'numero' | 'total'>
+  modo: ModoJuego
+  alCambiarModo: (modo: ModoJuego) => void
+  children?: ReactNode
+}
+
+/** Cabecera de la vista de juego: salir, nombre del ejercicio, modo (práctica o actuación) y lo que añada cada modo. */
+export function Cabecera({ datos, modo, alCambiarModo, children }: PropsCabecera) {
+  const { t } = useTranslation()
+  const { nombreEjercicio } = useTextosLecciones()
+  return (
+    <header className="flex h-14 shrink-0 items-center gap-3 border-b border-borde px-4">
+      <a href={hashDeLeccion(datos.leccion)} aria-label={t('juego.salir')} className={unirClases('flex size-tactil items-center justify-center text-texto', FOCO)}>
+        <Icono nombre="atras" tamano={22} trazo={1.8} />
+      </a>
+      <div className="flex min-w-0 flex-col">
+        <h1 className="m-0 truncate font-titulos text-titulo2 leading-tight font-medium">{nombreEjercicio(datos.leccion, datos.id)}</h1>
+        <span className="text-etiqueta text-texto-suave">{t('juego.donde', { leccion: datos.numeroLeccion, numero: datos.numero, total: datos.total })}</span>
+      </div>
+      <div className="ml-auto">
+        <Selector<ModoJuego>
+          etiqueta={t('juego.modo')}
+          opciones={[
+            { valor: 'practica', etiqueta: t('juego.practica') },
+            { valor: 'actuacion', etiqueta: t('juego.actuacion') },
+          ]}
+          valor={modo}
+          alCambiar={alCambiarModo}
+        />
+      </div>
+      {children}
+    </header>
+  )
+}
+
+/** Tarjeta centrada sobre la pista (antes de empezar, al terminar). */
+export function Centrado({ children }: { children: ReactNode }) {
+  return (
+    <div className="absolute inset-0 flex items-center justify-center p-4">
+      <Tarjeta className="flex max-w-md flex-col items-center gap-3 px-6 py-5 text-center shadow-sm">{children}</Tarjeta>
+    </div>
+  )
+}
+

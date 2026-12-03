@@ -1,0 +1,98 @@
+import { useTranslation } from 'react-i18next'
+import { hashDe, hashDeLeccion } from '../../app/rutas.ts'
+import { useTextosLecciones } from '../../contenido/useTextosLecciones.ts'
+import { useAjustes } from '../../data/useAjustes.ts'
+import { EtiquetaSeccion, Estrellas, FilaLista, Tarjeta } from '../../ui/Bloques.tsx'
+import { Boton } from '../../ui/Boton.tsx'
+import { FOCO, unirClases } from '../../ui/clases.ts'
+import { Icono } from '../../ui/Icono.tsx'
+import type { LeccionEnTemario } from '../temario/resumen.ts'
+import { useTemario } from '../temario/useTemario.ts'
+import { GRADO_ACTUAL, INSTRUMENTO_ACTUAL } from '../../contenido/catalogoActual.ts'
+import { etiquetaEstrellas } from '../../ui/estrellas.ts'
+import { saludoDeHora } from './saludo.ts'
+const TAMANO_ESTRELLA_TARJETA = 18
+
+/** Cabecera del móvil: logotipo y acceso a perfil y ajustes (en el PC están en el menú lateral). */
+function CabeceraMovil() {
+  const { t } = useTranslation()
+  return (
+    <header className="-mt-1 mb-3 flex items-center justify-between lg:hidden">
+      <div className="flex items-center gap-2.5">
+        <Icono nombre="repertorio" className="text-acento" />
+        <span className="font-titulos text-titulo1 font-semibold tracking-wide">{t('app.titulo')}</span>
+      </div>
+      <a
+        href={hashDe('ajustes')}
+        aria-label={t('navegacion.ajustes')}
+        className={unirClases('flex size-tactil items-center justify-center rounded-full border border-borde-fuerte bg-superficie text-texto', FOCO)}
+      >
+        <Icono nombre="ajustes" tamano={20} trazo={1.6} />
+      </a>
+    </header>
+  )
+}
+
+function TarjetaLeccion({ fila, total }: { fila: LeccionEnTemario; total: number }) {
+  const { t } = useTranslation()
+  const { textosLeccion } = useTextosLecciones()
+  const { leccion } = fila
+  return (
+    <Tarjeta className="flex flex-col gap-2.5 p-5">
+      <EtiquetaSeccion>{t('leccion.numero', { numero: leccion.orden, total })}</EtiquetaSeccion>
+      <h2 className="m-0 font-titulos text-titulo1 font-medium">{textosLeccion(leccion.id)?.titulo ?? leccion.id}</h2>
+      <div className="flex items-center justify-between">
+        <span className="text-secundario text-texto-suave">
+          {t('inicio.objetivo', { count: leccion.elementos.length })} {'★'.repeat(leccion.objetivoEstrellas)}
+        </span>
+        <Estrellas conseguidas={fila.estrellas} tamano={TAMANO_ESTRELLA_TARJETA} etiqueta={etiquetaEstrellas(t)} />
+      </div>
+      <Boton asChild className="mt-1.5 lg:self-start lg:px-7">
+        <a href={hashDeLeccion(leccion.id)}>
+          <Icono nombre="reproducir" tamano={16} trazo={0} className="fill-current" />
+          {t('inicio.continuar')}
+        </a>
+      </Boton>
+    </Tarjeta>
+  )
+}
+
+/** P4 · Inicio: saludo, la lección que toca y qué practicar (maquetas `Inicio` e `Inicio-PC`). */
+export function Inicio({ ahora = new Date() }: { ahora?: Date }) {
+  const { t } = useTranslation()
+  const ajustes = useAjustes()
+  const temario = useTemario()
+  if (!ajustes || !temario) return null
+
+  const itinerario = ajustes.itinerario ? t(`primerUso.itinerario.${ajustes.itinerario}.nombre`) : ''
+  return (
+    <section className="flex flex-col gap-5 lg:max-w-3xl">
+      <CabeceraMovil />
+      <div>
+        <h1 className="m-0 font-titulos text-portada font-medium lg:text-portada-pc">{t(`inicio.saludo.${saludoDeHora(ahora.getHours())}`)}</h1>
+        <p className="mt-1.5 mb-0 text-secundario text-texto-suave">
+          {itinerario} · {t(`primerUso.instrumento.nombres.${INSTRUMENTO_ACTUAL}`)} · {t('temario.grado', { numero: GRADO_ACTUAL })}
+        </p>
+      </div>
+
+      {temario.enCurso ? (
+        <TarjetaLeccion fila={temario.enCurso} total={temario.lecciones.length} />
+      ) : (
+        <Tarjeta className="p-5">
+          <p className="m-0 font-titulos text-cita italic">{t('inicio.gradoTerminado')}</p>
+        </Tarjeta>
+      )}
+
+      <section className="flex flex-col">
+        <h2 className="mt-0 mb-1.5 font-titulos text-titulo2 font-medium">{t('inicio.paraPracticar')}</h2>
+        <a href={hashDe('herramientas')} className={unirClases('no-underline', FOCO)}>
+          <FilaLista
+            icono={<Icono nombre="herramientas" tamano={18} trazo={1.8} />}
+            titulo={t('inicio.afinar.titulo')}
+            detalle={t('inicio.afinar.detalle')}
+          />
+        </a>
+      </section>
+    </section>
+  )
+}

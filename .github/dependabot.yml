@@ -1,0 +1,13 @@
+# Mantiene al día las acciones de GitHub, que van fijadas por SHA en los workflows: una PR al mes con todas.
+# Las dependencias de npm y wrangler no: van con versión exacta y se actualizan a mano (tech-stack.md §2).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      acciones:
+        patterns: ['*']
+    commit-message:
+      prefix: chore

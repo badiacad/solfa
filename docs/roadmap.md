@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Documento | Roadmap del MVP por vertical slices (documento final) |
-| Estado | APROBADO (2026-11-26) |
+| Estado | APROBADO (2026-11-26) · rev. 1 APROBADA (2026-12-02) · rev. 2 APROBADA (2026-12-03) |
 | Rama | `docs/spec-roadmap` (se crea al subirlo) |
 | Depende de | `docs/specs/roadmap.md` (dudas R1–R7 resueltas) y los documentos aprobados de producto, stack, lógica, datos e interfaz |
 | Fecha | 2026-11-26 |
@@ -11,7 +11,8 @@
 ## 1. Cómo se usa
 
 - **MVP = V1 a V5** (R1): una guitarra completa en grado 1. Lo demás está en §4 como fases posteriores, sin orden fijo.
-- **Orden: temario primero** (R2): V1 → V2 → V3 → V4 → V5.
+- *(rev. 1)* **El piano se adelanta** (spec `docs/specs/piano.md`, PN1): el slice **P1 · Piano por micrófono** va justo después de V1 y forma parte del MVP. *(rev. 2, R9)* Al cerrar V1 decides **acabar antes la guitarra**: P1 pasa detrás de V5 y sigue en el MVP.
+- **Orden** (R2, *rev. 2*): V1 → V2 → V3 → V4 → V5 → **P1**. Los slices conservan su nombre.
 - **Cada slice empieza en la puerta 2:** prompt de feature C.O.D.I.G.O, después el troceado (ya escrito para V1; los demás se trocean al empezarlos, con su aprobación), después un prompt por troceo y la implementación con sus revisiones.
 - **Ramas y PR** (R7): una rama `feat/V<n>-<slug>` desde `origin/main` y una PR por slice, con **un commit por troceo**. La PR se fusiona cuando el slice entero se puede probar.
 - **Contenido** (R6): Claude redacta cada lección en borrador y el usuario la revisa y aprueba antes de cerrar el slice.
@@ -23,11 +24,12 @@
 
 | # | Slice | Rama | Depende de | Estado |
 |---|---|---|---|---|
-| V1 | Guitarra, notas sueltas | `feat/V1-guitarra-notas` | — | pendiente |
+| V1 | Guitarra, notas sueltas | `feat/V1-guitarra-notas` | — | en curso |
 | V2 | Grado 1 de guitarra completo | `feat/V2-grado1-guitarra` | V1 | pendiente |
 | V3 | Progreso en la nube | `feat/V3-nube` | V1 | pendiente |
 | V4 | Partitura, tablatura y repertorio | `feat/V4-partitura-repertorio` | V2 | pendiente |
 | V5 | Herramientas y estadísticas | `feat/V5-herramientas` | V2 | pendiente |
+| P1 *(rev. 1, rev. 2)* | Piano por micrófono | `feat/P1-piano` (desde `main`) | V1 (va tras V5, R9) | pendiente |
 
 ### V1 · Guitarra, notas sueltas
 
@@ -50,6 +52,19 @@
   8. Cambiar el idioma a catalán y a inglés: ningún texto se rompe.
   9. En el PC, repetir los pasos 1, 4 y 5 con el menú lateral y los atajos.
   10. En el iPhone, instalar la PWA y entrar y salir con Google.
+
+### P1 · Piano por micrófono *(rev. 1)*
+
+- **Objetivo:** elegir piano y tocar sus primeras lecciones del grado 1 en práctica y actuación, viendo las notas sobre un teclado, con la misma experiencia de punta a punta que V1.
+- **Alcance** (spec `docs/specs/piano.md`):
+  - piano elegible en el primer uso y en Ajustes (hoy sale apagado);
+  - entrada por **micrófono**, reutilizando la escucha de V1 (PN2); vale también en el iPhone;
+  - lecciones de **mano derecha y de mano izquierda por separado**, notas sueltas (PN3), redactadas por Claude y aprobadas por el usuario (R6), en es, ca y en;
+  - vista de juego con **notas que bajan hacia un teclado**, color por mano, con maqueta aprobada antes de programarla (PN4);
+  - la calibración de V1 sirve; con piano no hay afinador (PN5).
+- **No alcance:** MIDI (slice posterior), las dos manos a la vez, acordes, grados 2–8 de piano, partitura.
+- **Antes de la rama** (PN6): mientras V1 se cierra, se pueden hacer la maqueta de la vista y el contenido de las lecciones.
+- **Prueba:** en el Android y en el iPhone, elegir piano en Ajustes, abrir la lección 1 de mano derecha, tocarla en práctica y en actuación con un piano real (o uno digital por el altavoz), y repetir con una lección de mano izquierda.
 
 ### V2 · Grado 1 de guitarra completo
 
@@ -88,42 +103,66 @@ Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de to
 | ID | Tarea | Depende de | Estado | Verificación |
 |---|---|---|---|---|
 | **Base técnica** |  |  |  |  |
-| V1.1 | Crear el proyecto con Vite, React y TypeScript 7 y comprobar que las herramientas lo aceptan (tech-stack §8) | — | pendiente | `npm run typecheck` y `npm run build` sin errores |
-| V1.2 | Vitest y Playwright configurados, con un test de humo de cada uno | V1.1 | pendiente | `npm test` y `npm run test:e2e` en verde |
-| V1.3 | `ci.yml`: typecheck, tests, build y e2e en cada PR | V1.2 | pendiente | La PR del slice muestra el CI en verde |
-| V1.4 | Tailwind con los tokens de `design/tokens.json`, temas claro y oscuro y fuentes incluidas | V1.1 | pendiente | Test que comprueba las variables de los dos temas; `npm run build` |
-| V1.5 | Componentes base adaptados de shadcn/ui (`docs/ui.md` §3.4) | V1.4 | pendiente | Tests de los componentes; vista de prueba en claro y oscuro |
-| V1.6 | i18next con `locales/` (es, ca y en) y detección del idioma | V1.1 | pendiente | Test que falla si falta una clave en algún idioma |
-| V1.7 | Esquema de Dexie del primer slice: ajustes, calibración, progreso e intentos (`docs/domain-model.md`) | V1.1 | pendiente | Tests de lectura y escritura con IndexedDB simulado |
-| V1.8 | PWA con `vite-plugin-pwa`: manifiesto, iconos, caché y aviso de actualización | V1.1 | pendiente | `npm run preview` y test e2e sin conexión |
-| V1.9 | `deploy.yml` a Cloudflare Pages; el usuario crea los secretos y configura Access | V1.3, V1.8 | pendiente | La URL abre tras Access e instala la PWA en el Android; sin conexión sigue funcionando |
-| V1.10 | Servidor de desarrollo con HTTPS en la wifi de casa, para el micrófono del móvil (tech-stack §7; se pregunta cómo) | V1.1 | pendiente | El móvil abre la app de desarrollo y pide el micrófono |
+| V1.1 | Crear el proyecto con Vite, React y TypeScript 7 y comprobar que las herramientas lo aceptan (tech-stack §8) | — | hecho | `npm run typecheck` y `npm run build` sin errores |
+| V1.2 | Vitest configurado, con `.npmrc` (`save-exact`) y un test de humo de la app | V1.1 | hecho | `npm test` en verde |
+| V1.2b | Playwright configurado (Chromium, WebKit y Firefox), con un test de humo e2e | V1.2 | hecho | `npm run test:e2e` en verde |
+| V1.3 | `ci.yml`: typecheck, tests, build y e2e en cada PR | V1.2b | hecho | La PR del slice muestra el CI en verde |
+| V1.4 | Tailwind con los tokens de `design/tokens.json`, temas claro y oscuro y fuentes incluidas | V1.1 | hecho | Test que comprueba las variables de los dos temas; `npm run build` |
+| V1.5 | Componentes base adaptados de shadcn/ui (`docs/ui.md` §3.4) | V1.4 | hecho | Tests de los componentes; vista de prueba en claro y oscuro |
+| V1.6 | i18next con `locales/` (es, ca y en) y detección del idioma | V1.1 | hecho | Test que falla si falta una clave en algún idioma |
+| V1.7 | Esquema de Dexie del primer slice: ajustes, calibración, progreso e intentos (`docs/domain-model.md`) | V1.1 | hecho | Tests de lectura y escritura con IndexedDB simulado |
+| V1.8 | PWA con `vite-plugin-pwa`: manifiesto, iconos, caché y aviso de actualización | V1.1 | hecho | `npm run preview` y test e2e sin conexión |
+| V1.9 | `deploy.yml` a Cloudflare Pages; el usuario crea los secretos y configura Access | V1.3, V1.8 | hecho (2026-12-03: publicado sin Access, P5.1; PWA instalada y sin conexión en el Android en V1.29) | La URL abre tras Access e instala la PWA en el Android; sin conexión sigue funcionando |
+| V1.10 | Servidor de desarrollo con HTTPS en la wifi de casa, para el micrófono del móvil (tech-stack §7; se pregunta cómo) | V1.1 | hecho | El móvil abre la app de desarrollo y pide el micrófono |
 | **Contenido** |  |  |  |  |
-| V1.11 | Formato propio de lista de notas (M3) e IDs estables (M1), con su test | V1.1 | pendiente | Test de formato y de IDs únicos |
-| V1.12 | Lecciones 1–3 del grado 1 de guitarra en español, redactadas por Claude y aprobadas por el usuario (R6) | V1.11 | pendiente | Aprobación del usuario; test que valida el paquete `gtr.g1` |
+| V1.11 | Formato propio de lista de notas (M3) e IDs estables (M1), con su test | V1.1 | hecho | Test de formato y de IDs únicos |
+| V1.12 | Lecciones 1–3 del grado 1 de guitarra en español, redactadas por Claude y aprobadas por el usuario (R6); traducidas al catalán y al inglés (R4) | V1.11 | hecho | Aprobación del usuario; test que valida el paquete `gtr.g1` |
 | **Audio** |  |  |  |  |
-| V1.13 | Grabaciones reales de guitarra para los tests (S11), que aporta el usuario según una lista de notas | — | pendiente | Ficheros en `tests/fixtures/audio/` con su descripción |
-| V1.14 | AudioWorklet y módulo `audio/pitch` con `pitchy` | V1.1, V1.13 | pendiente | Tests: cada grabación da su nota esperada |
-| V1.15 | Comprobar el origen y la licencia de `aubiojs`, y módulo `audio/onset` (si no está claro, se para y se pregunta) | V1.14 | pendiente | Tests: ataques detectados dentro del margen en las grabaciones |
-| V1.16 | Calibración del retardo (R-CAL), por dispositivo y equipo de audio | V1.7, V1.15 | pendiente | Tests de la lógica con clics simulados |
+| V1.13 | Generador de sonidos de guitarra para los tests de audio (S11.1: sustituye a las grabaciones del usuario) | — | hecho | Tests del generador: frecuencia y ataques donde se piden |
+| V1.14 | Módulo `audio/pitch` con `pitchy` (el AudioWorklet llega con V1.22) | V1.1, V1.13 | hecho | Tests con sonidos generados (S11.1): cada nota da su altura |
+| V1.15 | Comprobar el origen y la licencia de `aubiojs`, y módulo `audio/onset` (si no está claro, se para y se pregunta) | V1.14 | hecho | Tests: ataques detectados dentro del margen en las grabaciones |
+| V1.16 | Calibración del retardo (R-CAL), por dispositivo y equipo de audio | V1.7, V1.15 | hecho | Tests de la lógica con clics simulados |
 | **Evaluación** |  |  |  |  |
-| V1.17 | Evaluación de cada nota: tono, octava y ritmo (R-NOTA, R-RITMO) | V1.11 | pendiente | Tests de cada resultado y de los bordes de las ventanas |
-| V1.18 | Modo práctica y resumen (R-PRAC) | V1.17 | pendiente | Tests: espera, tempo sugerido y compases más fallados |
-| V1.19 | Puntuación, estrellas y desbloqueo (R-PUNT, R-EST, R-PROG) | V1.17 | pendiente | Tests con casos calculados según `business-logic.md` (p. ej. notas 88 y ritmo 76 → 83, ★★) |
+| V1.17 | Evaluación de cada nota: tono, octava y ritmo (R-NOTA, R-RITMO) | V1.11 | hecho | Tests de cada resultado y de los bordes de las ventanas |
+| V1.18 | Modo práctica y resumen (R-PRAC) | V1.17 | hecho | Tests: espera, tempo sugerido y compases más fallados |
+| V1.19 | Puntuación, estrellas y desbloqueo (R-PUNT, R-EST, R-PROG) | V1.17 | hecho | Tests con casos calculados según `business-logic.md` (p. ej. notas 88 y ritmo 76 → 83, ★★) |
 | **Pantallas** (copiadas de `design/mockups/primer-slice/`) |  |  |  |  |
-| V1.20 | Navegación: barra inferior en el móvil y menú lateral en el PC | V1.5, V1.6 | pendiente | Test e2e de navegación en los dos tamaños |
-| V1.21 | P1 · Primer uso en 4 pasos | V1.20, V1.7 | pendiente | Test e2e del primer uso; revisión visual con la maqueta |
-| V1.22 | P2 · Calibración y P3 · Afinador | V1.16, V1.20 | pendiente | Test e2e con audio inyectado; revisión visual |
-| V1.23 | P4 · Inicio, P5 · Temario y P6 · Lección | V1.12, V1.19, V1.20 | pendiente | Test e2e: lección bloqueada y abierta; revisión visual |
-| V1.24 | P7 · Vista de juego con PixiJS, modo práctica | V1.18, V1.22 | pendiente | Test e2e con una grabación inyectada; 60 fps en el Android |
-| V1.25 | P7 · Vista de juego, modo actuación | V1.24, V1.19 | pendiente | Test e2e con una grabación inyectada |
-| V1.26 | P8 · Resultado y resumen, y guardado del intento (M4) | V1.25 | pendiente | Test e2e: el intento queda guardado y desbloquea la lección |
-| V1.27 | P14 · Ajustes en mínimo: itinerario, objetivo, idioma, tema y calibración | V1.21, V1.22 | pendiente | Test e2e de cada ajuste |
+| V1.20 | Navegación: barra inferior en el móvil y menú lateral en el PC | V1.5, V1.6 | hecho | Test e2e de navegación en los dos tamaños |
+| V1.21 | P1 · Primer uso en 4 pasos | V1.20, V1.7 | hecho | Test e2e del primer uso; revisión visual con la maqueta |
+| V1.22a | Captura del micrófono: AudioWorklet que junta el audio en bloques y lo pasa a la app (`src/audio/captura/`) | V1.14, V1.15 | hecho | Tests del acumulador y del procesador; la captura real se prueba con el e2e del afinador (V1.22c) |
+| V1.22b | Lógica del afinador (cuerda, cents y estado) y seguidor de tono en directo sobre los bloques de la captura | V1.22a | hecho | Tests con sonidos generados y bordes de los estados |
+| V1.22c | P3 · Afinador: pantalla con el micrófono real | V1.22b, V1.20 | hecho | Test e2e en Chromium con micrófono simulado; revisión visual |
+| V1.22d | Tiempos del audio: cada bloque llega con su instante en el reloj del AudioContext, y la captura toca los clics del metrónomo en ese mismo reloj | V1.22c | hecho | Tests del acumulador con tiempos y de la captura con el metrónomo simulado |
+| V1.22e | Sesión de calibración: clics, ataques detectados con aubio y resultado (R-CAL-3); identificador del dispositivo y del equipo de audio (R-CAL-2) | V1.22d, V1.16 | hecho | Tests con palmadas generadas y el reloj simulado |
+| V1.22f | P2 · Prueba de sonido (cuerdas al aire) y calibración tras el primer uso (S11.1) y desde ajustes | V1.22e | hecho | Test e2e en Chromium con micrófono simulado; revisión visual |
+| V1.23 | P4 · Inicio, P5 · Temario y P6 · Lección | V1.12, V1.19, V1.20 | hecho | Test e2e: lección bloqueada y abierta; revisión visual |
+| V1.24a | Escucha (una nota oída = un ataque y una altura estable tras él) y motor del modo práctica: la pista avanza al tempo elegido y se para en cada nota hasta que suena la correcta, guardando los fallos (R-PRAC-1, R-PRAC-3) | V1.17, V1.18, V1.22f | hecho | Tests con notas y ataques simulados |
+| V1.24b | Pista de la vista de juego con PixiJS: cuerdas, notas con su traste, compases y línea de toque (ui.md §4) | V1.24a | hecho | Tests de la disposición; `npm run build` |
+| V1.24c | P7 · Vista de juego en práctica: tarjeta "Te espero", qué ha sonado, tempo − / +, salir y girar el móvil | V1.24b | hecho | Test e2e en Chromium con micrófono simulado tocando el ejercicio; revisión visual; 60 fps en el Android (V1.29) |
+| V1.25a | Motor del modo actuación: la pista no se para; cada nota oída se asigna a la esperada más cercana dentro de la tolerancia, descontando el retardo calibrado; las que pasan sin sonar, "no tocada"; puntuación al acabar (R-RITMO, R-PUNT, R-CAL-4) | V1.24a, V1.19 | hecho | Tests con notas oídas simuladas y retardo |
+| V1.25b | P7 · Vista de juego en actuación: elegir el modo, resultado de cada nota con color e icono (ui.md §4.1), progreso por compases y leyenda, aviso sin calibración | V1.25a, V1.24c | hecho | Test e2e en Chromium con micrófono simulado; revisión visual |
+| V1.26a | Guardado del intento (M4): intento y detalle; en actuación, mejor puntuación y estrellas del ejercicio y lección superada (R-PROG-1, R-PROG-2) | V1.25b | hecho | Tests unitarios con fake-indexeddb |
+| V1.26b | P8 · Resultado de la actuación (maqueta `Resultado`): estrellas, puntuación, desglose con pesos, recuento por resultado, objetivo y siguiente ejercicio; guarda el intento | V1.26a | hecho | Test e2e: el intento queda guardado y desbloquea la lección |
+| V1.26c | P8 · Resumen de práctica (maqueta `Resumen-Practica`, R-PRAC-4): tiempo, tempo sugerido, compases más fallados y error que más se repite; guarda el intento | V1.26a | hecho | Test e2e con micrófono simulado |
+| V1.L1 | Limpieza: utilidades compartidas (`PORCENTAJE`, `enRango`/`enteroEnRango` en `src/comun/numeros.ts`; `ESTRELLAS_MAXIMAS` y `PUNTUACION_MAXIMA` exportadas; `useNombresNotas`; `sentidoTempo` en `practica.ts`), sin cambiar el comportamiento | V1.26c | hecho | Unitarios y e2e de los tres navegadores en verde |
+| V1.L2 | Limpieza del juego: arranque común del micrófono y el oyente para práctica y actuación, pantalla de Empezar común, compases y ppm, notas del motor sin copiar en cada fotograma | V1.L1 | hecho | Unitarios y e2e de los tres navegadores en verde |
+| V1.L3 | Limpieza del afinador y la calibración: pasar a `useCaptura` como el juego | V1.L1 | hecho | Unitarios y e2e de los tres navegadores en verde |
+| V1.L4 | Limpieza de la CI: acciones de `ci.yml` fijadas por SHA y Dependabot para `github-actions` | V1.9 | hecho | YAML válido; la CI de la PR pasa |
+| V1.L5 | CSP en modo `Report-Only` en `public/_headers` (PixiJS, Firebase, micrófono) | V1.9 | hecho (falta ver el informe en la vista previa) | La vista previa carga sin avisos de CSP en la consola, o se anotan |
+| V1.L6 | Tests de pantallas y hooks con `@testing-library/react`: `Resultado`, `useActuacion`, `usePractica` y `useSesion` | V1.L2 | hecho | Unitarios nuevos en verde |
+| V1.L7 | Retoques: textos `afinador.*` del juego a `comun`, medidas de `Juego.tsx` con token, selector común en Ajustes, umbral de silencio en un módulo neutro | V1.L1 | hecho | Unitarios y e2e en verde |
+| V1.L8 | Aviso de licencia en Ajustes: Solfa es GPL-3.0-or-later, enlace al código (`badiacad/solfa`) y crédito de aubio (S5.2, S12.2) | V1.30 | hecho | Unitarios (744) y e2e de Ajustes (21, tres navegadores) en verde |
+| V1.27 | P14 · Ajustes en mínimo: itinerario, objetivo, idioma, tema y calibración | V1.21, V1.22 | hecho | Test e2e de cada ajuste |
 | **Cierre** |  |  |  |  |
-| V1.28 | Prueba técnica del inicio de sesión con Google (R5); el usuario crea el proyecto de Firebase y su `.env` | V1.9 | pendiente | Entrar y salir en la PWA del iPhone, el Android y el PC |
-| V1.29 | Prueba del slice en los dispositivos (§2, V1) y ajuste de los valores iniciales de `business-logic.md` si hace falta | Todos | pendiente | Las 10 comprobaciones de la prueba de V1, hechas por el usuario |
+| V1.28 | Prueba técnica del inicio de sesión con Google (R5); el usuario crea el proyecto de Firebase y su `.env` | V1.9 | hecho (2026-12-03, en V1.29) | Entrar y salir en la PWA del iPhone, el Android y el PC |
+| V1.28a | Sesión con Google sobre Firebase Auth (`src/sync/`): configuración de `VITE_FIREBASE_*`, SDK diferido, ventana o redirección; `.env.example` | V1.27 | hecho | Tests de `src/sync` con Firebase simulado |
+| V1.28b | Sección Cuenta en Ajustes (`useSesion`, `Cuenta.tsx`), textos es/ca/en; los e2e ignoran el `.env` | V1.28a | hecho | e2e: sin configurar, sin peticiones a Google |
+| V1.28c | Prueba del usuario: crear el proyecto de Firebase y el `.env`; entrar y salir en el PC; con la web publicada (V1.9), en el iPhone y el Android | V1.28b, V1.9 | hecho (PC el 2026-11-30; Android e iPhone el 2026-12-03, en V1.29) | Entrar, recargar (sigue dentro) y salir en los tres |
+| V1.31 | Fix: una pulsación fuerte no cuenta varias veces la misma nota; repetirla exige subida de volumen (6 dB, valor inicial) mientras la anterior suena | V1.22 | hecho (falta tu prueba en el Android) | Tests de la escucha; e2e; tu prueba en el Android |
+| V1.30 | P14 · Ajustes: filas «Instrumento» e «Itinerario» que se pueden cambiar, con las opciones del primer uso; los no disponibles como «Llega más adelante» (U11) | V1.27 | hecho | Test de Ajustes y e2e: se ve la guitarra elegida, los demás apagados, y el cambio se guarda al momento |
+| V1.29 | Prueba del slice en los dispositivos (§2, V1) y ajuste de los valores iniciales de `business-logic.md` si hace falta | Todos | hecho (2026-12-03) | Las 10 comprobaciones de la prueba de V1, hechas por el usuario: móvil, PC e iPhone, todo bien |
 
-Lo que necesita al usuario: los secretos de Cloudflare y la configuración de Access (V1.9), las grabaciones (V1.13), la aprobación de las lecciones (V1.12), el proyecto de Firebase (V1.28) y la prueba final (V1.29).
+Lo que necesita al usuario: los secretos de Cloudflare y la configuración de Access (V1.9), el proyecto de Firebase (V1.28) y la prueba final (V1.29).
 
 ## 4. Fases posteriores al MVP
 
@@ -133,8 +172,16 @@ Sin orden fijo: se ordenan después de usar el MVP (R1).
 |---|---|
 | Acordes en guitarra | `basic-pitch` (S6), medido en los móviles; lecciones de acordes (R-ACORDE) |
 | Bajo | Vista de juego y grado 1 de bajo |
-| Piano | Vista sobre las teclas, MIDI en Android y Windows, micrófono en iOS; grado 1 |
+| Piano | *(rev. 1)* El primer slice se adelanta como **P1** (§2; *rev. 2*: detrás de V5). Queda para después: MIDI en Android y Windows, las dos manos a la vez y el resto del grado 1 |
 | Voz | Curva de altura, afinación (R-VOZ), resultado "desafinada"; grado 1 |
 | Importador | Guitar Pro, MusicXML y MIDI, con grado propuesto, versiones y letra (R-IMP, M10) |
 | Itinerario de conservatorio | El segundo itinerario (P2, R-ITIN) sobre el contenido ya hecho |
 | Grados 2–8 | Contenido por instrumento y grado |
+
+## 5. Cambios
+
+| Fecha | Versión | Cambio |
+|---|---|---|
+| 2026-11-26 | — | Primera versión |
+| 2026-12-03 | rev. 2 (APROBADA) | R9: se acaba antes la guitarra; P1 pasa de justo detrás de V1 a detrás de V5, sigue en el MVP; §1 orden y §2 tabla (la sección P1 no cambia) |
+| 2026-12-02 | rev. 1 (APROBADA) | El piano se adelanta como slice **P1 · Piano por micrófono**, justo después de V1 (spec del piano, PN1–PN6); §1 orden, §2 tabla y sección P1, §4 fila de piano |

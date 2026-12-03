@@ -1,0 +1,29 @@
+{
+  "gtr.g1.l01": {
+    "titulo": "La guitarra y la postura",
+    "explicacion": "Siéntate con la espalda recta y apoya la guitarra en la pierna derecha, como en la postura habitual de la guitarra moderna. Las cuerdas se cuentan de abajo arriba: la 1.ª es la más fina y la 6.ª, la más gruesa. Pulsa la 1.ª cuerda al aire, sin pisar ningún traste, con el pulgar o con una púa, hacia abajo: suena Mi.",
+    "ejercicios": {
+      "gtr.g1.e01": "Mi al aire, en blancas",
+      "gtr.g1.e02": "Mi al aire, en negras",
+      "gtr.g1.e03": "Mi al aire, un poco más rápido"
+    }
+  },
+  "gtr.g1.l02": {
+    "titulo": "Las cuerdas al aire",
+    "explicacion": "La 2.ª cuerda al aire es Si y la 3.ª, Sol. Pulsa cada cuerda sin rozar las de al lado y deja que suene toda su duración.",
+    "ejercicios": {
+      "gtr.g1.e04": "Si al aire, en blancas",
+      "gtr.g1.e05": "Mi y Si, alternando",
+      "gtr.g1.e06": "Las tres cuerdas agudas"
+    }
+  },
+  "gtr.g1.l03": {
+    "titulo": "Mi, Fa y Sol en la primera cuerda",
+    "explicacion": "La cuerda más fina, la 1.ª, al aire es Mi. Pisa el traste 1 con el dedo 1 para Fa y el traste 3 con el dedo 3 para Sol, justo detrás del metal.",
+    "ejercicios": {
+      "gtr.g1.e07": "Las tres notas, despacio",
+      "gtr.g1.e08": "Mi, Fa, Sol y vuelta",
+      "gtr.g1.e09": "Las tres notas, en negras"
+    }
+  }
+}

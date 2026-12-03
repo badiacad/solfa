@@ -1,0 +1,125 @@
+/* Tema de Solfa. Los valores salen de design/tokens.json (U9); theme.test.ts comprueba que coinciden. */
+@import 'tailwindcss';
+@import '@fontsource-variable/eb-garamond/wght.css';
+@import '@fontsource-variable/eb-garamond/wght-italic.css';
+@import '@fontsource-variable/source-sans-3/wght.css';
+
+@theme {
+  /* Colores: light-dark(claro, oscuro) */
+  --color-fondo: light-dark(#F6F1E7, #1A1613);
+  --color-superficie: light-dark(#FFFDF8, #241E1A);
+  --color-borde: light-dark(#E4D9C6, #3D342C);
+  --color-borde-fuerte: light-dark(#DCCFB8, #4A3F36);
+  --color-acento-suave: light-dark(#F1E3D6, #3A2326);
+  --color-texto: light-dark(#2B2420, #F1E9DC);
+  --color-texto-suave: light-dark(#5E544C, #BDB1A2);
+  --color-texto-inactivo: light-dark(#6F655C, #A89C8E);
+  --color-acento: light-dark(#7A1F2B, #B8434F);
+  --color-acento-texto: light-dark(#7A1F2B, #E08A93);
+  --color-sobre-acento: light-dark(#FFFDF8, #FFFDF8);
+  --color-dorado: light-dark(#B08D57, #D9B77E);
+  --color-dorado-texto: light-dark(#7D5F2E, #D9B77E);
+  --color-estrella-vacia: light-dark(#B9A78A, #6B5E52);
+  --color-nota-pasada: light-dark(#C9B3A0, #4A3F36);
+  --color-correcto: light-dark(#2F6B8F, #6FB3D9);
+  --color-sobre-correcto: light-dark(#FFFDF8, #1A1613);
+  --color-aviso: light-dark(#A35A17, #E39A55);
+  --color-sobre-aviso: light-dark(#FFFDF8, #1A1613);
+
+  /* Fuentes incluidas en la app (U3) */
+  --font-titulos: 'EB Garamond Variable', Georgia, serif;
+  --font-interfaz: 'Source Sans 3 Variable', system-ui, sans-serif;
+
+  /* Escala de texto (tamaño / interlineado) */
+  --text-portada: 34px;
+  --text-portada--line-height: 1.1;
+  /* Portada en el PC (maqueta Inicio-PC; docs/ui.md §3.2) */
+  --text-portada-pc: 40px;
+  --text-portada-pc--line-height: 1.1;
+  --text-titulo1: 26px;
+  --text-titulo1--line-height: 1.15;
+  --text-titulo2: 20px;
+  --text-titulo2--line-height: 1.2;
+  --text-cita: 17px;
+  --text-cita--line-height: 1.4;
+  --text-cuerpo: 16px;
+  --text-cuerpo--line-height: 1.5;
+  --text-secundario: 14px;
+  --text-secundario--line-height: 1.4;
+  --text-etiqueta: 12px;
+  /* Nota grande del afinador (P3) y puntuación del resultado (P8): no están en tokens.json porque cada una
+     solo la usa su pantalla. */
+  --text-nota: 96px;
+  --text-nota--line-height: 1;
+  --text-puntuacion: 80px;
+  --text-puntuacion--line-height: 1;
+  --tracking-etiqueta: 0.14em;
+
+  /* Espacios: la escala de tokens (4–48 px) es la de Tailwind con base 4 px */
+  --spacing: 4px;
+  --spacing-tactil: 44px;
+  --spacing-margen-movil: 24px;
+  --spacing-margen-pc: 48px;
+
+  /* Medidas de componentes, tomadas de la maqueta del sistema de diseño */
+  --spacing-boton: 50px;
+  --spacing-selector: 38px;
+  --spacing-selector-relleno: 3px;
+  --spacing-pastilla: 56px;
+  --spacing-icono-fila: 36px;
+  --spacing-barra: 6px;
+
+  /* Navegación (docs/ui.md §5): barra inferior del móvil y menú lateral del PC */
+  --spacing-barra-inferior: 76px;
+  --spacing-menu-lateral: 256px;
+
+  /* Tarjeta "Te espero" de la vista de juego en el móvil (maqueta Juego-Practica): bajo la 1.ª cuerda */
+  --spacing-te-espero: 320px;
+  --spacing-te-espero-arriba: 96px;
+  --spacing-te-espero-izquierda: 192px;
+
+  /* Radios */
+  --radius-boton: 10px;
+  --radius-tarjeta: 14px;
+  /* Radio interior del selector: radio del botón menos su relleno */
+  --radius-selector: calc(var(--radius-boton) - var(--spacing-selector-relleno));
+
+  /* Movimiento (U8) */
+  --ease-solfa: cubic-bezier(0.2, 0, 0, 1);
+  /* Halo del círculo de la calibración (maqueta P2). */
+  --shadow-anillo: 0 0 0 10px color-mix(in srgb, var(--color-dorado) 15%, transparent);
+  --duracion-rapida: 150ms;
+  --duracion-normal: 200ms;
+  --duracion-lenta: 250ms;
+}
+
+/* El tema sigue al dispositivo; data-tema en <html> lo fija (U2). */
+:root {
+  color-scheme: light dark;
+}
+
+:root[data-tema='claro'] {
+  color-scheme: light;
+}
+
+:root[data-tema='oscuro'] {
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: var(--font-interfaz);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}

@@ -1,0 +1,23 @@
+# Dependencias y compilación
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Resultados de Playwright
+test-results/
+playwright-report/
+
+# Configuración local y secretos
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs
+*.log
+
+# Sistema y editores
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
