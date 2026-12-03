@@ -6,6 +6,7 @@ import { ESTRELLAS_MAXIMAS, OBJETIVO_ESTRELLAS_POR_DEFECTO } from '../evaluacion
 import type { BaseSolfa } from './base.ts'
 import { idDispositivo } from './dispositivo.ts'
 import { fechaLocal, minutosDe, sumarMinutos } from './estadisticas.ts'
+import { actualizarPuntosDebiles } from './puntosDebiles.ts'
 import type { Instrumento, Intento, Leccion, Modo, ProgresoElemento, ResultadoDeNota } from './esquema.ts'
 
 /**
@@ -200,11 +201,12 @@ export async function guardarIntento(
   const intento = intentoDe(nuevo, crearId(), await idDispositivo(base))
   const ahoraIso = ahora.toISOString()
 
-  const tablas = [base.intentos, base.detalleIntentos, base.progresoElementos, base.progresoLecciones, base.lecciones, base.estadisticasDia]
+  const tablas = [base.intentos, base.detalleIntentos, base.progresoElementos, base.progresoLecciones, base.lecciones, base.estadisticasDia, base.elementos, base.listasNotas, base.puntosDebiles]
   return base.transaction('rw', tablas, async () => {
     await base.intentos.add(intento)
     await base.detalleIntentos.add({ intento: intento.id, inicio: intento.inicio, notas: nuevo.notas.map(copiaDeNota) })
     await sumarMinutos(base, fechaLocal(nuevo.inicio), intento.dispositivo, minutosDe(intento.duracionMs))
+    await actualizarPuntosDebiles(base, nuevo.instrumento)
 
     const lecciones = await leccionesDe(base, nuevo)
     const objetivo = objetivoDe(lecciones)

@@ -294,4 +294,50 @@ describe('guardarIntento (M4)', () => {
       expect(await base.estadisticasDia.count()).toBe(0)
     })
   })
+
+  describe('puntos débiles (R-STAT-3)', () => {
+    async function baseConEjercicio(): Promise<BaseSolfa> {
+      const base = baseDePrueba()
+      await base.listasNotas.add({ id: 'l1', tempo: [], compas: [], notas: [{ i: 3, midi: 65, inicio: 0, duracion: 1, compas: 2, cuerda: 1, traste: 1 }] })
+      await base.elementos.add({ id: 'e1', paquete: 'gtr.g1', instrumento: 'gtr', grado: 1, tipo: 'ejercicio', listaNotas: 'l1' })
+      return base
+    }
+
+    it('al guardar el tercer fallo de la misma nota aparece el punto débil', async () => {
+      const base = await baseConEjercicio()
+      await guardarIntento(base, practica('e1'), AHORA, crearId)
+      await guardarIntento(base, practica('e1'), AHORA, crearId)
+      expect(await base.puntosDebiles.count()).toBe(0)
+
+      await guardarIntento(base, practica('e1'), AHORA, crearId)
+      expect(await base.puntosDebiles.toArray()).toEqual([
+        { id: 'gtr.nota.c1t1', instrumento: 'gtr', tipo: 'nota', elemento: 'c1t1', veces: 3, ultimaVez: INICIO.toISOString() },
+      ])
+    })
+
+    it('una única práctica que repite la misma nota 3 veces no es punto débil', async () => {
+      const base = await baseConEjercicio()
+      const fallo = practica('e1').notas[0]
+      await guardarIntento(base, practica('e1', { notas: [fallo, fallo, fallo] }), AHORA, crearId)
+      expect(await base.puntosDebiles.count()).toBe(0)
+    })
+
+    it('el ritmo no puntúa en una actuación con calibracionMs null', async () => {
+      const base = await baseConEjercicio()
+      const tarde = { i: 3, tono: 'correcta' as const, ritmo: 'atrasada' as const, compas: 2 }
+      for (let k = 0; k < 3; k++) {
+        await guardarIntento(base, actuacion('e1', puntuacion(100, 3, false), { calibracionMs: null, notas: [tarde] }), AHORA, crearId)
+      }
+      expect(await base.puntosDebiles.count()).toBe(0)
+    })
+
+    it('si falla el guardado no cambian los puntos débiles (transacción)', async () => {
+      const base = await baseConEjercicio()
+      await base.puntosDebiles.add({ id: 'gtr.nota.viejo', instrumento: 'gtr', tipo: 'nota', elemento: 'viejo', veces: 3, ultimaVez: 'z' })
+      vi.spyOn(base.progresoLecciones, 'bulkPut').mockRejectedValueOnce(new Error('fallo de prueba'))
+
+      await expect(guardarIntento(base, actuacion('e1', puntuacion(99, 3)), AHORA, crearId)).rejects.toThrow('fallo de prueba')
+      expect((await base.puntosDebiles.toArray()).map((p) => p.id)).toEqual(['gtr.nota.viejo'])
+    })
+  })
 })
