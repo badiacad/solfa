@@ -115,6 +115,7 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
   - **V3-D10:** tabla local `puntosDebilesOtros` para los de otros dispositivos.
   - **V3-D12:** la escritura se parte en lotes (500 operaciones, 9 MiB) sin atomicidad entre lotes: las fusiones son idempotentes y la siguiente sincronización converge. Un `red` no garantiza que la escritura no se aplicara: se reintenta siempre con el estado fusionado completo.
   - Lectura de estadísticas: los 120 meses más recientes (`id >= mes mínimo`, porque Firestore no admite orden descendente por id).
+- **V3-D13 (decidida por ti, 2026-12-03):** los puntos débiles de otros dispositivos no caducan: se muestran todos juntos (M6) y gana el que más veces se repite.
 - **Para V3.7b:** si falla la lectura local, la sincronización aborta (nunca sube una lista vacía por error).
 - **Siguiente paso:** V3.7b (sincronizar), luego V3.8a y V3.8b.
 
