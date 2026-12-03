@@ -25,5 +25,32 @@
       "gtr.g1.e08": "E, F, G and back",
       "gtr.g1.e09": "The three notes, in quarter notes"
     }
+  },
+  "gtr.g1.l04": {
+    "titulo": "B, C and D on the 2nd string",
+    "explicacion": "On the 2nd string, B is the open string. Press fret 1 with finger 1 for C and fret 3 with finger 3 for D, just behind the metal fret wire.",
+    "ejercicios": {
+      "gtr.g1.e10": "The three notes, slowly",
+      "gtr.g1.e11": "B, C, D and back",
+      "gtr.g1.e12": "The three notes, in quarter notes"
+    }
+  },
+  "gtr.g1.l05": {
+    "titulo": "The whole note and the first two strings",
+    "explicacion": "A whole note lasts 4 beats: play once and let it ring for a full bar. Practise on the 1st and 2nd strings, which you already know: E, F and G, and B, C and D.",
+    "ejercicios": {
+      "gtr.g1.e13": "E and B, in whole notes",
+      "gtr.g1.e14": "A melody with six notes",
+      "gtr.g1.e15": "The same melody, in quarter and half notes"
+    }
+  },
+  "gtr.g1.l06": {
+    "titulo": "G and A on the 3rd string",
+    "explicacion": "The open 3rd string is G. Press fret 2 with finger 2 for A, just behind the metal fret wire, and play only that string.",
+    "ejercicios": {
+      "gtr.g1.e16": "G and A, alternating",
+      "gtr.g1.e17": "G, A and B",
+      "gtr.g1.e18": "From the 3rd to the 1st string"
+    }
   }
 }

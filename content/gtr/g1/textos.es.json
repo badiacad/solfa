@@ -25,5 +25,32 @@
       "gtr.g1.e08": "Mi, Fa, Sol y vuelta",
       "gtr.g1.e09": "Las tres notas, en negras"
     }
+  },
+  "gtr.g1.l04": {
+    "titulo": "Si, Do y Re en la 2.ª cuerda",
+    "explicacion": "En la 2.ª cuerda, Si es la cuerda al aire. Pisa el traste 1 con el dedo 1 para Do y el traste 3 con el dedo 3 para Re, justo detrás del metal.",
+    "ejercicios": {
+      "gtr.g1.e10": "Las tres notas, despacio",
+      "gtr.g1.e11": "Si, Do, Re y vuelta",
+      "gtr.g1.e12": "Las tres notas, en negras"
+    }
+  },
+  "gtr.g1.l05": {
+    "titulo": "La redonda y las dos primeras cuerdas",
+    "explicacion": "La redonda dura 4 pulsos: pulsa una vez y deja sonar un compás entero. Practica con la 1.ª y la 2.ª cuerda, que ya conoces: Mi, Fa y Sol, y Si, Do y Re.",
+    "ejercicios": {
+      "gtr.g1.e13": "Mi y Si, en redondas",
+      "gtr.g1.e14": "Una melodía con seis notas",
+      "gtr.g1.e15": "La misma melodía, en negras y blancas"
+    }
+  },
+  "gtr.g1.l06": {
+    "titulo": "Sol y La en la 3.ª cuerda",
+    "explicacion": "La 3.ª cuerda al aire es Sol. Pisa el traste 2 con el dedo 2 para La, justo detrás del metal, y pulsa solo esa cuerda.",
+    "ejercicios": {
+      "gtr.g1.e16": "Sol y La, alternando",
+      "gtr.g1.e17": "Sol, La y Si",
+      "gtr.g1.e18": "De la 3.ª a la 1.ª cuerda"
+    }
   }
 }

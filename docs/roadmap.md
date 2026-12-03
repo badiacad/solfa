@@ -172,10 +172,10 @@ Rama de todos: `feat/V2-grado1-guitarra`, un commit por troceo. Temario propuest
 
 | ID | Tarea | Depende de | Estado | Verificación |
 |---|---|---|---|---|
-| V2.1 | Contenido: lecciones 4–6 (2.ª y 3.ª cuerdas, redonda) en `content/gtr/g1/` con textos en español | V1 | pendiente | Unitarios del catálogo (IDs, listas válidas) en verde |
-| V2.2 | Contenido: lecciones 7–9 (tres cuerdas agudas, 3/4 y blanca con puntillo, 4.ª cuerda) | V2.1 | pendiente | Unitarios del catálogo en verde; el 3/4 genera compases de 3 pulsos |
+| V2.1 | Contenido: lecciones 4–6 (2.ª y 3.ª cuerdas, redonda) en `content/gtr/g1/` con textos en es, ca y en | V1 | hecho | 753 unitarios y 118 e2e (tres navegadores) en verde |
+| V2.2 | Contenido: lecciones 7–9 (tres cuerdas agudas, 3/4 y blanca con puntillo, 4.ª cuerda); arreglos de la revisión de V2.1 (texto de e14/e15, `repetir(1)`, tests por lección y de figuras) | V2.1 | pendiente | Unitarios del catálogo en verde; el 3/4 genera compases de 3 pulsos |
 | V2.3 | Contenido: lecciones 10–12 (5.ª y 6.ª cuerdas, escala de Do mayor) y la prueba de nivel `gtr.g1.prueba` | V2.2 | pendiente | Unitarios del catálogo en verde; notas graves dentro de `HZ_MINIMO` |
-| V2.4 | Traducción a catalán e inglés de las lecciones 4–12 | V2.3 | pendiente | Test de paridad de claves de textos en verde |
+| ~~V2.4~~ | ~~Traducción a catalán e inglés de las lecciones 4–12~~: va dentro de V2.1–V2.3, porque el test de textos exige los tres idiomas a la vez (R4) | — | hecho dentro de V2.1–V2.3 | — |
 | V2.5 | Tablas `estadisticasDia` y `puntosDebiles` (esquema Dexie v2) | V1 | pendiente | Unitarios de la base: migración de v1 a v2 sin perder datos |
 | V2.6 | Tiempo de práctica (R-STAT-1): sumar minutos solo con un ejercicio en marcha | V2.5 | pendiente | Unitarios con reloj inyectable |
 | V2.7 | Objetivo de hoy y racha en Inicio con datos reales (R-STAT-2, medianoche del dispositivo) | V2.6 | pendiente | Unitarios de la racha (días seguidos, cambio de día) y e2e de Inicio |

@@ -25,5 +25,32 @@
       "gtr.g1.e08": "Mi, Fa, Sol i tornada",
       "gtr.g1.e09": "Les tres notes, en negres"
     }
+  },
+  "gtr.g1.l04": {
+    "titulo": "Si, Do i Re a la 2a corda",
+    "explicacion": "A la 2a corda, Si és la corda a l'aire. Prem el trast 1 amb el dit 1 per a Do i el trast 3 amb el dit 3 per a Re, just darrere del metall.",
+    "ejercicios": {
+      "gtr.g1.e10": "Les tres notes, a poc a poc",
+      "gtr.g1.e11": "Si, Do, Re i tornada",
+      "gtr.g1.e12": "Les tres notes, en negres"
+    }
+  },
+  "gtr.g1.l05": {
+    "titulo": "La rodona i les dues primeres cordes",
+    "explicacion": "La rodona dura 4 pulsacions: toca una vegada i deixa sonar un compàs sencer. Practica amb la 1a i la 2a corda, que ja coneixes: Mi, Fa i Sol, i Si, Do i Re.",
+    "ejercicios": {
+      "gtr.g1.e13": "Mi i Si, en rodones",
+      "gtr.g1.e14": "Una melodia amb sis notes",
+      "gtr.g1.e15": "La mateixa melodia, en negres i blanques"
+    }
+  },
+  "gtr.g1.l06": {
+    "titulo": "Sol i La a la 3a corda",
+    "explicacion": "La 3a corda a l'aire és Sol. Prem el trast 2 amb el dit 2 per a La, just darrere del metall, i toca només aquesta corda.",
+    "ejercicios": {
+      "gtr.g1.e16": "Sol i La, alternant",
+      "gtr.g1.e17": "Sol, La i Si",
+      "gtr.g1.e18": "De la 3a a la 1a corda"
+    }
   }
 }

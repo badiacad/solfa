@@ -19,8 +19,8 @@ describe('catálogo de guitarra · grado 1', () => {
     expect(ids.every((id) => paqueteDe(id) === PAQUETE)).toBe(true)
   })
 
-  it('las lecciones van en orden 1, 2, 3 con objetivo ★★ (R-PROG-2)', () => {
-    expect(LECCIONES.map((leccion) => leccion.orden)).toEqual([1, 2, 3])
+  it('las lecciones van en orden 1 a 6 con objetivo ★★ (R-PROG-2)', () => {
+    expect(LECCIONES.map((leccion) => leccion.orden)).toEqual([1, 2, 3, 4, 5, 6])
     expect(LECCIONES.every((leccion) => leccion.objetivoEstrellas === 2)).toBe(true)
   })
 
