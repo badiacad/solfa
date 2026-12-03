@@ -22,6 +22,9 @@ const FORMAS = {
 
 export type TipoId = keyof typeof FORMAS
 
+/** Elemento de un punto débil: `c<cuerda>t<traste>` (cuerda 1-99, traste 0-99). Una sola fuente para validar y mostrar. */
+export const FORMATO_ELEMENTO_PUNTO_DEBIL = /^c([1-9]\d?)t(0|[1-9]\d?)$/
+
 /** Devuelve qué tipo de identificador es, o `null` si no sigue ninguna forma de la tabla. */
 export function tipoDeId(id: string): TipoId | null {
   if (id.length > LONGITUD_MAXIMA) return null
@@ -35,6 +38,17 @@ export function paqueteDe(id: string): string | null {
   if (tipo === null || tipo === 'obra' || tipo === 'paquete') return null
   const [instrumento, grado] = id.split('.')
   return `${instrumento}.${grado}`
+}
+
+/**
+ * Instrumento al que pertenece un id: el primer segmento en paquetes, lecciones, ejercicios y pruebas,
+ * y el último en las obras (`obra.greensleeves.gtr` → `gtr`). `null` si el id no es del catálogo.
+ */
+export function instrumentoDeId(id: string): string | null {
+  const tipo = tipoDeId(id)
+  if (tipo === null) return null
+  const segmentos = id.split('.')
+  return (tipo === 'obra' ? segmentos.at(-1) : segmentos[0]) ?? null
 }
 
 /**

@@ -43,7 +43,7 @@ const VALIDOS: Record<ClaveAjuste, readonly unknown[]> = {
 
 const CLAVES = Object.keys(POR_DEFECTO) as ClaveAjuste[]
 
-function esValido(clave: string, valor: unknown): boolean {
+export function esValido(clave: string, valor: unknown): boolean {
   return Object.hasOwn(VALIDOS, clave) && VALIDOS[clave as ClaveAjuste].includes(valor)
 }
 
