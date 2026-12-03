@@ -40,7 +40,7 @@
     "explicacion": "La redonda dura 4 pulsos: pulsa una vez y deja sonar un compás entero. Practica con la 1.ª y la 2.ª cuerda, que ya conoces: Mi, Fa y Sol, y Si, Do y Re.",
     "ejercicios": {
       "gtr.g1.e13": "Mi y Si, en redondas",
-      "gtr.g1.e14": "Una melodía con seis notas",
+      "gtr.g1.e14": "Una melodía con seis notas distintas",
       "gtr.g1.e15": "La misma melodía, en negras y blancas"
     }
   },
@@ -51,6 +51,33 @@
       "gtr.g1.e16": "Sol y La, alternando",
       "gtr.g1.e17": "Sol, La y Si",
       "gtr.g1.e18": "De la 3.ª a la 1.ª cuerda"
+    }
+  },
+  "gtr.g1.l07": {
+    "titulo": "Melodías en las tres cuerdas agudas",
+    "explicacion": "Ya conoces las notas de las tres cuerdas agudas. Ahora las unes en una escala: Sol (3.ª cuerda al aire), La (3.ª, traste 2, dedo 2), Si (2.ª al aire), Do (2.ª, traste 1, dedo 1), Re (2.ª, traste 3, dedo 3), Mi (1.ª al aire), Fa (1.ª, traste 1, dedo 1) y Sol (1.ª, traste 3, dedo 3). Pisa justo detrás del metal y levanta el dedo al cambiar de cuerda.",
+    "ejercicios": {
+      "gtr.g1.e19": "Escala de Sol a Sol, subiendo",
+      "gtr.g1.e20": "Escala de Sol a Sol, bajando",
+      "gtr.g1.e21": "Una melodía con las tres cuerdas"
+    }
+  },
+  "gtr.g1.l08": {
+    "titulo": "El compás de 3/4",
+    "explicacion": "En el compás de 3/4 hay 3 pulsos en cada compás: cuenta «1, 2, 3» y acentúa el primero, como en un vals. La blanca con puntillo dura 3 pulsos: pulsa una vez y deja sonar el compás entero. Usa las cuerdas al aire: Mi (1.ª), Si (2.ª) y Sol (3.ª).",
+    "ejercicios": {
+      "gtr.g1.e22": "Mi en blancas con puntillo",
+      "gtr.g1.e23": "Un vals con Mi, Sol y Si",
+      "gtr.g1.e24": "Un vals con las tres cuerdas agudas"
+    }
+  },
+  "gtr.g1.l09": {
+    "titulo": "Re, Mi y Fa en la 4.ª cuerda",
+    "explicacion": "La 4.ª cuerda al aire es Re. Pisa el traste 2 con el dedo 2 para Mi y el traste 3 con el dedo 3 para Fa, justo detrás del metal, y pulsa solo esa cuerda.",
+    "ejercicios": {
+      "gtr.g1.e25": "Las tres notas, despacio",
+      "gtr.g1.e26": "Re, Mi, Fa y vuelta",
+      "gtr.g1.e27": "De la 4.ª a la 3.ª cuerda"
     }
   }
 }

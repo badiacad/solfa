@@ -40,7 +40,7 @@
     "explicacion": "La rodona dura 4 pulsacions: toca una vegada i deixa sonar un compàs sencer. Practica amb la 1a i la 2a corda, que ja coneixes: Mi, Fa i Sol, i Si, Do i Re.",
     "ejercicios": {
       "gtr.g1.e13": "Mi i Si, en rodones",
-      "gtr.g1.e14": "Una melodia amb sis notes",
+      "gtr.g1.e14": "Una melodia amb sis notes diferents",
       "gtr.g1.e15": "La mateixa melodia, en negres i blanques"
     }
   },
@@ -51,6 +51,33 @@
       "gtr.g1.e16": "Sol i La, alternant",
       "gtr.g1.e17": "Sol, La i Si",
       "gtr.g1.e18": "De la 3a a la 1a corda"
+    }
+  },
+  "gtr.g1.l07": {
+    "titulo": "Melodies a les tres cordes agudes",
+    "explicacion": "Ja coneixes les notes de les tres cordes agudes. Ara les uneixes en una escala: Sol (3a corda a l'aire), La (3a, trast 2, dit 2), Si (2a a l'aire), Do (2a, trast 1, dit 1), Re (2a, trast 3, dit 3), Mi (1a a l'aire), Fa (1a, trast 1, dit 1) i Sol (1a, trast 3, dit 3). Prem just darrere del metall i aixeca el dit en canviar de corda.",
+    "ejercicios": {
+      "gtr.g1.e19": "Escala de Sol a Sol, pujant",
+      "gtr.g1.e20": "Escala de Sol a Sol, baixant",
+      "gtr.g1.e21": "Una melodia amb les tres cordes"
+    }
+  },
+  "gtr.g1.l08": {
+    "titulo": "El compàs de 3/4",
+    "explicacion": "En el compàs de 3/4 hi ha 3 pulsacions a cada compàs: compta «1, 2, 3» i accentua la primera, com en un vals. La blanca amb puntet dura 3 pulsacions: toca una vegada i deixa sonar el compàs sencer. Fes servir les cordes a l'aire: Mi (1a), Si (2a) i Sol (3a).",
+    "ejercicios": {
+      "gtr.g1.e22": "Mi en blanques amb puntet",
+      "gtr.g1.e23": "Un vals amb Mi, Sol i Si",
+      "gtr.g1.e24": "Un vals amb les tres cordes agudes"
+    }
+  },
+  "gtr.g1.l09": {
+    "titulo": "Re, Mi i Fa a la 4a corda",
+    "explicacion": "La 4a corda a l'aire és Re. Prem el trast 2 amb el dit 2 per a Mi i el trast 3 amb el dit 3 per a Fa, just darrere del metall, i toca només aquesta corda.",
+    "ejercicios": {
+      "gtr.g1.e25": "Les tres notes, a poc a poc",
+      "gtr.g1.e26": "Re, Mi, Fa i tornada",
+      "gtr.g1.e27": "De la 4a a la 3a corda"
     }
   }
 }

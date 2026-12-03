@@ -40,7 +40,7 @@
     "explicacion": "A whole note lasts 4 beats: play once and let it ring for a full bar. Practise on the 1st and 2nd strings, which you already know: E, F and G, and B, C and D.",
     "ejercicios": {
       "gtr.g1.e13": "E and B, in whole notes",
-      "gtr.g1.e14": "A melody with six notes",
+      "gtr.g1.e14": "A melody with six different notes",
       "gtr.g1.e15": "The same melody, in quarter and half notes"
     }
   },
@@ -51,6 +51,33 @@
       "gtr.g1.e16": "G and A, alternating",
       "gtr.g1.e17": "G, A and B",
       "gtr.g1.e18": "From the 3rd to the 1st string"
+    }
+  },
+  "gtr.g1.l07": {
+    "titulo": "Melodies on the three high strings",
+    "explicacion": "You already know the notes on the three high strings. Now you join them into a scale: G (open 3rd string), A (3rd string, fret 2, finger 2), B (open 2nd string), C (2nd string, fret 1, finger 1), D (2nd string, fret 3, finger 3), E (open 1st string), F (1st string, fret 1, finger 1) and G (1st string, fret 3, finger 3). Press just behind the metal fret wire and lift your finger when you change string.",
+    "ejercicios": {
+      "gtr.g1.e19": "Scale from G to G, going up",
+      "gtr.g1.e20": "Scale from G to G, going down",
+      "gtr.g1.e21": "A melody on the three strings"
+    }
+  },
+  "gtr.g1.l08": {
+    "titulo": "The 3/4 time signature",
+    "explicacion": "In 3/4 time there are 3 beats in every bar: count «1, 2, 3» and stress the first one, like in a waltz. The dotted half note lasts 3 beats: play once and let it ring for the whole bar. Use the open strings: E (1st), B (2nd) and G (3rd).",
+    "ejercicios": {
+      "gtr.g1.e22": "E in dotted half notes",
+      "gtr.g1.e23": "A waltz with E, G and B",
+      "gtr.g1.e24": "A waltz on the three high strings"
+    }
+  },
+  "gtr.g1.l09": {
+    "titulo": "D, E and F on the 4th string",
+    "explicacion": "The open 4th string is D. Press fret 2 with finger 2 for E and fret 3 with finger 3 for F, just behind the metal fret wire, and play only that string.",
+    "ejercicios": {
+      "gtr.g1.e25": "The three notes, slowly",
+      "gtr.g1.e26": "D, E, F and back",
+      "gtr.g1.e27": "From the 4th to the 3rd string"
     }
   }
 }
