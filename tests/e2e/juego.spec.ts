@@ -100,7 +100,7 @@ test.describe('vista de juego en práctica', () => {
     await expect(page.getByText('Lección superada')).toBeVisible()
 
     await page.goto('/#/temario')
-    await expect(page.getByText('1 de 3 lecciones superadas')).toBeVisible()
+    await expect(page.getByText('1 de 12 lecciones superadas')).toBeVisible()
     await expect(page.getByRole('link', { name: /Lección 2 · en curso.*Las cuerdas al aire/ })).toBeVisible()
   })
 

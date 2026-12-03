@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { hashDe, hashDeJuego, hashDeLeccion, pantallaDeHash, PANTALLA_INICIAL, PANTALLAS, rutaDeHash, seccionDe } from './rutas.ts'
+import {
+  hashDe,
+  hashDeJuego,
+  hashDeJuegoPrueba,
+  hashDeLeccion,
+  hashDePrueba,
+  pantallaDeHash,
+  PANTALLA_INICIAL,
+  PANTALLAS,
+  rutaDeHash,
+  seccionDe,
+} from './rutas.ts'
 
 describe('rutas', () => {
   it.each([
@@ -15,7 +26,7 @@ describe('rutas', () => {
     expect(pantallaDeHash(hash)).toBe(pantalla)
   })
 
-  it.each(PANTALLAS.filter((pantalla) => pantalla !== 'leccion' && pantalla !== 'juego'))('hashDe y pantallaDeHash son inversas para %s', (pantalla) => {
+  it.each(PANTALLAS.filter((pantalla) => pantalla !== 'leccion' && pantalla !== 'prueba' && pantalla !== 'juego'))('hashDe y pantallaDeHash son inversas para %s', (pantalla) => {
     expect(pantallaDeHash(hashDe(pantalla))).toBe(pantalla)
   })
 
@@ -38,8 +49,25 @@ describe('rutas', () => {
     expect(rutaDeHash('#/juego/gtr.g1.e02/otro')).toEqual({ pantalla: 'juego', ejercicio: 'gtr.g1.e02' })
   })
 
-  it('una lección se marca en el menú como temario', () => {
+  it('la prueba de nivel lleva su id', () => {
+    expect(rutaDeHash(hashDePrueba('gtr.g1.prueba'))).toEqual({ pantalla: 'prueba', prueba: 'gtr.g1.prueba' })
+  })
+
+  it.each(['#/prueba', '#/prueba/no-es-un-id', '#/prueba/gtr.g1.l03', '#/prueba/gtr.g1.e01'])(
+    'una prueba sin id válido (%s) lleva al temario',
+    (hash) => {
+      expect(rutaDeHash(hash)).toEqual({ pantalla: 'temario' })
+    },
+  )
+
+  it('un ejercicio de la prueba se abre en actuación y en modo prueba', () => {
+    expect(rutaDeHash(hashDeJuegoPrueba('gtr.g1.e09'))).toEqual({ pantalla: 'juego', ejercicio: 'gtr.g1.e09', actuacion: true, modoPrueba: true })
+    expect(rutaDeHash('#/juego/gtr.g1.l03/prueba')).toEqual({ pantalla: 'temario' })
+  })
+
+  it('una lección, la prueba y su juego se marcan en el menú como temario', () => {
     expect(seccionDe('leccion')).toBe('temario')
+    expect(seccionDe('prueba')).toBe('temario')
     expect(seccionDe('inicio')).toBe('inicio')
   })
 

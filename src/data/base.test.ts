@@ -1,7 +1,8 @@
 import 'fake-indexeddb/auto'
 import { afterEach, describe, expect, it } from 'vitest'
+import { Dexie } from 'dexie'
 import { crearBase, NOMBRE_BASE, VERSION_ESQUEMA, type BaseSolfa } from './base.ts'
-import { ESQUEMA_V1, type Intento, type Leccion } from './esquema.ts'
+import { ESQUEMA_V1, ESQUEMA_V2, type Intento, type Leccion } from './esquema.ts'
 
 let contador = 0
 const abiertas: BaseSolfa[] = []
@@ -57,7 +58,7 @@ describe('base local', () => {
     expect(base.verno).toBe(VERSION_ESQUEMA)
   })
 
-  it('tiene las tablas del primer slice', async () => {
+  it('tiene las tablas de la versión 2', async () => {
     const base = baseDePrueba()
     await base.open()
 
@@ -76,11 +77,92 @@ describe('base local', () => {
         'paquetes',
         'progresoElementos',
         'progresoLecciones',
+        'pruebasNivel',
+        'estadisticasDia',
+        'puntosDebiles',
       ].sort(),
     )
   })
 
-  it.each(Object.entries(ESQUEMA_V1))('la tabla %s tiene la clave e índices declarados', async (nombre, declarado) => {
+  it('migra de la versión 1 a la 2 sin perder datos y con las tablas nuevas vacías', async () => {
+    contador += 1
+    const nombre = `solfa-prueba-${contador}`
+    const antigua = new Dexie(nombre)
+    antigua.version(1).stores(ESQUEMA_V1)
+    const filas = {
+      paquetes: { id: 'gtr.g1', instrumento: 'gtr', grado: 1, versionContenido: '1', descargadoEn: INICIO, tamanoBytes: 10 },
+      lecciones: leccion,
+      elementos: { id: ELEMENTO, paquete: 'gtr.g1', instrumento: 'gtr', grado: 1, tipo: 'ejercicio', listaNotas: 'ln1' },
+      listasNotas: { id: 'ln1', tempo: [{ pulso: 0, ppm: 80 }], compas: [{ pulso: 0, numerador: 4, denominador: 4 }], notas: [] },
+      archivos: { id: 'ar1', huella: 'abc', formato: 'midi', contenido: new Blob(['x']) },
+      intentos: intento('a', 'actuacion'),
+      detalleIntentos: { intento: 'a', inicio: INICIO, notas: [{ i: 0, tono: 'correcta', ritmo: 'aTiempo', compas: 1 }] },
+      progresoElementos: { elemento: ELEMENTO, instrumento: 'gtr', mejorPuntuacion: 90, mejoresEstrellas: 3, superado: true, cambiadoEn: INICIO },
+      progresoLecciones: { leccion: 'gtr.g1.l01', instrumento: 'gtr', superada: true, superadaEn: INICIO, como: 'leccion' },
+      ajustes: { clave: 'idioma', valor: 'ca', cambiadoEn: INICIO },
+      calibraciones: { dispositivo: 'dispositivo-1', equipoAudio: 'interno', retardoMs: 120, dispersionMs: 5, fecha: INICIO },
+      dispositivo: { id: 'dispositivo-1' },
+    } satisfies Record<keyof typeof ESQUEMA_V1, unknown>
+    const base = crearBase(nombre)
+    abiertas.push(base)
+    try {
+      for (const [tabla, fila] of Object.entries(filas)) await antigua.table(tabla).put(fila)
+      antigua.close()
+
+      await base.open()
+
+      expect(base.verno).toBe(2)
+      for (const [tabla, fila] of Object.entries(filas)) {
+        const guardada = (await base.table(tabla).toArray()) as Record<string, unknown>[]
+        expect(guardada, tabla).toHaveLength(1)
+        if (tabla === 'archivos') {
+          expect(guardada[0], tabla).toMatchObject({ id: 'ar1', huella: 'abc', formato: 'midi' })
+        } else {
+          expect(guardada[0], tabla).toEqual(fila)
+        }
+      }
+      expect(await base.pruebasNivel.count()).toBe(0)
+      expect(await base.estadisticasDia.count()).toBe(0)
+      expect(await base.puntosDebiles.count()).toBe(0)
+    } finally {
+      antigua.close()
+      await Dexie.delete(nombre)
+    }
+  })
+
+  it('guarda los minutos por fecha y dispositivo y los busca por fecha', async () => {
+    const base = baseDePrueba()
+    await base.estadisticasDia.bulkPut([
+      { fecha: '2026-12-03', dispositivo: 'a', minutos: 10 },
+      { fecha: '2026-12-03', dispositivo: 'b', minutos: 5 },
+      { fecha: '2026-12-04', dispositivo: 'a', minutos: 20 },
+    ])
+    await base.estadisticasDia.put({ fecha: '2026-12-03', dispositivo: 'a', minutos: 15 })
+
+    expect(await base.estadisticasDia.get(['2026-12-03', 'a'])).toMatchObject({ minutos: 15 })
+    expect(await base.estadisticasDia.where('fecha').equals('2026-12-03').count()).toBe(2)
+  })
+
+  it('busca puntos débiles por instrumento y pruebas de nivel por instrumento y grado', async () => {
+    const base = baseDePrueba()
+    await base.puntosDebiles.bulkPut([
+      { id: 'gtr.ritmo.gtr.g1.e01', instrumento: 'gtr', tipo: 'ritmo', elemento: ELEMENTO, veces: 3, ultimaVez: INICIO },
+      { id: 'pno.nota.pno.g1.e01', instrumento: 'pno', tipo: 'nota', elemento: 'pno.g1.e01', veces: 1, ultimaVez: INICIO },
+    ])
+    await base.pruebasNivel.put({
+      id: 'gtr.g1.prueba',
+      paquete: 'gtr.g1',
+      instrumento: 'gtr',
+      grado: 1,
+      elementos: [ELEMENTO],
+      objetivoEstrellas: 2,
+    })
+
+    expect((await base.puntosDebiles.where('instrumento').equals('gtr').toArray()).map((p) => p.tipo)).toEqual(['ritmo'])
+    expect(await base.pruebasNivel.where('[instrumento+grado]').equals(['gtr', 1]).count()).toBe(1)
+  })
+
+  it.each(Object.entries(ESQUEMA_V2))('la tabla %s tiene la clave e índices declarados', async (nombre, declarado) => {
     const base = baseDePrueba()
     await base.open()
     const { primKey, indexes } = base.table(nombre).schema

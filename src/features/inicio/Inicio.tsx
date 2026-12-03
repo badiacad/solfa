@@ -1,8 +1,9 @@
+import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { hashDe, hashDeLeccion } from '../../app/rutas.ts'
 import { useTextosLecciones } from '../../contenido/useTextosLecciones.ts'
 import { useAjustes } from '../../data/useAjustes.ts'
-import { EtiquetaSeccion, Estrellas, FilaLista, Tarjeta } from '../../ui/Bloques.tsx'
+import { BarraProgreso, EtiquetaSeccion, Estrellas, FilaLista, Tarjeta } from '../../ui/Bloques.tsx'
 import { Boton } from '../../ui/Boton.tsx'
 import { FOCO, unirClases } from '../../ui/clases.ts'
 import { Icono } from '../../ui/Icono.tsx'
@@ -10,8 +11,16 @@ import type { LeccionEnTemario } from '../temario/resumen.ts'
 import { useTemario } from '../temario/useTemario.ts'
 import { GRADO_ACTUAL, INSTRUMENTO_ACTUAL } from '../../contenido/catalogoActual.ts'
 import { etiquetaEstrellas } from '../../ui/estrellas.ts'
+import { nombreNota } from '../../contenido/notas.ts'
+import { useNombresNotas } from '../../i18n/useNombresNotas.ts'
+import { minutosPorDia, racha } from './racha.ts'
 import { saludoDeHora } from './saludo.ts'
+import { usePuntoDebil } from './usePuntoDebil.ts'
+import { useEstadisticasInicio } from './useEstadisticasInicio.ts'
+
 const TAMANO_ESTRELLA_TARJETA = 18
+const TAMANO_ICONO_FILA = 18
+const TRAZO_ICONO_FILA = 1.8
 
 /** Cabecera del móvil: logotipo y acceso a perfil y ajustes (en el PC están en el menú lateral). */
 function CabeceraMovil() {
@@ -57,13 +66,63 @@ function TarjetaLeccion({ fila, total }: { fila: LeccionEnTemario; total: number
   )
 }
 
+const PORCENTAJE_COMPLETO = 100
+
+/** Minutos de hoy frente al objetivo diario y racha de días seguidos cumpliéndolo (R-STAT-2). */
+export function ObjetivoYRacha({ objetivo, reloj }: { objetivo: number; reloj?: () => Date }) {
+  const { t } = useTranslation()
+  const estadisticas = useEstadisticasInicio(reloj)
+  if (!estadisticas) return null
+
+  const { hoy, filas } = estadisticas
+  const porDia = minutosPorDia(filas)
+  const minutosExactos = porDia.get(hoy) ?? 0
+  const minutosHoy = Math.floor(minutosExactos)
+  const dias = racha(porDia, objetivo, hoy)
+  return (
+    <div className="grid grid-cols-2 gap-3">
+      <Tarjeta className="flex flex-col gap-2 p-4">
+        <span className="text-secundario text-texto-suave">{t('inicio.hoy.etiqueta')}</span>
+        <span className="font-titulos text-titulo1 leading-none">
+          {minutosHoy} <span className="text-secundario text-texto-suave">{t('inicio.hoy.de', { objetivo })}</span>
+        </span>
+        <BarraProgreso porcentaje={(minutosExactos / objetivo) * PORCENTAJE_COMPLETO} etiqueta={t('inicio.hoy.etiqueta')} />
+      </Tarjeta>
+      <Tarjeta className="flex flex-col gap-2 p-4">
+        <span className="text-secundario text-texto-suave">{t('inicio.racha.etiqueta')}</span>
+        <span className="font-titulos text-titulo1 leading-none">
+          {dias} <span className="text-secundario text-texto-suave">{t('inicio.racha.dias', { count: dias })}</span>
+        </span>
+      </Tarjeta>
+    </div>
+  )
+}
+
+/** Fila informativa del punto débil principal (sin enlace: los ejercicios generados llegan en V5). */
+export function FilaPuntoDebil() {
+  const { t } = useTranslation()
+  const nombres = useNombresNotas()
+  const punto = usePuntoDebil()
+  if (!punto) return null
+  return (
+    <FilaLista
+      icono={<Icono nombre="reloj" tamano={TAMANO_ICONO_FILA} trazo={TRAZO_ICONO_FILA} />}
+      titulo={t('inicio.puntoDebil.titulo', { nota: nombreNota(punto.nota, nombres), cuerda: punto.cuerda })}
+      detalle={t(`inicio.puntoDebil.detalle.${punto.tipo}`)}
+    />
+  )
+}
+
 /** P4 · Inicio: saludo, la lección que toca y qué practicar (maquetas `Inicio` e `Inicio-PC`). */
-export function Inicio({ ahora = new Date() }: { ahora?: Date }) {
+export function Inicio({ ahora: ahoraFijo }: { ahora?: Date }) {
   const { t } = useTranslation()
   const ajustes = useAjustes()
   const temario = useTemario()
+  // Mismo origen de hora para el saludo y el bloque de objetivo; estable mientras `ahoraFijo` no cambie.
+  const reloj = useCallback(() => ahoraFijo ?? new Date(), [ahoraFijo])
   if (!ajustes || !temario) return null
 
+  const ahora = reloj()
   const itinerario = ajustes.itinerario ? t(`primerUso.itinerario.${ajustes.itinerario}.nombre`) : ''
   return (
     <section className="flex flex-col gap-5 lg:max-w-3xl">
@@ -83,15 +142,18 @@ export function Inicio({ ahora = new Date() }: { ahora?: Date }) {
         </Tarjeta>
       )}
 
+      <ObjetivoYRacha objetivo={ajustes.objetivoDiario} reloj={reloj} />
+
       <section className="flex flex-col">
         <h2 className="mt-0 mb-1.5 font-titulos text-titulo2 font-medium">{t('inicio.paraPracticar')}</h2>
         <a href={hashDe('herramientas')} className={unirClases('no-underline', FOCO)}>
           <FilaLista
-            icono={<Icono nombre="herramientas" tamano={18} trazo={1.8} />}
+            icono={<Icono nombre="herramientas" tamano={TAMANO_ICONO_FILA} trazo={TRAZO_ICONO_FILA} />}
             titulo={t('inicio.afinar.titulo')}
             detalle={t('inicio.afinar.detalle')}
           />
         </a>
+        <FilaPuntoDebil />
       </section>
     </section>
   )

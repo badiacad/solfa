@@ -1,8 +1,8 @@
 /**
- * Tablas de Dexie del primer slice (docs/domain-model.md §4 y §9).
- * `progresoLecciones` se adelanta a V1 porque el primer slice incluye el desbloqueo de lecciones (R3).
- * Llegan en sus slices: `pruebasNivel` (V2), importadas y generados, estadísticas por día,
- * puntos débiles y sincronización.
+ * Tablas de Dexie (docs/domain-model.md §4 y §9).
+ * `progresoLecciones` se adelantó a V1 porque el primer slice incluye el desbloqueo de lecciones (R3).
+ * La versión 2 añade `pruebasNivel`, `estadisticasDia` y `puntosDebiles`.
+ * Llegan en sus slices: importadas y generados, y sincronización.
  */
 
 export type Instrumento = 'gtr' | 'baj' | 'pno' | 'voz'
@@ -33,6 +33,17 @@ export interface Leccion {
   claveTitulo: string // clave i18n
   objetivoEstrellas: number // R-PROG-2
   elementos: string[] // ejercicios y obras, en orden
+}
+
+/** Prueba de nivel de un grado (R-PROG-3). */
+export interface PruebaNivel {
+  id: string // gtr.g1.prueba
+  paquete: string
+  instrumento: Instrumento
+  grado: number
+  curso?: Curso
+  elementos: string[] // ejercicios de la prueba
+  objetivoEstrellas: number
 }
 
 export interface Elemento {
@@ -143,6 +154,25 @@ export interface ProgresoLeccion {
   como?: 'leccion' | 'prueba'
 }
 
+/** Minutos de práctica de un dispositivo en un día (R-STAT-1). */
+export interface EstadisticaDia {
+  fecha: string // AAAA-MM-DD
+  dispositivo: string
+  minutos: number
+}
+
+/** Tipos de fallo de los puntos débiles (R-STAT-3). */
+export type TipoFallo = 'nota' | 'octava' | 'ritmo' | 'afinacion' | 'tecnica'
+
+export interface PuntoDebil {
+  id: string // instrumento.tipo.elemento
+  instrumento: Instrumento
+  tipo: TipoFallo
+  elemento: string
+  veces: number // en las últimas 5 sesiones
+  ultimaVez: string // ISO 8601
+}
+
 // ---- Ajustes y estado (§4.4) ----
 
 export interface Ajuste {
@@ -177,4 +207,12 @@ export const ESQUEMA_V1 = {
   ajustes: 'clave',
   calibraciones: '[dispositivo+equipoAudio]',
   dispositivo: 'id',
+} as const
+
+/** Versión 2: añade las tablas de V2 sin tocar las de la versión 1. */
+export const ESQUEMA_V2 = {
+  ...ESQUEMA_V1,
+  pruebasNivel: 'id, [instrumento+grado], curso',
+  estadisticasDia: '[fecha+dispositivo], fecha',
+  puntosDebiles: 'id, instrumento',
 } as const

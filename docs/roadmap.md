@@ -24,8 +24,8 @@
 
 | # | Slice | Rama | Depende de | Estado |
 |---|---|---|---|---|
-| V1 | Guitarra, notas sueltas | `feat/V1-guitarra-notas` | — | en curso |
-| V2 | Grado 1 de guitarra completo | `feat/V2-grado1-guitarra` | V1 | pendiente |
+| V1 | Guitarra, notas sueltas | `feat/V1-guitarra-notas` | — | hecho (PR badiacad/solfa#7, fusionada el 2026-12-03) |
+| V2 | Grado 1 de guitarra completo | `feat/V2-grado1-guitarra` | V1 | en curso |
 | V3 | Progreso en la nube | `feat/V3-nube` | V1 | pendiente |
 | V4 | Partitura, tablatura y repertorio | `feat/V4-partitura-repertorio` | V2 | pendiente |
 | V5 | Herramientas y estadísticas | `feat/V5-herramientas` | V2 | pendiente |
@@ -163,6 +163,25 @@ Cada troceo tiene un objetivo y toca 1–3 ficheros o 1–2 comandos. Rama de to
 | V1.29 | Prueba del slice en los dispositivos (§2, V1) y ajuste de los valores iniciales de `business-logic.md` si hace falta | Todos | hecho (2026-12-03) | Las 10 comprobaciones de la prueba de V1, hechas por el usuario: móvil, PC e iPhone, todo bien |
 
 Lo que necesita al usuario: los secretos de Cloudflare y la configuración de Access (V1.9), el proyecto de Firebase (V1.28) y la prueba final (V1.29).
+
+### Troceado de V2
+
+Rama de todos: `feat/V2-grado1-guitarra`, un commit por troceo. Temario propuesto en `docs/specs/temario-guitarra-g1.md` (R6: lo apruebas antes de cerrar V2). La prueba de nivel es del grado entero (V2-D1, R-PROG-3).
+
+**En paralelo** (cuando se cumplen sus dependencias): el contenido (V2.1–V2.4) y las estadísticas (V2.5–V2.8) no se tocan entre sí.
+
+| ID | Tarea | Depende de | Estado | Verificación |
+|---|---|---|---|---|
+| V2.1 | Contenido: lecciones 4–6 (2.ª y 3.ª cuerdas, redonda) en `content/gtr/g1/` con textos en es, ca y en | V1 | hecho | 753 unitarios y 118 e2e (tres navegadores) en verde |
+| V2.2 | Contenido: lecciones 7–9 (tres cuerdas agudas, 3/4 y blanca con puntillo, 4.ª cuerda); arreglos de la revisión de V2.1 (texto de e14/e15, `repetir(1)`, tests por lección y de figuras) | V2.1 | hecho | 774 unitarios y 118 e2e (tres navegadores) en verde |
+| V2.3 | Contenido: lecciones 10–12 (5.ª y 6.ª cuerdas, escala de Do mayor); arreglos de los tests del catálogo de la revisión de V2.2 | V2.2 | hecho | 795 unitarios y 118 e2e (tres navegadores) en verde |
+| ~~V2.4~~ | ~~Traducción a catalán e inglés de las lecciones 4–12~~: va dentro de V2.1–V2.3, porque el test de textos exige los tres idiomas a la vez (R4) | — | hecho dentro de V2.1–V2.3 | — |
+| V2.5 | Tablas `pruebasNivel`, `estadisticasDia` y `puntosDebiles` (esquema Dexie v2) | V1 | hecho | 801 unitarios (con la migración de v1 a v2) y 118 e2e en verde |
+| V2.6 | Tiempo de práctica (R-STAT-1): sumar minutos solo con un ejercicio en marcha | V2.5 | hecho | 815 unitarios y 118 e2e en verde |
+| V2.7 | Objetivo de hoy y racha en Inicio con datos reales (R-STAT-2, medianoche del dispositivo) | V2.6 | hecho | 841 unitarios y 121 e2e en verde; tres rondas de corrección |
+| V2.8 | Punto débil (R-STAT-3) calculado de los intentos (V2.8a) y mostrado en Inicio («Para practicar», V2.8b) | V2.5 | hecho | 869 unitarios y 121 e2e en verde |
+| V2.9 | Prueba de nivel del grado 1 (R-PROG-3): la prueba `gtr.g1.prueba` en el paquete, enlace en el Temario, sus ejercicios en actuación y superar todas las lecciones (V2.9a datos y regla; V2.9b pantalla y juego en modo prueba) | V2.3, V2.5 | hecho | 892 unitarios y 127 e2e en verde |
+| V2.10 | Prueba del slice en el móvil (§2, V2) y aprobación del temario (R6) | Todos | hecho | Prueba en el móvil OK y temario APROBADO (2026-12-03) |
 
 ## 4. Fases posteriores al MVP
 

@@ -14,6 +14,15 @@ test.describe('inicio (P4)', () => {
     await expect(page).toHaveURL(/#\/leccion\/gtr\.g1\.l01$/)
   })
 
+  test('sin datos, el objetivo de hoy y la racha están a cero', async ({ page }) => {
+    await abrirApp(page)
+
+    await expect(page.getByText('Objetivo de hoy')).toBeVisible()
+    await expect(page.getByText('0 de 15 min', { exact: true })).toBeVisible()
+    await expect(page.getByText('Racha')).toBeVisible()
+    await expect(page.getByText('0 días', { exact: true })).toBeVisible()
+  })
+
   test('en el móvil, el botón de perfil abre ajustes', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await abrirApp(page)

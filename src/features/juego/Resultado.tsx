@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { hashDeJuego, hashDeLeccion } from '../../app/rutas.ts'
+import { hashDeJuego } from '../../app/rutas.ts'
 import { PORCENTAJE } from '../../comun/numeros.ts'
 import type { Puntuacion } from '../../evaluacion/puntuacion.ts'
 import { ESTRELLAS_MAXIMAS, PESOS_INSTRUMENTO, UMBRALES_ESTRELLAS } from '../../evaluacion/reglas.ts'
@@ -8,7 +8,7 @@ import { BarraProgreso, Estrellas, Tarjeta } from '../../ui/Bloques.tsx'
 import { Boton } from '../../ui/Boton.tsx'
 import { etiquetaEstrellas } from '../../ui/estrellas.ts'
 import { Icono } from '../../ui/Icono.tsx'
-import { CabeceraCierre, EnlaceCalibrar, IconoCategoria } from './Comunes.tsx'
+import { CabeceraCierre, claveDeSalida, EnlaceCalibrar, hashDeSalida, IconoCategoria } from './Comunes.tsx'
 import type { FinalActuacion } from './useActuacion.ts'
 import type { DatosEjercicio } from './useEjercicio.ts'
 
@@ -111,12 +111,14 @@ function Acciones({ datos, conseguido, alRepetir }: { datos: DatosEjercicio; con
       {t('juego.repetir')}
     </Boton>
   )
+  // Desde la prueba de nivel no hay «siguiente ejercicio» de la lección: se vuelve a la prueba.
+  const siguiente = conseguido && !datos.pruebaId ? datos.siguiente : undefined
   const seguir = (
     <Boton asChild variante={conseguido ? 'principal' : 'secundario'}>
-      {conseguido && datos.siguiente ? (
-        <a href={hashDeJuego(datos.siguiente, true)}>{t('resultado.siguiente', { numero: datos.numero + 1 })}</a>
+      {siguiente ? (
+        <a href={hashDeJuego(siguiente, true)}>{t('resultado.siguiente', { numero: datos.numero + 1 })}</a>
       ) : (
-        <a href={hashDeLeccion(datos.leccion)}>{t('juego.volverLeccion')}</a>
+        <a href={hashDeSalida(datos)}>{t(claveDeSalida(datos))}</a>
       )}
     </Boton>
   )
@@ -141,7 +143,7 @@ export function Resultado({ datos, final, alRepetir }: { datos: DatosEjercicio; 
 
   return (
     <section className="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-margen-movil pt-5 pb-7">
-      <CabeceraCierre etiqueta={t('resultado.titulo', { numero: datos.numero })} leccion={datos.leccion} />
+      <CabeceraCierre etiqueta={t('resultado.titulo', { numero: datos.numero })} leccion={datos.leccion} pruebaId={datos.pruebaId} />
 
       <div className="mt-5 flex flex-col items-center gap-2.5 text-center">
         <Estrellas conseguidas={puntuacion.estrellas} tamano={TAMANO_ESTRELLA_RESULTADO} etiqueta={etiquetaEstrellas(t)} />

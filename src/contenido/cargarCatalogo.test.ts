@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto'
 import { afterEach, describe, expect, it } from 'vitest'
-import { EJERCICIOS, LECCIONES, VERSION_CONTENIDO } from '../../content/gtr/g1/paquete.ts'
+import { EJERCICIOS, LECCIONES, PRUEBA, VERSION_CONTENIDO } from '../../content/gtr/g1/paquete.ts'
 import { crearBase, type BaseSolfa } from '../data/base.ts'
 import { cargarCatalogoIncluido } from './cargarCatalogo.ts'
 
@@ -29,6 +29,26 @@ describe('cargarCatalogoIncluido (M2)', () => {
     expect(await base.listasNotas.count()).toBe(EJERCICIOS.length)
     expect(await base.paquetes.get('gtr.g1')).toMatchObject({ versionContenido: VERSION_CONTENIDO })
     expect((await base.listasNotas.get('gtr.g1.e07'))?.notas[0]).toMatchObject({ midi: 64, cuerda: 1, traste: 0 })
+  })
+
+  it('carga la prueba de nivel del grado', async () => {
+    const base = baseDePrueba()
+
+    await cargarCatalogoIncluido(base)
+
+    expect(await base.pruebasNivel.toArray()).toEqual([PRUEBA])
+  })
+
+  it('al cambiar de versión reemplaza la prueba del paquete en la misma carga', async () => {
+    const base = baseDePrueba()
+    await cargarCatalogoIncluido(base)
+    await base.pruebasNivel.update('gtr.g1.prueba', { elementos: ['gtr.g1.e01'] })
+    await base.pruebasNivel.put({ ...PRUEBA, id: 'gtr.g1.otra' })
+    await base.paquetes.update('gtr.g1', { versionContenido: 'antigua' })
+
+    await cargarCatalogoIncluido(base)
+
+    expect(await base.pruebasNivel.toArray()).toEqual([PRUEBA])
   })
 
   it('no vuelve a escribir si la versión es la misma', async () => {

@@ -1,18 +1,15 @@
 import { useTranslation } from 'react-i18next'
-import { hashDe, hashDeJuego } from '../../app/rutas.ts'
+import { hashDeJuego } from '../../app/rutas.ts'
 import { nombreNota, posicionesDeLeccion, type PosicionNota } from '../../contenido/notas.ts'
 import { useTextosLecciones } from '../../contenido/useTextosLecciones.ts'
 import { useNombresNotas } from '../../i18n/useNombresNotas.ts'
-import { EtiquetaSeccion, Estrellas, Tarjeta } from '../../ui/Bloques.tsx'
+import { EtiquetaSeccion, Tarjeta } from '../../ui/Bloques.tsx'
 import { Boton } from '../../ui/Boton.tsx'
-import { FOCO, unirClases } from '../../ui/clases.ts'
 import { Icono } from '../../ui/Icono.tsx'
-import { GRADO_ACTUAL } from '../../contenido/catalogoActual.ts'
-import { etiquetaEstrellas } from '../../ui/estrellas.ts'
+import { CabeceraTemario, ListaEjercicios } from './Piezas.tsx'
 import { siguienteEjercicio } from './siguiente.ts'
 import { useLeccion, type DatosLeccion } from './useLeccion.ts'
 
-const TAMANO_ESTRELLA_EJERCICIO = 16
 /** Nombres de las cuerdas al aire, de la 1.ª (aguda) a la 6.ª, como en la vista de juego. */
 const NOMBRE_CUERDA = ['e', 'B', 'G', 'D', 'A', 'E'] as const
 
@@ -48,34 +45,9 @@ function Diagrama({ posiciones }: { posiciones: PosicionNota[] }) {
   )
 }
 
-function ListaEjercicios({ datos, siguiente }: { datos: DatosLeccion; siguiente: string | undefined }) {
-  const { t } = useTranslation()
-  const { nombreEjercicio } = useTextosLecciones()
-  const { leccion } = datos.fila
-  return (
-    <ol className="m-0 list-none p-0">
-      {leccion.elementos.map((id, indice) => {
-        const progreso = datos.progreso.get(id)
-        const esSiguiente = id === siguiente
-        return (
-          <li key={id} className="flex items-center gap-3 border-b border-borde py-2.75">
-            <span className={unirClases('w-4.5 font-titulos text-cita', esSiguiente ? 'text-acento-texto' : 'text-texto-suave')}>{indice + 1}</span>
-            <span className={unirClases('flex-1 text-cuerpo', esSiguiente && 'font-semibold')}>{nombreEjercicio(leccion.id, id)}</span>
-            {progreso ? (
-              <Estrellas conseguidas={progreso.mejoresEstrellas} tamano={TAMANO_ESTRELLA_EJERCICIO} etiqueta={etiquetaEstrellas(t)} />
-            ) : (
-              <span className="text-secundario text-texto-suave">{t('leccion.sinHacer')}</span>
-            )}
-          </li>
-        )
-      })}
-    </ol>
-  )
-}
-
 function ContenidoLeccion({ datos }: { datos: DatosLeccion }) {
   const { t } = useTranslation()
-  const { textosLeccion } = useTextosLecciones()
+  const { textosLeccion, nombreEjercicio } = useTextosLecciones()
   const { leccion, estado } = datos.fila
   const textos = textosLeccion(leccion.id)
   const siguiente = siguienteEjercicio(leccion, datos.progreso)
@@ -89,7 +61,12 @@ function ContenidoLeccion({ datos }: { datos: DatosLeccion }) {
       <Diagrama posiciones={posicionesDeLeccion(datos.listas)} />
 
       <h2 className="mt-5.5 mb-1 font-titulos text-titulo2 font-medium">{t('leccion.ejercicios')}</h2>
-      <ListaEjercicios datos={datos} siguiente={siguiente} />
+      <ListaEjercicios
+        elementos={leccion.elementos}
+        progreso={datos.progreso}
+        siguiente={siguiente}
+        nombre={(id) => nombreEjercicio(leccion.id, id)}
+      />
 
       <p className="mt-3.5 mb-0 flex items-center gap-2.5 text-secundario text-texto-suave">
         <span aria-hidden="true" className="text-titulo2 leading-none text-dorado">★</span>
@@ -125,12 +102,7 @@ export function Leccion({ id }: { id: string }) {
 
   return (
     <section className="flex min-h-full flex-col">
-      <div className="flex h-tactil items-center">
-        <a href={hashDe('temario')} aria-label={t('leccion.volver')} className={unirClases('-ml-2.5 flex size-tactil items-center justify-center text-texto', FOCO)}>
-          <Icono nombre="atras" trazo={1.8} />
-        </a>
-        <span className="text-secundario text-texto-suave">{t('temario.grado', { numero: GRADO_ACTUAL })}</span>
-      </div>
+      <CabeceraTemario />
       {datos === null ? <p className="text-texto-suave">{t('leccion.noExiste')}</p> : <ContenidoLeccion datos={datos} />}
     </section>
   )

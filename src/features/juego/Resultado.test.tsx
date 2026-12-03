@@ -53,10 +53,10 @@ function textoDeEstado(): string {
     .join(' ')
 }
 
-function pintar(final: FinalActuacion, alRepetir = vi.fn()) {
+function pintar(final: FinalActuacion, alRepetir = vi.fn(), datos: DatosEjercicio = DATOS) {
   render(
     <I18nextProvider i18n={idiomas}>
-      <Resultado datos={DATOS} final={final} alRepetir={alRepetir} />
+      <Resultado datos={datos} final={final} alRepetir={alRepetir} />
     </I18nextProvider>,
   )
   return alRepetir
@@ -71,6 +71,16 @@ describe('Resultado (P8)', () => {
     expect(seguir.getAttribute('href')).toContain('gtr.g1.e02')
     expect(antes(seguir, screen.getByRole('button', { name: /repetir/i }))).toBe(true)
     expect(textoDeEstado()).toContain('Objetivo ★★ conseguido')
+  })
+
+  it('desde la prueba de nivel no ofrece el siguiente ejercicio: vuelve a la prueba', () => {
+    pintar({ puntuacion: puntuacion(), cuentas: SIN_CUENTAS, guardado: guardado() }, vi.fn(), { ...DATOS, pruebaId: 'gtr.g1.prueba' })
+
+    expect(screen.queryByRole('link', { name: /siguiente/i })).toBeNull()
+    expect(screen.queryByRole('link', { name: /volver a la lección/i })).toBeNull()
+    const volver = screen.getAllByRole('link', { name: /volver a la prueba/i })
+    expect(volver.length).toBeGreaterThan(0)
+    for (const enlace of volver) expect(enlace.getAttribute('href')).toBe('#/prueba/gtr.g1.prueba')
   })
 
   it('sin llegar al objetivo, repetir va primero y avisa al pulsarlo', () => {

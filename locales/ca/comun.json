@@ -98,7 +98,9 @@
     "leccion": "Lliçó {{numero}}",
     "enCurso": "{{leccion}} · en curs",
     "superada": "Superada",
-    "bloqueada": "Bloquejada"
+    "bloqueada": "Bloquejada",
+    "yaSabes": "Ja ho saps?",
+    "pruebaNivel": "Prova de nivell"
   },
   "leccion": {
     "numero": "Lliçó {{numero}} de {{total}}",
@@ -112,6 +114,14 @@
     "noExiste": "Aquesta lliçó no existeix.",
     "posicion": "corda {{cuerda}}, trast {{traste}}: {{nota}}",
     "repasar": "Repassa l’exercici {{numero}}"
+  },
+  "prueba": {
+    "titulo": "Prova de nivell · Grau {{grado}}",
+    "explicacion": "Aconsegueix {{estrellas}} en aquests exercicis i donaràs per superades totes les lliçons del grau.",
+    "conseguida": "Prova aconseguida: totes les lliçons del grau estan superades.",
+    "tocar": "Toca",
+    "tocarEjercicio": "Toca {{nombre}}",
+    "noExiste": "Aquesta prova no existeix."
   },
   "notas": {
     "nombres": [
@@ -139,10 +149,27 @@
     "objetivo_other": "{{count}} exercicis · objectiu",
     "continuar": "Continua",
     "gradoTerminado": "Has superat totes les lliçons d’aquest grau. Les següents arriben aviat.",
+    "hoy": {
+      "etiqueta": "Objectiu d’avui",
+      "de": "de {{objetivo}} min"
+    },
+    "racha": {
+      "etiqueta": "Ratxa",
+      "dias_one": "dia",
+      "dias_other": "dies"
+    },
     "paraPracticar": "Per practicar",
     "afinar": {
       "titulo": "Afinar la guitarra",
       "detalle": "Abans de començar · 1 min"
+    },
+    "puntoDebil": {
+      "titulo": "Punt feble: {{nota}}, corda {{cuerda}}",
+      "detalle": {
+        "nota": "Sols tocar una altra nota",
+        "octava": "Sols tocar l'octava equivocada",
+        "ritmo": "Se't va el ritme"
+      }
     }
   },
   "ajustes": {
@@ -281,6 +308,7 @@
     "estado": "Sense puntuació · compàs {{compas}} de {{total}}",
     "repetir": "Repeteix",
     "volverLeccion": "Torna a la lliçó",
+    "volverPrueba": "Torna a la prova",
     "noExiste": "Aquest exercici no existeix.",
     "girar": "Gira el mòbil: la vista de joc es fa servir en horitzontal.",
     "leyenda": "Llegenda",
