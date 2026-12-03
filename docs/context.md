@@ -94,7 +94,18 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 - **V3-D2 (decidida por ti, 2026-12-03):** al entrar, lo local se fusiona con la nube según M6 sin preguntar; al salir, lo local se queda en el dispositivo y deja de sincronizarse.
 - **V3-D3 (decidida por ti, 2026-12-03):** exportar e importar van en Ajustes, en una sección nueva «Tus datos» con dos filas y el diseño de Ajustes (sin maqueta nueva).
 - **Troceado de V3** (V3.1–V3.13) APROBADO el 2026-12-03 en `docs/roadmap.md`.
-- **Siguiente paso:** prompts de V3.1–V3.4 (en paralelo) y su aprobación.
+- **V3.1–V3.4 hechos** el 2026-12-03 (commits `f406757`, `d20bbab`, `d28f273`, `77901c0`), en paralelo, cada uno con un `developer` y tres revisores; `security-auditor` con Opus en V3.1 y V3.4. Verificado por el orquestador: tipos, 1138 unitarios, 24 tests de reglas contra el emulador y 127 e2e (tres navegadores); pruebas de mutación de cada arreglo importante (comodín de las reglas, fecha canónica, fecha futura, lista propia de puntos débiles, tope de minutos, UUID en minúsculas): los tests fallan si vuelve el error.
+  - **V3.1:** `firestore.rules` solo deja tu `uid` en `usuarios/{uid}` y sus tres subcolecciones (sin comodín); marcador `__UID_PROPIETARIO__` en el repo; `firebase.json` sin clave `rules` a propósito, para que `firebase deploy` no pueda publicar el marcador (el emulador arrancado a mano queda abierto, solo en local). `npm run test:reglas` (Java 21+) también en la CI. Dependencias de desarrollo: `firebase-tools` 15.38.1 (MIT) y `@firebase/rules-unit-testing` 6.0.0 (Apache-2.0).
+  - **V3.2:** base Dexie v3 con `sincronizacion` (`CLAVE_ESTADO_SINCRONIZACION`, `ultimoError` como código cerrado).
+  - **V3.3:** fusiones de M6 en `src/sync/fusion.ts`.
+  - **V3.4:** validación en `src/sync/validar.ts`; `sumarMinutos` acota el día a 1440 minutos.
+- **Decisiones técnicas de Claude en V3.1–V3.4 (vetables):**
+  - **V3-D4:** la «cola» de `sincronizacion` es una marca de pendiente; se sube el resumen entero.
+  - **V3-D5:** desempates de la fusión (lección: `como` de la superación más antigua y, a igualdad, `'leccion'`; ajustes con el mismo `cambiadoEn`: el menor `JSON.stringify`).
+  - **V3-D6 rev.:** cada dispositivo es dueño de su lista de puntos débiles: la propia sale de lo local y las ajenas de la nube (o del archivo importado) aunque estén vacías. No es conmutativa. Pendiente de pasar a `domain-model.md` §6 en su revisión.
+  - **V3-D7:** topes por tabla al validar: 10 000 filas en las sincronizadas, 200 000 en `intentos` y `detalleIntentos` (solo llegan por importación); por encima se descarta la lista entera.
+  - **V3-D8:** fechas canónicas (`toISOString()`) entre `FECHA_MINIMA` (2025-01-01) y ahora + 1 día; un dispositivo con el reloj fuera de ese rango ve descartadas sus filas en los demás.
+- **Siguiente paso:** prompts de V3.5–V3.8 (documentos de Firestore, cliente, sincronizar y disparadores).
 
 - **Piano (2026-12-01):** pides adelantar el piano y dejar la voz. Spec en DRAFT en `docs/specs/piano.md`; dudas de una en una. **PN1 (2026-12-02):** el piano va justo después de cerrar V1; V2–V5 de guitarra se corren detrás (cambia R1/R2 al aprobar la spec). **PN2:** el piano empieza por micrófono (no tienes teclado MIDI); MIDI en un slice posterior. **PN3:** las dos manos por separado (lecciones de mano derecha y de izquierda, notas sueltas, nunca a la vez). **PN4:** vista de notas que bajan hacia un teclado, con color por mano y maqueta antes de programar. **PN5:** se reutiliza la calibración de V1 y con piano no hay afinador. **PN6:** la rama del piano sale de `main` cuando V1 esté fusionada; mientras, maqueta y contenido. Spec **APROBADA** el 2026-12-02 (rev. 1: el slice se llama P1, sin renumerar). Revisión 1 del roadmap **APROBADA** el 2026-12-02: P1 va justo detrás de V1.
 
@@ -303,6 +314,13 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
 | V1.28b (correctitud, medio) | Sin límite de tiempo: si la descarga del SDK se cuelga, la cuenta se queda en "Comprobando…" | Si pasa en la prueba |
 | V1.28b (calidad, mejora) | El patrón "una acción a la vez" (`enCurso` + `try/finally`) está en `useSesion` y en `useCalibracion`; extraerlo a `features/comun/` si aparece un tercero | Al tercer uso |
 | V1.28b (seguridad, INFO) | El `npm run build` de los e2e deja en `dist/` un build sin Firebase: no publicar `dist/` a mano tras los e2e (el despliegue de V1.9 compila el suyo) | V1.9 |
+| V3.1 (seguridad, INFO) | `firebase-tools` añade avisos de `npm audit` (tar, cross-spawn, re2 con script de instalación), solo en desarrollo y CI; el JAR del emulador se descarga en cada CI (sin caché) | Vigilar al subir `firebase-tools` |
+| V3.3 (medio, aceptado) | Si se importa en un dispositivo un archivo de otro más reciente que lo que ese otro tiene en la nube, se imponen sus puntos débiles de la nube (V3-D6 rev.); se corrige en cuanto el otro sincroniza | — |
+| V3.3 (calidad) | Mínimo con indefinido repetido en varias variantes; `fusionarPorClave` recibe comparador y clave que deben ir a la par; fixtures de fechas sin milisegundos | Al tocar `fusion.ts` |
+| V3.4 (seguridad, INFO) | Importar: tope de tamaño del archivo antes de `JSON.parse`, descartar detalles de intentos inexistentes y **preguntarte antes de fusionar** (un JSON manipulado puede subir el progreso para siempre: la fusión solo sube) | V3.11 |
+| V3.4 (seguridad, INFO) | Una fecha hasta 24 h en el futuro gana a los cambios locales durante ese día (V3-D8); el tope de 50 dispositivos se comprueba tras enumerar las claves | Aceptado |
+| V3.4 (menor) | `superada: true` sin `superadaEn` se acepta en lecciones; `VECES_MAXIMAS = 5` repite `SESIONES_CONSIDERADAS`; listas `TONOS_NOTA`/`RITMOS_NOTA` sin comprobación de que estén completas; el test de contrato no cubre `ritmo: 'noExigido'` de la práctica real y usa `toEqual`; filas de minutos > 1440 guardadas antes del tope se descartarían | V3.5–V3.7 |
+| V3 (docs) | `domain-model.md` rev. 3: §4.4 «marca de pendiente» (V3-D4) y §6 puntos débiles por dispositivo (V3-D6 rev.); `ids` de importadas `imp.<huella>.e<nn>` que `tipoDeId` aún no reconoce | Al cerrar V3 (rev. con tu aprobación) / V10 |
 
 ## Dudas abiertas
 
