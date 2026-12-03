@@ -39,6 +39,7 @@ Versiones consultadas en el registro de npm el 2026-11-25. Se fijan exactas al i
 | HTTPS en desarrollo *(rev. 2)* | `@vitejs/plugin-basic-ssl` | 2.3.0 | MIT | Certificado propio para probar en el móvil con micrófono (§7) | S9 |
 | Tests de pantallas y hooks *(rev. 3)* | `@testing-library/react` y `@testing-library/dom` | 16.3.3 y 10.4.2 | MIT | Montar hooks y pantallas en los tests de Vitest | S11 |
 | DOM en los tests *(rev. 3)* | `jsdom` | 31.0.1 | MIT | Navegador simulado para esos tests | S11 |
+| Tests de reglas de Firestore *(V3.1)* | `@firebase/rules-unit-testing` y `firebase-tools` | 6.0.0 y 15.38.1 | MIT (`firebase-tools`) y Apache-2.0 (`@firebase/rules-unit-testing`) | Probar las reglas de seguridad contra el emulador de Firestore (`firebase-tools` lo arranca y lo apaga) | S14 |
 | Publicación | `wrangler` | 4.168.0 | MIT o Apache-2.0 | Subir la compilación a Cloudflare Pages desde GitHub Actions | P5, S12 |
 
 **Entorno del equipo:** Node.js 24.22.3 y npm 11.19.1. En GitHub Actions se usa la misma versión de Node.
@@ -104,6 +105,7 @@ Todos se lanzan desde la raíz del repositorio.
 | `npm run typecheck` | Comprueba los tipos de TypeScript |
 | `npm test` | Tests de lógica con Vitest |
 | `npm run test:e2e` | Tests en navegador con Playwright (Chromium, WebKit y Firefox) |
+| `npm run test:reglas` | *(V3.1)* Tests de las reglas de Firestore contra el emulador. Necesita Java 21 o superior (mínimo que exige `firebase-tools` 15.38.1) |
 | `npm run build` | Compila la app para publicar, en `dist/` |
 | `npm run preview` | Sirve la compilación en local, con la PWA y el modo sin conexión activos |
 
@@ -113,7 +115,7 @@ La primera vez, Playwright necesita sus navegadores: `npx playwright install`.
 
 ## 6. Integración continua y publicación
 
-- **`ci.yml`, en cada PR:** `npm ci`, `typecheck`, `npm test`, `npm run build` y `test:e2e`. Si algo falla, la PR no se fusiona.
+- **`ci.yml`, en cada PR:** `npm ci`, `typecheck`, `npm test`, `npm run test:reglas` *(V3.1; con Java 25 de Temurin)*, `npm run build` y `test:e2e`. Si algo falla, la PR no se fusiona.
 - **`deploy.yml`, al fusionar en `main`:** repite los tests y publica `dist/` en Cloudflare Pages con `wrangler`.
   *(rev. 3, S12.1)* Cómo quedó:
   - `main` se publica en producción y **cada rama que se sube**, como vista previa (`<rama>.solfa-955.pages.dev`), para probar un slice en los móviles antes de fusionarlo;
