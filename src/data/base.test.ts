@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { afterEach, describe, expect, it } from 'vitest'
-import { crearBase, NOMBRE_BASE, VERSION_ESQUEMA, type BaseSolfa } from './base.ts'
 import { Dexie } from 'dexie'
+import { crearBase, NOMBRE_BASE, VERSION_ESQUEMA, type BaseSolfa } from './base.ts'
 import { ESQUEMA_V1, ESQUEMA_V2, type Intento, type Leccion } from './esquema.ts'
 
 let contador = 0
@@ -89,29 +89,45 @@ describe('base local', () => {
     const nombre = `solfa-prueba-${contador}`
     const antigua = new Dexie(nombre)
     antigua.version(1).stores(ESQUEMA_V1)
-    await antigua.table('intentos').put(intento('a', 'actuacion'))
-    await antigua.table('progresoElementos').put({
-      elemento: ELEMENTO,
-      instrumento: 'gtr',
-      mejorPuntuacion: 90,
-      mejoresEstrellas: 3,
-      superado: true,
-      cambiadoEn: INICIO,
-    })
-    await antigua.table('ajustes').put({ clave: 'idioma', valor: 'ca', cambiadoEn: INICIO })
-    antigua.close()
-
+    const filas = {
+      paquetes: { id: 'gtr.g1', instrumento: 'gtr', grado: 1, versionContenido: '1', descargadoEn: INICIO, tamanoBytes: 10 },
+      lecciones: leccion,
+      elementos: { id: ELEMENTO, paquete: 'gtr.g1', instrumento: 'gtr', grado: 1, tipo: 'ejercicio', listaNotas: 'ln1' },
+      listasNotas: { id: 'ln1', tempo: [{ pulso: 0, ppm: 80 }], compas: [{ pulso: 0, numerador: 4, denominador: 4 }], notas: [] },
+      archivos: { id: 'ar1', huella: 'abc', formato: 'midi', contenido: new Blob(['x']) },
+      intentos: intento('a', 'actuacion'),
+      detalleIntentos: { intento: 'a', inicio: INICIO, notas: [{ i: 0, tono: 'correcta', ritmo: 'aTiempo', compas: 1 }] },
+      progresoElementos: { elemento: ELEMENTO, instrumento: 'gtr', mejorPuntuacion: 90, mejoresEstrellas: 3, superado: true, cambiadoEn: INICIO },
+      progresoLecciones: { leccion: 'gtr.g1.l01', instrumento: 'gtr', superada: true, superadaEn: INICIO, como: 'leccion' },
+      ajustes: { clave: 'idioma', valor: 'ca', cambiadoEn: INICIO },
+      calibraciones: { dispositivo: 'dispositivo-1', equipoAudio: 'interno', retardoMs: 120, dispersionMs: 5, fecha: INICIO },
+      dispositivo: { id: 'dispositivo-1' },
+    } satisfies Record<keyof typeof ESQUEMA_V1, unknown>
     const base = crearBase(nombre)
     abiertas.push(base)
-    await base.open()
+    try {
+      for (const [tabla, fila] of Object.entries(filas)) await antigua.table(tabla).put(fila)
+      antigua.close()
 
-    expect(base.verno).toBe(2)
-    expect(await base.intentos.get('a')).toEqual(intento('a', 'actuacion'))
-    expect(await base.progresoElementos.get(ELEMENTO)).toMatchObject({ mejorPuntuacion: 90, superado: true })
-    expect(await base.ajustes.get('idioma')).toMatchObject({ valor: 'ca' })
-    expect(await base.pruebasNivel.count()).toBe(0)
-    expect(await base.estadisticasDia.count()).toBe(0)
-    expect(await base.puntosDebiles.count()).toBe(0)
+      await base.open()
+
+      expect(base.verno).toBe(2)
+      for (const [tabla, fila] of Object.entries(filas)) {
+        const guardada = (await base.table(tabla).toArray()) as Record<string, unknown>[]
+        expect(guardada, tabla).toHaveLength(1)
+        if (tabla === 'archivos') {
+          expect(guardada[0], tabla).toMatchObject({ id: 'ar1', huella: 'abc', formato: 'midi' })
+        } else {
+          expect(guardada[0], tabla).toEqual(fila)
+        }
+      }
+      expect(await base.pruebasNivel.count()).toBe(0)
+      expect(await base.estadisticasDia.count()).toBe(0)
+      expect(await base.puntosDebiles.count()).toBe(0)
+    } finally {
+      antigua.close()
+      await Dexie.delete(nombre)
+    }
   })
 
   it('guarda los minutos por fecha y dispositivo y los busca por fecha', async () => {

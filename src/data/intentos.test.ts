@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { Puntuacion } from '../evaluacion/puntuacion.ts'
 import { crearBase, type BaseSolfa } from './base.ts'
 import type { Leccion } from './esquema.ts'
+import { fechaLocal } from './estadisticas.ts'
 import { guardarIntento, NOTAS_MAXIMAS_DETALLE, type NuevoIntento } from './intentos.ts'
 
 let contador = 0
@@ -229,5 +230,68 @@ describe('guardarIntento (M4)', () => {
     const guardado = await guardarIntento(base, actuacion('e1', puntuacion(85, 2), { notas }), AHORA, crearId)
 
     expect((await base.detalleIntentos.get(guardado.id))?.notas).toEqual([{ i: 0, tono: 'correcta', ritmo: 'aTiempo', compas: 1 }])
+  })
+
+  describe('minutos del día (R-STAT-1)', () => {
+    const dispositivoDe = async (base: BaseSolfa) => (await base.dispositivo.toCollection().first())?.id ?? ''
+
+    it('la actuación suma su duración al día local y al dispositivo', async () => {
+      const base = baseDePrueba()
+      await guardarIntento(base, actuacion('e1', puntuacion(85, 2)), AHORA, crearId)
+
+      expect(await base.estadisticasDia.get([fechaLocal(INICIO), await dispositivoDe(base)])).toMatchObject({ minutos: 1 })
+    })
+
+    it('la práctica suma igual', async () => {
+      const base = baseDePrueba()
+      await guardarIntento(base, practica('e1'), AHORA, crearId)
+
+      expect(await base.estadisticasDia.get([fechaLocal(INICIO), await dispositivoDe(base)])).toMatchObject({ minutos: 4 })
+    })
+
+    it('dos intentos el mismo día se acumulan, con decimales', async () => {
+      const base = baseDePrueba()
+      await guardarIntento(base, actuacion('e1', puntuacion(85, 2)), AHORA, crearId)
+      await guardarIntento(base, practica('e1', { duracionMs: 30_000 }), AHORA, crearId)
+
+      expect(await base.estadisticasDia.count()).toBe(1)
+      expect(await base.estadisticasDia.get([fechaLocal(INICIO), await dispositivoDe(base)])).toMatchObject({ minutos: 1.5 })
+    })
+
+    it('días distintos van a filas distintas', async () => {
+      const base = baseDePrueba()
+      const otroDia = new Date(INICIO.getTime() + 2 * 24 * 60 * 60_000)
+      await guardarIntento(base, practica('e1'), AHORA, crearId)
+      await guardarIntento(base, practica('e1', { inicio: otroDia, duracionMs: 60_000 }), AHORA, crearId)
+
+      const dispositivo = await dispositivoDe(base)
+      expect(await base.estadisticasDia.count()).toBe(2)
+      expect(await base.estadisticasDia.get([fechaLocal(INICIO), dispositivo])).toMatchObject({ minutos: 4 })
+      expect(await base.estadisticasDia.get([fechaLocal(otroDia), dispositivo])).toMatchObject({ minutos: 1 })
+    })
+
+    it('un intento que cruza la medianoche cuenta entero en el día en que empezó', async () => {
+      const base = baseDePrueba()
+      const inicio = new Date(2026, 11, 3, 23, 59)
+      await guardarIntento(base, practica('e1', { inicio, duracionMs: 120_000 }), AHORA, crearId)
+
+      expect(await base.estadisticasDia.get(['2026-12-03', await dispositivoDe(base)])).toMatchObject({ minutos: 2 })
+      expect(await base.estadisticasDia.count()).toBe(1)
+    })
+
+    it('si falla el guardado tampoco se suman minutos (transacción)', async () => {
+      const base = await conLecciones(leccion('l1', 1, ['e1']))
+      vi.spyOn(base.progresoLecciones, 'bulkPut').mockRejectedValueOnce(new Error('fallo de prueba'))
+
+      await expect(guardarIntento(base, actuacion('e1', puntuacion(99, 3)), AHORA, crearId)).rejects.toThrow('fallo de prueba')
+      expect(await base.estadisticasDia.count()).toBe(0)
+    })
+
+    it('un intento mal formado no suma minutos', async () => {
+      const base = baseDePrueba()
+
+      await expect(guardarIntento(base, practica('e1', { duracionMs: -1 }), AHORA, crearId)).rejects.toThrow(RangeError)
+      expect(await base.estadisticasDia.count()).toBe(0)
+    })
   })
 })

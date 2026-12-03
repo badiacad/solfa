@@ -1,8 +1,8 @@
 /**
- * Tablas de Dexie del primer slice (docs/domain-model.md §4 y §9).
- * `progresoLecciones` se adelanta a V1 porque el primer slice incluye el desbloqueo de lecciones (R3).
- * Llegan en sus slices: `pruebasNivel` (V2), importadas y generados, estadísticas por día,
- * puntos débiles y sincronización.
+ * Tablas de Dexie (docs/domain-model.md §4 y §9).
+ * `progresoLecciones` se adelantó a V1 porque el primer slice incluye el desbloqueo de lecciones (R3).
+ * La versión 2 añade `pruebasNivel`, `estadisticasDia` y `puntosDebiles`.
+ * Llegan en sus slices: importadas y generados, y sincronización.
  */
 
 export type Instrumento = 'gtr' | 'baj' | 'pno' | 'voz'

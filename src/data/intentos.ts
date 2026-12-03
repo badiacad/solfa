@@ -5,6 +5,7 @@ import { estrellasDe, PUNTUACION_MAXIMA, type Puntuacion } from '../evaluacion/p
 import { ESTRELLAS_MAXIMAS, OBJETIVO_ESTRELLAS_POR_DEFECTO } from '../evaluacion/reglas.ts'
 import type { BaseSolfa } from './base.ts'
 import { idDispositivo } from './dispositivo.ts'
+import { fechaLocal, minutosDe, sumarMinutos } from './estadisticas.ts'
 import type { Instrumento, Intento, Leccion, Modo, ProgresoElemento, ResultadoDeNota } from './esquema.ts'
 
 /**
@@ -186,7 +187,8 @@ function intentoDe(nuevo: NuevoIntento, id: string, dispositivo: string): Intent
 
 /**
  * Guarda el intento, su detalle y, en actuación, el progreso del ejercicio y de sus lecciones, todo en una
- * transacción: o se guarda todo o nada. El id del dispositivo se crea antes, en la suya (si no existía).
+ * transacción: o se guarda todo o nada. También suma su duración a los minutos del día local en que empezó y del
+ * dispositivo (R-STAT-1; entero en ese día aunque cruce la medianoche). El id del dispositivo se crea antes, en la suya (si no existía).
  */
 export async function guardarIntento(
   base: BaseSolfa,
@@ -198,10 +200,11 @@ export async function guardarIntento(
   const intento = intentoDe(nuevo, crearId(), await idDispositivo(base))
   const ahoraIso = ahora.toISOString()
 
-  const tablas = [base.intentos, base.detalleIntentos, base.progresoElementos, base.progresoLecciones, base.lecciones]
+  const tablas = [base.intentos, base.detalleIntentos, base.progresoElementos, base.progresoLecciones, base.lecciones, base.estadisticasDia]
   return base.transaction('rw', tablas, async () => {
     await base.intentos.add(intento)
     await base.detalleIntentos.add({ intento: intento.id, inicio: intento.inicio, notas: nuevo.notas.map(copiaDeNota) })
+    await sumarMinutos(base, fechaLocal(nuevo.inicio), intento.dispositivo, minutosDe(intento.duracionMs))
 
     const lecciones = await leccionesDe(base, nuevo)
     const objetivo = objetivoDe(lecciones)
