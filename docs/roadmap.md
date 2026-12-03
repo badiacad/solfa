@@ -183,6 +183,28 @@ Rama de todos: `feat/V2-grado1-guitarra`, un commit por troceo. Temario propuest
 | V2.9 | Prueba de nivel del grado 1 (R-PROG-3): la prueba `gtr.g1.prueba` en el paquete, enlace en el Temario, sus ejercicios en actuación y superar todas las lecciones (V2.9a datos y regla; V2.9b pantalla y juego en modo prueba) | V2.3, V2.5 | hecho | 892 unitarios y 127 e2e en verde |
 | V2.10 | Prueba del slice en el móvil (§2, V2) y aprobación del temario (R6) | Todos | hecho | Prueba en el móvil OK y temario APROBADO (2026-12-03) |
 
+### Troceado de V3
+
+**APROBADO el 2026-12-03.** Rama de todos: `feat/V3-progreso-nube`, un commit por troceo. Decisiones: Firestore solo para tu `uid` (V3-D1), al entrar se fusiona y al salir se conserva lo local (V3-D2), exportar e importar en Ajustes · «Tus datos» (V3-D3). `security-auditor` con `opus` en V3.1, V3.4, V3.6 y V3.11.
+
+**En paralelo** (cuando se cumplen sus dependencias): V3.1, V3.2, V3.3 y V3.4 no se tocan entre sí; V3.9 y V3.10 tampoco. V3.12 es tuyo y puede hacerse en cualquier momento antes de V3.13.
+
+| ID | Tarea | Depende de | Estado | Verificación |
+|---|---|---|---|---|
+| V3.1 | Reglas de Firestore (`firestore.rules`, `firebase.json`) que solo dejan leer y escribir `usuarios/{tu uid}`, con un marcador en lugar del `uid`; tests de reglas contra el emulador (`firebase-tools`, `@firebase/rules-unit-testing`) y su script de npm | V2 | pendiente | Tests de reglas en verde: tu `uid` lee y escribe; otra cuenta, sin sesión y otras rutas, rechazo |
+| V3.2 | Esquema Dexie v3 con la tabla `sincronizacion` (última sincronización, estado y cambios pendientes), con migración sin perder datos | V2 | pendiente | Unitarios con la migración de v2 a v3 en verde |
+| V3.3 | Fusiones puras de M6 (`src/sync/fusion.ts`): superado, mejores estrellas y puntuación, minutos por dispositivo, puntos débiles por dispositivo, ajustes clave a clave | V2 | pendiente | Tests de propiedades: mismo resultado en cualquier orden y aplicadas dos veces |
+| V3.4 | Validación de datos remotos e importados (`src/sync/validar.ts`): tipos, rangos, IDs y ajustes válidos (V1.30, V2.5); lo inválido se descarta y se registra | V2 | pendiente | Unitarios con datos válidos, inválidos y maliciosos |
+| V3.5 | Paso de las tablas locales a los documentos de Firestore y de vuelta (domain-model §5), sin subir intentos, calibraciones ni catálogo | V3.3, V3.4 | pendiente | Unitarios de ida y vuelta |
+| V3.6 | Cliente de Firestore inyectable con importación diferida (leer y escribir en lote); CSP de `public/_headers` para Firestore; `grep -rl grpc dist` vacío | V3.1, V3.5 | pendiente | Unitarios con un cliente falso y uno contra el emulador; build sin gRPC |
+| V3.7 | Sincronizar: bajar, fusionar, guardar en local y subir en lote, con el estado en `sincronizacion` | V3.2, V3.6 | pendiente | Unitarios: dos dispositivos simulados convergen; un fallo de red deja el estado en error sin perder nada |
+| V3.8 | Disparadores: al terminar cada intento, al recuperar la conexión y al entrar con la cuenta (V3-D2); al salir deja de sincronizar | V3.7 | pendiente | Unitarios de cada disparador y e2e sin cuenta sin cambios |
+| V3.9 | Estado de la sincronización en Ajustes (sin cuenta, sincronizado con la hora, pendiente, error) en lugar de «Llega más adelante»; textos en es, ca y en | V3.8 | pendiente | Test de componente y e2e de Ajustes |
+| V3.10 | Exportar en Ajustes · «Tus datos» (formato `solfa-exportacion` v1, domain-model §7) | V3.2 | pendiente | Unitarios del formato y e2e que descarga el JSON |
+| V3.11 | Importar en Ajustes · «Tus datos»: validar, fusionar con M6 sin borrar y añadir los intentos por id | V3.3, V3.4, V3.10 | pendiente | Unitarios (exportar, borrar e importar recupera todo; archivo inválido o enorme se rechaza) y e2e |
+| V3.12 | **Tuyo, en la consola de Firebase:** crear la base de Firestore (plan gratuito, Europa) y publicar las reglas con tu `uid` (te guío paso a paso) | V3.1 | pendiente | Desde la vista previa, tu cuenta sincroniza; otra cuenta recibe rechazo |
+| V3.13 | Prueba del slice en el móvil y el PC (§2, V3) | Todos | pendiente | Lección superada sin conexión en el móvil aparece en el PC; exportar, borrar e importar recupera todo |
+
 ## 4. Fases posteriores al MVP
 
 Sin orden fijo: se ordenan después de usar el MVP (R1).
