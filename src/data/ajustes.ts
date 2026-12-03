@@ -8,6 +8,10 @@ import type { Instrumento } from './esquema.ts'
  */
 export const IDIOMAS_AJUSTE = ['es', 'ca', 'en'] as const
 export const INSTRUMENTOS_AJUSTE = ['gtr', 'baj', 'pno', 'voz'] as const satisfies readonly Instrumento[]
+/** ¿Es un instrumento conocido? */
+export function esInstrumento(valor: unknown): valor is Instrumento {
+  return INSTRUMENTOS_AJUSTE.some((instrumento) => instrumento === valor)
+}
 export const ITINERARIOS = ['graduados', 'conservatorio'] as const
 export const OBJETIVOS_DIARIOS_MIN = [5, 10, 15, 30] as const
 export const TEMAS = ['auto', 'claro', 'oscuro'] as const

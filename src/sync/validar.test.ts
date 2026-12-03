@@ -1,4 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
+import type { PuntoDebil } from '../data/esquema.ts'
+import { fusionarPuntosDebiles, type PuntosDebilesPorDispositivo } from './fusion.ts'
 import {
   DISPOSITIVOS_MAXIMOS,
   FECHA_MINIMA,
@@ -498,9 +500,10 @@ describe('puntos débiles duplicados', () => {
 
 describe('mapa de puntos débiles por dispositivo', () => {
   const sinAviso = () => {}
+  const OTRO = '223e4567-e89b-42d3-a456-426614174000'
 
   it('valida cada lista y devuelve un mapa sin prototipo', () => {
-    const r = validarPuntosDebilesPorDispositivo({ [UUID]: [puntoDebil, 7] }, sinAviso, AHORA)
+    const r = validarPuntosDebilesPorDispositivo({ [UUID]: [puntoDebil] }, sinAviso, AHORA)
     expect(r[UUID]).toEqual([puntoDebil])
     expect(Object.getPrototypeOf(r)).toBeNull()
   })
@@ -527,13 +530,28 @@ describe('mapa de puntos débiles por dispositivo', () => {
     expect(avisar).toHaveBeenCalledTimes(1)
   })
 
-  it('una lista inválida queda vacía y no tumba el resto', () => {
+  it('una lista con cualquier fila inválida no se pone (no traída) y no tumba el resto', () => {
     const avisar = vi.fn()
     const otro = '223e4567-e89b-42d3-a456-426614174000'
     const r = validarPuntosDebilesPorDispositivo({ [UUID]: 'basura', [otro]: [puntoDebil] }, avisar, AHORA)
-    expect(r[UUID]).toEqual([])
-    expect(r[otro]).toEqual([puntoDebil])
-    expect(avisar).toHaveBeenCalled()
+    expect(Object.keys(r)).toEqual([otro])
+    expect(avisar).toHaveBeenCalledWith('puntosDebilesPorDispositivo', 1)
+  })
+
+  it('con filas inválidas o por encima del tope no se pone la clave y la fusión no borra nada', () => {
+    const local: PuntosDebilesPorDispositivo = { [UUID]: [puntoDebil as PuntoDebil] }
+    const masDelTope = Array.from({ length: FILAS_MAXIMAS + 1 }, () => puntoDebil)
+    for (const lista of [[{}], [puntoDebil, 7], masDelTope]) {
+      const remoto = validarPuntosDebilesPorDispositivo({ [UUID]: lista }, sinAviso, AHORA)
+      expect(UUID in remoto).toBe(false)
+      expect(fusionarPuntosDebiles(local, remoto, OTRO)[UUID]).toEqual([puntoDebil])
+    }
+  })
+
+  it('una lista que llega vacía de verdad sí se pone y vacía al fusionar', () => {
+    const remoto = validarPuntosDebilesPorDispositivo({ [UUID]: [] }, sinAviso, AHORA)
+    expect(remoto[UUID]).toEqual([])
+    expect(fusionarPuntosDebiles({ [UUID]: [puntoDebil as PuntoDebil] }, remoto, OTRO)[UUID]).toEqual([])
   })
 
   it.each([null, [], 'x', 5])('entrada que no es un objeto (%j) da un mapa vacío', (x) => {

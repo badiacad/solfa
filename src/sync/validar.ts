@@ -119,7 +119,7 @@ function idDe(valor: unknown, instrumento: Instrumento, ...tipos: string[]): val
   return tipo !== null && tipos.includes(tipo) && instrumentoDeId(valor) === instrumento
 }
 
-function uuid(valor: unknown): valor is string {
+export function uuid(valor: unknown): valor is string {
   return typeof valor === 'string' && valor.length <= LONGITUD_MAXIMA_CADENA && UUID.test(valor)
 }
 
@@ -333,7 +333,8 @@ export interface ResultadoLista<T> {
 /** Avisa de lo descartado en una lista: solo el nombre de la tabla y el número, nunca datos. */
 export type AvisoDescartes = (nombre: string, descartados: number) => void
 
-function avisarPorConsola(nombre: string, descartados: number): void {
+/** Aviso por defecto: solo el nombre y el número, nunca datos. */
+export function avisarPorConsola(nombre: string, descartados: number): void {
   console.warn(`Sincronización: ${descartados} filas descartadas en ${nombre}`)
 }
 
@@ -401,7 +402,12 @@ export function validarPuntosDebiles(
   return { validos: [...porId.values()], descartados: lista.descartados + repetidos }
 }
 
-/** Mapa `dispositivo → puntos débiles`: claves UUID, tope de dispositivos y cada lista validada. Sin prototipo. */
+/**
+ * Mapa `dispositivo → puntos débiles`: claves UUID, tope de dispositivos y cada lista validada. Sin prototipo.
+ * Una lista que no es lista, pasa del tope o pierde cualquier fila al validarse no se pone (cuenta como «no traída»,
+ * V3-D9): ponerla recortada o vacía borraría en la fusión los puntos locales de ese dispositivo.
+ * Una lista que llega vacía de verdad sí se pone.
+ */
 export function validarPuntosDebilesPorDispositivo(
   x: unknown,
   avisar: AvisoDescartes = avisarPorConsola,
@@ -424,7 +430,12 @@ export function validarPuntosDebilesPorDispositivo(
       descartados += 1
       continue
     }
-    resultado[clave] = validarPuntosDebiles(mapa[clave], avisar, ahora).validos
+    const lista = validarPuntosDebiles(mapa[clave], avisar, ahora)
+    if (lista.descartados > 0) {
+      descartados += 1
+      continue
+    }
+    resultado[clave] = lista.validos
   }
   if (descartados > 0) avisar('puntosDebilesPorDispositivo', descartados)
   return resultado
