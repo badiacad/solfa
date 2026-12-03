@@ -55,7 +55,7 @@ const TIPOS_FALLO: readonly unknown[] = ['nota', 'octava', 'ritmo', 'afinacion',
 const COMO: readonly unknown[] = ['leccion', 'prueba']
 const TONOS: readonly unknown[] = TONOS_NOTA
 const RITMOS: readonly unknown[] = [...RITMOS_NOTA, 'noExigido']
-const CLAVES_PROHIBIDAS = ['__proto__', 'constructor', 'prototype']
+export const CLAVES_PROHIBIDAS: readonly string[] = ['__proto__', 'constructor', 'prototype']
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 const FECHA_DIA = /^\d{4}-\d{2}-\d{2}$/
@@ -65,7 +65,7 @@ const EQUIPO_AUDIO = /^(?:[0-9a-f]{16}|predeterminado)$/
 type Fila = Record<string, unknown>
 
 /** Objeto plano sin claves peligrosas; las claves se leen siempre con `Object.hasOwn`. */
-function comoFila(valor: unknown): Fila | null {
+export function comoFila(valor: unknown): Fila | null {
   if (typeof valor !== 'object' || valor === null || Array.isArray(valor)) return null
   const claves = Object.keys(valor)
   if (claves.some((clave) => CLAVES_PROHIBIDAS.includes(clave))) return null

@@ -5,11 +5,13 @@ import {
   clienteSobre,
   codigoDeError,
   ErrorNube,
+  mesMaximo,
   mesMinimo,
   OPERACIONES_MAXIMAS_LOTE,
   TIEMPO_ESCRITURA_MS,
   TIEMPO_LECTURA_MS,
   TOPE_BYTES_LOTE,
+  ventanaEstadisticas,
   type ConexionFirestore,
 } from './nube.ts'
 
@@ -44,7 +46,7 @@ function conexionFalsa(opciones: { falla?: unknown; datos?: Record<string, unkno
   })
   const datos = opciones.datos ?? {}
   const limites: number[] = []
-  const filtros: Array<{ ruta: string; operador?: string; valor?: unknown }> = []
+  const filtros: Array<{ ruta: string; restricciones: Array<[string, unknown]> }> = []
   const fs = {
     doc: (_db: unknown, ruta: string) => ({ ruta }),
     collection: (_db: unknown, ruta: string) => ({ ruta }),
@@ -54,12 +56,12 @@ function conexionFalsa(opciones: { falla?: unknown; datos?: Record<string, unkno
     query: (r: { ruta: string }, ...restricciones: Array<{ cuantos?: number; operador?: string; valor?: unknown }>) => ({
       ...r,
       limite: restricciones.find((x) => x.cuantos !== undefined)?.cuantos,
-      filtro: restricciones.find((x) => x.operador !== undefined),
+      restricciones: restricciones.filter((x) => x.operador !== undefined).map((x): [string, unknown] => [x.operador as string, x.valor]),
     }),
     getDoc: async (r: { ruta: string }) => ({ data: () => datos[r.ruta] }),
-    getDocs: async (r: { ruta: string; limite: number; filtro?: { operador: string; valor: unknown } }) => {
+    getDocs: async (r: { ruta: string; limite: number; restricciones: Array<[string, unknown]> }) => {
       limites.push(r.limite)
-      filtros.push({ ruta: r.ruta, operador: r.filtro?.operador, valor: r.filtro?.valor })
+      filtros.push({ ruta: r.ruta, restricciones: r.restricciones })
       return {
         docs: Object.entries(datos)
           .filter(([ruta]) => ruta.startsWith(`${r.ruta}/`))
@@ -86,6 +88,7 @@ describe('codigoDeError', () => {
     ['permission-denied', 'permiso'],
     ['unauthenticated', 'permiso'],
     ['resource-exhausted', 'cuota'],
+    ['invalid-argument', 'demasiadoGrande'],
     ['not-found', 'desconocido'],
   ])('%s → %s', (code, esperado) => {
     expect(codigoDeError({ code })).toBe(esperado)
@@ -193,6 +196,22 @@ describe('clienteSobre', () => {
     ])
   })
 
+  it('mide con la tabla de Firestore: unas crudas numéricas grandes parten el lote aunque su JSON sea corto', async () => {
+    const { abrir, lotes } = conexionFalsa()
+    // Cada número es `0` en JSON (1 byte) pero 8 bytes en Firestore, más el terminador de cada clave.
+    const numericas = { puntos: Array.from({ length: Math.floor(TOPE_BYTES_LOTE / 2 / 8) - 1000 }, () => 0) }
+    expect(JSON.stringify(numericas).length).toBeLessThan(TOPE_BYTES_LOTE / 8)
+    await clienteSobre(abrir).escribir(UID, {
+      puntosDebiles: { [idDispositivo(1)]: numericas as never, [idDispositivo(2)]: numericas as never, [idDispositivo(3)]: numericas as never },
+    })
+    expect(lotes.map((lote) => lote.length)).toEqual([2, 1])
+  })
+
+  it('traduce invalid-argument al escribir a demasiadoGrande', async () => {
+    const { abrir } = conexionFalsa({ falla: { code: 'invalid-argument' } })
+    await expect(clienteSobre(abrir).escribir(UID, { usuario: { versionEsquema: 1, ajustes: [] } })).rejects.toMatchObject({ codigo: 'demasiadoGrande' })
+  })
+
   it('lee todo y devuelve sin definir lo que falta, pidiendo un documento más que el tope', async () => {
     const { abrir, limites } = conexionFalsa({
       datos: { [`usuarios/${UID}/progreso/gtr`]: { elementos: [], lecciones: [] } },
@@ -205,13 +224,19 @@ describe('clienteSobre', () => {
     expect(limites).toEqual([DOCUMENTOS_MAXIMOS + 1, DOCUMENTOS_MAXIMOS + 1, DOCUMENTOS_MAXIMOS + 1])
   })
 
-  it('las estadísticas se piden desde el mes mínimo y las demás colecciones sin filtro', async () => {
+  it('las estadísticas se piden entre el mes mínimo (120 meses hasta el de mañana) y el mes de mañana, y las demás colecciones sin filtro', async () => {
     const { abrir, filtros } = conexionFalsa()
-    await clienteSobre(abrir).leer(UID, new Date(2026, 11, 3))
-    expect(filtros.map((f) => [f.ruta.split('/').pop(), f.operador, f.valor])).toEqual([
-      ['progreso', undefined, undefined],
-      ['estadisticas', '>=', '2017-01'],
-      ['puntosDebiles', undefined, undefined],
+    await clienteSobre(abrir).leer(UID, new Date(2026, 11, 31, 12))
+    expect(filtros.map((f) => [f.ruta.split('/').pop(), f.restricciones])).toEqual([
+      ['progreso', []],
+      [
+        'estadisticas',
+        [
+          ['>=', '2017-02'],
+          ['<=', '2027-01'],
+        ],
+      ],
+      ['puntosDebiles', []],
     ])
   })
 
@@ -313,6 +338,15 @@ describe('clienteFirestore (conexión real simulada)', () => {
   })
 })
 
+describe('mesMaximo', () => {
+  it('es el mes de dentro de un día, en UTC', () => {
+    expect(mesMaximo(new Date('2026-12-03T12:00:00.000Z'))).toBe('2026-12')
+    expect(mesMaximo(new Date('2026-12-30T23:59:59.999Z'))).toBe('2026-12')
+    expect(mesMaximo(new Date('2026-12-31T00:00:00.000Z'))).toBe('2027-01')
+    expect(mesMaximo(new Date('2026-01-31T10:00:00.000Z'))).toBe('2026-02')
+  })
+})
+
 describe('mesMinimo', () => {
   it('resta los meses contando el actual', () => {
     expect(mesMinimo(new Date(2026, 11, 31), 120)).toBe('2017-01')
@@ -323,5 +357,22 @@ describe('mesMinimo', () => {
     expect(mesMinimo(new Date(2026, 1, 10), 3)).toBe('2025-12')
     expect(mesMinimo(new Date(2026, 0, 1), 2)).toBe('2025-12')
     expect(mesMinimo(new Date(2026, 0, 1), 13)).toBe('2025-01')
+  })
+})
+
+describe('ventanaEstadisticas', () => {
+  it('va del mes mínimo de los DOCUMENTOS_MAXIMOS más recientes al mes máximo, los mismos que usa leer', () => {
+    const ahora = new Date(2026, 11, 3, 12)
+    expect(ventanaEstadisticas(ahora)).toEqual({ desde: mesMinimo(ahora, DOCUMENTOS_MAXIMOS), hasta: mesMaximo(ahora) })
+    expect(ventanaEstadisticas(ahora).desde).toBe('2017-01')
+  })
+
+  it('con «ahora» el último día del mes la ventana sigue teniendo DOCUMENTOS_MAXIMOS meses', () => {
+    const ahora = new Date(Date.UTC(2026, 11, 31, 12))
+    const { desde, hasta } = ventanaEstadisticas(ahora)
+    const [anioDesde, mesDesde] = desde.split('-').map(Number)
+    const [anioHasta, mesHasta] = hasta.split('-').map(Number)
+    expect(hasta).toBe('2027-01')
+    expect((anioHasta - anioDesde) * 12 + (mesHasta - mesDesde) + 1).toBe(DOCUMENTOS_MAXIMOS)
   })
 })

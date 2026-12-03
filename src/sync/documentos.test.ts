@@ -1,16 +1,19 @@
 import { describe, expect, it, vi } from 'vitest'
 import { MINUTOS_POR_DIA } from '../data/estadisticas.ts'
+import { DISPOSITIVOS_MAXIMOS, FILAS_MAXIMAS } from './validar.ts'
 import {
   aDocumentos,
   deDocumentos,
+  leerDocumentos,
   DOCUMENTOS_MAXIMOS,
   ErrorDocumentos,
   TOPE_BYTES_DOCUMENTO,
   VERSION_DOCUMENTOS,
+  tamanoDocumento,
+  tamanoFirestore,
   type EstadoSincronizable,
 } from './documentos.ts'
 import { fusionarPuntosDebiles } from './fusion.ts'
-import { FILAS_MAXIMAS } from './validar.ts'
 
 const UUID = '123e4567-e89b-42d3-a456-426614174000'
 const OTRO_UUID = '223e4567-e89b-42d3-a456-426614174000'
@@ -220,27 +223,33 @@ describe('aDocumentos', () => {
 
   // Filas distintas y del mismo ancho: la escritura deduplica por id.
   const filaPunto = (i: number) => {
-    const elemento = `c${10 + Math.floor(i / 90)}t${10 + (i % 90)}` // c10t10..c99t99: 8100 filas distintas, ancho fijo
+    // c10t10..c99t99 (8100 filas de ancho fijo) y después c1t10..c9t99 (810 más): 8910 filas distintas, bastantes para pasar del tope
+    const resto = i - 8100
+    const elemento = i < 8100 ? `c${10 + Math.floor(i / 90)}t${10 + (i % 90)}` : `c${1 + Math.floor(resto / 90)}t${10 + (resto % 90)}`
     return { ...estado.puntosDebiles[UUID][0], id: `gtr.nota.${elemento}`, elemento }
   }
 
   // Cada caso repite `n` filas válidas idénticas: el tamaño crece de forma lineal y se busca el último `n` que cabe.
   type Documentos = ReturnType<typeof aDocumentos>
-  const CASOS_TOPE: [string, (filas: number) => EstadoSincronizable, (d: Documentos) => unknown][] = [
-    ['usuario', (n) => ({ ...estado, ajustes: Array.from({ length: n }, () => estado.ajustes[0]) }), (d) => d.usuario],
-    ['progreso', (n) => ({ ...estado, progresoElementos: Array.from({ length: n }, () => estado.progresoElementos[0]), progresoLecciones: [] }), (d) => d.progreso.gtr],
-    ['estadisticas', (n) => ({ ...estado, estadisticasDia: Array.from({ length: n }, () => estado.estadisticasDia[1]) }), (d) => d.estadisticas['2026-12']],
-    ['puntosDebiles', (n) => ({ ...estado, puntosDebiles: { [UUID]: Array.from({ length: n }, (_, i) => filaPunto(i)) } }), (d) => d.puntosDebiles[UUID]],
+  const CASOS_TOPE: [string, (filas: number) => EstadoSincronizable, (d: Documentos) => unknown, string][] = [
+    ['usuario', (n) => ({ ...estado, ajustes: Array.from({ length: n }, () => estado.ajustes[0]) }), (d) => d.usuario, 'usuario'],
+    ['progreso', (n) => ({ ...estado, progresoElementos: Array.from({ length: n }, () => estado.progresoElementos[0]), progresoLecciones: [] }), (d) => d.progreso.gtr, 'progreso/gtr'],
+    ['estadisticas', (n) => ({ ...estado, estadisticasDia: Array.from({ length: n }, () => estado.estadisticasDia[1]) }), (d) => d.estadisticas['2026-12'], 'estadisticas/2026-12'],
+    ['puntosDebiles', (n) => ({ ...estado, puntosDebiles: { [UUID]: Array.from({ length: n }, (_, i) => filaPunto(i)) } }), (d) => d.puntosDebiles[UUID], `puntosDebiles/${UUID}`],
   ]
 
   const generarConAhora = (datos: EstadoSincronizable) => aDocumentos(datos, UUID, sinAvisos(), AHORA)
 
-  it.each(CASOS_TOPE)('en %s acepta el último tamaño que cabe y rechaza la fila siguiente', (tipo, construir, documentoDe) => {
-    const una = bytes(documentoDe(generarConAhora(construir(1))))
-    const porFila = bytes(documentoDe(generarConAhora(construir(2)))) - una
-    const cabe = 1 + Math.floor((TOPE_BYTES_DOCUMENTO - una) / porFila)
-    expect(bytes(documentoDe(generarConAhora(construir(cabe))))).toBeLessThanOrEqual(TOPE_BYTES_DOCUMENTO)
-    expect(bytes(documentoDe(generarConAhora(construir(cabe))))).toBeGreaterThan(TOPE_BYTES_DOCUMENTO - porFila)
+  it.each(CASOS_TOPE)('en %s acepta el último tamaño que cabe y rechaza la fila siguiente', (tipo, construir, documentoDe, ruta) => {
+    const medir = (filas: number) =>
+      tamanoDocumento(ruta, documentoDe(aDocumentos(construir(filas), UUID, sinAvisos(), AHORA, undefined, { excedidos: new Set() })))
+    const una = medir(1)
+    const porFila = medir(2) - una
+    // Estimación lineal, afinada fila a fila (el ancho de las filas no es exactamente constante).
+    let cabe = 1 + Math.floor((TOPE_BYTES_DOCUMENTO - una) / porFila)
+    while (medir(cabe) > TOPE_BYTES_DOCUMENTO) cabe -= 1
+    while (medir(cabe + 1) <= TOPE_BYTES_DOCUMENTO) cabe += 1
+    expect(medir(cabe)).toBeLessThanOrEqual(TOPE_BYTES_DOCUMENTO)
 
     const error = capturarError(() => generarConAhora(construir(cabe + 1)))
     expect(error.codigo).toBe('DOCUMENTO_DEMASIADO_GRANDE')
@@ -442,5 +451,326 @@ describe('deDocumentos', () => {
     const { estado: vuelta } = leer({ puntosDebiles: peligroso })
     expect(Object.keys(vuelta.puntosDebiles)).toEqual([])
     expect(({} as Record<string, unknown>).puntos).toBeUndefined()
+  })
+})
+
+describe('leerDocumentos: filas crudas no entendidas', () => {
+  const lectura = (documentos: Parameters<typeof deDocumentos>[0], avisar = sinAvisos()) => leerDocumentos(documentos, avisar, AHORA)
+  const leccionValida = { leccion: 'gtr.g1.l01', superada: true, superadaEn: FECHA }
+  const punto = { id: 'gtr.nota.c2t3', instrumento: 'gtr', tipo: 'nota', elemento: 'c2t3', veces: 3, ultimaVez: FECHA }
+
+  it('con documentos limpios no hay crudas y el estado coincide con deDocumentos', () => {
+    const { documentos } = generar()
+    const resultado = lectura(documentos)
+
+    expect(resultado.crudas.size).toBe(0)
+    expect(resultado.estado).toEqual(deDocumentos(documentos, sinAvisos(), AHORA))
+  })
+
+  it('reúne las filas inválidas y las de claves desconocidas de cada tipo de documento, sin aceptarlas', () => {
+    const invalidaAjuste = { clave: 'tema', valor: 'rosa', cambiadoEn: FECHA }
+    const conExtra = { ...leccionValida, nueva: 1 }
+    const diaConExtra = { fecha: '2026-12-01', dispositivo: UUID, minutos: 3, notas: 'x' }
+    const diaMalo = { fecha: '2026-12-02', dispositivo: UUID, minutos: MINUTOS_POR_DIA + 1 }
+    const diaOtroMes = { fecha: '2026-11-02', dispositivo: UUID, minutos: 3 }
+    const avisar = sinAvisos()
+    const resultado = lectura(
+      {
+        usuario: { versionEsquema: VERSION_DOCUMENTOS, ajustes: [{ clave: 'tema', valor: 'oscuro', cambiadoEn: FECHA }, invalidaAjuste, 5] },
+        progreso: { gtr: { elementos: [], lecciones: [leccionValida, conExtra, { leccion: 1 }] } },
+        estadisticas: { '2026-12': { dias: [{ fecha: '2026-12-03', dispositivo: UUID, minutos: 1 }, diaConExtra, diaMalo, diaOtroMes] } },
+        puntosDebiles: { [UUID]: { puntos: [punto, { ...punto, extra: true }, { id: 1 }] } },
+      },
+      avisar,
+    )
+
+    expect(resultado.crudas.get('usuario')).toEqual([invalidaAjuste, 5])
+    expect(resultado.crudas.get('progreso/gtr/lecciones')).toEqual([conExtra, { leccion: 1 }])
+    expect(resultado.crudas.has('progreso/gtr/elementos')).toBe(false)
+    expect(resultado.crudas.get('estadisticas/2026-12')).toEqual([diaConExtra, diaMalo, diaOtroMes])
+    expect(resultado.crudas.get(`puntosDebiles/${UUID}`)).toEqual([{ ...punto, extra: true }, { id: 1 }])
+    expect(resultado.estado.ajustes.map((a) => a.valor)).toEqual(['oscuro'])
+    expect(resultado.estado.progresoLecciones.map((l) => l.leccion)).toEqual(['gtr.g1.l01'])
+    expect(resultado.estado.estadisticasDia).toEqual([{ fecha: '2026-12-03', dispositivo: UUID, minutos: 1 }])
+    expect(UUID in resultado.estado.puntosDebiles).toBe(false)
+    expect(avisar).toHaveBeenCalledWith('progresoLecciones (campos desconocidos)', 1)
+  })
+
+  it('marca como intocables los documentos de forma no entendida y no los de forma válida ni el propio de puntos débiles', () => {
+    const masDelTope = Array.from({ length: FILAS_MAXIMAS + 1 }, () => leccionValida)
+    const resultado = lectura({
+      usuario: { versionEsquema: VERSION_DOCUMENTOS + 1, ajustes: [] },
+      progreso: { gtr: { elementos: {}, lecciones: [] }, pno: { elementos: [], lecciones: masDelTope }, baj: { elementos: [], lecciones: [] } },
+      estadisticas: { '2026-12': { dias: 'x' }, '2026-11': { dias: [] } },
+      puntosDebiles: { [UUID]: { puntos: 'x' } },
+    })
+
+    expect([...resultado.intocables].sort()).toEqual(['estadisticas/2026-12', 'progreso/gtr', 'progreso/pno', 'usuario'])
+  })
+
+  it('un mapa por encima de DOCUMENTOS_MAXIMOS deja intocables todos sus documentos', () => {
+    const progreso = Object.fromEntries(Array.from({ length: DOCUMENTOS_MAXIMOS + 1 }, (_, i) => [`i${i}`, { elementos: [], lecciones: [] }]))
+    const resultado = lectura({ progreso })
+
+    expect(resultado.intocables.size).toBe(DOCUMENTOS_MAXIMOS + 1)
+    expect(resultado.intocables.has('progreso/i0')).toBe(true)
+  })
+
+  it('un documento ajeno con una fila de claves desconocidas cuenta como no traído, pero sin filas malas queda', () => {
+    const resultado = lectura({
+      puntosDebiles: { [UUID]: { puntos: [{ ...punto, extra: true }] }, [OTRO_UUID]: { puntos: [punto] } },
+    })
+
+    expect(Object.keys(resultado.estado.puntosDebiles)).toEqual([OTRO_UUID])
+    expect(resultado.crudas.get(`puntosDebiles/${UUID}`)).toEqual([{ ...punto, extra: true }])
+  })
+
+  it('conserva tal cual lo que no es un objeto plano o trae claves peligrosas, sin fusionarlo ni llevarlo al estado', () => {
+    const peligrosa = JSON.parse('{"__proto__": {"x": 1}, "leccion": "gtr.g1.l01"}')
+    const constructor = JSON.parse('{"constructor": 1}')
+    const resultado = lectura({
+      progreso: { gtr: { elementos: [], lecciones: [peligrosa, [1], 'x', null, 7, constructor] } },
+    })
+
+    expect(resultado.crudas.get('progreso/gtr/lecciones')).toEqual([peligrosa, [1], 'x', null, 7, constructor])
+    expect(resultado.estado.progresoLecciones).toEqual([])
+  })
+
+  it('las filas que no son objetos vuelven a salir al reescribir el documento', () => {
+    const { crudas } = lectura({ usuario: { versionEsquema: VERSION_DOCUMENTOS, ajustes: [null, 'x', 7] } })
+
+    expect(crudas.get('usuario')).toEqual([null, 'x', 7])
+    expect(aDocumentos({ ...estado, ajustes: [] }, UUID, sinAvisos(), AHORA, crudas).usuario.ajustes).toEqual([null, 'x', 7])
+  })
+
+  it('guarda los campos de primer nivel desconocidos de cada documento, sin las claves prohibidas', () => {
+    const peligroso = JSON.parse('{"versionEsquema": 1, "ajustes": [], "futuro": {"a": 1}, "__proto__": {"x": 1}}')
+    const resultado = lectura({
+      usuario: peligroso,
+      progreso: { gtr: { elementos: [], lecciones: [], nuevo: 1 }, pno: { elementos: [], lecciones: [] } },
+      estadisticas: { '2026-12': { dias: [], notas: 'x' } },
+      puntosDebiles: { [UUID]: { puntos: [], etiqueta: 'y' } },
+    })
+
+    expect(Object.fromEntries(resultado.extras)).toEqual({
+      usuario: { futuro: { a: 1 } },
+      'progreso/gtr': { nuevo: 1 },
+      'estadisticas/2026-12': { notas: 'x' },
+      [`puntosDebiles/${UUID}`]: { etiqueta: 'y' },
+    })
+  })
+
+  it('no guarda campos desconocidos de un documento que no se entiende', () => {
+    const resultado = lectura({ progreso: { gtr: { elementos: 'x', lecciones: [], nuevo: 1 } } })
+
+    expect(resultado.extras.size).toBe(0)
+  })
+
+  it('una fila de otro instrumento dentro de un documento de progreso se conserva cruda', () => {
+    const ajena = { leccion: 'baj.g1.l01', instrumento: 'baj', superada: false }
+    const resultado = lectura({ progreso: { gtr: { elementos: [], lecciones: [leccionValida, ajena] } } })
+
+    expect(resultado.crudas.get('progreso/gtr/lecciones')).toEqual([ajena])
+    expect(resultado.estado.progresoLecciones).toHaveLength(1)
+  })
+
+  it('un documento con forma inválida cuenta como no traído y no deja filas crudas', () => {
+    const resultado = lectura({
+      usuario: { versionEsquema: 99, ajustes: [{ clave: 'x' }] },
+      progreso: { baj: 'no es un documento', gtr: { elementos: 'no', lecciones: [] } },
+      estadisticas: { 'no-mes': { dias: [] } },
+    })
+
+    expect(resultado.crudas.size).toBe(0)
+    expect(resultado.estado.ajustes).toEqual([])
+  })
+
+  it('un mapa de documentos que pasa del tope se descarta entero', () => {
+    const progreso: Record<string, unknown> = {}
+    for (let i = 0; i <= DOCUMENTOS_MAXIMOS; i += 1) progreso[`i${i}`] = { elementos: [], lecciones: [{ x: 1 }] }
+
+    const resultado = lectura({ progreso })
+
+    expect(resultado.crudas.size).toBe(0)
+    expect(resultado.estado.progresoLecciones).toEqual([])
+  })
+
+  it('una lista por encima de FILAS_MAXIMAS se descarta entera sin crudas', () => {
+    const resultado = lectura({ usuario: { versionEsquema: VERSION_DOCUMENTOS, ajustes: new Array(FILAS_MAXIMAS + 1).fill({ x: 1 }) } })
+
+    expect(resultado.crudas.size).toBe(0)
+  })
+})
+
+describe('aDocumentos con filas crudas', () => {
+  const cruda = { clave: 'futuro', valor: { a: 1 }, cambiadoEn: FECHA, extra: true }
+
+  it('añade las crudas tal cual a las filas válidas de cada documento', () => {
+    const crudas = new Map([
+      ['usuario', [cruda]],
+      ['progreso/gtr/elementos', [{ elemento: 'gtr.g1.e99', futuro: 1 }]],
+      ['progreso/gtr/lecciones', [{ leccion: 'gtr.g1.l99', futuro: 1 }]],
+      ['estadisticas/2026-12', [{ fecha: '2026-12-09', futuro: 1 }]],
+      [`puntosDebiles/${UUID}`, [{ id: 'x', futuro: 1 }]],
+      [`puntosDebiles/${OTRO_UUID}`, [{ id: 'ajeno' }]],
+      ['progreso/pno/elementos', [{ elemento: 'solo-cruda' }]],
+    ])
+    const documentos = aDocumentos(estado, UUID, sinAvisos(), AHORA, crudas)
+
+    expect(documentos.usuario.ajustes).toEqual([...estado.ajustes, cruda])
+    expect(documentos.progreso.gtr.elementos.at(-1)).toEqual({ elemento: 'gtr.g1.e99', futuro: 1 })
+    expect(documentos.progreso.gtr.lecciones.at(-1)).toEqual({ leccion: 'gtr.g1.l99', futuro: 1 })
+    expect(documentos.estadisticas['2026-12'].dias.at(-1)).toEqual({ fecha: '2026-12-09', futuro: 1 })
+    expect(documentos.puntosDebiles[UUID].puntos.at(-1)).toEqual({ id: 'x', futuro: 1 })
+    expect(Object.keys(documentos.puntosDebiles)).toEqual([UUID])
+    expect(documentos.progreso.pno.elementos).toHaveLength(2)
+  })
+
+  it('las crudas cuentan para el tope de tamaño', () => {
+    const grande = { relleno: 'x'.repeat(TOPE_BYTES_DOCUMENTO) }
+    const error = capturarError(() => aDocumentos(estado, UUID, sinAvisos(), AHORA, new Map([['usuario', [grande]]])))
+    expect(error.codigo).toBe('DOCUMENTO_DEMASIADO_GRANDE')
+  })
+
+  it('con excedidos no lanza por el tamaño: anota solo la ruta del documento que no cabe', () => {
+    const grande = { relleno: 'x'.repeat(TOPE_BYTES_DOCUMENTO) }
+    const excedidos = new Set<string>()
+    const documentos = aDocumentos(estado, UUID, sinAvisos(), AHORA, new Map([['progreso/gtr/lecciones', [grande]]]), { excedidos })
+
+    expect([...excedidos]).toEqual(['progreso/gtr'])
+    expect(documentos.progreso.pno).toBeDefined()
+    expect(documentos.usuario.versionEsquema).toBe(VERSION_DOCUMENTOS)
+  })
+
+  it('los campos extra se vuelven a poner en cada documento, sin pisar los conocidos, y cuentan para el tamaño', () => {
+    const extras = new Map([
+      ['usuario', { futuro: 1, versionEsquema: 99 }],
+      ['progreso/gtr', { nuevo: 2 }],
+      ['estadisticas/2026-12', { notas: 3 }],
+      [`puntosDebiles/${UUID}`, { etiqueta: 4 }],
+    ])
+    const documentos = aDocumentos(estado, UUID, sinAvisos(), AHORA, undefined, { extras })
+
+    expect(documentos.usuario).toMatchObject({ futuro: 1, versionEsquema: VERSION_DOCUMENTOS })
+    expect(documentos.progreso.gtr).toMatchObject({ nuevo: 2 })
+    expect(documentos.progreso.pno).not.toHaveProperty('nuevo')
+    expect(documentos.estadisticas['2026-12']).toMatchObject({ notas: 3 })
+    expect(documentos.puntosDebiles[UUID]).toMatchObject({ etiqueta: 4 })
+
+    const grande = new Map([['usuario', { relleno: 'x'.repeat(TOPE_BYTES_DOCUMENTO) }]])
+    expect(capturarError(() => aDocumentos(estado, UUID, sinAvisos(), AHORA, undefined, { extras: grande })).codigo).toBe('DOCUMENTO_DEMASIADO_GRANDE')
+  })
+})
+
+describe('tamanoFirestore (tabla oficial de tamaños)', () => {
+  it('cadena = UTF-8 + 1, número = 8, booleano y null = 1', () => {
+    expect(tamanoFirestore('abc')).toBe(4)
+    expect(tamanoFirestore('')).toBe(1)
+    expect(tamanoFirestore('á')).toBe(3)
+    expect(tamanoFirestore('€')).toBe(4)
+    expect(tamanoFirestore('😀')).toBe(5)
+    expect(tamanoFirestore(0)).toBe(8)
+    expect(tamanoFirestore(123456789.5)).toBe(8)
+    expect(tamanoFirestore(true)).toBe(1)
+    expect(tamanoFirestore(null)).toBe(1)
+  })
+
+  it('un subrogado suelto cuenta como U+FFFD (3 bytes), igual que TextEncoder', () => {
+    const suelto = '\ud83d'
+    expect(tamanoFirestore(suelto)).toBe(new TextEncoder().encode(suelto).length + 1)
+  })
+
+  it('mapa = cada clave (UTF-8 + 1) más su valor; lista = suma; sin contar los undefined', () => {
+    expect(tamanoFirestore({ a: 1 })).toBe(2 + 8)
+    expect(tamanoFirestore({ ab: 'x', c: null, d: undefined })).toBe(3 + 2 + 2 + 1)
+    expect(tamanoFirestore([1, 'a', { z: true }])).toBe(8 + 2 + (2 + 1))
+    expect(tamanoFirestore([])).toBe(0)
+  })
+
+  it('un documento suma su nombre (cada tramo + 1, más 16) y 32', () => {
+    expect(tamanoDocumento('usuario', {})).toBe(8 + 16 + 32)
+    expect(tamanoDocumento('progreso/gtr', { a: 1 })).toBe(9 + 4 + 16 + 10 + 32)
+  })
+
+  it('mide más que JSON.stringify con datos numéricos', () => {
+    const filas = Array.from({ length: 100 }, () => ({ veces: 1, minutos: 2 }))
+    expect(tamanoFirestore(filas)).toBeGreaterThan(bytes(filas))
+  })
+})
+
+describe('aDocumentos con crudas numéricas grandes', () => {
+  // Cada 0 son 1 byte en JSON pero 8 en Firestore: el JSON cabe y el documento real no.
+  const numericas = Array.from({ length: Math.ceil(TOPE_BYTES_DOCUMENTO / 8) }, () => 0)
+
+  it('rechaza un documento que por JSON cabría', () => {
+    expect(bytes(numericas)).toBeLessThan(TOPE_BYTES_DOCUMENTO)
+    const crudas = new Map([['usuario', numericas]])
+    expect(capturarError(() => aDocumentos(estado, UUID, sinAvisos(), AHORA, crudas)).codigo).toBe('DOCUMENTO_DEMASIADO_GRANDE')
+  })
+
+  it('con excedidos anota la ruta en vez de lanzar', () => {
+    const excedidos = new Set<string>()
+    aDocumentos(estado, UUID, sinAvisos(), AHORA, new Map([['usuario', numericas]]), { excedidos })
+    expect([...excedidos]).toEqual(['usuario'])
+  })
+})
+
+describe('leerDocumentos: límites y documento propio', () => {
+  const lectura = (documentos: Parameters<typeof deDocumentos>[0], propio?: string, avisar = sinAvisos()) => leerDocumentos(documentos, avisar, AHORA, propio)
+  const dia = (fecha: string, dispositivo: string) => ({ fecha, dispositivo, minutos: 1 })
+  const dispositivoN = (n: number) => `${String(n).padStart(8, '0')}-e89b-42d3-a456-426614174000`
+  const punto = (elemento: string) => ({ id: `gtr.nota.${elemento}`, instrumento: 'gtr', tipo: 'nota', elemento, veces: 1, ultimaVez: FECHA })
+
+  it('un mes de estadisticas con más de DISPOSITIVOS_MAXIMOS dispositivos distintos es intocable, y con el máximo no', () => {
+    const dias = (cuantos: number) => Array.from({ length: cuantos }, (_, i) => dia('2026-12-01', dispositivoN(i)))
+    const resultado = lectura({ estadisticas: { '2026-12': { dias: dias(DISPOSITIVOS_MAXIMOS + 1) }, '2026-11': { dias: dias(DISPOSITIVOS_MAXIMOS).map((d) => ({ ...d, fecha: '2026-11-01' })) } } })
+
+    expect([...resultado.intocables]).toEqual(['estadisticas/2026-12'])
+    expect(resultado.estado.estadisticasDia).toHaveLength(DISPOSITIVOS_MAXIMOS * 2 + 1)
+  })
+
+  it('los meses que entradasRecientes descarta por pasar de DOCUMENTOS_MAXIMOS quedan intocables', () => {
+    const estadisticas = Object.fromEntries(
+      Array.from({ length: DOCUMENTOS_MAXIMOS + 2 }, (_, i) => {
+        const mes = `${2000 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, '0')}`
+        return [mes, { dias: [] }]
+      }),
+    )
+    const resultado = lectura({ estadisticas })
+
+    expect([...resultado.intocables].sort()).toEqual(['estadisticas/2000-01', 'estadisticas/2000-02'])
+  })
+
+  it('la lista propia de puntos débiles con una fila inválida se valida fila a fila y reescribirla da el mismo documento', () => {
+    const documento = { puntos: [punto('c1t1'), { id: 1 }, punto('c2t2')] }
+    const resultado = lectura({ puntosDebiles: { [UUID]: documento } }, UUID)
+
+    expect(resultado.estado.puntosDebiles[UUID].map((p) => p.elemento)).toEqual(['c1t1', 'c2t2'])
+    const base = aDocumentos(resultado.estado, UUID, sinAvisos(), AHORA, resultado.crudas, { extras: resultado.extras })
+    expect(base.puntosDebiles[UUID]).toEqual({ puntos: [punto('c1t1'), punto('c2t2'), { id: 1 }] })
+  })
+
+  it('sin el dispositivo propio, el documento con una fila inválida sigue siendo «no traído»', () => {
+    const resultado = lectura({ puntosDebiles: { [UUID]: { puntos: [punto('c1t1'), { id: 1 }] } } })
+
+    expect(resultado.estado.puntosDebiles[UUID]).toBeUndefined()
+  })
+
+  it('guarda los extras del documento propio aunque sus puntos no valgan', () => {
+    const resultado = lectura({ puntosDebiles: { [UUID]: { puntos: 'x', etiqueta: 'y' } } }, UUID)
+
+    expect(Object.fromEntries(resultado.extras)).toEqual({ [`puntosDebiles/${UUID}`]: { etiqueta: 'y' } })
+  })
+
+  it('de las claves prohibidas solo filtra __proto__: constructor y prototype se conservan como campos propios', () => {
+    const documento = JSON.parse('{"versionEsquema": 1, "ajustes": [], "constructor": {"a": 1}, "prototype": 2, "__proto__": {"x": 1}}')
+    const { extras } = lectura({ usuario: documento })
+    const guardados = extras.get('usuario') as Record<string, unknown>
+
+    expect(Object.keys(guardados).sort()).toEqual(['constructor', 'prototype'])
+    expect(Object.hasOwn(guardados, 'constructor')).toBe(true)
+    const reescrito = aDocumentos(estado, UUID, sinAvisos(), AHORA, undefined, { extras })
+    expect(reescrito.usuario).toMatchObject({ constructor: { a: 1 }, prototype: 2 })
+    expect(Object.getPrototypeOf(reescrito.usuario)).toBe(Object.prototype)
   })
 })

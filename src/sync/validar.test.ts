@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import type { PuntoDebil } from '../data/esquema.ts'
 import { fusionarPuntosDebiles, type PuntosDebilesPorDispositivo } from './fusion.ts'
 import {
+  comoFila,
   DISPOSITIVOS_MAXIMOS,
   FECHA_MINIMA,
   FILAS_MAXIMAS,
@@ -556,5 +557,15 @@ describe('mapa de puntos débiles por dispositivo', () => {
 
   it.each([null, [], 'x', 5])('entrada que no es un objeto (%j) da un mapa vacío', (x) => {
     expect(Object.keys(validarPuntosDebilesPorDispositivo(x, sinAviso, AHORA))).toEqual([])
+  })
+})
+
+describe('comoFila', () => {
+  it('devuelve el objeto plano y rechaza lo que no lo es o trae claves peligrosas', () => {
+    const fila = { a: 1 }
+    expect(comoFila(fila)).toBe(fila)
+    for (const valor of [null, undefined, 7, 'x', [1], JSON.parse('{"__proto__": 1}'), { constructor: 1 }, { prototype: 1 }]) {
+      expect(comoFila(valor)).toBeNull()
+    }
   })
 })

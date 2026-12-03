@@ -201,7 +201,7 @@ export interface Dispositivo {
 export const CLAVE_ESTADO_SINCRONIZACION = 'estado'
 
 /** Códigos cerrados de error de sincronización; nunca un mensaje con datos del usuario. */
-export type CodigoErrorSincronizacion = 'red' | 'permiso' | 'cuota' | 'desconocido'
+export type CodigoErrorSincronizacion = 'red' | 'permiso' | 'cuota' | 'demasiadoGrande' | 'desconocido'
 
 /** Estado de la sincronización: una sola fila (clave 'estado'). Marca de cambios pendientes, no cola (V3-D4). */
 export interface EstadoSincronizacion {
