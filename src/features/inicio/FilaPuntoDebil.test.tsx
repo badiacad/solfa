@@ -6,6 +6,7 @@ import { I18nextProvider } from 'react-i18next'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { ProveedorBase } from '../../data/BaseContexto.tsx'
 import { crearBase, type BaseSolfa } from '../../data/base.ts'
+import { idDispositivo } from '../../data/dispositivo.ts'
 import { iniciarIdiomas } from '../../i18n/idiomas.ts'
 import { FilaPuntoDebil } from './Inicio.tsx'
 
@@ -58,6 +59,60 @@ describe('FilaPuntoDebil (R-STAT-3)', () => {
     expect(await screen.findByText('Punto débil: Fa, cuerda 1')).toBeTruthy()
     expect(screen.getByText('Sueles tocar otra nota')).toBeTruthy()
     expect(screen.queryByRole('link')).toBeNull()
+  })
+
+  it('elige el principal entre los propios y los de otros dispositivos del instrumento', async () => {
+    const base = baseDePrueba()
+    await base.puntosDebiles.put({ id: 'gtr.nota.c1t1', instrumento: 'gtr', tipo: 'nota', elemento: 'c1t1', veces: 2, ultimaVez: ULTIMA_VEZ })
+    await base.puntosDebilesOtros.bulkPut([
+      { dispositivo: 'otro', id: 'gtr.ritmo.c2t0', instrumento: 'gtr', tipo: 'ritmo', elemento: 'c2t0', veces: 5, ultimaVez: ULTIMA_VEZ },
+      { dispositivo: 'otro', id: 'baj.nota.c1t1', instrumento: 'baj', tipo: 'nota', elemento: 'c1t1', veces: 9, ultimaVez: ULTIMA_VEZ },
+    ])
+    pintar(base)
+
+    expect(await screen.findByText('Punto débil: Si, cuerda 2')).toBeTruthy()
+    expect(screen.getByText('Se te va el ritmo')).toBeTruthy()
+  })
+
+  it('gana el propio con más veces que los de otros dispositivos', async () => {
+    const base = baseDePrueba()
+    await base.puntosDebiles.put({ id: 'gtr.nota.c1t1', instrumento: 'gtr', tipo: 'nota', elemento: 'c1t1', veces: 6, ultimaVez: ULTIMA_VEZ })
+    await base.puntosDebilesOtros.put({ dispositivo: 'otro', id: 'gtr.ritmo.c2t0', instrumento: 'gtr', tipo: 'ritmo', elemento: 'c2t0', veces: 5, ultimaVez: ULTIMA_VEZ })
+    pintar(base)
+
+    expect(await screen.findByText('Punto débil: Fa, cuerda 1')).toBeTruthy()
+  })
+
+  it('con las mismas veces gana el de otro dispositivo si su última vez es más reciente', async () => {
+    const base = baseDePrueba()
+    await base.puntosDebiles.put({ id: 'gtr.nota.c1t1', instrumento: 'gtr', tipo: 'nota', elemento: 'c1t1', veces: 4, ultimaVez: ULTIMA_VEZ })
+    await base.puntosDebilesOtros.put({ dispositivo: 'otro', id: 'gtr.ritmo.c2t0', instrumento: 'gtr', tipo: 'ritmo', elemento: 'c2t0', veces: 4, ultimaVez: '2026-12-03T11:00:00.000Z' })
+    pintar(base)
+
+    expect(await screen.findByText('Punto débil: Si, cuerda 2')).toBeTruthy()
+  })
+
+  it('ignora las filas del propio dispositivo en puntosDebilesOtros', async () => {
+    const base = baseDePrueba()
+    const propio = await idDispositivo(base)
+    await base.puntosDebiles.put({ id: 'gtr.nota.c1t1', instrumento: 'gtr', tipo: 'nota', elemento: 'c1t1', veces: 2, ultimaVez: ULTIMA_VEZ })
+    await base.puntosDebilesOtros.put({ dispositivo: propio, id: 'gtr.ritmo.c2t0', instrumento: 'gtr', tipo: 'ritmo', elemento: 'c2t0', veces: 9, ultimaVez: ULTIMA_VEZ })
+    pintar(base)
+
+    expect(await screen.findByText('Punto débil: Fa, cuerda 1')).toBeTruthy()
+  })
+
+  it('si falla la lectura de otros dispositivos, se registra y sigue el punto propio', async () => {
+    const base = baseDePrueba()
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {})
+    await base.puntosDebiles.put({ id: 'gtr.nota.c1t1', instrumento: 'gtr', tipo: 'nota', elemento: 'c1t1', veces: 2, ultimaVez: ULTIMA_VEZ })
+    vi.spyOn(base.puntosDebilesOtros, 'where').mockImplementation(() => {
+      throw new Error('fallo')
+    })
+    pintar(base)
+
+    expect(await screen.findByText('Punto débil: Fa, cuerda 1')).toBeTruthy()
+    expect(error).toHaveBeenCalledWith('No se han podido leer los puntos débiles de otros dispositivos', expect.any(Error))
   })
 
   it('traduce el nombre de la nota y la frase al inglés', async () => {

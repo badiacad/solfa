@@ -1,7 +1,7 @@
 /**
  * Tablas de Dexie (docs/domain-model.md §4 y §9).
  * `progresoLecciones` se adelantó a V1 porque el primer slice incluye el desbloqueo de lecciones (R3).
- * La versión 2 añade `pruebasNivel`, `estadisticasDia` y `puntosDebiles`; la 3, `sincronizacion`.
+ * La versión 2 añade `pruebasNivel`, `estadisticasDia` y `puntosDebiles`; la 3, `sincronizacion`; la 4, `puntosDebilesOtros`.
  * Llegan en sus slices: importadas y generados.
  */
 
@@ -173,6 +173,11 @@ export interface PuntoDebil {
   ultimaVez: string // ISO 8601
 }
 
+/** Punto débil de otro dispositivo, traído por la sincronización (V3-D10, M6). */
+export interface PuntoDebilOtro extends PuntoDebil {
+  dispositivo: string
+}
+
 // ---- Ajustes y estado (§4.4) ----
 
 export interface Ajuste {
@@ -235,4 +240,10 @@ export const ESQUEMA_V2 = {
 export const ESQUEMA_V3 = {
   ...ESQUEMA_V2,
   sincronizacion: 'clave',
+} as const
+
+/** Versión 4: añade `puntosDebilesOtros` (los de los demás dispositivos; solo los escribe la sincronización). */
+export const ESQUEMA_V4 = {
+  ...ESQUEMA_V3,
+  puntosDebilesOtros: '[dispositivo+id], instrumento',
 } as const

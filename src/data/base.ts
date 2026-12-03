@@ -3,6 +3,7 @@ import {
   ESQUEMA_V1,
   ESQUEMA_V2,
   ESQUEMA_V3,
+  ESQUEMA_V4,
   type Ajuste,
   type Archivo,
   type Calibracion,
@@ -19,10 +20,11 @@ import {
   type ProgresoLeccion,
   type PruebaNivel,
   type PuntoDebil,
+  type PuntoDebilOtro,
 } from './esquema.ts'
 
 export const NOMBRE_BASE = 'solfa'
-const ESQUEMAS = [ESQUEMA_V1, ESQUEMA_V2, ESQUEMA_V3] as const
+const ESQUEMAS = [ESQUEMA_V1, ESQUEMA_V2, ESQUEMA_V3, ESQUEMA_V4] as const
 export const VERSION_ESQUEMA = ESQUEMAS.length
 
 /** Base local de Solfa (IndexedDB con Dexie, S7). */
@@ -45,6 +47,8 @@ export type BaseSolfa = Dexie & {
   estadisticasDia: Dexie.Table<EstadisticaDia, [string, string]>
   puntosDebiles: EntityTable<PuntoDebil, 'id'>
   sincronizacion: EntityTable<EstadoSincronizacion, 'clave'>
+  // Clave compuesta [dispositivo+id], igual que calibraciones.
+  puntosDebilesOtros: Dexie.Table<PuntoDebilOtro, [string, string]>
 }
 
 /**
