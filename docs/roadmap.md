@@ -174,9 +174,9 @@ Rama de todos: `feat/V2-grado1-guitarra`, un commit por troceo. Temario propuest
 |---|---|---|---|---|
 | V2.1 | Contenido: lecciones 4–6 (2.ª y 3.ª cuerdas, redonda) en `content/gtr/g1/` con textos en es, ca y en | V1 | hecho | 753 unitarios y 118 e2e (tres navegadores) en verde |
 | V2.2 | Contenido: lecciones 7–9 (tres cuerdas agudas, 3/4 y blanca con puntillo, 4.ª cuerda); arreglos de la revisión de V2.1 (texto de e14/e15, `repetir(1)`, tests por lección y de figuras) | V2.1 | hecho | 774 unitarios y 118 e2e (tres navegadores) en verde |
-| V2.3 | Contenido: lecciones 10–12 (5.ª y 6.ª cuerdas, escala de Do mayor); arreglos de los tests del catálogo de la revisión de V2.2 | V2.2 | en curso | Unitarios del catálogo en verde; notas graves dentro de `HZ_MINIMO` |
+| V2.3 | Contenido: lecciones 10–12 (5.ª y 6.ª cuerdas, escala de Do mayor); arreglos de los tests del catálogo de la revisión de V2.2 | V2.2 | hecho | 795 unitarios y 118 e2e (tres navegadores) en verde |
 | ~~V2.4~~ | ~~Traducción a catalán e inglés de las lecciones 4–12~~: va dentro de V2.1–V2.3, porque el test de textos exige los tres idiomas a la vez (R4) | — | hecho dentro de V2.1–V2.3 | — |
-| V2.5 | Tablas `pruebasNivel`, `estadisticasDia` y `puntosDebiles` (esquema Dexie v2) | V1 | pendiente | Unitarios de la base: migración de v1 a v2 sin perder datos |
+| V2.5 | Tablas `pruebasNivel`, `estadisticasDia` y `puntosDebiles` (esquema Dexie v2) | V1 | en curso | Unitarios de la base: migración de v1 a v2 sin perder datos |
 | V2.6 | Tiempo de práctica (R-STAT-1): sumar minutos solo con un ejercicio en marcha | V2.5 | pendiente | Unitarios con reloj inyectable |
 | V2.7 | Objetivo de hoy y racha en Inicio con datos reales (R-STAT-2, medianoche del dispositivo) | V2.6 | pendiente | Unitarios de la racha (días seguidos, cambio de día) y e2e de Inicio |
 | V2.8 | Punto débil (R-STAT-3) calculado de los intentos y mostrado en Inicio («Para practicar») | V2.5 | pendiente | Unitarios (3 veces en las últimas 5 sesiones) y e2e de Inicio |

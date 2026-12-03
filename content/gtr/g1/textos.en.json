@@ -79,5 +79,32 @@
       "gtr.g1.e26": "D, E, F and back",
       "gtr.g1.e27": "From the 4th to the 3rd string"
     }
+  },
+  "gtr.g1.l10": {
+    "titulo": "A, B and C on the 5th string",
+    "explicacion": "A is the open 5th string. Press fret 2 with finger 2 for B and fret 3 with finger 3 for C, just behind the metal fret wire, and play only that string. In the third exercise you move to the 4th string.",
+    "ejercicios": {
+      "gtr.g1.e28": "The three notes, slowly",
+      "gtr.g1.e29": "A, B, C and back",
+      "gtr.g1.e30": "From the 5th to the 4th string"
+    }
+  },
+  "gtr.g1.l11": {
+    "titulo": "E, F and G on the 6th string",
+    "explicacion": "E is the open 6th string, the lowest one. Press fret 1 with finger 1 for F and fret 3 with finger 3 for G, just behind the metal fret wire. Play only that string. In the third exercise you move to the 5th string.",
+    "ejercicios": {
+      "gtr.g1.e31": "The three notes, slowly",
+      "gtr.g1.e32": "E, F, G and back",
+      "gtr.g1.e33": "From the 6th to the 5th string"
+    }
+  },
+  "gtr.g1.l12": {
+    "titulo": "The C major scale",
+    "explicacion": "A major scale is a series of eight consecutive notes, from one note to its higher repetition, with a fixed pattern of tones and semitones. C major needs no sharps or flats: C (5th string, fret 3, finger 3), D (open 4th), E (4th, fret 2, finger 2), F (4th, fret 3, finger 3), G (open 3rd), A (3rd, fret 2, finger 2), B (open 2nd) and C (2nd, fret 1, finger 1). First you play it going up and down, then a melody in 4/4 and, finally, a melody in 3/4.",
+    "ejercicios": {
+      "gtr.g1.e34": "The C major scale, up and down",
+      "gtr.g1.e35": "A melody with the scale in 4/4",
+      "gtr.g1.e36": "A melody with the scale in 3/4"
+    }
   }
 }

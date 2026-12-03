@@ -6,7 +6,7 @@ test.describe('lección (P6)', () => {
     await abrirApp(page, '/#/leccion/gtr.g1.l01')
 
     await expect(page.getByRole('heading', { level: 1, name: 'La guitarra y la postura' })).toBeVisible()
-    await expect(page.getByText('Lección 1 de 9')).toBeVisible()
+    await expect(page.getByText('Lección 1 de 12')).toBeVisible()
     await expect(page.getByRole('img', { name: 'cuerda 1, traste 0: Mi' })).toBeVisible()
     await expect(page.getByText('sin hacer')).toHaveCount(3)
     await expect(page.getByRole('link', { name: 'Seguir con el ejercicio 1' })).toHaveAttribute('href', '#/juego/gtr.g1.e01')

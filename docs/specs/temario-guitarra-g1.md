@@ -31,7 +31,7 @@ Ya aprobadas (V1): 1 · La guitarra y la postura (Mi al aire); 2 · Las cuerdas 
 | 9 | Re, Mi y Fa en la 4.ª cuerda | Re (4, 0), Mi (4, 2), Fa (4, 3) | blancas y negras, 4/4 | las tres notas despacio (60); Re-Mi-Fa y vuelta (66); de la 4.ª a la 3.ª cuerda (72) |
 | 10 | La, Si y Do en la 5.ª cuerda | La (5, 0), Si (5, 2), Do (5, 3) | blancas y negras | las tres notas despacio (60); La-Si-Do y vuelta (66); de la 5.ª a la 4.ª cuerda (72) |
 | 11 | Mi, Fa y Sol en la 6.ª cuerda | Mi (6, 0), Fa (6, 1), Sol (6, 3) | blancas y negras | las tres notas despacio (60); Mi-Fa-Sol y vuelta (66); de la 6.ª a la 5.ª cuerda (72) |
-| 12 | La escala de Do mayor | Do (5, 3) a Do (2, 1) | negras, 4/4 y 3/4 | escala subiendo y bajando (60); melodía en 4/4 (66); melodía en 3/4 (72) |
+| 12 | La escala de Do mayor | Do (5, 3) a Do (2, 1) | negras y blancas, 4/4 y 3/4 (blanca con puntillo al final) | escala subiendo y bajando (60); melodía en 4/4 (66); melodía en 3/4 (72) |
 
 - **Objetivo de cada lección:** ★★ (R-PROG-2), igual que en V1.
 - **Textos:** título, explicación corta (dedos y trastes, como en V1) y nombre de cada ejercicio, en español; se traducen a catalán e inglés al cerrar cada lección (R4).

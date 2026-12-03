@@ -79,5 +79,32 @@
       "gtr.g1.e26": "Re, Mi, Fa i tornada",
       "gtr.g1.e27": "De la 4a a la 3a corda"
     }
+  },
+  "gtr.g1.l10": {
+    "titulo": "La, Si i Do a la 5a corda",
+    "explicacion": "La és la 5a corda a l'aire. Prem el trast 2 amb el dit 2 per a Si i el trast 3 amb el dit 3 per a Do, just darrere del metall, i toca només aquesta corda. En el tercer exercici passes a la 4a corda.",
+    "ejercicios": {
+      "gtr.g1.e28": "Les tres notes, a poc a poc",
+      "gtr.g1.e29": "La, Si, Do i tornada",
+      "gtr.g1.e30": "De la 5a a la 4a corda"
+    }
+  },
+  "gtr.g1.l11": {
+    "titulo": "Mi, Fa i Sol a la 6a corda",
+    "explicacion": "Mi és la 6a corda a l'aire, la més greu. Prem el trast 1 amb el dit 1 per a Fa i el trast 3 amb el dit 3 per a Sol, just darrere del metall. Toca només aquesta corda. En el tercer exercici passes a la 5a corda.",
+    "ejercicios": {
+      "gtr.g1.e31": "Les tres notes, a poc a poc",
+      "gtr.g1.e32": "Mi, Fa, Sol i tornada",
+      "gtr.g1.e33": "De la 6a a la 5a corda"
+    }
+  },
+  "gtr.g1.l12": {
+    "titulo": "L'escala de Do major",
+    "explicacion": "Una escala major és una sèrie de vuit notes seguides, d'una nota a la seva repetició més aguda, amb una distribució fixa de tons i semitons. La de Do major no necessita notes alterades: Do (5a corda, trast 3, dit 3), Re (4a a l'aire), Mi (4a, trast 2, dit 2), Fa (4a, trast 3, dit 3), Sol (3a a l'aire), La (3a, trast 2, dit 2), Si (2a a l'aire) i Do (2a, trast 1, dit 1). Primer la toques pujant i baixant, després una melodia en 4/4 i, per últim, una melodia en 3/4.",
+    "ejercicios": {
+      "gtr.g1.e34": "L'escala de Do major, pujant i baixant",
+      "gtr.g1.e35": "Una melodia amb l'escala en 4/4",
+      "gtr.g1.e36": "Una melodia amb l'escala en 3/4"
+    }
   }
 }

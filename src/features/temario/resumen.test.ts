@@ -11,7 +11,7 @@ describe('resumirTemario', () => {
   it('sin progreso, la primera lección está en curso y las demás bloqueadas', () => {
     const resumen = resumirTemario(LECCIONES, [], [])
 
-    expect(resumen.lecciones.map((l) => l.estado)).toEqual(['abierta', 'bloqueada', 'bloqueada', 'bloqueada', 'bloqueada', 'bloqueada', 'bloqueada', 'bloqueada', 'bloqueada'])
+    expect(resumen.lecciones.map((l) => l.estado)).toEqual(['abierta', ...Array(LECCIONES.length - 1).fill('bloqueada')])
     expect(resumen.enCurso?.leccion.id).toBe('gtr.g1.l01')
     expect(resumen.superadas).toBe(0)
   })
@@ -19,7 +19,7 @@ describe('resumirTemario', () => {
   it('ordena por el orden de la lección aunque lleguen desordenadas', () => {
     const resumen = resumirTemario([...LECCIONES].reverse(), [], [])
 
-    expect(resumen.lecciones.map((l) => l.leccion.orden)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9])
+    expect(resumen.lecciones.map((l) => l.leccion.orden)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
   })
 
   it('las estrellas de una lección son las del ejercicio con menos', () => {

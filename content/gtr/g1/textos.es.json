@@ -79,5 +79,32 @@
       "gtr.g1.e26": "Re, Mi, Fa y vuelta",
       "gtr.g1.e27": "De la 4.ª a la 3.ª cuerda"
     }
+  },
+  "gtr.g1.l10": {
+    "titulo": "La, Si y Do en la 5.ª cuerda",
+    "explicacion": "La es la 5.ª cuerda al aire. Pisa el traste 2 con el dedo 2 para Si y el traste 3 con el dedo 3 para Do, justo detrás del metal, y pulsa solo esa cuerda. En el tercer ejercicio pasas a la 4.ª cuerda.",
+    "ejercicios": {
+      "gtr.g1.e28": "Las tres notas, despacio",
+      "gtr.g1.e29": "La, Si, Do y vuelta",
+      "gtr.g1.e30": "De la 5.ª a la 4.ª cuerda"
+    }
+  },
+  "gtr.g1.l11": {
+    "titulo": "Mi, Fa y Sol en la 6.ª cuerda",
+    "explicacion": "Mi es la 6.ª cuerda al aire, la más grave. Pisa el traste 1 con el dedo 1 para Fa y el traste 3 con el dedo 3 para Sol, justo detrás del metal. Pulsa solo esa cuerda. En el tercer ejercicio pasas a la 5.ª cuerda.",
+    "ejercicios": {
+      "gtr.g1.e31": "Las tres notas, despacio",
+      "gtr.g1.e32": "Mi, Fa, Sol y vuelta",
+      "gtr.g1.e33": "De la 6.ª a la 5.ª cuerda"
+    }
+  },
+  "gtr.g1.l12": {
+    "titulo": "La escala de Do mayor",
+    "explicacion": "Una escala mayor es una serie de ocho notas seguidas, de una nota a su repetición más aguda, con una distribución fija de tonos y semitonos. La de Do mayor no necesita notas alteradas: Do (5.ª cuerda, traste 3, dedo 3), Re (4.ª al aire), Mi (4.ª, traste 2, dedo 2), Fa (4.ª, traste 3, dedo 3), Sol (3.ª al aire), La (3.ª, traste 2, dedo 2), Si (2.ª al aire) y Do (2.ª, traste 1, dedo 1). Primero la tocas subiendo y bajando, después una melodía en 4/4 y, por último, una melodía en 3/4.",
+    "ejercicios": {
+      "gtr.g1.e34": "La escala de Do mayor, subiendo y bajando",
+      "gtr.g1.e35": "Una melodía con la escala en 4/4",
+      "gtr.g1.e36": "Una melodía con la escala en 3/4"
+    }
   }
 }
