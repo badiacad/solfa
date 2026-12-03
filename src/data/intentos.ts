@@ -1,6 +1,6 @@
 import { RETARDO_MAXIMO_MS } from '../audio/calibracion/calibracion.ts'
 import { enRango, enteroEnRango, PORCENTAJE } from '../comun/numeros.ts'
-import { leccionSuperada } from '../evaluacion/progreso.ts'
+import { leccionSuperada, objetivoValido } from '../evaluacion/progreso.ts'
 import { estrellasDe, PUNTUACION_MAXIMA, type Puntuacion } from '../evaluacion/puntuacion.ts'
 import { ESTRELLAS_MAXIMAS, OBJETIVO_ESTRELLAS_POR_DEFECTO } from '../evaluacion/reglas.ts'
 import type { BaseSolfa } from './base.ts'
@@ -95,10 +95,6 @@ function validar(nuevo: NuevoIntento): void {
   }
 }
 
-function objetivoValido(objetivo: number): boolean {
-  return enteroEnRango(objetivo, 1, ESTRELLAS_MAXIMAS)
-}
-
 /** Objetivo del ejercicio: el más bajo de sus lecciones (con objetivo válido); sin ninguna, el de por defecto. */
 function objetivoDe(lecciones: readonly Leccion[]): number {
   const objetivos = lecciones.map((leccion) => leccion.objetivoEstrellas).filter(objetivoValido)
@@ -138,9 +134,19 @@ function progresoNuevo(
 /** Lecciones que contienen el elemento; una lección corrupta (sin lista de elementos válida) se ignora. */
 function leccionesDe(base: BaseSolfa, nuevo: NuevoIntento): Promise<Leccion[]> {
   return base.lecciones
-    .filter((l) => l.instrumento === nuevo.instrumento && Array.isArray(l.elementos) && l.elementos.every((id) => typeof id === 'string'))
+    .filter(
+      (l) => l.instrumento === nuevo.instrumento && Array.isArray(l.elementos) && l.elementos.every((id) => typeof id === 'string'),
+    )
     .filter((l) => l.elementos.includes(nuevo.elemento))
     .toArray()
+}
+
+/** Guarda como superadas las lecciones dadas (`como` dice si fue por la lección o por la prueba); devuelve sus ids. */
+async function marcarSuperadas(base: BaseSolfa, lecciones: readonly Leccion[], como: 'leccion' | 'prueba', ahora: string): Promise<string[]> {
+  await base.progresoLecciones.bulkPut(
+    lecciones.map((leccion) => ({ leccion: leccion.id, instrumento: leccion.instrumento, superada: true, superadaEn: ahora, como })),
+  )
+  return lecciones.map((leccion) => leccion.id)
 }
 
 /** Lecciones que pasan a superadas (y se guardan). Se llama con el progreso del elemento ya guardado. */
@@ -157,16 +163,7 @@ async function superarLecciones(base: BaseSolfa, lecciones: readonly Leccion[], 
       yaGuardadas[i]?.superada !== true &&
       leccionSuperada(leccion.objetivoEstrellas, leccion.elementos.map((id) => estrellasDeElemento.get(id))),
   )
-  await base.progresoLecciones.bulkPut(
-    nuevas.map((leccion) => ({
-      leccion: leccion.id,
-      instrumento: leccion.instrumento,
-      superada: true,
-      superadaEn: ahora,
-      como: 'leccion' as const,
-    })),
-  )
-  return nuevas.map((leccion) => leccion.id)
+  return marcarSuperadas(base, nuevas, 'leccion', ahora)
 }
 
 /**
@@ -175,7 +172,13 @@ async function superarLecciones(base: BaseSolfa, lecciones: readonly Leccion[], 
  */
 async function superarPorPrueba(base: BaseSolfa, nuevo: NuevoIntento, ahora: string): Promise<string[]> {
   const pruebas = await base.pruebasNivel
-    .filter((p) => p.instrumento === nuevo.instrumento && Array.isArray(p.elementos) && p.elementos.includes(nuevo.elemento) && objetivoValido(p.objetivoEstrellas))
+    .filter(
+      (p) =>
+        p.instrumento === nuevo.instrumento &&
+        Array.isArray(p.elementos) &&
+        p.elementos.includes(nuevo.elemento) &&
+        objetivoValido(p.objetivoEstrellas),
+    )
     .toArray()
   const superadas: string[] = []
   for (const prueba of pruebas) {
@@ -184,10 +187,7 @@ async function superarPorPrueba(base: BaseSolfa, nuevo: NuevoIntento, ahora: str
     const lecciones = await base.lecciones.where('paquete').equals(prueba.paquete).toArray()
     const yaGuardadas = await base.progresoLecciones.bulkGet(lecciones.map((leccion) => leccion.id))
     const nuevas = lecciones.filter((_, i) => yaGuardadas[i]?.superada !== true)
-    await base.progresoLecciones.bulkPut(
-      nuevas.map((leccion) => ({ leccion: leccion.id, instrumento: leccion.instrumento, superada: true, superadaEn: ahora, como: 'prueba' as const })),
-    )
-    superadas.push(...nuevas.map((leccion) => leccion.id))
+    superadas.push(...(await marcarSuperadas(base, nuevas, 'prueba', ahora)))
   }
   return superadas
 }
@@ -203,7 +203,11 @@ function intentoDe(nuevo: NuevoIntento, id: string, dispositivo: string): Intent
     duracionMs: Math.round(nuevo.duracionMs),
     tempoPorcentaje: nuevo.tempoPorcentaje,
     // Sin calibración (sin `calibracionMs`) el ritmo se guarda igual, pero no contó en el total (R-CAL-4).
-    ...(puntuacion && { puntuacion: puntuacion.total, estrellas: puntuacion.estrellas, desglose: { notas: puntuacion.notas, ritmo: puntuacion.ritmo } }),
+    ...(puntuacion && {
+      puntuacion: puntuacion.total,
+      estrellas: puntuacion.estrellas,
+      desglose: { notas: puntuacion.notas, ritmo: puntuacion.ritmo },
+    }),
     ...(calibracionMs !== null && { calibracionMs }),
     dispositivo,
   }
@@ -224,7 +228,18 @@ export async function guardarIntento(
   const intento = intentoDe(nuevo, crearId(), await idDispositivo(base))
   const ahoraIso = ahora.toISOString()
 
-  const tablas = [base.intentos, base.detalleIntentos, base.progresoElementos, base.progresoLecciones, base.lecciones, base.estadisticasDia, base.pruebasNivel, base.elementos, base.listasNotas, base.puntosDebiles]
+  const tablas = [
+    base.intentos,
+    base.detalleIntentos,
+    base.progresoElementos,
+    base.progresoLecciones,
+    base.lecciones,
+    base.estadisticasDia,
+    base.pruebasNivel,
+    base.elementos,
+    base.listasNotas,
+    base.puntosDebiles,
+  ]
   return base.transaction('rw', tablas, async () => {
     await base.intentos.add(intento)
     await base.detalleIntentos.add({ intento: intento.id, inicio: intento.inicio, notas: nuevo.notas.map(copiaDeNota) })

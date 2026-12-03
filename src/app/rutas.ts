@@ -8,7 +8,7 @@ import { tipoDeId } from '../contenido/ids.ts'
 export const SECCIONES = ['inicio', 'temario', 'repertorio', 'herramientas', 'progreso'] as const
 export type Seccion = (typeof SECCIONES)[number]
 
-export const PANTALLAS = [...SECCIONES, 'ajustes', 'calibracion', 'leccion', 'juego'] as const
+export const PANTALLAS = [...SECCIONES, 'ajustes', 'calibracion', 'leccion', 'prueba', 'juego'] as const
 export type Pantalla = (typeof PANTALLAS)[number]
 
 export const PANTALLA_INICIAL: Pantalla = 'inicio'
@@ -17,13 +17,18 @@ export interface Ruta {
   pantalla: Pantalla
   /** Id de la lección, solo en `leccion` (validado con la forma de M1). */
   leccion?: string
+  /** Id de la prueba de nivel, solo en `prueba` (validado con la forma de M1). */
+  prueba?: string
   /** Id del ejercicio, solo en `juego`. */
   ejercicio?: string
   /** Solo en `juego`: abrir directamente en actuación (al pasar al siguiente ejercicio desde un resultado). */
   actuacion?: boolean
+  /** Solo en `juego`: el ejercicio se toca desde la prueba de nivel (siempre actuación, sin bloqueo por lección). */
+  modoPrueba?: boolean
 }
 
 const SEGMENTO_ACTUACION = 'actuacion'
+const SEGMENTO_PRUEBA = 'prueba'
 
 const RUTA_INICIAL: Ruta = { pantalla: PANTALLA_INICIAL }
 
@@ -34,8 +39,12 @@ export function rutaDeHash(hash: string): Ruta {
   if (nombre === 'leccion') {
     return parametro && tipoDeId(parametro) === 'leccion' ? { pantalla: 'leccion', leccion: parametro } : { pantalla: 'temario' }
   }
+  if (nombre === 'prueba') {
+    return parametro && tipoDeId(parametro) === 'pruebaNivel' ? { pantalla: 'prueba', prueba: parametro } : { pantalla: 'temario' }
+  }
   if (nombre === 'juego') {
     if (!parametro || tipoDeId(parametro) !== 'ejercicio') return { pantalla: 'temario' }
+    if (modo === SEGMENTO_PRUEBA) return { pantalla: 'juego', ejercicio: parametro, actuacion: true, modoPrueba: true }
     return modo === SEGMENTO_ACTUACION ? { pantalla: 'juego', ejercicio: parametro, actuacion: true } : { pantalla: 'juego', ejercicio: parametro }
   }
   return { pantalla: nombre as Pantalla }
@@ -46,7 +55,7 @@ export function pantallaDeHash(hash: string): Pantalla {
   return rutaDeHash(hash).pantalla
 }
 
-type PantallaSinParametro = Exclude<Pantalla, 'leccion' | 'juego'>
+type PantallaSinParametro = Exclude<Pantalla, 'leccion' | 'prueba' | 'juego'>
 
 export function hashDe(pantalla: PantallaSinParametro): string {
   return `#/${pantalla}`
@@ -56,13 +65,22 @@ export function hashDeLeccion(id: string): string {
   return `#/leccion/${id}`
 }
 
+export function hashDePrueba(id: string): string {
+  return `#/prueba/${id}`
+}
+
 export function hashDeJuego(ejercicio: string, actuacion = false): string {
   return actuacion ? `#/juego/${ejercicio}/${SEGMENTO_ACTUACION}` : `#/juego/${ejercicio}`
 }
 
-/** Sección del menú que se marca como actual (una lección y su juego pertenecen al temario). */
+/** Ejercicio tocado desde la prueba de nivel: siempre en actuación. */
+export function hashDeJuegoPrueba(ejercicio: string): string {
+  return `#/juego/${ejercicio}/${SEGMENTO_PRUEBA}`
+}
+
+/** Sección del menú que se marca como actual (una lección, la prueba y su juego pertenecen al temario). */
 export function seccionDe(pantalla: Pantalla): PantallaSinParametro {
-  return pantalla === 'leccion' || pantalla === 'juego' ? 'temario' : pantalla
+  return pantalla === 'leccion' || pantalla === 'prueba' || pantalla === 'juego' ? 'temario' : pantalla
 }
 
 /** Ruta actual; cambia al navegar con enlaces de hash o con atrás y adelante. */

@@ -98,7 +98,9 @@
     "leccion": "Lección {{numero}}",
     "enCurso": "{{leccion}} · en curso",
     "superada": "Superada",
-    "bloqueada": "Bloqueada"
+    "bloqueada": "Bloqueada",
+    "yaSabes": "¿Ya sabes?",
+    "pruebaNivel": "Prueba de nivel"
   },
   "leccion": {
     "numero": "Lección {{numero}} de {{total}}",
@@ -112,6 +114,14 @@
     "noExiste": "Esta lección no existe.",
     "posicion": "cuerda {{cuerda}}, traste {{traste}}: {{nota}}",
     "repasar": "Repasar el ejercicio {{numero}}"
+  },
+  "prueba": {
+    "titulo": "Prueba de nivel · Grado {{grado}}",
+    "explicacion": "Consigue {{estrellas}} en estos ejercicios y darás por superadas todas las lecciones del grado.",
+    "conseguida": "Prueba conseguida: todas las lecciones del grado están superadas.",
+    "tocar": "Tocar",
+    "tocarEjercicio": "Tocar {{nombre}}",
+    "noExiste": "Esta prueba no existe."
   },
   "notas": {
     "nombres": [
@@ -298,6 +308,7 @@
     "estado": "Sin puntuación · compás {{compas}} de {{total}}",
     "repetir": "Repetir",
     "volverLeccion": "Volver a la lección",
+    "volverPrueba": "Volver a la prueba",
     "noExiste": "Este ejercicio no existe.",
     "girar": "Gira el móvil: la vista de juego se usa en horizontal.",
     "leyenda": "Leyenda",

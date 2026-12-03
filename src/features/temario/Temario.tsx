@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
-import { hashDeLeccion } from '../../app/rutas.ts'
+import { hashDeLeccion, hashDePrueba } from '../../app/rutas.ts'
 import { PORCENTAJE } from '../../comun/numeros.ts'
+import { ID_PRUEBA_ACTUAL } from '../../contenido/catalogoActual.ts'
 import { useTextosLecciones } from '../../contenido/useTextosLecciones.ts'
 import { BarraProgreso, Estrellas, Tarjeta } from '../../ui/Bloques.tsx'
 import { FOCO, unirClases } from '../../ui/clases.ts'
@@ -103,10 +104,20 @@ export function Temario() {
         ))}
       </nav>
 
-      <Tarjeta className="flex flex-col gap-1 p-4">
-        <span className="font-titulos text-titulo2 font-medium">{t('temario.grado', { numero: GRADO_ACTUAL })}</span>
-        <BarraProgreso porcentaje={total > 0 ? (resumen.superadas / total) * PORCENTAJE : 0} etiqueta={t('temario.progresoGrado')} />
-        <span className="text-secundario text-texto-suave">{t('temario.superadas', { superadas: resumen.superadas, total })}</span>
+      <Tarjeta className="flex items-center gap-3.5 p-4">
+        <div className="flex flex-1 flex-col gap-1">
+          <span className="font-titulos text-titulo2 font-medium">{t('temario.grado', { numero: GRADO_ACTUAL })}</span>
+          <BarraProgreso porcentaje={total > 0 ? (resumen.superadas / total) * PORCENTAJE : 0} etiqueta={t('temario.progresoGrado')} />
+          <span className="text-secundario text-texto-suave">{t('temario.superadas', { superadas: resumen.superadas, total })}</span>
+        </div>
+        {/* Con todo el grado superado, la prueba de nivel ya no tiene sentido. */}
+        {resumen.superadas < total && (
+          <a href={hashDePrueba(ID_PRUEBA_ACTUAL)} className={unirClases('text-right text-cuerpo leading-snug font-semibold text-acento-texto no-underline', FOCO)}>
+            {t('temario.yaSabes')}
+            <br />
+            {t('temario.pruebaNivel')}
+          </a>
+        )}
       </Tarjeta>
 
       <ol className="m-0 list-none p-0">

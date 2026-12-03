@@ -9,6 +9,7 @@ import { Calibracion } from '../features/calibracion/Calibracion.tsx'
 import { Juego } from '../features/juego/Juego.tsx'
 import { Inicio } from '../features/inicio/Inicio.tsx'
 import { Leccion } from '../features/leccion/Leccion.tsx'
+import { Prueba } from '../features/prueba/Prueba.tsx'
 import { Temario } from '../features/temario/Temario.tsx'
 import { aplicarTema } from '../ui/tema.ts'
 import { BarraInferior, MenuLateral } from './Navegacion.tsx'
@@ -36,6 +37,7 @@ function PantallaActual({ ruta }: { ruta: Ruta }) {
   if (ruta.pantalla === 'temario') return <Temario />
   if (ruta.pantalla === 'herramientas') return <Afinador />
   if (ruta.pantalla === 'leccion' && ruta.leccion) return <Leccion key={ruta.leccion} id={ruta.leccion} />
+  if (ruta.pantalla === 'prueba' && ruta.prueba) return <Prueba key={ruta.prueba} id={ruta.prueba} />
   return <ContenidoProvisional pantalla={ruta.pantalla} />
 }
 
@@ -46,7 +48,10 @@ export function Marco() {
   // La prueba de sonido y la calibración ocupan toda la pantalla, sin menú (maqueta `Calibracion`).
   if (pantalla === 'calibracion') return <Calibracion />
   // La vista de juego tampoco tiene menú: solo la flecha para salir (ui.md §5).
-  if (pantalla === 'juego' && ruta.ejercicio) return <Juego key={`${ruta.ejercicio}/${ruta.actuacion ? 'a' : 'p'}`} id={ruta.ejercicio} actuacion={ruta.actuacion === true} />
+  if (pantalla === 'juego' && ruta.ejercicio) {
+    const modoPrueba = ruta.modoPrueba === true
+    return <Juego key={`${ruta.ejercicio}/${ruta.actuacion ? 'a' : 'p'}/${modoPrueba ? 'x' : ''}`} id={ruta.ejercicio} actuacion={ruta.actuacion === true} modoPrueba={modoPrueba} />
+  }
   return (
     <div className="flex min-h-dvh">
       <MenuLateral actual={pantalla} />

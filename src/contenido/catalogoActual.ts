@@ -1,3 +1,4 @@
+import { PRUEBA } from '../../content/gtr/g1/paquete.ts'
 import type { Ajustes } from '../data/ajustes.ts'
 import type { Instrumento } from '../data/esquema.ts'
 
@@ -14,3 +15,6 @@ export const ITINERARIO_ACTUAL: Itinerario = 'graduados'
 /** Lo que se puede elegir en el primer uso y en Ajustes: guitarra y exámenes graduados (R1; el resto, en su fase). */
 export const INSTRUMENTOS_DISPONIBLES: readonly Instrumento[] = [INSTRUMENTO_ACTUAL]
 export const ITINERARIOS_DISPONIBLES: readonly Itinerario[] = [ITINERARIO_ACTUAL]
+
+/** Id de la prueba de nivel del grado en curso (R-PROG-3). */
+export const ID_PRUEBA_ACTUAL = PRUEBA.id

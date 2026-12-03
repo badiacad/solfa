@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { hashDe, hashDeLeccion } from '../../app/rutas.ts'
+import { hashDe, hashDeLeccion, hashDePrueba } from '../../app/rutas.ts'
 import type { MotivoFallo } from '../../audio/captura/captura.ts'
 import { useTextosLecciones } from '../../contenido/useTextosLecciones.ts'
 import type { ListaNotas } from '../../data/esquema.ts'
@@ -35,13 +35,23 @@ export function IconoCategoria({ categoria }: { categoria: CategoriaResultado })
   )
 }
 
-/** Cabecera de las pantallas de fin de ejercicio (P8): qué fue y cerrar, que vuelve a la lección. */
-export function CabeceraCierre({ etiqueta, leccion }: { etiqueta: string; leccion: string }) {
+/** Dónde se vuelve al salir: a la prueba de nivel si el ejercicio se tocó desde ella; si no, a su lección. */
+export function hashDeSalida({ leccion, pruebaId }: Pick<DatosEjercicio, 'leccion' | 'pruebaId'>): string {
+  return pruebaId ? hashDePrueba(pruebaId) : hashDeLeccion(leccion)
+}
+
+/** Clave de la etiqueta de salida: volver a la prueba de nivel o a la lección. */
+export function claveDeSalida({ pruebaId }: Pick<DatosEjercicio, 'pruebaId'>): 'juego.volverPrueba' | 'juego.volverLeccion' {
+  return pruebaId ? 'juego.volverPrueba' : 'juego.volverLeccion'
+}
+
+/** Cabecera de las pantallas de fin de ejercicio (P8): qué fue y cerrar, que vuelve a la lección (o a la prueba). */
+export function CabeceraCierre({ etiqueta, leccion, pruebaId }: { etiqueta: string; leccion: string; pruebaId?: string }) {
   const { t } = useTranslation()
   return (
     <div className="flex h-tactil items-center justify-between">
       <EtiquetaSeccion>{etiqueta}</EtiquetaSeccion>
-      <a href={hashDeLeccion(leccion)} aria-label={t('juego.volverLeccion')} className={unirClases('-mr-2.5 flex size-tactil items-center justify-center text-texto', FOCO)}>
+      <a href={hashDeSalida({ leccion, pruebaId })} aria-label={t(claveDeSalida({ pruebaId }))} className={unirClases('-mr-2.5 flex size-tactil items-center justify-center text-texto', FOCO)}>
         <Icono nombre="cerrar" tamano={20} trazo={1.8} />
       </a>
     </div>
@@ -96,7 +106,7 @@ export function PantallaEmpezar({ texto, fase, motivo, alEmpezar }: PropsEmpezar
 export type ModoJuego = 'practica' | 'actuacion'
 
 interface PropsCabecera {
-  datos: Pick<DatosEjercicio, 'id' | 'leccion' | 'numeroLeccion' | 'numero' | 'total'>
+  datos: Pick<DatosEjercicio, 'id' | 'leccion' | 'numeroLeccion' | 'numero' | 'total' | 'pruebaId'>
   modo: ModoJuego
   alCambiarModo: (modo: ModoJuego) => void
   children?: ReactNode
@@ -108,7 +118,7 @@ export function Cabecera({ datos, modo, alCambiarModo, children }: PropsCabecera
   const { nombreEjercicio } = useTextosLecciones()
   return (
     <header className="flex h-14 shrink-0 items-center gap-3 border-b border-borde px-4">
-      <a href={hashDeLeccion(datos.leccion)} aria-label={t('juego.salir')} className={unirClases('flex size-tactil items-center justify-center text-texto', FOCO)}>
+      <a href={hashDeSalida(datos)} aria-label={t('juego.salir')} className={unirClases('flex size-tactil items-center justify-center text-texto', FOCO)}>
         <Icono nombre="atras" tamano={22} trazo={1.8} />
       </a>
       <div className="flex min-w-0 flex-col">
@@ -116,15 +126,18 @@ export function Cabecera({ datos, modo, alCambiarModo, children }: PropsCabecera
         <span className="text-etiqueta text-texto-suave">{t('juego.donde', { leccion: datos.numeroLeccion, numero: datos.numero, total: datos.total })}</span>
       </div>
       <div className="ml-auto">
-        <Selector<ModoJuego>
-          etiqueta={t('juego.modo')}
-          opciones={[
-            { valor: 'practica', etiqueta: t('juego.practica') },
-            { valor: 'actuacion', etiqueta: t('juego.actuacion') },
-          ]}
-          valor={modo}
-          alCambiar={alCambiarModo}
-        />
+        {/* La prueba de nivel solo se toca en actuación: sin selector de modo. */}
+        {!datos.pruebaId && (
+          <Selector<ModoJuego>
+            etiqueta={t('juego.modo')}
+            opciones={[
+              { valor: 'practica', etiqueta: t('juego.practica') },
+              { valor: 'actuacion', etiqueta: t('juego.actuacion') },
+            ]}
+            valor={modo}
+            alCambiar={alCambiarModo}
+          />
+        )}
       </div>
       {children}
     </header>

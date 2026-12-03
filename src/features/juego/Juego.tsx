@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { hashDeLeccion } from '../../app/rutas.ts'
 import { PORCENTAJE } from '../../comun/numeros.ts'
+import { ID_PRUEBA_ACTUAL } from '../../contenido/catalogoActual.ts'
 import { nombreNota } from '../../contenido/notas.ts'
 import type { NotaEsperada } from '../../data/esquema.ts'
 import { useNombresNotas } from '../../i18n/useNombresNotas.ts'
@@ -129,9 +130,9 @@ function Aviso({ datos, texto }: { datos: DatosEjercicio | null; texto: string }
 type Final = { modo: 'actuacion'; datos: FinalActuacion } | { modo: 'practica'; datos: FinalPractica }
 
 /** P7 · Vista de juego (ui.md §4, maquetas `Juego-Practica`, `Juego-Actuacion` y `Juego-PC`). Sin menú: solo salir. */
-export function Juego({ id, actuacion = false }: { id: string; actuacion?: boolean }) {
+export function Juego({ id, actuacion = false, modoPrueba = false }: { id: string; actuacion?: boolean; modoPrueba?: boolean }) {
   const { t } = useTranslation()
-  const datos = useEjercicio(id)
+  const datos = useEjercicio(id, modoPrueba ? ID_PRUEBA_ACTUAL : undefined)
   // Repetir o cambiar de modo crea una partida nueva desde cero (motor, oyente y micrófono).
   const [partida, setPartida] = useState(0)
   const [modo, setModo] = useState<ModoJuego>(actuacion ? 'actuacion' : 'practica')
@@ -148,7 +149,8 @@ export function Juego({ id, actuacion = false }: { id: string; actuacion?: boole
   const alTerminarPractica = useCallback((datosFinal: FinalPractica) => setFinal({ modo: 'practica', datos: datosFinal }), [])
   if (datos === undefined) return null
   if (datos === null) return <Aviso datos={null} texto={t('juego.noExiste')} />
-  if (datos.estadoLeccion === 'bloqueada') return <Aviso datos={datos} texto={t('leccion.bloqueada')} />
+  // Los ejercicios de la prueba de nivel se tocan aunque su lección siga bloqueada (R-PROG-3).
+  if (datos.estadoLeccion === 'bloqueada' && !datos.pruebaId) return <Aviso datos={datos} texto={t('leccion.bloqueada')} />
   if (final?.modo === 'actuacion') return <Resultado datos={datos} final={final.datos} alRepetir={() => nuevaPartida('actuacion')} />
   if (final?.modo === 'practica') {
     return (

@@ -98,7 +98,9 @@
     "leccion": "Lesson {{numero}}",
     "enCurso": "{{leccion}} · in progress",
     "superada": "Passed",
-    "bloqueada": "Locked"
+    "bloqueada": "Locked",
+    "yaSabes": "Already know it?",
+    "pruebaNivel": "Level test"
   },
   "leccion": {
     "numero": "Lesson {{numero}} of {{total}}",
@@ -112,6 +114,14 @@
     "noExiste": "This lesson does not exist.",
     "posicion": "string {{cuerda}}, fret {{traste}}: {{nota}}",
     "repasar": "Review exercise {{numero}}"
+  },
+  "prueba": {
+    "titulo": "Level test · Grade {{grado}}",
+    "explicacion": "Get {{estrellas}} in these exercises and all the lessons in the grade count as passed.",
+    "conseguida": "Test passed: all the lessons in the grade are passed.",
+    "tocar": "Play",
+    "tocarEjercicio": "Play {{nombre}}",
+    "noExiste": "This test does not exist."
   },
   "notas": {
     "nombres": [
@@ -298,6 +308,7 @@
     "estado": "No score · bar {{compas}} of {{total}}",
     "repetir": "Play again",
     "volverLeccion": "Back to the lesson",
+    "volverPrueba": "Back to the test",
     "noExiste": "This exercise doesn't exist.",
     "girar": "Turn your phone: the game view is used in landscape.",
     "leyenda": "Legend",

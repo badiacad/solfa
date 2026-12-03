@@ -1,3 +1,4 @@
+import { enteroEnRango } from '../comun/numeros.ts'
 import { ESTRELLAS_MAXIMAS } from './reglas.ts'
 
 /** Estado de una lección en el temario (pantalla P5). */
@@ -10,13 +11,18 @@ function estrellasValidas(estrellas: number | undefined): number {
     : 0
 }
 
+/** El objetivo en estrellas de una lección o prueba es un entero de 1 a 3. */
+export function objetivoValido(objetivo: number): boolean {
+  return enteroEnRango(objetivo, 1, ESTRELLAS_MAXIMAS)
+}
+
 /**
  * R-PROG-1 y R-PROG-2: una lección se supera al conseguir su objetivo en estrellas, en modo actuación,
  * en todos sus ejercicios (maqueta P6: "Objetivo: ★★ en los tres"). Quien llama pasa solo estrellas de actuación;
  * un ejercicio sin intento cuenta como 0. El objetivo es de 1 a 3: otro valor es un error del contenido.
  */
 export function leccionSuperada(objetivoEstrellas: number, mejoresEstrellas: readonly (number | undefined)[]): boolean {
-  if (!Number.isInteger(objetivoEstrellas) || objetivoEstrellas < 1 || objetivoEstrellas > ESTRELLAS_MAXIMAS) {
+  if (!objetivoValido(objetivoEstrellas)) {
     throw new RangeError(`Objetivo de lección no válido: ${objetivoEstrellas}`)
   }
   return mejoresEstrellas.length > 0 && mejoresEstrellas.every((estrellas) => estrellasValidas(estrellas) >= objetivoEstrellas)
