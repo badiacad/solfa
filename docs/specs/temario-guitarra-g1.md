@@ -4,7 +4,7 @@
 |---|---|
 | Feature | V2 · Grado 1 de guitarra completo: lecciones 4 a 12 |
 | Tarea | (sin Jira) |
-| Estado | DRAFT (2026-12-03): propuesta de Claude (R6), pendiente de tu aprobación antes de cerrar V2 |
+| Estado | APROBADO (2026-12-03): propuesta de Claude (R6), aprobada por el usuario tras probar V2 en el móvil |
 | Rama | `feat/V2-grado1-guitarra` |
 | Depende de | V1 (lecciones 1–3 aprobadas el 2026-11-28); D3, P2, R4, R6; `business-logic.md` (R-PROG) |
 | Fecha | 2026-12-03 |
