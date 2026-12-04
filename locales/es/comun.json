@@ -204,6 +204,12 @@
       "aunNo": "Aún no se ha sincronizado"
     },
     "pie": "Solfa · uso personal",
+    "datos": {
+      "titulo": "Tus datos",
+      "exportar": "Exportar tu progreso",
+      "descargar": "Descargar",
+      "errorAlExportar": "No se ha podido exportar. Inténtalo de nuevo."
+    },
     "acercaDe": {
       "titulo": "Acerca de",
       "licencia": "Licencia",

@@ -32,3 +32,12 @@ export function FilaSelector<V extends string>(props: SelectorProps<V>) {
     </Fila>
   )
 }
+
+/** Aviso de error accesible; `enFila` añade el relleno cuando va dentro de una tarjeta de filas. */
+export function Aviso({ children, enFila = false }: { children: ReactNode; enFila?: boolean }) {
+  return (
+    <p role="alert" className={`m-0 text-secundario text-aviso ${enFila ? 'px-4 py-2' : ''}`}>
+      {children}
+    </p>
+  )
+}

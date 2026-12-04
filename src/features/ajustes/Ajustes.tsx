@@ -23,7 +23,8 @@ import { Boton } from '../../ui/Boton.tsx'
 import { hashDe } from '../../app/rutas.ts'
 import { FilaCuenta } from './Cuenta.tsx'
 import { FilaEstadoSincronizacion } from './EstadoSincronizacion.tsx'
-import { Fila, FilaSelector, Seccion } from './Filas.tsx'
+import { Aviso, Fila, FilaSelector, Seccion } from './Filas.tsx'
+import { TusDatos } from './TusDatos.tsx'
 
 /** Repositorio público con el código de Solfa (GPL: quien recibe la app puede conseguirlo). */
 const URL_CODIGO_FUENTE = 'https://github.com/badiacad/solfa'
@@ -61,9 +62,7 @@ export function Ajustes() {
     <section className="flex max-w-xl flex-col gap-5">
       <h1 className="m-0 font-titulos text-titulo1 font-medium">{t('ajustes.titulo')}</h1>
       {errorAlGuardar && (
-        <p role="alert" className="m-0 text-secundario text-aviso">
-          {t('primerUso.errorAlGuardar')}
-        </p>
+        <Aviso>{t('primerUso.errorAlGuardar')}</Aviso>
       )}
 
       <Seccion titulo={t('ajustes.aprendizaje')}>
@@ -138,6 +137,8 @@ export function Ajustes() {
       <Seccion titulo={t('ajustes.cuenta.titulo')}>
         <FilaCuenta />
       </Seccion>
+
+      <TusDatos />
 
       <Seccion titulo={t('ajustes.acercaDe.titulo')}>
         <Fila etiqueta={t('ajustes.acercaDe.licencia')}>

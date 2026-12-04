@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { abrirApp } from './ayudas.ts'
 
@@ -88,5 +89,21 @@ test.describe('ajustes (P14)', () => {
     await expect(page.getByText('Sin configurar')).toBeVisible()
     await expect(page.getByRole('button', { name: 'Entrar con Google' })).toHaveCount(0)
     expect(peticiones.filter((url) => /googleapis|firebase|gstatic/.test(url))).toEqual([])
+  })
+
+  test('tus datos: exportar descarga solfa-AAAA-MM-DD.json con la cabecera del formato', async ({ page }) => {
+    await abrirApp(page, '/#/ajustes')
+
+    await expect(page.getByRole('heading', { level: 2, name: 'Tus datos' })).toBeVisible()
+    const descarga = page.waitForEvent('download')
+    await page.getByRole('button', { name: 'Descargar', exact: true }).click()
+    const archivo = await descarga
+
+    expect(archivo.suggestedFilename()).toMatch(/^solfa-\d{4}-\d{2}-\d{2}\.json$/)
+    const ruta = await archivo.path()
+    const exportacion = JSON.parse(readFileSync(ruta, 'utf-8')) as Record<string, unknown>
+    expect(exportacion).toMatchObject({ formato: 'solfa-exportacion', version: 1 })
+    expect(Array.isArray(exportacion.ajustes)).toBe(true)
+    expect(Array.isArray(exportacion.intentos)).toBe(true)
   })
 })

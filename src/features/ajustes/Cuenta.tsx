@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Boton } from '../../ui/Boton.tsx'
-import { Fila } from './Filas.tsx'
+import { Aviso, Fila } from './Filas.tsx'
 import { useSesion, type EstadoSesion } from './useSesion.ts'
 
 /** Fases en las que la fila solo muestra un texto; las que aún no se pueden usar salen atenuadas. */
@@ -48,9 +48,7 @@ export function FilaCuenta() {
     <>
       {fila}
       {fallo && (
-        <p role="alert" className="m-0 px-4 py-2 text-secundario text-aviso">
-          {t('ajustes.cuenta.fallo')}
-        </p>
+        <Aviso enFila>{t('ajustes.cuenta.fallo')}</Aviso>
       )}
     </>
   )

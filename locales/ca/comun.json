@@ -204,6 +204,12 @@
       "aunNo": "Encara no s'ha sincronitzat"
     },
     "pie": "Solfa · ús personal",
+    "datos": {
+      "titulo": "Les teves dades",
+      "exportar": "Exportar el teu progrés",
+      "descargar": "Descarrega",
+      "errorAlExportar": "No s’ha pogut exportar. Torna-ho a provar."
+    },
     "acercaDe": {
       "titulo": "Quant a",
       "licencia": "Llicència",

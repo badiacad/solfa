@@ -204,6 +204,12 @@
       "aunNo": "Not synced yet"
     },
     "pie": "Solfa · personal use",
+    "datos": {
+      "titulo": "Your data",
+      "exportar": "Export your progress",
+      "descargar": "Download",
+      "errorAlExportar": "It could not be exported. Please try again."
+    },
     "acercaDe": {
       "titulo": "About",
       "licencia": "License",
