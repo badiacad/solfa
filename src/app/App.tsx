@@ -9,6 +9,8 @@ import { Calibracion } from '../features/calibracion/Calibracion.tsx'
 import { Juego } from '../features/juego/Juego.tsx'
 import { Inicio } from '../features/inicio/Inicio.tsx'
 import { Leccion } from '../features/leccion/Leccion.tsx'
+import { FichaObra } from '../features/repertorio/FichaObra.tsx'
+import { Repertorio } from '../features/repertorio/Repertorio.tsx'
 import { Prueba } from '../features/prueba/Prueba.tsx'
 import { Temario } from '../features/temario/Temario.tsx'
 import { useSincronizarAlVolverOnline } from '../sync/usePedirSincronizacion.ts'
@@ -17,10 +19,10 @@ import { BarraInferior, MenuLateral } from './Navegacion.tsx'
 import { useRuta, type Pantalla, type Ruta } from './rutas.ts'
 
 /**
- * Pantallas que aún no existen: "Llega más adelante" (ui.md §8). El ejercicio llega con V1.24; repertorio en V4 y
- * progreso en V5. En V1, Herramientas es el afinador, la única herramienta.
+ * Pantallas que aún no existen: "Llega más adelante" (ui.md §8). El ejercicio llega con V1.24; progreso en V5. En V1,
+ * Herramientas es el afinador, la única herramienta.
  */
-const PANTALLAS_FUTURAS: ReadonlySet<Pantalla> = new Set(['repertorio', 'progreso'])
+const PANTALLAS_FUTURAS: ReadonlySet<Pantalla> = new Set(['progreso'])
 
 function ContenidoProvisional({ pantalla }: { pantalla: Pantalla }) {
   const { t } = useTranslation()
@@ -36,6 +38,8 @@ function PantallaActual({ ruta }: { ruta: Ruta }) {
   if (ruta.pantalla === 'inicio') return <Inicio />
   if (ruta.pantalla === 'ajustes') return <Ajustes />
   if (ruta.pantalla === 'temario') return <Temario />
+  if (ruta.pantalla === 'repertorio') return <Repertorio />
+  if (ruta.pantalla === 'obra' && ruta.obra) return <FichaObra key={ruta.obra} id={ruta.obra} />
   if (ruta.pantalla === 'herramientas') return <Afinador />
   if (ruta.pantalla === 'leccion' && ruta.leccion) return <Leccion key={ruta.leccion} id={ruta.leccion} />
   if (ruta.pantalla === 'prueba' && ruta.prueba) return <Prueba key={ruta.prueba} id={ruta.prueba} />

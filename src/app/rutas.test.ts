@@ -4,6 +4,7 @@ import {
   hashDeJuego,
   hashDeJuegoPrueba,
   hashDeLeccion,
+  hashDeObra,
   hashDePrueba,
   pantallaDeHash,
   PANTALLA_INICIAL,
@@ -26,7 +27,7 @@ describe('rutas', () => {
     expect(pantallaDeHash(hash)).toBe(pantalla)
   })
 
-  it.each(PANTALLAS.filter((pantalla) => pantalla !== 'leccion' && pantalla !== 'prueba' && pantalla !== 'juego'))('hashDe y pantallaDeHash son inversas para %s', (pantalla) => {
+  it.each(PANTALLAS.filter((pantalla) => pantalla !== 'leccion' && pantalla !== 'prueba' && pantalla !== 'juego' && pantalla !== 'obra'))('hashDe y pantallaDeHash son inversas para %s', (pantalla) => {
     expect(pantallaDeHash(hashDe(pantalla))).toBe(pantalla)
   })
 
@@ -47,6 +48,18 @@ describe('rutas', () => {
     expect(rutaDeHash(hashDeJuego('gtr.g1.e02', true))).toEqual({ pantalla: 'juego', ejercicio: 'gtr.g1.e02', actuacion: true })
     expect(rutaDeHash(hashDeJuego('gtr.g1.e02'))).toEqual({ pantalla: 'juego', ejercicio: 'gtr.g1.e02' })
     expect(rutaDeHash('#/juego/gtr.g1.e02/otro')).toEqual({ pantalla: 'juego', ejercicio: 'gtr.g1.e02' })
+  })
+
+  it('una obra lleva su id', () => {
+    expect(rutaDeHash(hashDeObra('obra.oda-a-la-alegria.gtr'))).toEqual({ pantalla: 'obra', obra: 'obra.oda-a-la-alegria.gtr' })
+  })
+
+  it.each(['#/obra', '#/obra/no-es-un-id', '#/obra/gtr.g1.l03', '#/obra/gtr.g1.e01'])('una obra sin id válido (%s) lleva a Repertorio', (hash) => {
+    expect(rutaDeHash(hash)).toEqual({ pantalla: 'repertorio' })
+  })
+
+  it('una obra se marca en el menú como repertorio', () => {
+    expect(seccionDe('obra')).toBe('repertorio')
   })
 
   it('la prueba de nivel lleva su id', () => {

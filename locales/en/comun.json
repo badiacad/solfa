@@ -102,6 +102,17 @@
     "yaSabes": "Already know it?",
     "pruebaNivel": "Level test"
   },
+  "repertorio": {
+    "subtitulo": "Guitar · {{grado}} · pieces to play whenever you like",
+    "gradoMasAdelante": "Grade {{numero}} · coming later",
+    "desdeLeccion": "From lesson {{numero}}",
+    "vacio": "There are no pieces in the repertoire yet.",
+    "pie": "All of them are public-domain melodies arranged for Solfa. In each piece you can check its licence.",
+    "volver": "Back to Repertoire",
+    "licenciaYOrigen": "Licence and origin",
+    "fuente": "Source",
+    "licencia": "Licence"
+  },
   "leccion": {
     "numero": "Lesson {{numero}} of {{total}}",
     "volver": "Back to the syllabus",

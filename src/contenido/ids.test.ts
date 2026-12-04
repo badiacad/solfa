@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { FORMATO_ELEMENTO_PUNTO_DEBIL, instrumentoDeId, paqueteDe, revisarIds, tipoDeId } from './ids.ts'
+import { FORMATO_ELEMENTO_PUNTO_DEBIL, instrumentoDeId, nombreDeObra, paqueteDe, revisarIds, tipoDeId } from './ids.ts'
 
 describe('tipoDeId', () => {
   it.each([
@@ -79,6 +79,19 @@ describe('instrumentoDeId', () => {
 
   it.each(['', 'obra.x', 'gtr.g9.e01', 'tuba.g1.e01', `obra.${'a'.repeat(100)}.gtr`])('%j no es del catálogo', (id) => {
     expect(instrumentoDeId(id)).toBeNull()
+  })
+})
+
+describe('nombreDeObra', () => {
+  it.each([
+    ['obra.greensleeves.gtr', 'greensleeves'],
+    ['obra.oda-alegria-2.pno', 'oda-alegria-2'],
+  ])('%s se llama %s', (id, nombre) => {
+    expect(nombreDeObra(id)).toBe(nombre)
+  })
+
+  it.each(['', 'obra.x', 'gtr.g1.e01', 'gtr.g1'])('%j no es una obra', (id) => {
+    expect(nombreDeObra(id)).toBeNull()
   })
 })
 

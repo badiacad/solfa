@@ -102,6 +102,17 @@
     "yaSabes": "¿Ya sabes?",
     "pruebaNivel": "Prueba de nivel"
   },
+  "repertorio": {
+    "subtitulo": "Guitarra · {{grado}} · obras para tocar cuando quieras",
+    "gradoMasAdelante": "Grado {{numero}} · llega más adelante",
+    "desdeLeccion": "Desde la lección {{numero}}",
+    "vacio": "Aún no hay obras en el repertorio.",
+    "pie": "Todas son melodías de dominio público arregladas para Solfa. En cada obra puedes consultar su licencia.",
+    "volver": "Volver a Repertorio",
+    "licenciaYOrigen": "Licencia y origen",
+    "fuente": "Fuente",
+    "licencia": "Licencia"
+  },
   "leccion": {
     "numero": "Lección {{numero}} de {{total}}",
     "volver": "Volver al temario",

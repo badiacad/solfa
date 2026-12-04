@@ -8,7 +8,7 @@ import { tipoDeId } from '../contenido/ids.ts'
 export const SECCIONES = ['inicio', 'temario', 'repertorio', 'herramientas', 'progreso'] as const
 export type Seccion = (typeof SECCIONES)[number]
 
-export const PANTALLAS = [...SECCIONES, 'ajustes', 'calibracion', 'leccion', 'prueba', 'juego'] as const
+export const PANTALLAS = [...SECCIONES, 'ajustes', 'calibracion', 'leccion', 'prueba', 'juego', 'obra'] as const
 export type Pantalla = (typeof PANTALLAS)[number]
 
 export const PANTALLA_INICIAL: Pantalla = 'inicio'
@@ -19,6 +19,8 @@ export interface Ruta {
   leccion?: string
   /** Id de la prueba de nivel, solo en `prueba` (validado con la forma de M1). */
   prueba?: string
+  /** Id de la obra, solo en `obra` (validado con la forma de M1). */
+  obra?: string
   /** Id del ejercicio, solo en `juego`. */
   ejercicio?: string
   /** Solo en `juego`: abrir directamente en actuación (al pasar al siguiente ejercicio desde un resultado). */
@@ -42,6 +44,9 @@ export function rutaDeHash(hash: string): Ruta {
   if (nombre === 'prueba') {
     return parametro && tipoDeId(parametro) === 'pruebaNivel' ? { pantalla: 'prueba', prueba: parametro } : { pantalla: 'temario' }
   }
+  if (nombre === 'obra') {
+    return parametro && tipoDeId(parametro) === 'obra' ? { pantalla: 'obra', obra: parametro } : { pantalla: 'repertorio' }
+  }
   if (nombre === 'juego') {
     if (!parametro || tipoDeId(parametro) !== 'ejercicio') return { pantalla: 'temario' }
     if (modo === SEGMENTO_PRUEBA) return { pantalla: 'juego', ejercicio: parametro, actuacion: true, modoPrueba: true }
@@ -55,7 +60,7 @@ export function pantallaDeHash(hash: string): Pantalla {
   return rutaDeHash(hash).pantalla
 }
 
-type PantallaSinParametro = Exclude<Pantalla, 'leccion' | 'prueba' | 'juego'>
+type PantallaSinParametro = Exclude<Pantalla, 'leccion' | 'prueba' | 'juego' | 'obra'>
 
 export function hashDe(pantalla: PantallaSinParametro): string {
   return `#/${pantalla}`
@@ -63,6 +68,10 @@ export function hashDe(pantalla: PantallaSinParametro): string {
 
 export function hashDeLeccion(id: string): string {
   return `#/leccion/${id}`
+}
+
+export function hashDeObra(id: string): string {
+  return `#/obra/${id}`
 }
 
 export function hashDePrueba(id: string): string {
@@ -80,6 +89,7 @@ export function hashDeJuegoPrueba(ejercicio: string): string {
 
 /** Sección del menú que se marca como actual (una lección, la prueba y su juego pertenecen al temario). */
 export function seccionDe(pantalla: Pantalla): PantallaSinParametro {
+  if (pantalla === 'obra') return 'repertorio'
   return pantalla === 'leccion' || pantalla === 'prueba' || pantalla === 'juego' ? 'temario' : pantalla
 }
 

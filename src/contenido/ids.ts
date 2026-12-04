@@ -51,6 +51,11 @@ export function instrumentoDeId(id: string): string | null {
   return (tipo === 'obra' ? segmentos.at(-1) : segmentos[0]) ?? null
 }
 
+/** Nombre de una obra dentro de su id (`obra.greensleeves.gtr` → `greensleeves`), clave de sus textos. `null` si el id no es de una obra. */
+export function nombreDeObra(id: string): string | null {
+  return tipoDeId(id) === 'obra' ? (id.split('.')[1] ?? null) : null
+}
+
 /**
  * Comprueba un conjunto de identificadores del catálogo (M1):
  * sin repetidos, todos con forma válida, ninguno retirado sin aviso y ningún retirado que siga presente.

@@ -102,6 +102,17 @@
     "yaSabes": "Ja ho saps?",
     "pruebaNivel": "Prova de nivell"
   },
+  "repertorio": {
+    "subtitulo": "Guitarra · {{grado}} · obres per tocar quan vulguis",
+    "gradoMasAdelante": "Grau {{numero}} · arriba més endavant",
+    "desdeLeccion": "Des de la lliçó {{numero}}",
+    "vacio": "Encara no hi ha obres al repertori.",
+    "pie": "Totes són melodies de domini públic arranjades per a Solfa. A cada obra pots consultar-ne la llicència.",
+    "volver": "Tornar al repertori",
+    "licenciaYOrigen": "Llicència i origen",
+    "fuente": "Font",
+    "licencia": "Llicència"
+  },
   "leccion": {
     "numero": "Lliçó {{numero}} de {{total}}",
     "volver": "Tornar al temari",
