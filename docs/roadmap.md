@@ -205,7 +205,7 @@ Rama de todos: `feat/V2-grado1-guitarra`, un commit por troceo. Temario propuest
 | V3.10 | Exportar en Ajustes · «Tus datos» (formato `solfa-exportacion` v1, domain-model §7) | V3.2 | hecho | Unitarios del formato y e2e que descarga el JSON |
 | V3.11 | Importar en Ajustes · «Tus datos»: validar, fusionar con M6 sin borrar y añadir los intentos por id | V3.3, V3.4, V3.10 | hecho | Unitarios (exportar, borrar e importar recupera todo; archivo inválido o enorme se rechaza) y e2e |
 | V3.12 | **Tuyo, en la consola de Firebase:** crear la base de Firestore (plan gratuito, Europa) y publicar las reglas con tu `uid` (te guío paso a paso) | V3.1 | hecho | Desde la vista previa, tu cuenta sincroniza; otra cuenta recibe rechazo |
-| V3.13 | Prueba del slice en el móvil y el PC (§2, V3) | Todos | pendiente | Lección superada sin conexión en el móvil aparece en el PC; exportar, borrar e importar recupera todo |
+| V3.13 | Prueba del slice en el móvil y el PC (§2, V3) | Todos | hecho | Lección superada sin conexión en el móvil aparece en el PC; exportar, borrar e importar recupera todo |
 
 ## 4. Fases posteriores al MVP
 
