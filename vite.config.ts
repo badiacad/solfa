@@ -54,7 +54,7 @@ export default defineConfig(({ mode, command }) => ({
     rolldownOptions: { input: { main: 'index.html', 'partitura-prueba': 'partitura-prueba.html' } },
   },
   test: {
-    include: ['src/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts'],
     // Zona horaria fija para los tests de fechas (R-STAT-2): sin ella, el caso de las 00:30 locales no distingue
     // la hora local de UTC cuando el equipo o la CI ya van en UTC.
     env: { TZ: 'Europe/Madrid' },

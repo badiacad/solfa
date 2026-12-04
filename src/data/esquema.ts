@@ -5,7 +5,12 @@
  * Llegan en sus slices: importadas y generados.
  */
 
-export type Instrumento = 'gtr' | 'baj' | 'pno' | 'voz'
+export const INSTRUMENTOS = ['gtr', 'baj', 'pno', 'voz'] as const
+export type Instrumento = (typeof INSTRUMENTOS)[number]
+/** ¿Es un instrumento conocido? */
+export function esInstrumento(valor: unknown): valor is Instrumento {
+  return INSTRUMENTOS.some((instrumento) => instrumento === valor)
+}
 export type Modo = 'practica' | 'actuacion'
 export type TipoElemento = 'ejercicio' | 'obra'
 export type FormatoArchivo = 'musicxml' | 'guitarpro' | 'midi' | 'lrc'

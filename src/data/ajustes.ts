@@ -1,5 +1,5 @@
 import type { BaseSolfa } from './base.ts'
-import type { Instrumento } from './esquema.ts'
+import { esInstrumento, INSTRUMENTOS } from './esquema.ts'
 import { marcarPendiente } from './pendiente.ts'
 
 /**
@@ -8,11 +8,8 @@ import { marcarPendiente } from './pendiente.ts'
  * `instrumento` y `tema` los piden las pantallas P1 y P14; se añadirán a domain-model.md en su revisión.
  */
 export const IDIOMAS_AJUSTE = ['es', 'ca', 'en'] as const
-export const INSTRUMENTOS_AJUSTE = ['gtr', 'baj', 'pno', 'voz'] as const satisfies readonly Instrumento[]
-/** ¿Es un instrumento conocido? */
-export function esInstrumento(valor: unknown): valor is Instrumento {
-  return INSTRUMENTOS_AJUSTE.some((instrumento) => instrumento === valor)
-}
+export const INSTRUMENTOS_AJUSTE = INSTRUMENTOS
+export { esInstrumento }
 export const ITINERARIOS = ['graduados', 'conservatorio'] as const
 export const OBJETIVOS_DIARIOS_MIN = [5, 10, 15, 30] as const
 export const TEMAS = ['auto', 'claro', 'oscuro'] as const
