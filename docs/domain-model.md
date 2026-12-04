@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Documento | Modelo de datos |
-| Estado | APROBADO (2026-11-26) · rev. 1 APROBADA (2026-11-28) · rev. 2 APROBADA (2026-12-02) |
+| Estado | APROBADO (2026-11-26) · rev. 1 APROBADA (2026-11-28) · rev. 2 APROBADA (2026-12-02) · rev. 3 APROBADA (2026-12-04) |
 | Rama | `docs/spec-modelo` |
 | Depende de | `docs/specs/modelo-datos.md` (dudas M1–M10 resueltas el 2026-11-26), `docs/business-logic.md` |
-| Fecha | 2026-11-26 · rev. 1: 2026-11-28 · rev. 2: 2026-12-02 |
+| Fecha | 2026-11-26 · rev. 1: 2026-11-28 · rev. 2: 2026-12-02 · rev. 3: 2026-12-04 |
 
 ## 1. Visión general
 
@@ -110,7 +110,8 @@ La base se llama `solfa`. Cada tabla aparece con su clave (la primera columna de
 | `progresoElementos` | `elemento`; `instrumento` | mejor puntuación, mejores estrellas, superado, fecha de superación y fecha de cambio. *(rev. 1)* Solo lo cambia la actuación; la mejor puntuación y las estrellas nunca bajan | Sí |
 | `progresoLecciones` | `leccion`; `instrumento` | superada, fecha y cómo (lección o prueba de nivel) | Sí |
 | `estadisticasDia` | `[fecha+dispositivo]`; `fecha` | minutos de práctica de ese dispositivo ese día (`R-STAT-1`) | Sí |
-| `puntosDebiles` | `id` (= `instrumento.tipo.elemento`); `instrumento` | tipo de fallo, elemento, veces en las últimas 5 sesiones y última vez (`R-STAT-3`) | Sí, resumido |
+| `puntosDebiles` | `id` (= `instrumento.tipo.elemento`); `instrumento` | tipo de fallo, elemento, veces en las últimas 5 sesiones y última vez (`R-STAT-3`). *(rev. 3)* Solo los de este dispositivo; los recalcula el guardado de cada intento | Sí, resumido |
+| `puntosDebilesOtros` *(rev. 3)* | `[dispositivo+id]`; `instrumento` | los puntos débiles de los demás dispositivos, con su `dispositivo`. Solo los escribe la sincronización (o la importación); como mucho 50 dispositivos. Inicio elige el principal entre los propios y estos | No (vienen de la nube) |
 
 ### 4.4 Ajustes y estado
 
@@ -119,7 +120,7 @@ La base se llama `solfa`. Cada tabla aparece con su clave (la primera columna de
 | `ajustes` | `clave` | valor y fecha de cambio. Claves: `itinerario`, `objetivoDiario`, `idioma`. *(rev. 2)* También `instrumento` (el que se aprende: se elige en el primer uso y se cambia en Ajustes, U11; el progreso va aparte por instrumento) y `tema` (`auto`, `claro` u `oscuro`). Un valor guardado que no sea válido se lee como el de por defecto | Sí |
 | `calibraciones` | `[dispositivo+equipoAudio]` | retardo (ms), dispersión (ms) y fecha (`R-CAL`). *(rev. 1)* El equipo de audio es una huella corta del nombre del micrófono (SHA-256, 16 caracteres hexadecimales), o `predeterminado` si el navegador no da el nombre; nunca el `deviceId`, que identifica el hardware | No |
 | `dispositivo` | `id` | identificador de este dispositivo. *(rev. 1)* Un UUID aleatorio creado la primera vez | No |
-| `sincronizacion` | `clave` | última sincronización y cola de cambios pendientes | No |
+| `sincronizacion` | `clave` | ~~última sincronización y cola de cambios pendientes~~ *(rev. 3)* una sola fila: marca `pendiente` (no hay cola: se sube el resumen entero), última sincronización, último error (un código cerrado: `red`, `permiso`, `cuota`, `demasiadoGrande` o `desconocido`, nunca un mensaje) y fecha de cambio. Guardar un intento o un ajuste marca `pendiente` en la misma transacción. Al salir de la cuenta queda `pendiente`, sin rastro de la cuenta anterior | No |
 
 ### 4.5 Limpieza y espacio
 
@@ -139,6 +140,9 @@ usuarios/{uid}/puntosDebiles/{dispositivo}  puntos débiles resumidos de ese dis
 - **Nunca se suben:** los intentos nota a nota, las calibraciones, el catálogo ni los archivos importados.
 - **Escrituras agrupadas:** la app junta los cambios y sincroniza al terminar cada intento y al recuperar la conexión, para gastar poca cuota.
 - **Reglas de seguridad:** solo tu `uid` puede leer y escribir en `usuarios/{uid}`, y nada más es accesible. El valor de tu `uid` se configura en Firebase y no se escribe en `docs/`.
+- *(rev. 3)* **Forma de los documentos:** listas, no mapas, porque los ids llevan puntos. `usuarios/{uid}`: `{ versionEsquema: 1, ajustes: [...] }`; `progreso/{instrumento}`: `{ elementos: [...], lecciones: [...] }`; `estadisticas/{AAAA-MM}`: `{ dias: [...] }`; `puntosDebiles/{dispositivo}`: `{ puntos: [...] }`. Cada fila va sin el campo que ya da la ruta.
+- *(rev. 3)* **Topes:** 900 KiB por documento (medido con la tabla de tamaños de Firestore), 10 000 filas por lista, 50 dispositivos por mes de estadísticas y 120 meses leídos. Un documento propio que no cabe se guarda en local y deja `pendiente` con el error `demasiadoGrande`.
+- *(rev. 3)* **Nunca se escribe lo que no se ha entendido:** al reescribir un documento se conservan tal cual sus filas y campos desconocidos o inválidos, que nunca entran en la base local. Un documento con forma no entendida (otra versión del esquema, por encima de los topes) no se toca. Un documento leído inválido cuenta como «no traído», nunca como «vacío».
 
 ## 6. Fusión al sincronizar (M6)
 
@@ -149,7 +153,7 @@ Cada regla da el mismo resultado sea cual sea el orden en que sincronicen los di
 | Superado (elemento o lección) | Si está superado en algún lado, queda superado. Fecha: la más antigua |
 | Mejor puntuación y estrellas | La mayor |
 | Minutos por día | Cada dispositivo escribe solo su contador, que solo crece. Se queda el mayor de cada dispositivo, y el día suma los de todos |
-| Puntos débiles | Cada dispositivo escribe los suyos, y se muestran todos juntos |
+| Puntos débiles | Cada dispositivo escribe los suyos, y se muestran todos juntos. *(rev. 3)* Cada dispositivo es dueño de su lista: la propia sale siempre de lo local (se sube aunque esté vacía) y la de otro dispositivo se toma entera de la nube. No caducan (V3-D13): gana el que más se repite |
 | Ajustes | Gana el cambio más reciente, clave a clave |
 | Grado corregido de una importada | Gana el cambio más reciente |
 | Estado de revisión de un generado | Gana el cambio más reciente |
@@ -162,7 +166,7 @@ Cada regla da el mismo resultado sea cual sea el orden en que sincronicen los di
   "version": 1,
   "exportado": "<fecha y hora>",
   "dispositivo": "<id>",
-  "ajustes": {...}, "calibraciones": [...],
+  "ajustes": [...], "calibraciones": [...],      // (rev. 3) ajustes: filas con su fecha de cambio
   "progresoElementos": [...], "progresoLecciones": [...],
   "estadisticasDia": [...], "puntosDebiles": [...],
   "intentos": [...], "detalleIntentos": [...],
@@ -170,9 +174,16 @@ Cada regla da el mismo resultado sea cual sea el orden en que sincronicen los di
 }
 ```
 
-- Al exportar eliges si incluir las importadas, que hacen el archivo más pesado.
+- Al exportar eliges si incluir las importadas, que hacen el archivo más pesado. *(rev. 3)* Hasta V10 no hay importadas ni esa opción. El archivo se llama `solfa-AAAA-MM-DD.json` y no lleva los puntos débiles de otros dispositivos ni el estado de la sincronización.
 - Al importar se fusiona con lo que hay usando las reglas de §6, sin borrar nada. Los intentos se añaden por su identificador, sin duplicarse.
 - El campo `version` permite leer exportaciones antiguas. Cada cambio de formato lleva su conversión y su test.
+- *(rev. 3)* **El archivo no es de confianza:**
+  - antes de fusionar se enseña un resumen (fecha, lecciones superadas, elementos, días e intentos) y se confirma;
+  - un archivo de más de 64 MiB se rechaza sin leerlo; cada fila se valida y como mucho se aceptan 10 000 filas por lista sincronizable y 200 000 intentos o detalles;
+  - se ignoran las calibraciones y los puntos débiles del propio dispositivo; los puntos débiles de otro solo entran si aún no hay lista suya; un detalle solo entra si su intento tiene el mismo inicio;
+  - se rechaza entero si algún documento de la nube dejaría de caber, si queda por encima del 50 % del tope y ha crecido, o si un mes pasaría de 50 dispositivos contando el propio;
+  - todo va en una transacción: si algo falla, no cambia nada. Solo marca `pendiente` si cambia algo que se sube.
+- *(rev. 3)* Tras borrar los datos y restaurar, la app tiene otro id de dispositivo: los puntos débiles del archivo quedan como de otro dispositivo, igual que llegarían por la sincronización.
 - **Huella de una importada:** al importar un archivo, la app calcula su SHA-256. Si ya existe `imp.<huella>`, en el dispositivo o en Firestore, recupera su progreso, su grado corregido y el estado de revisión de sus versiones.
 
 ## 8. Versiones del esquema
@@ -181,6 +192,7 @@ Cada regla da el mismo resultado sea cual sea el orden en que sincronicen los di
 - Las migraciones **nunca borran datos tuyos**: progreso, intentos, ajustes, calibraciones ni importadas.
 - El catálogo se puede borrar y volver a descargar sin perder nada, porque el progreso apunta a identificadores estables (§2).
 - El documento raíz de Firestore guarda la versión de su esquema, para migrar también lo sincronizado.
+- *(rev. 3)* Versiones en V3: **v3** añade `sincronizacion`; **v4** añade `puntosDebilesOtros`.
 
 ## 9. Qué necesita el primer slice
 
@@ -204,5 +216,6 @@ Firestore, la exportación y las importadas llegan en sus propios slices.
 | Fecha | Parte | Cambio |
 |---|---|---|
 | 2026-11-26 | Todo | Primera versión |
+| 2026-12-04 | rev. 3 (APROBADA) | V3: §4.3 `puntosDebilesOtros`; §4.4 `sincronizacion` como marca de pendiente con último error; §5 forma de los documentos, topes y no escribir lo no entendido; §6 puntos débiles por dispositivo; §7 `ajustes` como lista, importación de un archivo no confiable; §8 esquemas v3 y v4 |
 | 2026-12-02 | rev. 2 (APROBADA) | §4.4: claves de ajustes `instrumento` y `tema`, que ya usan las pantallas P1 y P14 |
 | 2026-11-28 | rev. 1 (APROBADA) | §3: ejercicios del grado 1 en descripción compacta, sin archivo original; §4.3: calibración usada opcional, detalle de práctica por fallo con tope de 5000, progreso solo desde actuación; §4.4: forma del dispositivo y del equipo de audio; §9: `progresoLecciones` en el primer slice |
