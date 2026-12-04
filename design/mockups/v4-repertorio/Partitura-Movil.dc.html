@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Partitura y tablatura</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7A1F2B}a:hover{color:#5E1520}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.fondo}}; color: {{c.texto}}; font-family: 'Source Sans 3', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<header style="padding: 14px 16px 0 8px; display: flex; align-items: center; gap: 4px">
+<a href="Main.dc.html" aria-label="Volver a Repertorio" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.texto}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+<div style="display: flex; flex-direction: column">
+<h1 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 500; font-size: 26px; line-height: 1.15">Au clair de la lune</h1>
+<span style="font-size: 13px; color: {{c.suave}}">Tradicional (Francia) · desde la lección 3 · ★★☆</span>
+</div>
+</header>
+
+<figure role="img" aria-label="Partitura y tablatura de los compases 1 a 4" style="margin: 14px 16px 0; padding: 12px 8px; border-radius: 14px; background: {{c.superficie}}; border: 1px solid {{c.borde}}">
+<svg width="342" height="236" viewBox="0 0 342 236" aria-hidden="true">
+<g stroke="{{c.texto}}" stroke-width="1">
+<line x1="6" y1="20" x2="336" y2="20"/><line x1="6" y1="28" x2="336" y2="28"/><line x1="6" y1="36" x2="336" y2="36"/><line x1="6" y1="44" x2="336" y2="44"/><line x1="6" y1="52" x2="336" y2="52"/>
+<line x1="6" y1="20" x2="6" y2="52"/><line x1="118" y1="20" x2="118" y2="52"/><line x1="228" y1="20" x2="228" y2="52"/><line x1="336" y1="20" x2="336" y2="52"/>
+</g>
+<text x="12" y="50" font-family="'EB Garamond', serif" font-size="40" fill="{{c.texto}}">𝄞</text>
+<text x="34" y="34" font-family="'EB Garamond', serif" font-size="15" font-weight="600" fill="{{c.texto}}">4</text>
+<text x="34" y="50" font-family="'EB Garamond', serif" font-size="15" font-weight="600" fill="{{c.texto}}">4</text>
+<g fill="{{c.texto}}">
+<ellipse cx="58" cy="48" rx="5" ry="4"/><ellipse cx="78" cy="48" rx="5" ry="4"/><ellipse cx="98" cy="48" rx="5" ry="4"/>
+<ellipse cx="138" cy="44" rx="5" ry="4"/><ellipse cx="168" cy="40" rx="5" ry="4" fill="none" stroke="{{c.texto}}" stroke-width="1.5"/><ellipse cx="208" cy="44" rx="5" ry="4" fill="none" stroke="{{c.texto}}" stroke-width="1.5"/>
+<ellipse cx="248" cy="48" rx="5" ry="4"/><ellipse cx="268" cy="40" rx="5" ry="4"/><ellipse cx="288" cy="44" rx="5" ry="4"/><ellipse cx="308" cy="44" rx="5" ry="4"/>
+</g>
+<g stroke="{{c.texto}}" stroke-width="1.2"><line x1="63" y1="48" x2="63" y2="22"/><line x1="83" y1="48" x2="83" y2="22"/><line x1="103" y1="48" x2="103" y2="22"/><line x1="143" y1="44" x2="143" y2="18"/><line x1="173" y1="40" x2="173" y2="14"/><line x1="213" y1="44" x2="213" y2="18"/><line x1="253" y1="48" x2="253" y2="22"/><line x1="273" y1="40" x2="273" y2="14"/><line x1="293" y1="44" x2="293" y2="18"/><line x1="313" y1="44" x2="313" y2="18"/></g>
+<rect x="128" y="10" width="22" height="48" rx="4" fill="{{c.dorado}}" opacity="0.25"/>
+<g stroke="{{c.suave}}" stroke-width="1">
+<line x1="6" y1="88" x2="336" y2="88"/><line x1="6" y1="100" x2="336" y2="100"/><line x1="6" y1="112" x2="336" y2="112"/><line x1="6" y1="124" x2="336" y2="124"/><line x1="6" y1="136" x2="336" y2="136"/><line x1="6" y1="148" x2="336" y2="148"/>
+<line x1="6" y1="88" x2="6" y2="148"/><line x1="118" y1="88" x2="118" y2="148"/><line x1="228" y1="88" x2="228" y2="148"/><line x1="336" y1="88" x2="336" y2="148"/>
+</g>
+<text x="14" y="104" font-size="11" font-weight="600" fill="{{c.suave}}">T</text><text x="14" y="120" font-size="11" font-weight="600" fill="{{c.suave}}">A</text><text x="14" y="136" font-size="11" font-weight="600" fill="{{c.suave}}">B</text>
+<g font-size="12" font-weight="600" fill="{{c.texto}}" text-anchor="middle">
+<text x="58" y="104">0</text><text x="78" y="104">0</text><text x="98" y="104">0</text><text x="138" y="104">1</text><text x="168" y="104">3</text><text x="208" y="104">1</text><text x="248" y="104">0</text><text x="268" y="104">3</text><text x="288" y="104">1</text><text x="308" y="104">1</text>
+</g>
+<text x="6" y="178" font-size="11" fill="{{c.suave}}">2.ª guitarra (acompañamiento)</text>
+<g stroke="{{c.suave}}" stroke-width="1" opacity="0.7"><line x1="6" y1="190" x2="336" y2="190"/><line x1="6" y1="198" x2="336" y2="198"/><line x1="6" y1="206" x2="336" y2="206"/><line x1="6" y1="214" x2="336" y2="214"/><line x1="6" y1="222" x2="336" y2="222"/></g>
+<g fill="{{c.suave}}"><ellipse cx="58" cy="226" rx="5" ry="4"/><ellipse cx="138" cy="222" rx="5" ry="4"/><ellipse cx="248" cy="226" rx="5" ry="4"/></g>
+</svg>
+<figcaption style="font-size: 12px; color: {{c.suave}}; padding: 4px 6px 0">Compases 1–4 de 8 · desliza para ver más</figcaption>
+</figure>
+
+<section aria-label="Sonido" style="margin: 14px 16px 0; padding: 4px 16px; border-radius: 14px; background: {{c.superficie}}; border: 1px solid {{c.borde}}">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 56px; border-bottom: 1px solid {{c.borde}}">
+<label for="vol" style="flex: 1; font-size: 15px">Acompañamiento</label>
+<input id="vol" type="range" min="0" max="100" value="70" style="width: 150px; accent-color: {{c.acento}}">
+<span style="width: 38px; text-align: right; font-size: 14px; color: {{c.suave}}">70 %</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 56px">
+<label for="mia" style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px">Que suene mi parte</span><span style="font-size: 12px; color: {{c.suave}}">Apágalo para tocarla tú</span></label>
+<input id="mia" type="checkbox" role="switch" style="width: 44px; height: 26px; accent-color: {{c.acento}}">
+</div>
+</section>
+
+<details style="margin: 14px 16px 0; padding: 12px 16px; border-radius: 14px; background: {{c.superficie}}; border: 1px solid {{c.borde}}">
+<summary style="font-size: 15px; font-weight: 600; cursor: pointer; min-height: 24px">Licencia y origen</summary>
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: {{c.suave}}">Melodía tradicional francesa del siglo XVIII, de dominio público. Arreglo para guitarra de Solfa. [LICENCIA DEL ARREGLO]</p>
+</details>
+
+<div style="margin: auto 16px 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<a href="#" style="height: 50px; border-radius: 25px; border: 1.5px solid {{c.acento}}; color: {{c.acentoTexto}}; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box">Práctica</a>
+<a href="#" style="height: 50px; border-radius: 25px; background: {{c.acento}}; color: #FFFDF8; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none">Actuación</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"oscuro":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const claro = { fondo: '#F6F1E7', superficie: '#FFFDF8', borde: '#E4D9C6', texto: '#2B2420', suave: '#5E544C', acento: '#7A1F2B', acentoTexto: '#7A1F2B', dorado: '#B08D57' };
+const oscuro = { fondo: '#1A1613', superficie: '#241E1A', borde: '#3D342C', texto: '#F1E9DC', suave: '#BDB1A2', acento: '#B8434F', acentoTexto: '#E08A93', dorado: '#D9B77E' };
+return { c: this.props.oscuro ? oscuro : claro };
+}
+}
+</script>
+</body>
+</html>

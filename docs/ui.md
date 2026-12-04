@@ -154,8 +154,8 @@ Las maquetas tienen estos tamaños: móvil vertical 390×844, vista de juego en 
 | P6 | Lección | Explicación corta, mini tablatura, ejercicios con su estado y objetivo en estrellas | `Leccion` | Primero |
 | P7 | Vista de juego | §4; práctica y actuación | `Juego-Practica`, `Juego-Actuacion`, `Juego-PC` | Primero (guitarra) |
 | P8 | Resultado | Actuación: estrellas, puntuación de 0 a 100, notas y ritmo con su peso, recuento por resultado y objetivo. Práctica: tiempo, tempo sugerido, compases más fallados y error que más se repite | `Resultado`, `Resumen-Practica` | Primero |
-| P9 | Partitura y tablatura | alphaTab, con letra y seguimiento | — | Posterior |
-| P10 | Repertorio | Obras por grado e instrumento, con su licencia | — | Posterior |
+| P9 | Partitura y tablatura | alphaTab, con letra y seguimiento | `Partitura-Movil`, `Partitura-PC` (V4) | V4 |
+| P10 | Repertorio | Obras por grado e instrumento, con su licencia | `Main` del lienzo V4 (`design/mockups/v4-repertorio/`) | V4 |
 | P11 | Importador | Elegir archivo, análisis, grado propuesto y revisión de versiones | — | Posterior |
 | P12 | Metrónomo | Tempo, compás y acentos | — | Posterior |
 | P13 | Estadísticas | Tiempo, racha, puntuaciones y puntos débiles | — | Posterior |

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Partitura y tablatura, PC</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7A1F2B}a:hover{color:#5E1520}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; background: {{c.fondo}}; color: {{c.texto}}; font-family: 'Source Sans 3', system-ui, sans-serif; display: flex">
+
+<nav aria-label="Secciones" style="width: 256px; flex-shrink: 0; border-right: 1px solid {{c.borde}}; padding: 28px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'EB Garamond', serif; font-size: 28px; font-weight: 500; padding: 0 12px 20px">Solfa</span>
+<a href="#" style="height: 44px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; text-decoration: none; color: {{c.suave}}; font-size: 15px">Inicio</a>
+<a href="#" style="height: 44px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; text-decoration: none; color: {{c.suave}}; font-size: 15px">Temario</a>
+<a href="Main.dc.html" aria-current="page" style="height: 44px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; text-decoration: none; background: {{c.acentoSuave}}; color: {{c.acentoTexto}}; font-size: 15px; font-weight: 600">Repertorio</a>
+<a href="#" style="height: 44px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; text-decoration: none; color: {{c.suave}}; font-size: 15px">Herramientas</a>
+<a href="#" style="height: 44px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; text-decoration: none; color: {{c.suave}}; font-size: 15px">Progreso</a>
+</nav>
+
+<main style="flex: 1; min-width: 0; padding: 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<header style="display: flex; align-items: flex-end; gap: 20px">
+<div style="flex: 1">
+<a href="Main.dc.html" style="font-size: 14px; text-decoration: none; color: {{c.acentoTexto}}">‹ Repertorio</a>
+<h1 style="margin: 6px 0 0; font-family: 'EB Garamond', serif; font-weight: 500; font-size: 40px; line-height: 1.1">Au clair de la lune</h1>
+<p style="margin: 4px 0 0; font-size: 15px; color: {{c.suave}}">Tradicional (Francia) · desde la lección 3 · 8 compases · ★★☆</p>
+</div>
+<a href="Juego-PC-Tira.dc.html" style="height: 50px; padding: 0 26px; border-radius: 25px; border: 1.5px solid {{c.acento}}; color: {{c.acentoTexto}}; font-size: 16px; font-weight: 600; display: flex; align-items: center; text-decoration: none; box-sizing: border-box">Práctica</a>
+<a href="Juego-PC-Tira.dc.html" style="height: 50px; padding: 0 26px; border-radius: 25px; background: {{c.acento}}; color: #FFFDF8; font-size: 16px; font-weight: 600; display: flex; align-items: center; text-decoration: none">Actuación</a>
+</header>
+
+<div style="flex: 1; min-height: 0; display: flex; gap: 24px">
+<figure role="img" aria-label="Partitura y tablatura completas, 8 compases en dos sistemas" style="flex: 1; margin: 0; padding: 24px; border-radius: 14px; background: {{c.superficie}}; border: 1px solid {{c.borde}}; box-sizing: border-box">
+<svg width="100%" height="560" viewBox="0 0 760 560" preserveAspectRatio="xMinYMin meet" aria-hidden="true">
+<g transform="translate(0,0)">
+<g stroke="{{c.texto}}" stroke-width="1"><line x1="0" y1="20" x2="760" y2="20"/><line x1="0" y1="30" x2="760" y2="30"/><line x1="0" y1="40" x2="760" y2="40"/><line x1="0" y1="50" x2="760" y2="50"/><line x1="0" y1="60" x2="760" y2="60"/><line x1="0" y1="20" x2="0" y2="60"/><line x1="190" y1="20" x2="190" y2="60"/><line x1="380" y1="20" x2="380" y2="60"/><line x1="570" y1="20" x2="570" y2="60"/><line x1="760" y1="20" x2="760" y2="60"/></g>
+<text x="6" y="58" font-family="'EB Garamond', serif" font-size="48" fill="{{c.texto}}">𝄞</text>
+<g fill="{{c.texto}}"><ellipse cx="70" cy="55" rx="6" ry="5"/><ellipse cx="110" cy="55" rx="6" ry="5"/><ellipse cx="150" cy="55" rx="6" ry="5"/><ellipse cx="230" cy="50" rx="6" ry="5"/><ellipse cx="300" cy="45" rx="6" ry="5"/><ellipse cx="420" cy="55" rx="6" ry="5"/><ellipse cx="460" cy="45" rx="6" ry="5"/><ellipse cx="500" cy="50" rx="6" ry="5"/><ellipse cx="540" cy="50" rx="6" ry="5"/><ellipse cx="640" cy="55" rx="6" ry="5"/></g>
+<g stroke="{{c.suave}}" stroke-width="1"><line x1="0" y1="96" x2="760" y2="96"/><line x1="0" y1="110" x2="760" y2="110"/><line x1="0" y1="124" x2="760" y2="124"/><line x1="0" y1="138" x2="760" y2="138"/><line x1="0" y1="152" x2="760" y2="152"/><line x1="0" y1="166" x2="760" y2="166"/></g>
+<g font-size="13" font-weight="600" fill="{{c.texto}}" text-anchor="middle"><text x="70" y="100">0</text><text x="110" y="100">0</text><text x="150" y="100">0</text><text x="230" y="100">1</text><text x="300" y="100">3</text><text x="420" y="100">0</text><text x="460" y="100">3</text><text x="500" y="100">1</text><text x="540" y="100">1</text><text x="640" y="100">0</text></g>
+<text x="0" y="196" font-size="12" fill="{{c.suave}}">2.ª guitarra</text>
+<g stroke="{{c.suave}}" stroke-width="1" opacity="0.7"><line x1="0" y1="206" x2="760" y2="206"/><line x1="0" y1="214" x2="760" y2="214"/><line x1="0" y1="222" x2="760" y2="222"/><line x1="0" y1="230" x2="760" y2="230"/><line x1="0" y1="238" x2="760" y2="238"/></g>
+<g fill="{{c.suave}}"><ellipse cx="70" cy="242" rx="5" ry="4"/><ellipse cx="230" cy="238" rx="5" ry="4"/><ellipse cx="420" cy="242" rx="5" ry="4"/><ellipse cx="640" cy="238" rx="5" ry="4"/></g>
+</g>
+<g transform="translate(0,280)">
+<g stroke="{{c.texto}}" stroke-width="1"><line x1="0" y1="20" x2="760" y2="20"/><line x1="0" y1="30" x2="760" y2="30"/><line x1="0" y1="40" x2="760" y2="40"/><line x1="0" y1="50" x2="760" y2="50"/><line x1="0" y1="60" x2="760" y2="60"/><line x1="0" y1="20" x2="0" y2="60"/><line x1="190" y1="20" x2="190" y2="60"/><line x1="380" y1="20" x2="380" y2="60"/><line x1="570" y1="20" x2="570" y2="60"/><line x1="760" y1="20" x2="760" y2="60"/></g>
+<text x="6" y="58" font-family="'EB Garamond', serif" font-size="48" fill="{{c.texto}}">𝄞</text>
+<g fill="{{c.texto}}"><ellipse cx="70" cy="55" rx="6" ry="5"/><ellipse cx="110" cy="55" rx="6" ry="5"/><ellipse cx="150" cy="55" rx="6" ry="5"/><ellipse cx="230" cy="50" rx="6" ry="5"/><ellipse cx="300" cy="45" rx="6" ry="5"/><ellipse cx="420" cy="55" rx="6" ry="5"/><ellipse cx="460" cy="45" rx="6" ry="5"/><ellipse cx="500" cy="50" rx="6" ry="5"/><ellipse cx="540" cy="50" rx="6" ry="5"/><ellipse cx="640" cy="55" rx="6" ry="5"/></g>
+<g stroke="{{c.suave}}" stroke-width="1"><line x1="0" y1="96" x2="760" y2="96"/><line x1="0" y1="110" x2="760" y2="110"/><line x1="0" y1="124" x2="760" y2="124"/><line x1="0" y1="138" x2="760" y2="138"/><line x1="0" y1="152" x2="760" y2="152"/><line x1="0" y1="166" x2="760" y2="166"/></g>
+<g font-size="13" font-weight="600" fill="{{c.texto}}" text-anchor="middle"><text x="70" y="100">0</text><text x="110" y="100">0</text><text x="150" y="100">0</text><text x="230" y="100">1</text><text x="300" y="100">3</text><text x="420" y="100">0</text><text x="460" y="100">3</text><text x="500" y="100">1</text><text x="540" y="100">1</text><text x="640" y="100">0</text></g>
+<text x="0" y="196" font-size="12" fill="{{c.suave}}">2.ª guitarra</text>
+<g stroke="{{c.suave}}" stroke-width="1" opacity="0.7"><line x1="0" y1="206" x2="760" y2="206"/><line x1="0" y1="214" x2="760" y2="214"/><line x1="0" y1="222" x2="760" y2="222"/><line x1="0" y1="230" x2="760" y2="230"/><line x1="0" y1="238" x2="760" y2="238"/></g>
+<g fill="{{c.suave}}"><ellipse cx="70" cy="242" rx="5" ry="4"/><ellipse cx="230" cy="238" rx="5" ry="4"/><ellipse cx="420" cy="242" rx="5" ry="4"/><ellipse cx="640" cy="238" rx="5" ry="4"/></g>
+</g>
+</svg>
+</figure>
+
+<aside style="width: 320px; flex-shrink: 0; display: flex; flex-direction: column; gap: 16px">
+<section aria-label="Sonido" style="padding: 8px 20px; border-radius: 14px; background: {{c.superficie}}; border: 1px solid {{c.borde}}">
+<p style="margin: 12px 0 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: {{c.doradoTexto}}">SONIDO</p>
+<div style="display: flex; align-items: center; gap: 10px; min-height: 52px; border-bottom: 1px solid {{c.borde}}">
+<label for="vol2" style="flex: 1; font-size: 15px">Acompañamiento</label>
+<input id="vol2" type="range" min="0" max="100" value="70" style="width: 120px; accent-color: {{c.acento}}">
+<span style="width: 38px; text-align: right; font-size: 14px; color: {{c.suave}}">70 %</span>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; min-height: 52px">
+<label for="mia2" style="flex: 1; font-size: 15px">Que suene mi parte</label>
+<input id="mia2" type="checkbox" role="switch" style="width: 44px; height: 26px; accent-color: {{c.acento}}">
+</div>
+<button style="margin: 4px 0 12px; width: 100%; height: 44px; border-radius: 10px; border: 1px solid {{c.bordeFuerte}}; background: transparent; color: {{c.texto}}; font-family: 'Source Sans 3', sans-serif; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Escuchar la obra</button>
+</section>
+<section style="padding: 16px 20px; border-radius: 14px; background: {{c.superficie}}; border: 1px solid {{c.borde}}">
+<p style="margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: {{c.doradoTexto}}">LICENCIA Y ORIGEN</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: {{c.suave}}">Melodía tradicional francesa del siglo XVIII, de dominio público. Arreglo para guitarra de Solfa. [LICENCIA DEL ARREGLO]</p>
+</section>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"oscuro":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const claro = { fondo: '#F6F1E7', superficie: '#FFFDF8', borde: '#E4D9C6', bordeFuerte: '#DCCFB8', texto: '#2B2420', suave: '#5E544C', acento: '#7A1F2B', acentoTexto: '#7A1F2B', acentoSuave: '#F1E3D6', doradoTexto: '#7D5F2E' };
+const oscuro = { fondo: '#1A1613', superficie: '#241E1A', borde: '#3D342C', bordeFuerte: '#4A3F36', texto: '#F1E9DC', suave: '#BDB1A2', acento: '#B8434F', acentoTexto: '#E08A93', acentoSuave: '#3A2326', doradoTexto: '#D9B77E' };
+return { c: this.props.oscuro ? oscuro : claro };
+}
+}
+</script>
+</body>
+</html>
