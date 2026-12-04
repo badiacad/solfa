@@ -101,7 +101,7 @@ export interface Archivo {
   id: string
   huella: string // SHA-256
   formato: FormatoArchivo
-  contenido: Blob
+  contenido: ArrayBuffer // bytes (no Blob: WebKit/Safari falla al guardar Blobs en IndexedDB; V4-D11)
 }
 
 // ---- Progreso e historial (§4.3) ----

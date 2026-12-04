@@ -1,0 +1,216 @@
+{
+  "id": "obra.au-clair-de-la-lune.gtr",
+  "tempo": [
+    {
+      "pulso": 0,
+      "ppm": 80
+    }
+  ],
+  "compas": [
+    {
+      "pulso": 0,
+      "numerador": 4,
+      "denominador": 4
+    }
+  ],
+  "notas": [
+    {
+      "i": 0,
+      "inicio": 0,
+      "duracion": 1,
+      "compas": 1,
+      "midi": 60,
+      "cuerda": 2,
+      "traste": 1
+    },
+    {
+      "i": 1,
+      "inicio": 1,
+      "duracion": 1,
+      "compas": 1,
+      "midi": 60,
+      "cuerda": 2,
+      "traste": 1
+    },
+    {
+      "i": 2,
+      "inicio": 2,
+      "duracion": 1,
+      "compas": 1,
+      "midi": 60,
+      "cuerda": 2,
+      "traste": 1
+    },
+    {
+      "i": 3,
+      "inicio": 3,
+      "duracion": 1,
+      "compas": 1,
+      "midi": 62,
+      "cuerda": 2,
+      "traste": 3
+    },
+    {
+      "i": 4,
+      "inicio": 4,
+      "duracion": 2,
+      "compas": 2,
+      "midi": 64,
+      "cuerda": 1,
+      "traste": 0
+    },
+    {
+      "i": 5,
+      "inicio": 6,
+      "duracion": 2,
+      "compas": 2,
+      "midi": 62,
+      "cuerda": 2,
+      "traste": 3
+    },
+    {
+      "i": 6,
+      "inicio": 8,
+      "duracion": 1,
+      "compas": 3,
+      "midi": 60,
+      "cuerda": 2,
+      "traste": 1
+    },
+    {
+      "i": 7,
+      "inicio": 9,
+      "duracion": 1,
+      "compas": 3,
+      "midi": 64,
+      "cuerda": 1,
+      "traste": 0
+    },
+    {
+      "i": 8,
+      "inicio": 10,
+      "duracion": 1,
+      "compas": 3,
+      "midi": 62,
+      "cuerda": 2,
+      "traste": 3
+    },
+    {
+      "i": 9,
+      "inicio": 11,
+      "duracion": 1,
+      "compas": 3,
+      "midi": 62,
+      "cuerda": 2,
+      "traste": 3
+    },
+    {
+      "i": 10,
+      "inicio": 12,
+      "duracion": 4,
+      "compas": 4,
+      "midi": 60,
+      "cuerda": 2,
+      "traste": 1
+    },
+    {
+      "i": 11,
+      "inicio": 16,
+      "duracion": 1,
+      "compas": 5,
+      "midi": 60,
+      "cuerda": 2,
+      "traste": 1
+    },
+    {
+      "i": 12,
+      "inicio": 17,
+      "duracion": 1,
+      "compas": 5,
+      "midi": 60,
+      "cuerda": 2,
+      "traste": 1
+    },
+    {
+      "i": 13,
+      "inicio": 18,
+      "duracion": 1,
+      "compas": 5,
+      "midi": 60,
+      "cuerda": 2,
+      "traste": 1
+    },
+    {
+      "i": 14,
+      "inicio": 19,
+      "duracion": 1,
+      "compas": 5,
+      "midi": 62,
+      "cuerda": 2,
+      "traste": 3
+    },
+    {
+      "i": 15,
+      "inicio": 20,
+      "duracion": 2,
+      "compas": 6,
+      "midi": 64,
+      "cuerda": 1,
+      "traste": 0
+    },
+    {
+      "i": 16,
+      "inicio": 22,
+      "duracion": 2,
+      "compas": 6,
+      "midi": 62,
+      "cuerda": 2,
+      "traste": 3
+    },
+    {
+      "i": 17,
+      "inicio": 24,
+      "duracion": 1,
+      "compas": 7,
+      "midi": 60,
+      "cuerda": 2,
+      "traste": 1
+    },
+    {
+      "i": 18,
+      "inicio": 25,
+      "duracion": 1,
+      "compas": 7,
+      "midi": 64,
+      "cuerda": 1,
+      "traste": 0
+    },
+    {
+      "i": 19,
+      "inicio": 26,
+      "duracion": 1,
+      "compas": 7,
+      "midi": 62,
+      "cuerda": 2,
+      "traste": 3
+    },
+    {
+      "i": 20,
+      "inicio": 27,
+      "duracion": 1,
+      "compas": 7,
+      "midi": 62,
+      "cuerda": 2,
+      "traste": 3
+    },
+    {
+      "i": 21,
+      "inicio": 28,
+      "duracion": 4,
+      "compas": 8,
+      "midi": 60,
+      "cuerda": 2,
+      "traste": 1
+    }
+  ]
+}

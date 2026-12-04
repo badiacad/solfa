@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto'
-import { afterEach, describe, expect, it } from 'vitest'
-import { EJERCICIOS, LECCIONES, PRUEBA, VERSION_CONTENIDO } from '../../content/gtr/g1/paquete.ts'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { EJERCICIOS, LECCIONES, OBRAS, PRUEBA, VERSION_CONTENIDO } from '../../content/gtr/g1/paquete.ts'
 import { crearBase, type BaseSolfa } from '../data/base.ts'
 import { cargarCatalogoIncluido, versionEfectiva } from './cargarCatalogo.ts'
 import { LECCION_DE_PRUEBA, obraDePrueba } from './obraDePrueba.ts'
@@ -31,10 +31,10 @@ describe('cargarCatalogoIncluido (M2)', () => {
     expect(await cargarCatalogoIncluido(base)).toBe(true)
 
     expect(await base.lecciones.count()).toBe(LECCIONES.length)
-    expect(await base.elementos.count()).toBe(EJERCICIOS.length)
-    expect(await base.listasNotas.count()).toBe(EJERCICIOS.length)
-    expect((await base.paquetes.get('gtr.g1'))?.versionContenido).toBe(await versionEfectiva([]))
-    expect(await versionEfectiva([])).toContain(VERSION_CONTENIDO)
+    expect(await base.elementos.count()).toBe(EJERCICIOS.length + OBRAS.length)
+    expect(await base.listasNotas.count()).toBe(EJERCICIOS.length + OBRAS.length)
+    expect((await base.paquetes.get('gtr.g1'))?.versionContenido).toBe(await versionEfectiva(OBRAS))
+    expect(await versionEfectiva(OBRAS)).toContain(VERSION_CONTENIDO)
     expect((await base.listasNotas.get('gtr.g1.e07'))?.notas[0]).toMatchObject({ midi: 64, cuerda: 1, traste: 0 })
   })
 
@@ -84,7 +84,7 @@ describe('cargarCatalogoIncluido (M2)', () => {
 
     expect(await base.elementos.get('gtr.g1.e99')).toBeUndefined()
     expect(await base.listasNotas.get('gtr.g1.e99')).toBeUndefined()
-    expect(await base.elementos.count()).toBe(EJERCICIOS.length)
+    expect(await base.elementos.count()).toBe(EJERCICIOS.length + OBRAS.length)
   })
 
   it('no toca el progreso al recargar el catálogo', async () => {
@@ -115,7 +115,7 @@ describe('cargarCatalogoIncluido (M2)', () => {
       })
       const archivo = await base.archivos.get('obra.prueba.gtr')
       expect(archivo).toMatchObject({ formato: 'musicxml', huella: await sha256(obra.musicxml) })
-      expect(await archivo?.contenido.text()).toBe(obra.musicxml)
+      expect(new TextDecoder().decode(archivo?.contenido)).toBe(obra.musicxml)
       expect((await base.listasNotas.get('obra.prueba.gtr'))?.notas.length).toBeGreaterThan(0)
     })
 
@@ -127,7 +127,7 @@ describe('cargarCatalogoIncluido (M2)', () => {
 
       expect(await cargarCatalogoIncluido(base, new Date(), [otro])).toBe(true)
 
-      expect(await (await base.archivos.get('obra.prueba.gtr'))?.contenido.text()).toBe(otro.musicxml)
+      expect(new TextDecoder().decode((await base.archivos.get('obra.prueba.gtr'))?.contenido)).toBe(otro.musicxml)
       expect((await base.archivos.get('obra.prueba.gtr'))?.huella).toBe(await sha256(otro.musicxml))
       expect(await base.listasNotas.get('obra.prueba.gtr')).toBeDefined()
     })
@@ -167,13 +167,64 @@ describe('cargarCatalogoIncluido (M2)', () => {
       expect(await base.pruebasNivel.toArray()).toEqual([PRUEBA])
     })
 
-    it('con una lección sugerida que no existe falla y no escribe nada', async () => {
+    it('con una lección sugerida que no existe falla, pero las lecciones y ejercicios quedan cargados y el paquete sin marcar', async () => {
       const base = baseDePrueba()
 
       await expect(cargarCatalogoIncluido(base, new Date(), [obraDePrueba({ leccionSugerida: 'gtr.g1.l99' })])).rejects.toThrow(/l99/)
 
+      expect(await base.lecciones.count()).toBe(LECCIONES.length)
+      expect(await base.elementos.count()).toBe(EJERCICIOS.length)
       expect(await base.paquetes.count()).toBe(0)
-      expect(await base.elementos.count()).toBe(0)
+    })
+
+    it('si una obra falla al guardar, las lecciones y ejercicios se cargan igual y se reintenta después', async () => {
+      const base = baseDePrueba()
+      const guardar = vi.spyOn(base.archivos, 'bulkPut').mockRejectedValueOnce(new Error('no se puede guardar'))
+
+      await expect(cargarCatalogoIncluido(base, new Date(), [obraDePrueba()])).rejects.toThrow(/no se puede guardar/)
+
+      expect(await base.lecciones.count()).toBe(LECCIONES.length)
+      expect(await base.elementos.count()).toBe(EJERCICIOS.length)
+      expect(await base.paquetes.count()).toBe(0)
+      guardar.mockRestore()
+      expect(await cargarCatalogoIncluido(base, new Date(), [obraDePrueba()])).toBe(true)
+      expect(await base.archivos.get('obra.prueba.gtr')).toBeDefined()
+    })
+
+    it('con una obra nueva inválida conserva las obras ya instaladas, carga las lecciones y no marca la versión', async () => {
+      const base = baseDePrueba()
+      await cargarCatalogoIncluido(base, new Date(), [obraDePrueba()])
+      const versionAnterior = (await base.paquetes.get('gtr.g1'))?.versionContenido
+      const invalida = obraDePrueba({ nombre: 'invalida', leccionSugerida: 'gtr.g1.l99' })
+
+      await expect(cargarCatalogoIncluido(base, new Date(), [obraDePrueba(), invalida])).rejects.toThrow(/l99/)
+
+      expect(await base.elementos.get('obra.prueba.gtr')).toBeDefined()
+      expect(await base.archivos.get('obra.prueba.gtr')).toBeDefined()
+      expect(await base.listasNotas.get('obra.prueba.gtr')).toBeDefined()
+      expect(await base.lecciones.count()).toBe(LECCIONES.length)
+      expect(await base.elementos.where('tipo').equals('ejercicio').count()).toBe(EJERCICIOS.length)
+      expect((await base.paquetes.get('gtr.g1'))?.versionContenido).toBe(versionAnterior)
+    })
+
+    it('con una obra instalada y un fallo al guardar en la segunda fase carga las lecciones, no marca la versión y al reintentar queda todo bien', async () => {
+      const base = baseDePrueba()
+      await cargarCatalogoIncluido(base, new Date(), [obraDePrueba()])
+      const versionAnterior = (await base.paquetes.get('gtr.g1'))?.versionContenido
+      const nueva = obraDePrueba({ nombre: 'nueva' })
+      const guardar = vi.spyOn(base.archivos, 'bulkPut').mockRejectedValueOnce(new Error('no se puede guardar'))
+
+      await expect(cargarCatalogoIncluido(base, new Date(), [obraDePrueba(), nueva])).rejects.toThrow(/no se puede guardar/)
+
+      expect(await base.lecciones.count()).toBe(LECCIONES.length)
+      expect(await base.elementos.get('obra.prueba.gtr')).toBeDefined()
+      expect(await base.elementos.get('obra.nueva.gtr')).toBeUndefined()
+      expect((await base.paquetes.get('gtr.g1'))?.versionContenido).toBe(versionAnterior)
+      guardar.mockRestore()
+      expect(await cargarCatalogoIncluido(base, new Date(), [obraDePrueba(), nueva])).toBe(true)
+      expect(await base.elementos.get('obra.nueva.gtr')).toBeDefined()
+      expect(await base.archivos.get('obra.nueva.gtr')).toBeDefined()
+      expect(await base.elementos.where('tipo').equals('obra').count()).toBe(2)
     })
 
     it('al retirar una obra borra su elemento, su archivo y su lista, y conserva su progreso', async () => {
