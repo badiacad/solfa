@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { afterEach, describe, expect, it } from 'vitest'
 import { crearBase, type BaseSolfa } from './base.ts'
-import { fechaLocal, minutosDe, sumarMinutos } from './estadisticas.ts'
+import { fechaLocal, MINUTOS_POR_DIA, minutosDe, sumarMinutos } from './estadisticas.ts'
 
 let contador = 0
 const abiertas: BaseSolfa[] = []
@@ -62,6 +62,15 @@ describe('sumarMinutos', () => {
     expect(await base.estadisticasDia.get(['2026-12-03', 'a'])).toMatchObject({ minutos: 3 })
     expect(await base.estadisticasDia.get(['2026-12-03', 'b'])).toMatchObject({ minutos: 4 })
     expect(await base.estadisticasDia.get(['2026-12-04', 'a'])).toMatchObject({ minutos: 8 })
+  })
+
+  it('acota el total del día a los minutos de un día', async () => {
+    const base = baseDePrueba()
+    await sumarMinutos(base, '2026-12-03', 'a', 1000)
+    await sumarMinutos(base, '2026-12-03', 'a', 1000)
+    expect(await base.estadisticasDia.get(['2026-12-03', 'a'])).toMatchObject({ minutos: MINUTOS_POR_DIA })
+    await sumarMinutos(base, '2026-12-03', 'a', 5)
+    expect(await base.estadisticasDia.get(['2026-12-03', 'a'])).toMatchObject({ minutos: MINUTOS_POR_DIA })
   })
 
   it('60 intentos de 1 segundo suman 1 minuto', async () => {

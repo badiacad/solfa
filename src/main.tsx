@@ -7,6 +7,7 @@ import { crearBase } from './data/base.ts'
 import { ProveedorBase } from './data/BaseContexto.tsx'
 import { iniciarIdiomas } from './i18n/idiomas.ts'
 import { ActualizacionPwa } from './pwa/ActualizacionPwa.tsx'
+import { SincronizacionProvider } from './sync/SincronizacionContexto.tsx'
 import './ui/theme.css'
 
 const rootElement = document.getElementById('root')
@@ -27,7 +28,9 @@ createRoot(rootElement).render(
   <StrictMode>
     <I18nextProvider i18n={idiomas}>
       <ProveedorBase base={base}>
-        <App />
+        <SincronizacionProvider>
+          <App />
+        </SincronizacionProvider>
       </ProveedorBase>
       <ActualizacionPwa />
     </I18nextProvider>

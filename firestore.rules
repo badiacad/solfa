@@ -1,0 +1,38 @@
+rules_version = '2';
+
+// MARCADOR: '__UID_PROPIETARIO__' no es un uid real. Los tests lo sustituyen por un uid de prueba.
+// Este fichero NO se publica tal cual: el uid real solo se escribe en la copia que se pega en la consola
+// de Firebase (V3.12). Nunca se guarda en el repositorio.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function esPropietario(uid) {
+      return request.auth != null
+        && request.auth.uid == uid
+        && uid == '__UID_PROPIETARIO__';
+    }
+
+    // Todo lo que no se permite aquí abajo queda denegado (rutas de docs/domain-model.md §5).
+    // Los ids de documento se validan también aquí (defensa en profundidad).
+    match /usuarios/{uid} {
+      allow read, write: if esPropietario(uid);
+    }
+    match /usuarios/{uid}/progreso/{instrumento} {
+      allow get, write: if esPropietario(uid)
+        && instrumento in ['gtr', 'baj', 'pno', 'voz'];
+      // Un listado no puede demostrar el id de cada documento: se permite al propietario y los ids se validan al leer uno y al escribir.
+      allow list: if esPropietario(uid);
+    }
+    match /usuarios/{uid}/estadisticas/{mes} {
+      allow get, write: if esPropietario(uid)
+        && mes.matches('^[0-9]{4}-(0[1-9]|1[0-2])$');
+      // Un listado no puede demostrar el id de cada documento: se permite al propietario y los ids se validan al leer uno y al escribir.
+      allow list: if esPropietario(uid);
+    }
+    match /usuarios/{uid}/puntosDebiles/{dispositivo} {
+      allow get, write: if esPropietario(uid)
+        && dispositivo.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$');
+      // Un listado no puede demostrar el id de cada documento: se permite al propietario y los ids se validan al leer uno y al escribir.
+      allow list: if esPropietario(uid);
+    }
+  }
+}

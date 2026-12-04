@@ -57,14 +57,14 @@ describe('proveedor de Firebase', () => {
     expect(auth.initializeAuth).toHaveBeenCalledTimes(2)
   })
 
-  it('da solo el nombre y el correo de la cuenta', async () => {
+  it('da solo el uid, el nombre y el correo de la cuenta', async () => {
     const proveedor = await proveedorFirebase(CONFIGURACION)
     const alCambiar = vi.fn()
     proveedor.observar(alCambiar, vi.fn())
     const avisar = auth.onAuthStateChanged.mock.calls[0]?.[1]
-    avisar?.({ displayName: 'Ana', email: 'ana@example.test', uid: 'secreto', accessToken: 'token' })
+    avisar?.({ displayName: 'Ana', email: 'ana@example.test', uid: 'uid-1', accessToken: 'token' })
     avisar?.(null)
-    expect(alCambiar.mock.calls).toEqual([[{ nombre: 'Ana', correo: 'ana@example.test' }], [null]])
+    expect(alCambiar.mock.calls).toEqual([[{ uid: 'uid-1', cuenta: { nombre: 'Ana', correo: 'ana@example.test' } }], [null]])
   })
 
   it('un fallo al volver de la redirección sin nadie que observe no queda sin manejar', async () => {

@@ -4,9 +4,15 @@ export interface Cuenta {
   correo: string | null
 }
 
+/** Quien tiene la sesión abierta: la cuenta que se enseña y el `uid` para sincronizar (nunca se registra, se guarda ni se muestra). */
+export interface UsuarioSesion {
+  uid: string
+  cuenta: Cuenta
+}
+
 /** Las piezas de Firebase Auth que usa la sesión; se inyectan para probarla sin red. */
 export interface ProveedorSesion {
-  observar: (alCambiar: (cuenta: Cuenta | null) => void, alFallar: (error: unknown) => void) => () => void
+  observar: (alCambiar: (usuario: UsuarioSesion | null) => void, alFallar: (error: unknown) => void) => () => void
   entrarConVentana: () => Promise<void>
   entrarConRedireccion: () => Promise<void>
   salir: () => Promise<void>
@@ -28,6 +34,14 @@ const CANCELADO = new Set(['auth/popup-closed-by-user', 'auth/cancelled-popup-re
 export function codigoDe(error: unknown): string | undefined {
   if (typeof error !== 'object' || error === null || !('code' in error)) return undefined
   return typeof error.code === 'string' ? error.code : undefined
+}
+
+/** Mensaje al registrar un fallo de la sesión de Google. */
+export const FALLO_SESION = 'Fallo en la sesión de Google'
+
+/** Solo el código: el error de Firebase puede llevar el correo de la cuenta (`customData.email`). */
+export function registrarFalloSesion(mensaje: string, error: unknown) {
+  console.error(mensaje, codigoDe(error) ?? 'sin código')
 }
 
 const esDe = (codigos: ReadonlySet<string>, codigo: string | undefined) => codigo !== undefined && codigos.has(codigo)

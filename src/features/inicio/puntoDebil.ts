@@ -1,3 +1,4 @@
+import { FORMATO_ELEMENTO_PUNTO_DEBIL } from '../../contenido/ids.ts'
 import type { PuntoDebil } from '../../data/esquema.ts'
 
 /** Tipos de fallo que se muestran en Inicio (V2-D5: `afinacion` y `tecnica` no se usan con guitarra). */
@@ -15,11 +16,9 @@ export interface PuntoDebilPrincipal {
   tipo: TipoPuntoDebil
 }
 
-const FORMATO_ELEMENTO = /^c([1-9]\d*)t(0|[1-9]\d*)$/
-
 /** `c<cuerda>t<traste>` → MIDI y cuerda; `undefined` si el formato o la cuerda no valen. */
 function posicionDe(elemento: string, afinacion: readonly number[]): { nota: number; cuerda: number } | undefined {
-  const partes = FORMATO_ELEMENTO.exec(elemento)
+  const partes = FORMATO_ELEMENTO_PUNTO_DEBIL.exec(elemento)
   if (!partes) return undefined
   const cuerda = Number(partes[1])
   const traste = Number(partes[2])

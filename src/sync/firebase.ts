@@ -1,6 +1,7 @@
-import type { Auth } from 'firebase/auth'
+import type { FirebaseApp } from 'firebase/app'
+import type { Auth, User } from 'firebase/auth'
 import type { ConfiguracionFirebase } from './configuracion.ts'
-import type { Cuenta, ProveedorSesion } from './sesion.ts'
+import type { ProveedorSesion, UsuarioSesion } from './sesion.ts'
 
 /**
  * Firebase Auth solo se inicializa una vez por página. La configuración sale del `.env` del build, así que la
@@ -9,7 +10,7 @@ import type { Cuenta, ProveedorSesion } from './sesion.ts'
 let proveedor: Promise<ProveedorSesion> | undefined
 
 /**
- * Firebase Auth real. Se importa de forma diferida: el SDK solo se descarga al abrir la pantalla que lo usa.
+ * Firebase Auth real. Se importa de forma diferida: el SDK se descarga al arrancar la app, y solo si hay configuración.
  * La sesión la guarda Firebase en IndexedDB; la app no toca tokens.
  */
 export function proveedorFirebase(configuracion: ConfiguracionFirebase): Promise<ProveedorSesion> {
@@ -25,10 +26,17 @@ export function olvidarProveedorFirebase() {
   proveedor = undefined
 }
 
-async function crear(configuracion: ConfiguracionFirebase): Promise<ProveedorSesion> {
-  const [{ getApps, initializeApp, setLogLevel }, auth] = await Promise.all([import('firebase/app'), import('firebase/auth')])
+/** La app de Firebase de la página, compartida por Auth y Firestore. Importación diferida. */
+export async function appFirebase(configuracion: ConfiguracionFirebase): Promise<FirebaseApp> {
+  const { getApps, initializeApp, setLogLevel } = await import('firebase/app')
+  const existente = getApps()[0]
+  if (existente) return existente
   setLogLevel('error') // los avisos del SDK no hacen falta en la consola
-  const app = getApps()[0] ?? initializeApp(configuracion)
+  return initializeApp(configuracion)
+}
+
+async function crear(configuracion: ConfiguracionFirebase): Promise<ProveedorSesion> {
+  const [app, auth] = await Promise.all([appFirebase(configuracion), import('firebase/auth')])
   let instancia: Auth
   try {
     instancia = auth.initializeAuth(app, {
@@ -46,13 +54,13 @@ async function crear(configuracion: ConfiguracionFirebase): Promise<ProveedorSes
   const resultadoRedireccion = auth.getRedirectResult(instancia).then(() => undefined)
   // Manejada aquí también: si nadie llega a observar, el error (que puede llevar el correo) no sale a la consola.
   resultadoRedireccion.catch(() => {})
-  const cuentaDe = (usuario: { displayName: string | null; email: string | null } | null): Cuenta | null =>
-    usuario ? { nombre: usuario.displayName, correo: usuario.email } : null
+  const usuarioDe = (usuario: User | null): UsuarioSesion | null =>
+    usuario ? { uid: usuario.uid, cuenta: { nombre: usuario.displayName, correo: usuario.email } } : null
 
   return {
     observar: (alCambiar, alFallar) => {
       resultadoRedireccion.catch(alFallar)
-      return auth.onAuthStateChanged(instancia, (usuario) => alCambiar(cuentaDe(usuario)), alFallar)
+      return auth.onAuthStateChanged(instancia, (usuario) => alCambiar(usuarioDe(usuario)), alFallar)
     },
     entrarConVentana: async () => {
       await auth.signInWithPopup(instancia, google)

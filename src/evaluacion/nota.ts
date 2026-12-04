@@ -49,6 +49,8 @@ export function ventanasRitmo(ppm: number, grado: number): VentanasRitmo {
 }
 
 export type ResultadoRitmo = 'aTiempo' | 'adelantada' | 'atrasada' | 'noTocada'
+/** Todos los valores de `ResultadoRitmo` (para validar datos externos). */
+export const RITMOS_NOTA = ['aTiempo', 'adelantada', 'atrasada', 'noTocada'] as const satisfies readonly ResultadoRitmo[]
 
 /**
  * R-RITMO-2 y R-RITMO-4: clasifica el desfase (ms, ya descontado el retardo; negativo = antes de tiempo).
@@ -69,6 +71,8 @@ export interface Deteccion {
 }
 
 export type TonoNota = ResultadoTono | 'noTocada'
+/** Todos los valores de `TonoNota` (para validar datos externos). */
+export const TONOS_NOTA = ['correcta', 'octava', 'equivocada', 'noTocada'] as const satisfies readonly TonoNota[]
 
 export interface ResultadoNota {
   tono: TonoNota

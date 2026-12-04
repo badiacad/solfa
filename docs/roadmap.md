@@ -183,6 +183,30 @@ Rama de todos: `feat/V2-grado1-guitarra`, un commit por troceo. Temario propuest
 | V2.9 | Prueba de nivel del grado 1 (R-PROG-3): la prueba `gtr.g1.prueba` en el paquete, enlace en el Temario, sus ejercicios en actuación y superar todas las lecciones (V2.9a datos y regla; V2.9b pantalla y juego en modo prueba) | V2.3, V2.5 | hecho | 892 unitarios y 127 e2e en verde |
 | V2.10 | Prueba del slice en el móvil (§2, V2) y aprobación del temario (R6) | Todos | hecho | Prueba en el móvil OK y temario APROBADO (2026-12-03) |
 
+### Troceado de V3
+
+**APROBADO el 2026-12-03.** Rama de todos: `feat/V3-progreso-nube`, un commit por troceo. Decisiones: Firestore solo para tu `uid` (V3-D1), al entrar se fusiona y al salir se conserva lo local (V3-D2), exportar e importar en Ajustes · «Tus datos» (V3-D3). `security-auditor` con `opus` en V3.1, V3.4, V3.6 y V3.11.
+
+**En paralelo** (cuando se cumplen sus dependencias): V3.1, V3.2, V3.3 y V3.4 no se tocan entre sí; V3.9 y V3.10 tampoco. V3.12 es tuyo y puede hacerse en cualquier momento antes de V3.13.
+
+| ID | Tarea | Depende de | Estado | Verificación |
+|---|---|---|---|---|
+| V3.1 | Reglas de Firestore (`firestore.rules`, `firebase.json`) que solo dejan leer y escribir `usuarios/{tu uid}`, con un marcador en lugar del `uid`; tests de reglas contra el emulador (`firebase-tools`, `@firebase/rules-unit-testing`) y su script de npm | V2 | hecho | 24 tests de reglas contra el emulador; dos rondas de corrección (comodín de subcolecciones, cobertura) |
+| V3.2 | Esquema Dexie v3 con la tabla `sincronizacion` (última sincronización, estado y cambios pendientes), con migración sin perder datos | V2 | hecho | 1136 unitarios con la migración de v2 a v3 |
+| V3.3 | Fusiones puras de M6 (`src/sync/fusion.ts`): superado, mejores estrellas y puntuación, minutos por dispositivo, puntos débiles por dispositivo, ajustes clave a clave | V2 | hecho | 46 tests (propiedades con semilla fija); tres rondas (puntos débiles por dispositivo, V3-D6) |
+| V3.4 | Validación de datos remotos e importados (`src/sync/validar.ts`): tipos, rangos, IDs y ajustes válidos (V1.30, V2.5); lo inválido se descarta y se registra | V2 | hecho | 1138 unitarios y test de contrato con las filas reales de la app; cuatro rondas (fechas, topes, UUID) |
+| V3.5 | Paso de las tablas locales a los documentos de Firestore y de vuelta (domain-model §5), sin subir intentos, calibraciones ni catálogo | V3.3, V3.4 | hecho | 1243 unitarios; tres rondas (documento corrupto = «no traído», solo la lista propia, filas validadas al subir) |
+| V3.6 | Cliente de Firestore inyectable con importación diferida (leer y escribir en lote); CSP de `public/_headers` para Firestore; `grep -rl grpc dist` vacío | V3.1, V3.5 | hecho | 34 tests de reglas contra el emulador y build sin gRPC; tres rondas (registro de Firestore en silencio, ids, plazos, lotes, reglas con ids válidos) |
+| V3.7a | Esquema Dexie v4 con `puntosDebilesOtros` (los de otros dispositivos, V3-D10) e Inicio elige el principal entre todos | V3.2 | hecho | Migración v3→v4 y tests de Inicio; una ronda (copias del propio dispositivo, fallo aislado de la lectura) |
+| V3.7b | Sincronizar: bajar, fusionar, guardar en local y subir solo lo que cambia, con el estado en `sincronizacion` | V3.5, V3.6, V3.7a | hecho | 1334 unitarios (48 de sincronizar, con carreras y dos dispositivos), 34 de reglas y 127 e2e; cinco rondas de revisión |
+| V3.8a | El `uid` en la sesión y un proveedor que observa la sesión desde el arranque (V3-D11); `useSesion` usa esa sesión; al salir se deja de sincronizar | V3.7b | hecho | 1412 unitarios y 127 e2e; dos rondas (cola de la cuenta anterior tras salir, crítico) |
+| V3.8b | Disparadores: al entrar, al terminar cada intento, al guardar ajustes y al recuperar la conexión (V3-D2) | V3.8a | hecho | Tests de cada disparador; dos rondas (faltaba sincronizar al entrar, crítico) |
+| V3.9 | Estado de la sincronización en Ajustes (sin cuenta, sincronizado con la hora, pendiente, error) en lugar de «Llega más adelante»; textos en es, ca y en | V3.8b | hecho | Test de componente y e2e de Ajustes |
+| V3.10 | Exportar en Ajustes · «Tus datos» (formato `solfa-exportacion` v1, domain-model §7) | V3.2 | hecho | Unitarios del formato y e2e que descarga el JSON |
+| V3.11 | Importar en Ajustes · «Tus datos»: validar, fusionar con M6 sin borrar y añadir los intentos por id | V3.3, V3.4, V3.10 | hecho | Unitarios (exportar, borrar e importar recupera todo; archivo inválido o enorme se rechaza) y e2e |
+| V3.12 | **Tuyo, en la consola de Firebase:** crear la base de Firestore (plan gratuito, Europa) y publicar las reglas con tu `uid` (te guío paso a paso) | V3.1 | hecho | Desde la vista previa, tu cuenta sincroniza; otra cuenta recibe rechazo |
+| V3.13 | Prueba del slice en el móvil y el PC (§2, V3) | Todos | hecho | Lección superada sin conexión en el móvil aparece en el PC; exportar, borrar e importar recupera todo |
+
 ## 4. Fases posteriores al MVP
 
 Sin orden fijo: se ordenan después de usar el MVP (R1).

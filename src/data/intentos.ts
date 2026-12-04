@@ -6,6 +6,7 @@ import { ESTRELLAS_MAXIMAS, OBJETIVO_ESTRELLAS_POR_DEFECTO } from '../evaluacion
 import type { BaseSolfa } from './base.ts'
 import { idDispositivo } from './dispositivo.ts'
 import { fechaLocal, minutosDe, sumarMinutos } from './estadisticas.ts'
+import { marcarPendiente } from './pendiente.ts'
 import { actualizarPuntosDebiles } from './puntosDebiles.ts'
 import type { Instrumento, Intento, Leccion, Modo, ProgresoElemento, ResultadoDeNota } from './esquema.ts'
 
@@ -239,8 +240,10 @@ export async function guardarIntento(
     base.elementos,
     base.listasNotas,
     base.puntosDebiles,
+    base.sincronizacion,
   ]
   return base.transaction('rw', tablas, async () => {
+    await marcarPendiente(base, ahora)
     await base.intentos.add(intento)
     await base.detalleIntentos.add({ intento: intento.id, inicio: intento.inicio, notas: nuevo.notas.map(copiaDeNota) })
     await sumarMinutos(base, fechaLocal(nuevo.inicio), intento.dispositivo, minutosDe(intento.duracionMs))

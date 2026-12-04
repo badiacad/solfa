@@ -188,7 +188,47 @@
     "calibracion": "Calibración del retardo",
     "incluido": "Incluido · sin conexión",
     "sincronizacion": "Copias y sincronización",
+    "sincronizacionEstado": {
+      "sinCuenta": "Entra con tu cuenta para tener tu progreso en todos tus dispositivos",
+      "sincronizando": "Sincronizando…",
+      "error": {
+        "red": "Sin conexión. Se reintentará sola.",
+        "permiso": "No se ha podido guardar en tu cuenta. Vuelve a entrar o revisa las reglas.",
+        "cuota": "Se ha alcanzado el límite de uso. Se reintentará más tarde.",
+        "demasiadoGrande": "Hay demasiado progreso para guardarlo en un documento.",
+        "desconocido": "No se ha podido sincronizar. Se reintentará sola."
+      },
+      "pendiente": "Hay cambios por subir",
+      "sincronizadoHoy": "Sincronizado a las {{hora}}",
+      "sincronizadoOtroDia": "Sincronizado el {{fecha}}",
+      "aunNo": "Aún no se ha sincronizado"
+    },
     "pie": "Solfa · uso personal",
+    "datos": {
+      "titulo": "Tus datos",
+      "exportar": "Exportar tu progreso",
+      "descargar": "Descargar",
+      "errorAlExportar": "No se ha podido exportar. Inténtalo de nuevo.",
+      "importar": "Importar un archivo",
+      "elegirArchivo": "Elegir archivo",
+      "resumen": "Exportado el {{fecha}} · lecciones superadas: {{lecciones}} · elementos con progreso: {{elementos}} · días con estadística: {{dias}} · intentos: {{intentos}}. Se fusionará con tu progreso sin borrar nada.",
+      "descartados_one": "Se descartará {{count}} fila no válida o repetida.",
+      "descartados_other": "Se descartarán {{count}} filas no válidas o repetidas.",
+      "confirmarImportar": "Importar",
+      "cancelar": "Cancelar",
+      "importado_one": "Progreso importado: {{count}} intento nuevo.",
+      "importado_other": "Progreso importado: {{count}} intentos nuevos.",
+      "errorAlImportar": {
+        "demasiadoGrande": "El archivo pasa de {{mib}} MB. Elige una exportación de Solfa.",
+        "noEsJson": "El archivo no es una exportación de Solfa. Elige el archivo .json que descargaste.",
+        "formatoDesconocido": "Esta versión de Solfa no entiende el archivo. Elige una exportación de Solfa.",
+        "vacio": "El archivo no trae progreso que importar.",
+        "vacioConDescartados_one": "El archivo no trae progreso que importar: {{count}} fila no es válida.",
+        "vacioConDescartados_other": "El archivo no trae progreso que importar: {{count}} filas no son válidas.",
+        "noCabe": "Con este archivo tu progreso no cabría en la nube y dejaría de sincronizarse. No se ha cambiado nada.",
+        "fallo": "No se ha podido importar y no se ha cambiado nada. Inténtalo de nuevo."
+      }
+    },
     "acercaDe": {
       "titulo": "Acerca de",
       "licencia": "Licencia",

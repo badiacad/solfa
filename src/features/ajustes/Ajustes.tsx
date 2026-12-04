@@ -18,10 +18,13 @@ import {
 } from '../../data/ajustes.ts'
 import { useBase } from '../../data/BaseContexto.tsx'
 import { useAjustes } from '../../data/useAjustes.ts'
+import { usePedirSincronizacion } from '../../sync/usePedirSincronizacion.ts'
 import { Boton } from '../../ui/Boton.tsx'
 import { hashDe } from '../../app/rutas.ts'
 import { FilaCuenta } from './Cuenta.tsx'
-import { Fila, FilaSelector, Seccion } from './Filas.tsx'
+import { FilaEstadoSincronizacion } from './EstadoSincronizacion.tsx'
+import { Aviso, Fila, FilaSelector, Seccion } from './Filas.tsx'
+import { TusDatos } from './TusDatos.tsx'
 
 /** Repositorio público con el código de Solfa (GPL: quien recibe la app puede conseguirlo). */
 const URL_CODIGO_FUENTE = 'https://github.com/badiacad/solfa'
@@ -35,6 +38,7 @@ function elegible<V>(guardado: V | undefined, disponibles: readonly V[], actual:
 export function Ajustes() {
   const { t } = useTranslation()
   const base = useBase()
+  const pedirSincronizacion = usePedirSincronizacion()
   const ajustes = useAjustes()
   const [errorAlGuardar, setErrorAlGuardar] = useState(false)
   if (ajustes === undefined) return null
@@ -43,19 +47,22 @@ export function Ajustes() {
   // si el guardado falla, la app no cambia y se avisa.
   const guardar = (cambios: Partial<ValoresAjustes>) => {
     setErrorAlGuardar(false)
-    guardarAjustes(base, cambios).catch((error: unknown) => {
-      console.error('No se han podido guardar los ajustes', error)
-      setErrorAlGuardar(true)
-    })
+    guardarAjustes(base, cambios).then(
+      (hubo) => {
+        if (hubo) pedirSincronizacion()
+      },
+      (error: unknown) => {
+        console.error('No se han podido guardar los ajustes', error)
+        setErrorAlGuardar(true)
+      },
+    )
   }
 
   return (
     <section className="flex max-w-xl flex-col gap-5">
       <h1 className="m-0 font-titulos text-titulo1 font-medium">{t('ajustes.titulo')}</h1>
       {errorAlGuardar && (
-        <p role="alert" className="m-0 text-secundario text-aviso">
-          {t('primerUso.errorAlGuardar')}
-        </p>
+        <Aviso>{t('primerUso.errorAlGuardar')}</Aviso>
       )}
 
       <Seccion titulo={t('ajustes.aprendizaje')}>
@@ -124,14 +131,14 @@ export function Ajustes() {
         <Fila etiqueta={`${t(`primerUso.instrumento.nombres.${INSTRUMENTO_ACTUAL}`)} · ${t('temario.grado', { numero: GRADO_ACTUAL })}`}>
           <span className="text-secundario text-texto-suave">{t('ajustes.incluido')}</span>
         </Fila>
-        <Fila etiqueta={t('ajustes.sincronizacion')} apagada>
-          <span className="text-secundario">{t('comun.llegaMasAdelante')}</span>
-        </Fila>
+        <FilaEstadoSincronizacion />
       </Seccion>
 
       <Seccion titulo={t('ajustes.cuenta.titulo')}>
         <FilaCuenta />
       </Seccion>
+
+      <TusDatos />
 
       <Seccion titulo={t('ajustes.acercaDe.titulo')}>
         <Fila etiqueta={t('ajustes.acercaDe.licencia')}>

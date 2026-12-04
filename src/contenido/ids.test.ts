@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { paqueteDe, revisarIds, tipoDeId } from './ids.ts'
+import { FORMATO_ELEMENTO_PUNTO_DEBIL, instrumentoDeId, paqueteDe, revisarIds, tipoDeId } from './ids.ts'
 
 describe('tipoDeId', () => {
   it.each([
@@ -62,5 +62,32 @@ describe('revisarIds', () => {
 
   it('acepta un id retirado con aviso', () => {
     expect(revisarIds(['gtr.g1.e01'], ['gtr.g1.e01', 'gtr.g1.e02'], ['gtr.g1.e02'])).toEqual([])
+  })
+})
+
+describe('instrumentoDeId', () => {
+  it.each([
+    ['gtr.g1', 'gtr'],
+    ['gtr.g1.l03', 'gtr'],
+    ['baj.g8.e12', 'baj'],
+    ['pno.g2.prueba', 'pno'],
+    ['obra.greensleeves.voz', 'voz'],
+    ['obra.oda-alegria.pno', 'pno'],
+  ])('%s es de %s', (id, instrumento) => {
+    expect(instrumentoDeId(id)).toBe(instrumento)
+  })
+
+  it.each(['', 'obra.x', 'gtr.g9.e01', 'tuba.g1.e01', `obra.${'a'.repeat(100)}.gtr`])('%j no es del catálogo', (id) => {
+    expect(instrumentoDeId(id)).toBeNull()
+  })
+})
+
+describe('FORMATO_ELEMENTO_PUNTO_DEBIL', () => {
+  it.each(['c1t0', 'c6t12', 'c99t99'])('acepta %s', (elemento) => {
+    expect(FORMATO_ELEMENTO_PUNTO_DEBIL.test(elemento)).toBe(true)
+  })
+
+  it.each(['c0t1', 'c1t01', 'c100t1', 'c1t100', 'c1t', 'x1t1', `c1t${'9'.repeat(100)}`])('rechaza %s', (elemento) => {
+    expect(FORMATO_ELEMENTO_PUNTO_DEBIL.test(elemento)).toBe(false)
   })
 })

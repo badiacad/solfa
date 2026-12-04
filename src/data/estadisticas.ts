@@ -7,6 +7,8 @@ import type { BaseSolfa } from './base.ts'
  */
 
 const MS_POR_MINUTO = 60_000
+/** Tope de minutos de un día y dispositivo (una práctica abierta toda la noche no pasa de aquí); lo comparte el validador de sync. */
+export const MINUTOS_POR_DIA = 1440
 
 function conDosCifras(n: number): string {
   return String(n).padStart(2, '0')
@@ -32,6 +34,6 @@ export async function sumarMinutos(base: BaseSolfa, fecha: string, dispositivo: 
     // Las duraciones son milisegundos enteros: redondear a esa resolución evita el error de la suma en coma flotante.
     // El redondeo hacia abajo a minutos enteros se hace solo al mostrar.
     const total = Math.round((anteriores + minutos) * MS_POR_MINUTO) / MS_POR_MINUTO
-    await base.estadisticasDia.put({ fecha, dispositivo, minutos: total })
+    await base.estadisticasDia.put({ fecha, dispositivo, minutos: Math.min(total, MINUTOS_POR_DIA) })
   })
 }

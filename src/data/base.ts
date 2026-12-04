@@ -2,6 +2,8 @@ import { Dexie, type EntityTable } from 'dexie'
 import {
   ESQUEMA_V1,
   ESQUEMA_V2,
+  ESQUEMA_V3,
+  ESQUEMA_V4,
   type Ajuste,
   type Archivo,
   type Calibracion,
@@ -9,6 +11,7 @@ import {
   type Dispositivo,
   type Elemento,
   type EstadisticaDia,
+  type EstadoSincronizacion,
   type Intento,
   type Leccion,
   type ListaNotas,
@@ -17,10 +20,12 @@ import {
   type ProgresoLeccion,
   type PruebaNivel,
   type PuntoDebil,
+  type PuntoDebilOtro,
 } from './esquema.ts'
 
 export const NOMBRE_BASE = 'solfa'
-export const VERSION_ESQUEMA = 2
+const ESQUEMAS = [ESQUEMA_V1, ESQUEMA_V2, ESQUEMA_V3, ESQUEMA_V4] as const
+export const VERSION_ESQUEMA = ESQUEMAS.length
 
 /** Base local de Solfa (IndexedDB con Dexie, S7). */
 export type BaseSolfa = Dexie & {
@@ -41,6 +46,9 @@ export type BaseSolfa = Dexie & {
   // Clave compuesta [fecha+dispositivo], igual que calibraciones.
   estadisticasDia: Dexie.Table<EstadisticaDia, [string, string]>
   puntosDebiles: EntityTable<PuntoDebil, 'id'>
+  sincronizacion: EntityTable<EstadoSincronizacion, 'clave'>
+  // Clave compuesta [dispositivo+id], igual que calibraciones.
+  puntosDebilesOtros: Dexie.Table<PuntoDebilOtro, [string, string]>
 }
 
 /**
@@ -49,7 +57,6 @@ export type BaseSolfa = Dexie & {
  */
 export function crearBase(nombre: string = NOMBRE_BASE): BaseSolfa {
   const base = new Dexie(nombre) as BaseSolfa
-  base.version(1).stores(ESQUEMA_V1)
-  base.version(VERSION_ESQUEMA).stores(ESQUEMA_V2)
+  ESQUEMAS.forEach((esquema, i) => base.version(i + 1).stores(esquema))
   return base
 }

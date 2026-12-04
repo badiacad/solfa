@@ -5,6 +5,7 @@ import { useBase } from '../../data/BaseContexto.tsx'
 import { leerCalibracion } from '../../data/calibraciones.ts'
 import type { ListaNotas, NotaEsperada } from '../../data/esquema.ts'
 import { idDispositivo, idEquipoAudio } from '../../data/dispositivo.ts'
+import { usePedirSincronizacion } from '../../sync/usePedirSincronizacion.ts'
 import { guardarIntento, type IntentoGuardado, type NuevoIntento } from '../../data/intentos.ts'
 import { INSTRUMENTO_ACTUAL } from '../../contenido/catalogoActual.ts'
 import type { Puntuacion } from '../../evaluacion/puntuacion.ts'
@@ -71,6 +72,7 @@ function intentoDe(elemento: string, m: MotorActuacion, notas: readonly NotaEspe
  */
 export function useActuacion(elemento: string, lista: ListaNotas, grado: number) {
   const base = useBase()
+  const pedirSincronizacion = usePedirSincronizacion()
   const motor = useRef<MotorActuacion | null>(null)
   const categorias = useRef(new Map<number, CategoriaResultado>())
   const inicio = useRef<Inicio | null>(null)
@@ -89,6 +91,7 @@ export function useActuacion(elemento: string, lista: ListaNotas, grado: number)
         const puntuacion = m.puntuacion()
         const empezado = inicio.current
         const guardado = empezado ? await guardarIntento(base, intentoDe(elemento, m, notasMotor.current, puntuacion, empezado)).catch(() => null) : null
+        if (guardado) pedirSincronizacion()
         final = { puntuacion, cuentas: recuento(categorias.current.values()), guardado }
       } catch {
         if (montado()) setVista((previa) => ({ ...previa, fase: 'error', motivo: 'otro' }))
@@ -96,7 +99,7 @@ export function useActuacion(elemento: string, lista: ListaNotas, grado: number)
       }
       if (montado()) setVista((previa) => ({ ...previa, fase: 'terminado', final }))
     },
-    [base, elemento, montado],
+    [base, elemento, montado, pedirSincronizacion],
   )
 
   /** Recoge los resultados nuevos del motor; actualiza la pantalla solo si cambió algo. */

@@ -1,8 +1,8 @@
 /**
  * Tablas de Dexie (docs/domain-model.md §4 y §9).
  * `progresoLecciones` se adelantó a V1 porque el primer slice incluye el desbloqueo de lecciones (R3).
- * La versión 2 añade `pruebasNivel`, `estadisticasDia` y `puntosDebiles`.
- * Llegan en sus slices: importadas y generados, y sincronización.
+ * La versión 2 añade `pruebasNivel`, `estadisticasDia` y `puntosDebiles`; la 3, `sincronizacion`; la 4, `puntosDebilesOtros`.
+ * Llegan en sus slices: importadas y generados.
  */
 
 export type Instrumento = 'gtr' | 'baj' | 'pno' | 'voz'
@@ -173,6 +173,11 @@ export interface PuntoDebil {
   ultimaVez: string // ISO 8601
 }
 
+/** Punto débil de otro dispositivo, traído por la sincronización (V3-D10, M6). */
+export interface PuntoDebilOtro extends PuntoDebil {
+  dispositivo: string
+}
+
 // ---- Ajustes y estado (§4.4) ----
 
 export interface Ajuste {
@@ -191,6 +196,20 @@ export interface Calibracion {
 
 export interface Dispositivo {
   id: string
+}
+
+export const CLAVE_ESTADO_SINCRONIZACION = 'estado'
+
+/** Códigos cerrados de error de sincronización; nunca un mensaje con datos del usuario. */
+export type CodigoErrorSincronizacion = 'red' | 'permiso' | 'cuota' | 'demasiadoGrande' | 'desconocido'
+
+/** Estado de la sincronización: una sola fila (clave 'estado'). Marca de cambios pendientes, no cola (V3-D4). */
+export interface EstadoSincronizacion {
+  clave: typeof CLAVE_ESTADO_SINCRONIZACION
+  pendiente: boolean
+  ultimaSincronizacion?: string // ISO 8601
+  ultimoError?: CodigoErrorSincronizacion
+  cambiadoEn: string // ISO 8601
 }
 
 /** Claves e índices de cada tabla, en la sintaxis de Dexie. La primera es la clave. */
@@ -215,4 +234,16 @@ export const ESQUEMA_V2 = {
   pruebasNivel: 'id, [instrumento+grado], curso',
   estadisticasDia: '[fecha+dispositivo], fecha',
   puntosDebiles: 'id, instrumento',
+} as const
+
+/** Versión 3: añade `sincronizacion` sin tocar las tablas anteriores. */
+export const ESQUEMA_V3 = {
+  ...ESQUEMA_V2,
+  sincronizacion: 'clave',
+} as const
+
+/** Versión 4: añade `puntosDebilesOtros` (los de los demás dispositivos; solo los escribe la sincronización). */
+export const ESQUEMA_V4 = {
+  ...ESQUEMA_V3,
+  puntosDebilesOtros: '[dispositivo+id], instrumento',
 } as const

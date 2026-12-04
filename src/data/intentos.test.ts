@@ -2,7 +2,7 @@ import 'fake-indexeddb/auto'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { Puntuacion } from '../evaluacion/puntuacion.ts'
 import { crearBase, type BaseSolfa } from './base.ts'
-import type { Leccion, ProgresoLeccion } from './esquema.ts'
+import { CLAVE_ESTADO_SINCRONIZACION, type Leccion, type ProgresoLeccion } from './esquema.ts'
 import { fechaLocal } from './estadisticas.ts'
 import { guardarIntento, NOTAS_MAXIMAS_DETALLE, type NuevoIntento } from './intentos.ts'
 
@@ -89,6 +89,37 @@ describe('guardarIntento (M4)', () => {
     })
     expect(intento?.dispositivo).toBe((await base.dispositivo.toCollection().first())?.id)
     expect((await base.detalleIntentos.get(guardado.id))?.notas).toEqual([{ i: 0, tono: 'correcta', ritmo: 'aTiempo', compas: 1 }])
+  })
+
+  it('marca la sincronización como pendiente y conserva la última sincronización y el último error', async () => {
+    const base = baseDePrueba()
+    await base.sincronizacion.put({
+      clave: CLAVE_ESTADO_SINCRONIZACION,
+      pendiente: false,
+      ultimaSincronizacion: '2026-11-01T00:00:00.000Z',
+      ultimoError: 'red',
+      cambiadoEn: '2026-11-01T00:00:00.000Z',
+    })
+
+    await guardarIntento(base, practica('gtr.g1.e01'), AHORA)
+
+    expect(await base.sincronizacion.get(CLAVE_ESTADO_SINCRONIZACION)).toEqual({
+      clave: CLAVE_ESTADO_SINCRONIZACION,
+      pendiente: true,
+      ultimaSincronizacion: '2026-11-01T00:00:00.000Z',
+      ultimoError: 'red',
+      cambiadoEn: AHORA.toISOString(),
+    })
+  })
+
+  it('sin estado previo lo crea pendiente, y si el guardado falla no lo deja marcado', async () => {
+    const base = baseDePrueba()
+    await expect(guardarIntento(base, practica('gtr.g1.e01', { tempoPorcentaje: 0 }), AHORA)).rejects.toThrow()
+    expect(await base.sincronizacion.count()).toBe(0)
+
+    await guardarIntento(base, practica('gtr.g1.e01'), AHORA)
+
+    expect(await base.sincronizacion.get(CLAVE_ESTADO_SINCRONIZACION)).toMatchObject({ pendiente: true })
   })
 
   it('sin calibración no guarda retardo (R-CAL-4)', async () => {
