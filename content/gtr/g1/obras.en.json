@@ -10,5 +10,17 @@
   "ah-vous-dirai-je-maman": {
     "titulo": "Ah, vous dirai-je, maman",
     "autor": "Traditional (France)"
+  },
+  "amazing-grace": {
+    "titulo": "Amazing Grace",
+    "autor": "Traditional (United States)"
+  },
+  "frere-jacques": {
+    "titulo": "Frère Jacques",
+    "autor": "Traditional (France)"
+  },
+  "joy-to-the-world": {
+    "titulo": "Joy to the World",
+    "autor": "Lowell Mason"
   }
 }

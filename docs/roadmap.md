@@ -226,7 +226,7 @@ Rama de todos: `feat/V2-grado1-guitarra`, un commit por troceo. Temario propuest
 | V4.3 | Script `npm run contenido`: MusicXML → lista de notas esperadas (domain-model §3) con el importador de alphaTab, solo de tu pista; test de coherencia | V4.2 | hecho | 1584 unitarios (conversor estricto, V4-D10) y test del script; tres rondas de revisión (traste deducido sin avisar, saltos y repeticiones, ligaduras) |
 | V4.4 | Obras en el paquete: `Elemento` de tipo `obra` con archivo original, lista de notas, lección sugerida, fuente y licencia; carga en el catálogo (`cargarCatalogo`) | V4.3 | hecho | 1611 unitarios (carga, versión efectiva con la huella de las obras, paquete real validado en CI) y 143 e2e |
 | V4.5a | Contenido: 3 arreglos (melodía y segunda guitarra) en MusicXML, con títulos y licencia en es, ca y en | V4.3 | hecho | Aprobadas por ti el 2026-12-04; 1623 unitarios (posiciones y duraciones enseñadas), 143 e2e (WebKit incluido) |
-| V4.5b | Contenido: las otras 3 obras | V4.3 | en curso | Igual que V4.5a |
+| V4.5b | Contenido: las otras 3 obras | V4.3 | hecho | Aprobadas por ti el 2026-12-04; 1629 unitarios, 143 e2e (con la carpeta temporal en E:), `npm run contenido`: 6 obras sin errores |
 | V4.6 | Repertorio (P10): lista de obras con autor, lección sugerida, estrellas y su registro de licencia | V4.1, V4.4 | pendiente | Test de componente y e2e |
 | V4.7 | Vista de partitura y tablatura (P9) de una obra, en claro y oscuro, con volumen del acompañamiento y silencio de tu parte | V4.1, V4.2, V4.4 | pendiente | Test de componente y e2e |
 | V4.8a | Tocar una obra en la vista de juego, en práctica y en actuación, con la evaluación de siempre | V4.4 | pendiente | Unitarios y e2e con micrófono simulado |
