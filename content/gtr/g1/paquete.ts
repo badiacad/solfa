@@ -5,6 +5,7 @@
  * Notación: [cuerda, traste, duración en pulsos]. Cuerda 1 = Mi agudo. 1 pulso = negra; 2 = blanca; 3 = blanca con puntillo; 4 = redonda.
  */
 import type { EjercicioFuente, NotaFuente } from '../../../src/contenido/generar.ts'
+import type { ObraPaquete } from '../../../src/contenido/obras.ts'
 import type { Leccion, PruebaNivel } from '../../../src/data/esquema.ts'
 
 export const PAQUETE = 'gtr.g1'
@@ -351,3 +352,10 @@ export const PRUEBA: PruebaNivel = {
   elementos: ['gtr.g1.e09', 'gtr.g1.e21', 'gtr.g1.e24', 'gtr.g1.e36'],
   objetivoEstrellas: OBJETIVO_ESTRELLAS,
 }
+
+/**
+ * Obras del grado (V4.4): libres en Repertorio, con la lección a partir de la cual se pueden tocar (V4-D4); no son ejercicios
+ * de ninguna lección. Cada una: `content/gtr/g1/obras/<nombre>.musicxml` y su `.notas.json`, importados como texto con `?raw`,
+ * más sus textos `{ "<nombre>": { "titulo", "autor" } }` en `obras.<idioma>.json`. Las primeras llegan en V4.5.
+ */
+export const OBRAS: readonly ObraPaquete[] = []

@@ -62,6 +62,7 @@ export interface Elemento {
   listaNotas: string // id en `listasNotas`
   fuente?: string // registro de licencias (obras)
   licencia?: string
+  leccionSugerida?: string // id de lección (obras): desde dónde se puede tocar; no bloquea nada (V4-D4)
 }
 
 /** Lista de notas esperadas (docs/domain-model.md §3). */
