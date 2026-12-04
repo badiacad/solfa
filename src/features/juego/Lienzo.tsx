@@ -5,6 +5,7 @@ import type { CategoriaResultado } from '../../juego/categoria.ts'
 import { PULSOS_PREPARACION } from '../../juego/motorPractica.ts'
 import { coloresDelTema, crearDibujoPista, type ColoresPista } from '../../juego/pista/dibujo.ts'
 import { disponerPista, MARGEN_VERTICAL, PULSOS_VISIBLES } from '../../juego/pista/disposicion.ts'
+import { alCambiarTema } from '../../ui/tema.ts'
 
 /** Lo que el lienzo lee en cada fotograma: dónde va la pista y qué nota se espera. */
 export interface EstadoPista {
@@ -19,18 +20,6 @@ const NOMBRES_CUERDAS = ['e', 'B', 'G', 'D', 'A', 'E'] as const
 
 function finDe(lista: ListaNotas): number {
   return Math.max(0, ...lista.notas.map((nota) => nota.inicio + nota.duracion))
-}
-
-/** Cambia cuando cambia el tema (atributo `data-tema` o el del dispositivo): hay que resolver otra vez los colores. */
-function alCambiarTema(avisar: () => void): () => void {
-  const observador = new MutationObserver(avisar)
-  observador.observe(document.documentElement, { attributes: true, attributeFilter: ['data-tema'] })
-  const consulta = window.matchMedia('(prefers-color-scheme: dark)')
-  consulta.addEventListener('change', avisar)
-  return () => {
-    observador.disconnect()
-    consulta.removeEventListener('change', avisar)
-  }
 }
 
 /**

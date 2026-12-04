@@ -1,3 +1,4 @@
+import { alphaTab } from '@coderline/alphatab-vite'
 import tailwindcss from '@tailwindcss/vite'
 import basicSsl from '@vitejs/plugin-basic-ssl'
 import react from '@vitejs/plugin-react'
@@ -17,6 +18,9 @@ export default defineConfig(({ mode, command }) => ({
   plugins: [
     react(),
     tailwindcss(),
+    // Solo los workers de dibujo. Bravura se importa con `?url` (src/notation/cargar.ts) y el soundfont no se sirve:
+    // no hay sonido todavía y su procedencia está por aclarar (V4.2).
+    alphaTab({ assetOutputDir: false, audioWorklets: false }),
     command === 'serve' && mode === MODO_MOVIL && basicSsl(),
     VitePWA({
       // La app avisa de que hay versión nueva y el usuario decide cuándo actualizar (S9).
@@ -39,10 +43,16 @@ export default defineConfig(({ mode, command }) => ({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         // Solo los alfabetos que usan es, ca y en; el resto de subconjuntos de las fuentes no se guarda.
-        globIgnores: ['**/*-cyrillic*', '**/*-greek*', '**/*-vietnamese*'],
+        navigateFallbackDenylist: [/^\/partitura-prueba/],
+        // La página interna de prueba de alphaTab (y su script de entrada) tampoco: no es parte de la app.
+        globIgnores: ['**/*-cyrillic*', '**/*-greek*', '**/*-vietnamese*', '**/partitura-prueba*'],
       },
     }),
   ],
+  build: {
+    // `partitura-prueba.html` es la página interna del e2e de alphaTab (src/notation/paginaPrueba.tsx).
+    rolldownOptions: { input: { main: 'index.html', 'partitura-prueba': 'partitura-prueba.html' } },
+  },
   test: {
     include: ['src/**/*.test.{ts,tsx}'],
     // Zona horaria fija para los tests de fechas (R-STAT-2): sin ella, el caso de las 00:30 locales no distingue

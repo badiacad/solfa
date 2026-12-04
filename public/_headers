@@ -5,6 +5,8 @@
 # - CSP en modo solo informe: no bloquea nada; lo que bloquearía solo se ve en la consola del navegador.
 #   'unsafe-eval' lo pide PixiJS y 'wasm-unsafe-eval', aubio (WebAssembly). apis.google.com y el iframe del authDomain
 #   de Firebase (VITE_FIREBASE_AUTH_DOMAIN; si cambia el proyecto, cambiarlo aquí) son del inicio de sesión con Google.
+#   alphaTab (V4.2) no pide nada más: sus workers de dibujo caen en worker-src 'self' blob:, la fuente Bravura sale de la app
+#   (font-src 'self') y su SVG usa estilos en línea (style-src 'unsafe-inline'). No usa eval.
 /*
   X-Robots-Tag: noindex, nofollow
   X-Content-Type-Options: nosniff
