@@ -111,7 +111,16 @@
     "volver": "Volver a Repertorio",
     "licenciaYOrigen": "Licencia y origen",
     "fuente": "Fuente",
-    "licencia": "Licencia"
+    "licencia": "Licencia",
+    "partitura": {
+      "titulo": "Partitura y tablatura",
+      "cargando": "Dibujando la partitura…",
+      "error": "No se ha podido dibujar la partitura. El resto de la ficha sigue disponible.",
+      "falta": "Esta obra no tiene su partitura guardada en este dispositivo.",
+      "practica": "Práctica",
+      "actuacion": "Actuación",
+      "llegaMasAdelante": "Llega más adelante"
+    }
   },
   "leccion": {
     "numero": "Lección {{numero}} de {{total}}",

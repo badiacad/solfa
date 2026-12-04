@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 import { abrirApp } from './ayudas.ts'
 
 const OBRAS_GRADO_1 = 6
+const ESPERA_DIBUJO_MS = 30_000
 
 test.describe('repertorio (P10)', () => {
   test('lista las 6 obras de grado 1, sin candado, y cada una abre su ficha con la licencia', async ({ page }) => {
@@ -23,6 +24,21 @@ test.describe('repertorio (P10)', () => {
 
     await expect(page).toHaveURL(/#\/repertorio$/)
   })
+
+  for (const tema of ['claro', 'oscuro'] as const) {
+    test(`la ficha de una obra dibuja su partitura con alphaTab en tema ${tema}`, async ({ page }) => {
+      await abrirApp(page, '/#/repertorio')
+      await page.evaluate((valor) => document.documentElement.setAttribute('data-tema', valor), tema)
+
+      await page.getByRole('link', { name: /Oda a la alegría/ }).click()
+
+      await expect(page.locator('[data-dibujada="true"]')).toBeVisible({ timeout: ESPERA_DIBUJO_MS })
+      await expect(page.locator('[data-dibujada="true"] svg').first()).toBeVisible()
+      await expect(page.getByText('Dibujando la partitura…')).toHaveCount(0)
+      await expect(page.getByRole('button', { name: 'Práctica' })).toBeDisabled()
+      await expect(page.getByRole('button', { name: 'Actuación' })).toBeDisabled()
+    })
+  }
 
   test('un id de obra desconocido lleva a Repertorio', async ({ page }) => {
     await abrirApp(page, '/#/obra/obra.no-existe.gtr')

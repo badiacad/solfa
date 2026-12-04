@@ -11,6 +11,22 @@ import { useRepertorio } from './useRepertorio.ts'
 import { FichaObra } from './FichaObra.tsx'
 import { Repertorio } from './Repertorio.tsx'
 
+// Partitura simulada: alphaTab no corre en jsdom. Deja a la vista los bytes recibidos y avisa según `resultadoPartitura`.
+const partituraSimulada = vi.hoisted(() => ({ resultado: 'dibuja' as 'dibuja' | 'falla' | 'espera', recibidos: [] as ArrayBuffer[] }))
+vi.mock('../../notation/Partitura.tsx', async () => {
+  const { useEffect } = await import('react')
+  return {
+    Partitura: ({ musicXml, alDibujar, alFallar }: { musicXml: ArrayBuffer; alDibujar?: () => void; alFallar?: (e: Error) => void }) => {
+      partituraSimulada.recibidos.push(musicXml)
+      useEffect(() => {
+        if (partituraSimulada.resultado === 'dibuja') alDibujar?.()
+        if (partituraSimulada.resultado === 'falla') alFallar?.(new Error('alphaTab'))
+      }, [alDibujar, alFallar])
+      return <div data-testid="partitura" data-bytes={musicXml.byteLength} />
+    },
+  }
+})
+
 let idiomas: i18n
 let idiomasCa: i18n
 let idiomasEn: i18n
@@ -25,6 +41,8 @@ beforeAll(async () => {
 
 afterEach(async () => {
   cleanup()
+  partituraSimulada.resultado = 'dibuja'
+  partituraSimulada.recibidos = []
   await Promise.all(
     abiertas.splice(0).map(async (base) => {
       base.close()
@@ -37,7 +55,7 @@ const ID_OBRA = 'obra.oda-a-la-alegria.gtr'
 const LICENCIA = 'Melodía de dominio público; arreglo de Solfa, GPL-3.0-or-later <b>no es html</b>'
 
 /** Una obra de la lección 3, en 4/4 y con 2 estrellas; con `conObra` en falso, la base queda sin obras. */
-async function baseConObra(conObra: boolean): Promise<BaseSolfa> {
+async function baseConObra(conObra: boolean, conArchivo = true): Promise<BaseSolfa> {
   contador += 1
   const base = crearBase(`solfa-repertorio-${contador}`)
   abiertas.push(base)
@@ -54,7 +72,9 @@ async function baseConObra(conObra: boolean): Promise<BaseSolfa> {
     fuente: 'Beethoven, 1824',
     licencia: LICENCIA,
     leccionSugerida: 'gtr.g1.l03',
+    archivoOriginal: conArchivo ? ID_OBRA : undefined,
   })
+  if (conArchivo) await base.archivos.put({ id: ID_OBRA, huella: 'h', formato: 'musicxml', contenido: new TextEncoder().encode('<score-partwise/>').buffer as ArrayBuffer })
   await base.progresoElementos.put({ elemento: ID_OBRA, instrumento: 'gtr', mejorPuntuacion: 90, mejoresEstrellas: 2, superado: true, cambiadoEn: '2026-12-04T10:00:00Z' })
   return base
 }
@@ -161,6 +181,90 @@ describe('FichaObra', () => {
 
     expect((await screen.findByText('Desde la lección 3 · 4/4')).textContent).toBe('Desde la lección 3 · 4/4')
     expect(screen.getByRole('img', { name: '2 estrellas de 3' })).toBeTruthy()
+  })
+
+  it('lee el MusicXML de la obra de archivos y lo pasa a Partitura, con la silueta hasta que se dibuja', async () => {
+    partituraSimulada.resultado = 'espera'
+    pintar(await baseConObra(true), <FichaObra id={ID_OBRA} />)
+
+    expect((await screen.findByTestId('partitura')).getAttribute('data-bytes')).toBe('17')
+    expect(screen.getByText('Dibujando la partitura…')).toBeTruthy()
+    expect(new Set(partituraSimulada.recibidos).size).toBe(1)
+  })
+
+  it('al dibujarse quita la silueta y deja la ficha usable', async () => {
+    pintar(await baseConObra(true), <FichaObra id={ID_OBRA} />)
+
+    await screen.findByTestId('partitura')
+    await waitFor(() => expect(screen.queryByText('Dibujando la partitura…')).toBeNull())
+    expect(screen.getByText('Licencia y origen')).toBeTruthy()
+  })
+
+  it('si alphaTab falla avisa y la ficha sigue usable', async () => {
+    partituraSimulada.resultado = 'falla'
+    pintar(await baseConObra(true), <FichaObra id={ID_OBRA} />)
+
+    expect(await screen.findByText(/No se ha podido dibujar la partitura/)).toBeTruthy()
+    expect(screen.queryByTestId('partitura')).toBeNull()
+    expect(screen.getByText('Licencia y origen')).toBeTruthy()
+  })
+
+  it('si la obra no tiene archivo avisa y no dibuja', async () => {
+    pintar(await baseConObra(true, false), <FichaObra id={ID_OBRA} />)
+
+    expect(await screen.findByText('Esta obra no tiene su partitura guardada en este dispositivo.')).toBeTruthy()
+    expect(screen.queryByTestId('partitura')).toBeNull()
+    expect(screen.getByText('Licencia y origen')).toBeTruthy()
+  })
+
+  it('si leer el archivo falla avisa, no tira la app y la ficha sigue visible', async () => {
+    const base = await baseConObra(true)
+    vi.spyOn(base.archivos, 'get').mockRejectedValue(new Error('lectura'))
+    pintar(base, <FichaObra id={ID_OBRA} />)
+
+    expect(await screen.findByText(/No se ha podido dibujar la partitura/)).toBeTruthy()
+    expect(screen.queryByTestId('partitura')).toBeNull()
+    expect(screen.getByRole('heading', { level: 1, name: 'Oda a la alegría' })).toBeTruthy()
+    expect(screen.getByText('Licencia y origen')).toBeTruthy()
+  })
+
+  it('si cambian los datos sin cambiar la huella, Partitura sigue con el mismo buffer; si cambia la huella, recibe el nuevo', async () => {
+    const base = await baseConObra(true)
+    pintar(base, <FichaObra id={ID_OBRA} />)
+    await screen.findByTestId('partitura')
+
+    await base.archivos.put({ id: ID_OBRA, huella: 'h', formato: 'musicxml', contenido: new TextEncoder().encode('<score-partwise/>').buffer as ArrayBuffer })
+    await base.elementos.update(ID_OBRA, { fuente: 'otra' })
+    await screen.findByText(/otra/)
+    expect(new Set(partituraSimulada.recibidos).size).toBe(1)
+
+    await base.archivos.put({ id: ID_OBRA, huella: 'h2', formato: 'musicxml', contenido: new TextEncoder().encode('<score-partwise>x</score-partwise>').buffer as ArrayBuffer })
+    await waitFor(() => expect(screen.getByTestId('partitura').getAttribute('data-bytes')).toBe('34'))
+    expect(new Set(partituraSimulada.recibidos).size).toBe(2)
+  })
+
+  it('Práctica y Actuación aparecen desactivadas con un único «Llega más adelante»', async () => {
+    pintar(await baseConObra(true), <FichaObra id={ID_OBRA} />)
+
+    const avisos = new Set<string | null>()
+    for (const nombre of ['Práctica', 'Actuación']) {
+      const boton = await screen.findByRole('button', { name: nombre })
+      expect((boton as HTMLButtonElement).disabled).toBe(true)
+      avisos.add(boton.getAttribute('aria-describedby'))
+    }
+    expect(avisos.size).toBe(1)
+    expect(avisos.has(null)).toBe(false)
+    expect(screen.getAllByText('Llega más adelante')).toHaveLength(1)
+  })
+
+  it.each([
+    [() => idiomasCa, 'Pràctica', 'Arriba més endavant'],
+    [() => idiomasEn, 'Practice', 'Coming later'],
+  ])('los textos de la partitura se pintan en otro idioma (%#)', async (idioma, practica, aviso) => {
+    pintar(await baseConObra(true), <FichaObra id={ID_OBRA} />, idioma())
+
+    expect(await screen.findByRole('button', { name: practica })).toBeTruthy()
+    expect(screen.getAllByText(aviso)).toHaveLength(1)
   })
 
   it('un id desconocido no pinta la ficha', async () => {

@@ -228,7 +228,7 @@ Rama de todos: `feat/V2-grado1-guitarra`, un commit por troceo. Temario propuest
 | V4.5a | Contenido: 3 arreglos (melodía y segunda guitarra) en MusicXML, con títulos y licencia en es, ca y en | V4.3 | hecho | Aprobadas por ti el 2026-12-04; 1623 unitarios (posiciones y duraciones enseñadas), 143 e2e (WebKit incluido) |
 | V4.5b | Contenido: las otras 3 obras | V4.3 | hecho | Aprobadas por ti el 2026-12-04; 1629 unitarios, 143 e2e (con la carpeta temporal en E:), `npm run contenido`: 6 obras sin errores |
 | V4.6 | Repertorio (P10): lista de obras con autor, lección sugerida, estrellas y su registro de licencia | V4.1, V4.4 | hecho | 1659 unitarios y 149 e2e (Repertorio con las 6 obras, ficha con licencia, ids no válidos) |
-| V4.7 | Vista de partitura y tablatura (P9) de una obra, en claro y oscuro, con volumen del acompañamiento y silencio de tu parte | V4.1, V4.2, V4.4 | en curso | Test de componente y e2e |
+| V4.7 | Vista de partitura y tablatura (P9) de una obra, en claro y oscuro, con volumen del acompañamiento y silencio de tu parte | V4.1, V4.2, V4.4 | hecho | 1668 unitarios y 155 e2e (partitura en claro y oscuro, fallo de lectura y de alphaTab sin tumbar la ficha) |
 | V4.8a | Tocar una obra en la vista de juego, en práctica y en actuación, con la evaluación de siempre | V4.4 | pendiente | Unitarios y e2e con micrófono simulado |
 | V4.8b | Acompañamiento sincronizado con la vista de juego (V4-D8), con su volumen y tu parte en silencio | V4.7, V4.8a | pendiente | Unitarios del reloj y e2e |
 | V4.9 | Tira de partitura sincronizada debajo de la vista de juego en el PC | V4.1, V4.8b | pendiente | e2e en escritorio |

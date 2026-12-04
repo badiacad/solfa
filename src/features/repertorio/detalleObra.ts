@@ -13,6 +13,8 @@ export interface ObraEnRepertorio {
   estrellas: number
   fuente: string
   licencia: string
+  /** Id del archivo MusicXML guardado en `archivos`, si lo hay. */
+  archivoOriginal: string | undefined
 }
 
 /** Compás inicial de una lista de notas, como `numerador/denominador`. */
@@ -31,6 +33,7 @@ export function construirObra(elemento: Elemento, leccion: Leccion | undefined, 
     estrellas: progreso?.mejoresEstrellas ?? 0,
     fuente: elemento.fuente ?? '',
     licencia: elemento.licencia ?? '',
+    archivoOriginal: elemento.archivoOriginal,
   }
 }
 

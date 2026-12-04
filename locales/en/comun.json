@@ -111,7 +111,16 @@
     "volver": "Back to Repertoire",
     "licenciaYOrigen": "Licence and origin",
     "fuente": "Source",
-    "licencia": "Licence"
+    "licencia": "Licence",
+    "partitura": {
+      "titulo": "Score and tablature",
+      "cargando": "Drawing the score…",
+      "error": "The score could not be drawn. The rest of the page is still available.",
+      "falta": "This piece has no score saved on this device.",
+      "practica": "Practice",
+      "actuacion": "Performance",
+      "llegaMasAdelante": "Coming later"
+    }
   },
   "leccion": {
     "numero": "Lesson {{numero}} of {{total}}",

@@ -111,7 +111,16 @@
     "volver": "Tornar al repertori",
     "licenciaYOrigen": "Llicència i origen",
     "fuente": "Font",
-    "licencia": "Llicència"
+    "licencia": "Llicència",
+    "partitura": {
+      "titulo": "Partitura i tablatura",
+      "cargando": "Dibuixant la partitura…",
+      "error": "No s'ha pogut dibuixar la partitura. La resta de la fitxa continua disponible.",
+      "falta": "Aquesta obra no té la partitura guardada en aquest dispositiu.",
+      "practica": "Pràctica",
+      "actuacion": "Actuació",
+      "llegaMasAdelante": "Arriba més endavant"
+    }
   },
   "leccion": {
     "numero": "Lliçó {{numero}} de {{total}}",
