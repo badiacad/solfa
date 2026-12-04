@@ -95,7 +95,7 @@ function enVentana(ms: number, ahora: Date): boolean {
 }
 
 /** Fecha y hora en formato canónico de `toISOString()` (`2026-12-03T10:00:00.000Z`), real, no futura y no anterior a `FECHA_MINIMA`. */
-function fechaHora(valor: unknown, ahora: Date): valor is string {
+export function fechaHora(valor: unknown, ahora: Date): valor is string {
   if (typeof valor !== 'string' || !FECHA_HORA.test(valor)) return false
   const ms = Date.parse(valor)
   return Number.isFinite(ms) && new Date(ms).toISOString() === valor && enVentana(ms, ahora)

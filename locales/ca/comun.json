@@ -208,7 +208,26 @@
       "titulo": "Les teves dades",
       "exportar": "Exportar el teu progrés",
       "descargar": "Descarrega",
-      "errorAlExportar": "No s’ha pogut exportar. Torna-ho a provar."
+      "errorAlExportar": "No s’ha pogut exportar. Torna-ho a provar.",
+      "importar": "Importar un fitxer",
+      "elegirArchivo": "Tria un fitxer",
+      "resumen": "Exportat el {{fecha}} · lliçons superades: {{lecciones}} · elements amb progrés: {{elementos}} · dies amb estadística: {{dias}} · intents: {{intentos}}. Es fusionarà amb el teu progrés sense esborrar res.",
+      "descartados_one": "Es descartarà {{count}} fila no vàlida o repetida.",
+      "descartados_other": "Es descartaran {{count}} files no vàlides o repetides.",
+      "confirmarImportar": "Importa",
+      "cancelar": "Cancel·la",
+      "importado_one": "Progrés importat: {{count}} intent nou.",
+      "importado_other": "Progrés importat: {{count}} intents nous.",
+      "errorAlImportar": {
+        "demasiadoGrande": "El fitxer passa de {{mib}} MB. Tria una exportació de Solfa.",
+        "noEsJson": "El fitxer no és una exportació de Solfa. Tria el fitxer .json que vas descarregar.",
+        "formatoDesconocido": "Aquesta versió de Solfa no entén el fitxer. Tria una exportació de Solfa.",
+        "vacio": "El fitxer no porta progrés per importar.",
+        "vacioConDescartados_one": "El fitxer no porta progrés per importar: {{count}} fila no és vàlida.",
+        "vacioConDescartados_other": "El fitxer no porta progrés per importar: {{count}} files no són vàlides.",
+        "noCabe": "Amb aquest fitxer el teu progrés no cabria al núvol i deixaria de sincronitzar-se. No s’ha canviat res.",
+        "fallo": "No s’ha pogut importar i no s’ha canviat res. Torna-ho a provar."
+      }
     },
     "acercaDe": {
       "titulo": "Quant a",

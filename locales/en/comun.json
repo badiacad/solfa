@@ -208,7 +208,26 @@
       "titulo": "Your data",
       "exportar": "Export your progress",
       "descargar": "Download",
-      "errorAlExportar": "It could not be exported. Please try again."
+      "errorAlExportar": "It could not be exported. Please try again.",
+      "importar": "Import a file",
+      "elegirArchivo": "Choose file",
+      "resumen": "Exported on {{fecha}} · lessons passed: {{lecciones}} · items with progress: {{elementos}} · days with statistics: {{dias}} · attempts: {{intentos}}. It will be merged with your progress without deleting anything.",
+      "descartados_one": "{{count}} invalid or duplicate row will be discarded.",
+      "descartados_other": "{{count}} invalid or duplicate rows will be discarded.",
+      "confirmarImportar": "Import",
+      "cancelar": "Cancel",
+      "importado_one": "Progress imported: {{count}} new attempt.",
+      "importado_other": "Progress imported: {{count}} new attempts.",
+      "errorAlImportar": {
+        "demasiadoGrande": "The file is larger than {{mib}} MB. Choose a Solfa export.",
+        "noEsJson": "The file is not a Solfa export. Choose the .json file you downloaded.",
+        "formatoDesconocido": "This version of Solfa cannot read the file. Choose a Solfa export.",
+        "vacio": "The file has no progress to import.",
+        "vacioConDescartados_one": "The file has no progress to import: {{count}} row is not valid.",
+        "vacioConDescartados_other": "The file has no progress to import: {{count}} rows are not valid.",
+        "noCabe": "With this file your progress would not fit in the cloud and would stop syncing. Nothing was changed.",
+        "fallo": "It could not be imported and nothing was changed. Please try again."
+      }
     },
     "acercaDe": {
       "titulo": "About",

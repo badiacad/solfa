@@ -1,6 +1,47 @@
 import { readFileSync } from 'node:fs'
-import { expect, test } from '@playwright/test'
-import { abrirApp } from './ayudas.ts'
+import { expect, test, type Page } from '@playwright/test'
+import { abrirApp, completarPrimerUso } from './ayudas.ts'
+
+/** Guarda filas en una tabla de la base de la app, directamente en IndexedDB. */
+function ponerFilas(page: Page, tabla: string, filas: unknown[]): Promise<void> {
+  return page.evaluate(
+    ({ tabla, filas }) =>
+      new Promise<void>((resolver, fallar) => {
+        const apertura = indexedDB.open('solfa')
+        apertura.onerror = () => fallar(apertura.error)
+        apertura.onsuccess = () => {
+          const transaccion = apertura.result.transaction(tabla, 'readwrite')
+          for (const fila of filas) transaccion.objectStore(tabla).put(fila)
+          transaccion.oncomplete = () => {
+            apertura.result.close()
+            resolver()
+          }
+          transaccion.onerror = () => fallar(transaccion.error)
+        }
+      }),
+    { tabla, filas },
+  )
+}
+
+/** Filas de una tabla de la base de la app. */
+function contarFilas(page: Page, tabla: string): Promise<number> {
+  return page.evaluate(
+    (tabla) =>
+      new Promise<number>((resolver, fallar) => {
+        const apertura = indexedDB.open('solfa')
+        apertura.onerror = () => fallar(apertura.error)
+        apertura.onsuccess = () => {
+          const cuenta = apertura.result.transaction(tabla, 'readonly').objectStore(tabla).count()
+          cuenta.onsuccess = () => {
+            apertura.result.close()
+            resolver(cuenta.result)
+          }
+          cuenta.onerror = () => fallar(cuenta.error)
+        }
+      }),
+    tabla,
+  )
+}
 
 test.describe('ajustes (P14)', () => {
   test('muestra lo que se puede cambiar y lo que llega más adelante', async ({ page }) => {
@@ -105,5 +146,50 @@ test.describe('ajustes (P14)', () => {
     expect(exportacion).toMatchObject({ formato: 'solfa-exportacion', version: 1 })
     expect(Array.isArray(exportacion.ajustes)).toBe(true)
     expect(Array.isArray(exportacion.intentos)).toBe(true)
+  })
+
+  test('tus datos: exporta, borra los datos de la app, importa el archivo, confirma y recupera el progreso', async ({ page }) => {
+    await abrirApp(page, '/#/ajustes')
+    const fecha = new Date().toISOString()
+    await ponerFilas(page, 'progresoLecciones', [{ leccion: 'gtr.g1.l01', instrumento: 'gtr', superada: true, superadaEn: fecha, como: 'leccion' }])
+    const dispositivo = '11111111-1111-4111-8111-111111111111'
+    await ponerFilas(page, 'intentos', [
+      { id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', elemento: 'gtr.g1.e01', instrumento: 'gtr', modo: 'practica', inicio: fecha, duracionMs: 60000, tempoPorcentaje: 80, dispositivo },
+    ])
+    await page.goto('/#/temario')
+    await page.reload()
+    await expect(page.getByText('1 de 12 lecciones superadas')).toBeVisible()
+
+    await page.goto('/#/ajustes')
+    const descarga = page.waitForEvent('download')
+    await page.getByRole('button', { name: 'Descargar', exact: true }).click()
+    const archivo = await descarga
+    const contenido = readFileSync(await archivo.path())
+
+    await page.evaluate(
+      () =>
+        new Promise<void>((resolver, fallar) => {
+          const borrado = indexedDB.deleteDatabase('solfa')
+          borrado.onsuccess = () => resolver()
+          borrado.onerror = () => fallar(borrado.error)
+          borrado.onblocked = () => fallar(new Error('base abierta'))
+        }),
+    )
+    await page.goto('/')
+    await page.reload()
+    await completarPrimerUso(page)
+    await page.goto('/#/temario')
+    await expect(page.getByText('0 de 12 lecciones superadas')).toBeVisible()
+    expect(await contarFilas(page, 'intentos')).toBe(0)
+
+    await page.goto('/#/ajustes')
+    await page.locator('input[type="file"]').setInputFiles({ name: archivo.suggestedFilename(), mimeType: 'application/json', buffer: contenido })
+    await expect(page.getByText(/lecciones superadas: 1 · .* · intentos: 1\./)).toBeVisible()
+    await page.getByRole('button', { name: 'Importar', exact: true }).click()
+    await expect(page.getByRole('status').filter({ hasText: 'Progreso importado: 1 intento nuevo.' })).toBeVisible()
+    expect(await contarFilas(page, 'intentos')).toBe(1)
+
+    await page.goto('/#/temario')
+    await expect(page.getByText('1 de 12 lecciones superadas')).toBeVisible()
   })
 })

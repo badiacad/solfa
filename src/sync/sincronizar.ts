@@ -13,6 +13,8 @@ import {
   leerDocumentos,
   rutaDocumento,
   RUTA_USUARIO,
+  tamanoDocumento,
+  type ColeccionDocumentos,
   type DocumentosRemotos,
   type EstadoSincronizable,
 } from './documentos.ts'
@@ -83,7 +85,8 @@ function crearEsIntocable(intocables: ReadonlySet<string>, { desde, hasta }: { d
   }
 }
 
-const TABLAS_LECTURA = (base: BaseSolfa) => [
+/** Tablas que lee `leerEstado`: quien la llame dentro de su transacción (p. ej. `medirDocumentosLocales`) debe incluirlas. */
+export const TABLAS_LECTURA = (base: BaseSolfa) => [
   base.ajustes,
   base.progresoElementos,
   base.progresoLecciones,
@@ -108,6 +111,35 @@ async function leerEstado(base: BaseSolfa, propio: string): Promise<EstadoSincro
     estadisticasDia: await base.estadisticasDia.toArray(),
     puntosDebiles,
   }
+}
+
+/** Medida de los documentos que saldrían de lo local: bytes por ruta y meses de `estadisticas` con demasiados dispositivos. */
+export interface MedidaDocumentos {
+  bytes: Map<string, number>
+  demasiadosDispositivos: Set<string>
+}
+
+/**
+ * Mide los documentos que saldrían de lo local tal como está: el tamaño de cada uno (ruta → bytes) y los meses de
+ * `estadisticas` con más de `DISPOSITIVOS_MAXIMOS` dispositivos contando siempre el propio, que añadirá su fila al
+ * practicar (al leerlo quedaría intocable). Debe llamarse dentro de una transacción que incluya `TABLAS_LECTURA`.
+ */
+export async function medirDocumentosLocales(base: BaseSolfa, propio: string, ahora: Date): Promise<MedidaDocumentos> {
+  const documentos = aDocumentos(await leerEstado(base, propio), propio, sinAvisos, ahora, undefined, { excedidos: new Set() })
+  const conRuta = (coleccion: ColeccionDocumentos, mapa: Record<string, unknown>) =>
+    Object.entries(mapa).map(([clave, documento]) => [rutaDocumento(coleccion, clave), documento] as const)
+  const todos = [
+    [RUTA_USUARIO, documentos.usuario] as const,
+    ...conRuta('progreso', documentos.progreso),
+    ...conRuta('estadisticas', documentos.estadisticas),
+    ...conRuta('puntosDebiles', documentos.puntosDebiles),
+  ]
+  const bytes = new Map(todos.map(([ruta, documento]) => [ruta, tamanoDocumento(ruta, documento)]))
+  const demasiadosDispositivos = new Set<string>()
+  for (const [mes, { dias }] of Object.entries(documentos.estadisticas)) {
+    if (new Set([propio, ...dias.map((dia) => dia.dispositivo)]).size > DISPOSITIVOS_MAXIMOS) demasiadosDispositivos.add(rutaDocumento('estadisticas', mes))
+  }
+  return { bytes, demasiadosDispositivos }
 }
 
 /** Todo lo local sincronizable. Si algo falla, la excepción sube: nunca se convierte en una lista vacía. */

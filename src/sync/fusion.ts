@@ -128,6 +128,9 @@ export function fusionarProgresoLecciones(
 
 // ---- Minutos por día ----
 
+/** Clave de una fila de estadística: un día de un dispositivo. */
+export const claveEstadistica = (x: EstadisticaDia): string => JSON.stringify([x.fecha, x.dispositivo])
+
 export function fusionarEstadisticas(
   a: readonly EstadisticaDia[],
   b: readonly EstadisticaDia[],
@@ -136,7 +139,7 @@ export function fusionarEstadisticas(
     a,
     b,
     (x, y) => comparar(x.fecha, y.fecha) || comparar(x.dispositivo, y.dispositivo),
-    (x) => JSON.stringify([x.fecha, x.dispositivo]),
+    claveEstadistica,
     (x, y) => ({ ...x, minutos: Math.max(x.minutos, y.minutos) }),
   )
 }

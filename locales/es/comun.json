@@ -208,7 +208,26 @@
       "titulo": "Tus datos",
       "exportar": "Exportar tu progreso",
       "descargar": "Descargar",
-      "errorAlExportar": "No se ha podido exportar. Inténtalo de nuevo."
+      "errorAlExportar": "No se ha podido exportar. Inténtalo de nuevo.",
+      "importar": "Importar un archivo",
+      "elegirArchivo": "Elegir archivo",
+      "resumen": "Exportado el {{fecha}} · lecciones superadas: {{lecciones}} · elementos con progreso: {{elementos}} · días con estadística: {{dias}} · intentos: {{intentos}}. Se fusionará con tu progreso sin borrar nada.",
+      "descartados_one": "Se descartará {{count}} fila no válida o repetida.",
+      "descartados_other": "Se descartarán {{count}} filas no válidas o repetidas.",
+      "confirmarImportar": "Importar",
+      "cancelar": "Cancelar",
+      "importado_one": "Progreso importado: {{count}} intento nuevo.",
+      "importado_other": "Progreso importado: {{count}} intentos nuevos.",
+      "errorAlImportar": {
+        "demasiadoGrande": "El archivo pasa de {{mib}} MB. Elige una exportación de Solfa.",
+        "noEsJson": "El archivo no es una exportación de Solfa. Elige el archivo .json que descargaste.",
+        "formatoDesconocido": "Esta versión de Solfa no entiende el archivo. Elige una exportación de Solfa.",
+        "vacio": "El archivo no trae progreso que importar.",
+        "vacioConDescartados_one": "El archivo no trae progreso que importar: {{count}} fila no es válida.",
+        "vacioConDescartados_other": "El archivo no trae progreso que importar: {{count}} filas no son válidas.",
+        "noCabe": "Con este archivo tu progreso no cabría en la nube y dejaría de sincronizarse. No se ha cambiado nada.",
+        "fallo": "No se ha podido importar y no se ha cambiado nada. Inténtalo de nuevo."
+      }
     },
     "acercaDe": {
       "titulo": "Acerca de",
