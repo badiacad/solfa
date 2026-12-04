@@ -22,6 +22,7 @@ import { usePedirSincronizacion } from '../../sync/usePedirSincronizacion.ts'
 import { Boton } from '../../ui/Boton.tsx'
 import { hashDe } from '../../app/rutas.ts'
 import { FilaCuenta } from './Cuenta.tsx'
+import { FilaEstadoSincronizacion } from './EstadoSincronizacion.tsx'
 import { Fila, FilaSelector, Seccion } from './Filas.tsx'
 
 /** Repositorio público con el código de Solfa (GPL: quien recibe la app puede conseguirlo). */
@@ -131,9 +132,7 @@ export function Ajustes() {
         <Fila etiqueta={`${t(`primerUso.instrumento.nombres.${INSTRUMENTO_ACTUAL}`)} · ${t('temario.grado', { numero: GRADO_ACTUAL })}`}>
           <span className="text-secundario text-texto-suave">{t('ajustes.incluido')}</span>
         </Fila>
-        <Fila etiqueta={t('ajustes.sincronizacion')} apagada>
-          <span className="text-secundario">{t('comun.llegaMasAdelante')}</span>
-        </Fila>
+        <FilaEstadoSincronizacion />
       </Seccion>
 
       <Seccion titulo={t('ajustes.cuenta.titulo')}>

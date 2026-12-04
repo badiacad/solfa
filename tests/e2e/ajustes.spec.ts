@@ -7,8 +7,15 @@ test.describe('ajustes (P14)', () => {
 
     await expect(page.getByRole('heading', { level: 1, name: 'Ajustes' })).toBeVisible()
     await expect(page.getByText('Guitarra · Grado 1')).toBeVisible()
-    await expect(page.getByText('Llega más adelante', { exact: true })).toHaveCount(1)
+    await expect(page.getByText('Llega más adelante', { exact: true })).toHaveCount(0)
     await expect(page.getByRole('link', { name: 'Calibrar' })).toHaveAttribute('href', '#/calibracion')
+  })
+
+  test('sin cuenta, la fila de copias y sincronización invita a entrar', async ({ page }) => {
+    await abrirApp(page, '/#/ajustes')
+
+    await expect(page.getByText('Copias y sincronización', { exact: true })).toBeVisible()
+    await expect(page.getByText('Entra con tu cuenta para tener tu progreso en todos tus dispositivos')).toBeVisible()
   })
 
   test('acerca de: licencia GPL y enlace al código en otra pestaña', async ({ page }) => {

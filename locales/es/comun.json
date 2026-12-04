@@ -188,6 +188,21 @@
     "calibracion": "Calibración del retardo",
     "incluido": "Incluido · sin conexión",
     "sincronizacion": "Copias y sincronización",
+    "sincronizacionEstado": {
+      "sinCuenta": "Entra con tu cuenta para tener tu progreso en todos tus dispositivos",
+      "sincronizando": "Sincronizando…",
+      "error": {
+        "red": "Sin conexión. Se reintentará sola.",
+        "permiso": "No se ha podido guardar en tu cuenta. Vuelve a entrar o revisa las reglas.",
+        "cuota": "Se ha alcanzado el límite de uso. Se reintentará más tarde.",
+        "demasiadoGrande": "Hay demasiado progreso para guardarlo en un documento.",
+        "desconocido": "No se ha podido sincronizar. Se reintentará sola."
+      },
+      "pendiente": "Hay cambios por subir",
+      "sincronizadoHoy": "Sincronizado a las {{hora}}",
+      "sincronizadoOtroDia": "Sincronizado el {{fecha}}",
+      "aunNo": "Aún no se ha sincronizado"
+    },
     "pie": "Solfa · uso personal",
     "acercaDe": {
       "titulo": "Acerca de",

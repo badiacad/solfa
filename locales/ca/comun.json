@@ -188,6 +188,21 @@
     "calibracion": "Calibratge del retard",
     "incluido": "Inclòs · sense connexió",
     "sincronizacion": "Còpies i sincronització",
+    "sincronizacionEstado": {
+      "sinCuenta": "Entra amb el teu compte per tenir el teu progrés a tots els teus dispositius",
+      "sincronizando": "Sincronitzant…",
+      "error": {
+        "red": "Sense connexió. Es reintentarà sola.",
+        "permiso": "No s'ha pogut desar al teu compte. Torna a entrar o revisa les regles.",
+        "cuota": "S'ha arribat al límit d'ús. Es reintentarà més tard.",
+        "demasiadoGrande": "Hi ha massa progrés per desar-lo en un document.",
+        "desconocido": "No s'ha pogut sincronitzar. Es reintentarà sola."
+      },
+      "pendiente": "Hi ha canvis per pujar",
+      "sincronizadoHoy": "Sincronitzat a les {{hora}}",
+      "sincronizadoOtroDia": "Sincronitzat: {{fecha}}",
+      "aunNo": "Encara no s'ha sincronitzat"
+    },
     "pie": "Solfa · ús personal",
     "acercaDe": {
       "titulo": "Quant a",

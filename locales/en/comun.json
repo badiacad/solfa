@@ -188,6 +188,21 @@
     "calibracion": "Latency calibration",
     "incluido": "Included · offline",
     "sincronizacion": "Backups and sync",
+    "sincronizacionEstado": {
+      "sinCuenta": "Sign in with your account to have your progress on all your devices",
+      "sincronizando": "Syncing…",
+      "error": {
+        "red": "No connection. It will retry on its own.",
+        "permiso": "Couldn't save to your account. Sign in again or check the rules.",
+        "cuota": "The usage limit has been reached. It will retry later.",
+        "demasiadoGrande": "There is too much progress to fit in one document.",
+        "desconocido": "Couldn't sync. It will retry on its own."
+      },
+      "pendiente": "There are changes to upload",
+      "sincronizadoHoy": "Synced at {{hora}}",
+      "sincronizadoOtroDia": "Synced on {{fecha}}",
+      "aunNo": "Not synced yet"
+    },
     "pie": "Solfa · personal use",
     "acercaDe": {
       "titulo": "About",
