@@ -396,6 +396,12 @@
     "sinCalibrar": "Sin calibrar: el ritmo no puntúa.",
     "sinAcompanamiento": "No se ha podido preparar el acompañamiento. Puedes tocar igual, sin él.",
     "auriculares": "Mejor con auriculares: si el acompañamiento suena por el altavoz, el micrófono puede oírlo.",
+    "tira": {
+      "titulo": "Tira de partitura",
+      "etiqueta": "Partitura",
+      "figura": "Partitura y tablatura de tu parte; la nota que se espera, resaltada",
+      "error": "No se ha podido dibujar la partitura. Puedes tocar igual."
+    },
     "tempoActuacion": "♩ = {{ppm}} · 100 %",
     "compasDe": "Compás {{compas}} de {{total}}",
     "progreso": "Progreso por compases"

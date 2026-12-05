@@ -13,6 +13,16 @@ export type AjustesJson = Exclude<ConstructorParameters<typeof AlphaTabApi>[1], 
 /** Pentagrama y tablatura juntos (V4-D5). */
 const PERFIL_PENTAGRAMA_Y_TABLATURA = 'ScoreTab'
 
+/**
+ * `pagina`: la partitura entera en páginas (la ficha). `horizontal`: una sola línea que crece a lo ancho (la tira de la
+ * vista de juego, V4.9); se dibuja entera de una vez, sin carga perezosa, porque la tira se desplaza por su cuenta.
+ */
+export type Disposicion = 'pagina' | 'horizontal'
+
+/** Escala y márgenes de la tira [izquierda-derecha, arriba-abajo]: que pentagrama y tablatura quepan en su alto (unos 150 px, maqueta `Juego-PC-Tira`). */
+const ESCALA_HORIZONTAL = 0.65
+const MARGENES_HORIZONTAL_PX = [8, 4]
+
 /** Un token se lee del estilo calculado de una sonda: así `light-dark()` y `var()` llegan ya resueltos. */
 interface Estilo {
   color: string
@@ -63,7 +73,7 @@ const pedirColor = (token: string) => ({ color: `var(--color-${token})` })
 const pedirFuente = (familia: string, tamano: string) => ({ fontFamily: `var(--font-${familia})`, fontSize: `var(--text-${tamano})` })
 
 /** Ajustes de dibujo para el tema actual del contenedor. `fuenteNotacion` es la URL (propia) de la fuente Bravura. */
-export function ajustesAlphaTab(contenedor: HTMLElement, fuenteNotacion: string): AjustesJson {
+export function ajustesAlphaTab(contenedor: HTMLElement, fuenteNotacion: string, disposicion: Disposicion = 'pagina'): AjustesJson {
   const [texto, textoSuave, textoInactivo, acentoTexto, tabulatura, titulo, subtitulo] = leerEstilos(contenedor.ownerDocument, [
     pedirColor('texto'),
     pedirColor('texto-suave'),
@@ -73,13 +83,16 @@ export function ajustesAlphaTab(contenedor: HTMLElement, fuenteNotacion: string)
     pedirFuente('titulos', 'titulo1'),
     pedirFuente('titulos', 'titulo2'),
   ]) as [Estilo, Estilo, Estilo, Estilo, Estilo, Estilo, Estilo]
+  const horizontal = disposicion === 'horizontal'
   return {
     core: {
       // Bravura se sirve desde la propia app (y entra en la precaché): nada de CDN ni de carpeta `font/` aparte.
       smuflFontSources: new Map([['woff2', fuenteNotacion]]),
+      ...(horizontal && { enableLazyLoading: false }),
     },
     display: {
       staveProfile: PERFIL_PENTAGRAMA_Y_TABLATURA,
+      ...(horizontal && { layoutMode: 'Horizontal', scale: ESCALA_HORIZONTAL, padding: MARGENES_HORIZONTAL_PX }),
       resources: {
         mainGlyphColor: texto.color,
         secondaryGlyphColor: textoSuave.color,

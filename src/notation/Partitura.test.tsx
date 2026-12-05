@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, render, waitFor } from '@testing-library/react'
+import { act, cleanup, render, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Partitura } from './Partitura.tsx'
 import type { MotorAlphaTab } from './cargar.ts'
@@ -40,6 +40,7 @@ class ApiFalsa {
   readonly play = vi.fn()
   readonly pause = vi.fn()
   readonly stop = vi.fn()
+  boundsLookup: unknown = null
   tickPosition = 0
   playbackSpeed = 1
   readonly changeTrackVolume = vi.fn()
@@ -124,6 +125,37 @@ describe('Partitura', () => {
     const json = ultima().settings.fillFromJson.mock.calls[0]![0] as { display: { resources: { mainGlyphColor: string } } }
     expect(json.display.resources.mainGlyphColor).toBe('rgb(241, 233, 220)')
     expect(ultima().updateSettings).toHaveBeenCalledTimes(1)
+  })
+
+  it('por defecto dibuja en páginas, con carga perezosa; la disposición horizontal (tira) la dibuja en una línea entera', async () => {
+    render(<Partitura musicXml="<x/>" cargarMotor={cargarMotor} />)
+    render(<Partitura musicXml="<x/>" cargarMotor={cargarMotor} disposicion="horizontal" />)
+
+    await waitFor(() => expect(ApiFalsa.instancias).toHaveLength(2))
+    type Ajustes = { core: { enableLazyLoading?: boolean }; display: { layoutMode?: string } }
+    const [pagina, horizontal] = ApiFalsa.instancias.map((api) => api.ajustes as Ajustes)
+    expect(pagina!.display.layoutMode).toBeUndefined()
+    expect(pagina!.core.enableLazyLoading).toBeUndefined()
+    expect(horizontal!.display.layoutMode).toBe('Horizontal')
+    expect(horizontal!.core.enableLazyLoading).toBe(false)
+  })
+
+  it('al dibujar entrega dónde ha quedado cada nota de la primera pista, solo si se pide', async () => {
+    const alMarcar = vi.fn()
+    render(<Partitura musicXml="<x/>" cargarMotor={cargarMotor} alMarcar={alMarcar} />)
+    await waitFor(() => expect(ultima().load).toHaveBeenCalledTimes(1))
+    const nota = { isRest: false, absolutePlaybackStart: 960, playbackDuration: 960 }
+    ultima().score.tracks[0]!.staves = [{ showTablature: true, bars: [{ voices: [{ beats: [nota] }] }] }] as never
+    ultima().boundsLookup = { findBeat: () => ({ onNotesX: 40, visualBounds: { x: 30, w: 20 } }) }
+
+    act(() => ultima().terminarDeDibujar())
+
+    expect(alMarcar).toHaveBeenCalledWith([{ inicio: 1, fin: 2, x: 40, izquierda: 30, ancho: 20 }])
+    cleanup()
+    render(<Partitura musicXml="<x/>" cargarMotor={cargarMotor} />)
+    await waitFor(() => expect(ultima().load).toHaveBeenCalledTimes(1))
+    ultima().boundsLookup = { findBeat: () => null }
+    expect(() => act(() => ultima().terminarDeDibujar())).not.toThrow()
   })
 
   it('avisa al terminar de dibujar y marca el contenedor', async () => {

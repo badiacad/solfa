@@ -232,7 +232,7 @@ Rama de todos: `feat/V2-grado1-guitarra`, un commit por troceo. Temario propuest
 | V4.8a | Tocar una obra en la vista de juego, en práctica y en actuación, con la evaluación de siempre | V4.4 | hecho | 1681 unitarios y 157 e2e (tocar una obra en práctica y actuación con micrófono simulado) |
 | V4.8b1 | Sonido de guitarra FluidR3 (solo la guitarra, V4-D14) y «Escuchar la obra» en la ficha, con volumen y «Que suene mi parte» | V4.7 | hecho | 1737 unitarios y 160 e2e; guitarra de 148.878 bytes fuera de la precaché (caché `solfa-sonido` tras el primer uso) |
 | V4.8b2 | Acompañamiento sincronizado con la vista de juego (V4-D8): avanza en actuación y espera tu nota en práctica | V4.8a, V4.8b1 | hecho | Tests del controlador y e2e |
-| V4.9 | Tira de partitura sincronizada debajo de la vista de juego en el PC | V4.1, V4.8b2 | pendiente | e2e en escritorio |
+| V4.9 | Tira de partitura sincronizada debajo de la vista de juego en el PC | V4.1, V4.8b2 | hecho | 1777 unitarios y 168 e2e (tira en actuación y práctica, sin tira en ejercicios ni en el móvil); desplazamiento comprobado en Chromium con Amazing Grace |
 | V4.10 | Prueba del slice en el móvil y el PC (§2, V4) | Todos | pendiente | Abrir una obra, ver partitura y tablatura, tocarla con acompañamiento en práctica y actuación, consultar su licencia; sin conexión |
 
 ## 4. Fases posteriores al MVP

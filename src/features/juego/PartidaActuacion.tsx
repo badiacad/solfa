@@ -5,8 +5,7 @@ import { GRADO_ACTUAL } from '../../contenido/catalogoActual.ts'
 import { relojDeActuacion } from '../../juego/acompanamiento.ts'
 import { LEYENDA } from '../../juego/categoria.ts'
 import { BarraProgreso } from '../../ui/Bloques.tsx'
-import { Acompanamiento } from './Acompanamiento.tsx'
-import { Cabecera, EnlaceCalibrar, IconoCategoria, medidasDe, PantallaEmpezar, type ModoJuego } from './Comunes.tsx'
+import { Cabecera, EnlaceCalibrar, IconoCategoria, medidasDe, PantallaEmpezar, ZonaJuego, type ModoJuego } from './Comunes.tsx'
 import { Lienzo } from './Lienzo.tsx'
 import { useActuacion, type FinalActuacion } from './useActuacion.ts'
 import { esObra, type DatosJuego } from './useEjercicio.ts'
@@ -65,7 +64,7 @@ export function PartidaActuacion({ datos, alCambiarModo, alTerminar }: PropsActu
         <span className="text-secundario text-texto-suave tabular-nums">{t('juego.tempoActuacion', { ppm })}</span>
       </Cabecera>
 
-      <div className="relative flex min-h-0 flex-1">
+      <ZonaJuego datos={datos} leerReloj={leerReloj}>
         <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden px-4">
           <Lienzo lista={datos.lista} leer={leerPista} etiqueta={t('juego.pista')} actuacion />
           {vista.ritmoPuntuado === false && tocando && <AvisoCalibracion />}
@@ -73,9 +72,7 @@ export function PartidaActuacion({ datos, alCambiarModo, alTerminar }: PropsActu
             <PantallaEmpezar texto={t('juego.antesActuacion')} fase={vista.fase} motivo={vista.motivo} alEmpezar={() => void empezar()} />
           )}
         </div>
-        {/* Solo las obras llevan acompañamiento; los ejercicios del temario, no. */}
-        {esObra(datos) && <Acompanamiento archivo={datos.archivo} leerReloj={leerReloj} />}
-      </div>
+      </ZonaJuego>
 
       <footer className="flex h-16 shrink-0 items-center gap-5 border-t border-borde px-5">
         <div className="flex w-48 shrink-0 flex-col gap-1">

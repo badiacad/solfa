@@ -396,6 +396,12 @@
     "sinCalibrar": "Sense calibrar: el ritme no puntua.",
     "sinAcompanamiento": "No s'ha pogut preparar l'acompanyament. Pots tocar igualment, sense acompanyament.",
     "auriculares": "Millor amb auriculars: si l'acompanyament sona per l'altaveu, el micròfon el pot sentir.",
+    "tira": {
+      "titulo": "Tira de partitura",
+      "etiqueta": "Partitura",
+      "figura": "Partitura i tablatura de la teva part; la nota que s'espera, ressaltada",
+      "error": "No s'ha pogut dibuixar la partitura. Pots tocar igualment."
+    },
     "tempoActuacion": "♩ = {{ppm}} · 100 %",
     "compasDe": "Compàs {{compas}} de {{total}}",
     "progreso": "Progrés per compassos"

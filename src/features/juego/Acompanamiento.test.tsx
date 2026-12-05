@@ -52,6 +52,7 @@ vi.mock('../../notation/Partitura.tsx', async () => {
 const ARCHIVO = 'obra.oda-a-la-alegria.gtr'
 const AURICULARES = 'Mejor con auriculares: si el acompañamiento suena por el altavoz, el micrófono puede oírlo.'
 const AVISO = 'No se ha podido preparar el acompañamiento. Puedes tocar igual, sin él.'
+const AVISO_TIRA = 'No se ha podido dibujar la partitura. Puedes tocar igual.'
 const MUSICXML = new TextEncoder().encode('<score-partwise/>').buffer as ArrayBuffer
 
 let idiomas: i18n
@@ -106,16 +107,18 @@ function pintar(base: BaseSolfa, archivo: string | undefined, leerReloj: () => R
 }
 
 describe('Acompanamiento en la vista de juego (V4.8b2)', () => {
-  it('carga el MusicXML de la obra con las preferencias guardadas y lo oculta a la vista y a los lectores', async () => {
+  it('carga el MusicXML de la obra con las preferencias guardadas; en el móvil la tira queda fuera de la vista y de los lectores', async () => {
     pintar(await baseConArchivo(), ARCHIVO, relojDePrueba().leer)
 
     const partitura = await screen.findByTestId('partitura')
     expect(simulada.bytes).toBe(MUSICXML.byteLength)
     expect(simulada.sonido).toEqual({ volumenAcompanamiento: 70, sueneMiParte: false })
-    const oculta = partitura.parentElement
-    expect(oculta?.getAttribute('aria-hidden')).toBe('true')
-    expect(oculta?.hasAttribute('inert')).toBe(true)
-    expect(oculta?.getAttribute('data-acompanamiento')).toBe('preparando')
+    // `invisible` (sin `lg:`) la quita de la vista, del teclado y de los lectores en el móvil, sin quitarle el ancho.
+    const tira = partitura.closest('section')
+    expect(tira?.getAttribute('aria-label')).toBe('Tira de partitura')
+    expect(tira?.className).toMatch(/(^| )invisible( |$)/)
+    expect(tira?.className).toContain('lg:visible')
+    expect(partitura.closest('figure')?.getAttribute('data-acompanamiento')).toBe('preparando')
     expect(screen.queryByText(AVISO)).toBeNull()
   })
 
@@ -129,7 +132,7 @@ describe('Acompanamiento en la vista de juego (V4.8b2)', () => {
     act(() => simulada.avisar('cargando'))
     await waitFor(() => expect(simulada.ordenes.at(-1)).toBe('parar'))
     act(() => simulada.avisar('parado'))
-    expect(screen.getByTestId('partitura').parentElement?.getAttribute('data-acompanamiento')).toBe('parado')
+    expect(screen.getByTestId('partitura').closest('figure')?.getAttribute('data-acompanamiento')).toBe('parado')
     simulada.ordenes = []
 
     reloj.actual = { pulso: 0.5, avanza: true, velocidad: 0.8, fin: false }
@@ -235,12 +238,15 @@ describe('Acompanamiento en la vista de juego (V4.8b2)', () => {
 
     expect(await screen.findByText(AVISO)).toBeTruthy()
     expect(screen.queryByTestId('partitura')).toBeNull()
+    // La tira avisa en su sitio (V4.9) y la partida sigue.
+    expect(screen.getByText(AVISO_TIRA)).toBeTruthy()
   })
 
   it('sin el MusicXML guardado (o sin archivo en la obra) avisa y no crea el reproductor', async () => {
     pintar(await baseConArchivo(false), ARCHIVO, relojDePrueba().leer)
     expect(await screen.findByText(AVISO)).toBeTruthy()
     expect(screen.queryByTestId('partitura')).toBeNull()
+    expect(screen.getByText(AVISO_TIRA)).toBeTruthy()
     cleanup()
 
     pintar(await baseConArchivo(), undefined, relojDePrueba().leer)

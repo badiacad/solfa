@@ -396,6 +396,12 @@
     "sinCalibrar": "Not calibrated: rhythm isn't scored.",
     "sinAcompanamiento": "The accompaniment couldn't be prepared. You can still play without it.",
     "auriculares": "Better with headphones: if the accompaniment plays through the speaker, the microphone may pick it up.",
+    "tira": {
+      "titulo": "Score strip",
+      "etiqueta": "Score",
+      "figura": "Score and tab of your part; the expected note is highlighted",
+      "error": "The score couldn't be drawn. You can still play."
+    },
     "tempoActuacion": "♩ = {{ppm}} · 100 %",
     "compasDe": "Bar {{compas}} of {{total}}",
     "progreso": "Progress by bars"

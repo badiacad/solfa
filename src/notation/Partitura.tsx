@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { ajustesAlphaTab } from './ajustes.ts'
+import { ajustesAlphaTab, type Disposicion } from './ajustes.ts'
+import { marcasDePista } from './marcas.ts'
+import type { MarcaTira } from '../juego/posicionTira.ts'
 import { alCambiarTema } from '../ui/tema.ts'
 import { cargarAlphaTab, type MotorAlphaTab } from './cargar.ts'
 import { crearSonido, type ControlSonido, type EstadoSonido, type PreferenciasSonido, type SonidoEnganchado } from './sonido.ts'
@@ -19,6 +21,10 @@ export interface PartituraProps {
   alCambiarSonido?: (estado: EstadoSonido) => void
   /** Entrega el control del sonido (reproducir, parar, ir a un pulso, velocidad) en cuanto alphaTab está creado. */
   alListo?: (control: ControlSonido) => void
+  /** `pagina` (por defecto) o `horizontal`: una sola línea, para la tira de la vista de juego (V4.9). */
+  disposicion?: Disposicion
+  /** Con cada dibujo, dónde ha quedado cada nota de tu pista (la primera). Solo la pide la tira (V4.9). */
+  alMarcar?: (marcas: MarcaTira[]) => void
 }
 
 const aBytes = (datos: string | ArrayBuffer): Uint8Array => (typeof datos === 'string' ? new TextEncoder().encode(datos) : new Uint8Array(datos))
@@ -28,6 +34,7 @@ interface Avisos {
   alDibujar?: () => void
   alCambiarSonido?: (estado: EstadoSonido) => void
   alListo?: (control: ControlSonido) => void
+  alMarcar?: (marcas: MarcaTira[]) => void
 }
 
 /** Una API de alphaTab creada: `cargar` dibuja una partitura y `destruir` suelta todo (workers y reproductor incluidos). */
@@ -41,8 +48,14 @@ interface ApiViva {
  * Crea la API de alphaTab sobre `elemento` y engancha sus avisos, el sonido y el cambio de tema (se vuelven a leer los
  * tokens). El redibujado por tema solo ocurre si hay una partitura cargada.
  */
-function crearApi(elemento: HTMLElement, { AlphaTabApi, fuenteNotacion }: MotorAlphaTab, avisos: { current: Avisos }, alDibujar: () => void): ApiViva {
-  const api = new AlphaTabApi(elemento, ajustesAlphaTab(elemento, fuenteNotacion))
+function crearApi(
+  elemento: HTMLElement,
+  { AlphaTabApi, fuenteNotacion }: MotorAlphaTab,
+  avisos: { current: Avisos },
+  alDibujar: () => void,
+  disposicion: Disposicion,
+): ApiViva {
+  const api = new AlphaTabApi(elemento, ajustesAlphaTab(elemento, fuenteNotacion, disposicion))
   let hayPartitura = false
   let dibujadaAlgunaVez = false
   // Antes de `load`: así el programa de las pistas se fuerza al cargar cada partitura.
@@ -50,6 +63,9 @@ function crearApi(elemento: HTMLElement, { AlphaTabApi, fuenteNotacion }: MotorA
   const quitarDibujo = api.postRenderFinished.on(() => {
     alDibujar()
     avisos.current.alDibujar?.()
+    const pista = api.score?.tracks[0]
+    const buscador = api.boundsLookup
+    if (pista && buscador && avisos.current.alMarcar) avisos.current.alMarcar(marcasDePista(pista, buscador))
     if (!dibujadaAlgunaVez) avisos.current.alCambiarSonido?.('inactivo')
     dibujadaAlgunaVez = true
   })
@@ -58,7 +74,7 @@ function crearApi(elemento: HTMLElement, { AlphaTabApi, fuenteNotacion }: MotorA
     if (!sonido.atenderError(error)) avisos.current.alFallar?.(error)
   })
   const dejarDeOirTema = alCambiarTema(() => {
-    api.settings.fillFromJson(ajustesAlphaTab(elemento, fuenteNotacion))
+    api.settings.fillFromJson(ajustesAlphaTab(elemento, fuenteNotacion, disposicion))
     api.updateSettings()
     if (hayPartitura) api.render()
   })
@@ -87,13 +103,15 @@ const comoError = (error: unknown): Error => (error instanceof Error ? error : n
  * El estado del sonido no se reinicia al cambiar de partitura en la misma instancia: cada obra monta su propia
  * `Partitura` (la ficha remonta con `key` por obra, src/app/App.tsx).
  */
-export function Partitura({ musicXml, cargarMotor = cargarAlphaTab, alFallar, alDibujar, sonido, alCambiarSonido, alListo }: PartituraProps) {
+export function Partitura({ musicXml, cargarMotor = cargarAlphaTab, alFallar, alDibujar, sonido, alCambiarSonido, alListo, disposicion = 'pagina', alMarcar }: PartituraProps) {
   const contenedor = useRef<HTMLDivElement>(null)
   // Los avisos y la carga del motor se leen en el momento de usarlos: cambiar su identidad no reinicia alphaTab.
-  const avisos = useRef<Avisos>({ alFallar, alDibujar, alCambiarSonido, alListo })
+  const avisos = useRef<Avisos>({ alFallar, alDibujar, alCambiarSonido, alListo, alMarcar })
   const motor = useRef(cargarMotor)
+  // La disposición se fija al crear la API: cambiarla después no redibuja.
+  const disposicionInicial = useRef(disposicion)
   useEffect(() => {
-    avisos.current = { alFallar, alDibujar, alCambiarSonido, alListo }
+    avisos.current = { alFallar, alDibujar, alCambiarSonido, alListo, alMarcar }
     motor.current = cargarMotor
   })
   const [dibujada, setDibujada] = useState(false)
@@ -109,7 +127,7 @@ export function Partitura({ musicXml, cargarMotor = cargarAlphaTab, alFallar, al
       .current()
       .then((cargado) => {
         if (cancelado) return
-        viva = crearApi(elemento, cargado, avisos, () => setDibujada(true))
+        viva = crearApi(elemento, cargado, avisos, () => setDibujada(true), disposicionInicial.current)
         setApi(viva)
       })
       .catch((error: unknown) => {

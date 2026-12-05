@@ -11,6 +11,8 @@ import { FOCO, unirClases } from '../../ui/clases.ts'
 import { etiquetaEstrellas } from '../../ui/estrellas.ts'
 import { Icono } from '../../ui/Icono.tsx'
 import { Selector } from '../../ui/Selector.tsx'
+import type { RelojJuego } from '../../juego/acompanamiento.ts'
+import { Acompanamiento } from './Acompanamiento.tsx'
 import { esObra, type DatosJuego } from './useEjercicio.ts'
 
 /** Piezas comunes a los dos modos de la vista de juego. */
@@ -167,3 +169,16 @@ export function Centrado({ children }: { children: ReactNode }) {
   )
 }
 
+
+/**
+ * Zona central de la vista de juego, común a práctica y actuación: la pista (`children`) y, si se toca una obra, el
+ * acompañamiento con su panel «Sonido» y la tira de partitura (solo el PC). Los ejercicios del temario no llevan nada de eso.
+ */
+export function ZonaJuego({ datos, leerReloj, children }: { datos: DatosJuego; leerReloj: () => RelojJuego; children: ReactNode }) {
+  if (!esObra(datos)) return <div className="relative flex min-h-0 flex-1">{children}</div>
+  return (
+    <Acompanamiento archivo={datos.archivo} leerReloj={leerReloj}>
+      {children}
+    </Acompanamiento>
+  )
+}

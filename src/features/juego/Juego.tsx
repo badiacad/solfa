@@ -15,8 +15,7 @@ import { EtiquetaSeccion, Tarjeta } from '../../ui/Bloques.tsx'
 import { Boton } from '../../ui/Boton.tsx'
 import { unirClases } from '../../ui/clases.ts'
 import { Icono } from '../../ui/Icono.tsx'
-import { Acompanamiento } from './Acompanamiento.tsx'
-import { BOTON_REDONDO, Cabecera, medidasDe, PantallaEmpezar, type ModoJuego } from './Comunes.tsx'
+import { BOTON_REDONDO, Cabecera, medidasDe, PantallaEmpezar, ZonaJuego, type ModoJuego } from './Comunes.tsx'
 import { Lienzo } from './Lienzo.tsx'
 import { PartidaActuacion } from './PartidaActuacion.tsx'
 import { Resultado } from './Resultado.tsx'
@@ -108,14 +107,12 @@ function PartidaPractica({ datos, tempoInicial, alCambiarModo, alTerminar }: Pro
         </button>
       </Cabecera>
 
-      <div className="relative flex min-h-0 flex-1">
+      <ZonaJuego datos={datos} leerReloj={leerReloj}>
         <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden px-4">
           <Lienzo lista={datos.lista} leer={leerPista} etiqueta={t('juego.pista')} />
           <Superpuesto vista={vista} alEmpezar={() => void empezar()} />
         </div>
-        {/* Solo las obras llevan acompañamiento; los ejercicios del temario, no. */}
-        {esObra(datos) && <Acompanamiento archivo={datos.archivo} leerReloj={leerReloj} />}
-      </div>
+      </ZonaJuego>
 
       <footer className="flex h-16 shrink-0 items-center gap-3.5 border-t border-borde px-5">
         <div role="group" aria-label={t('juego.tempo')} className="flex items-center gap-1">
