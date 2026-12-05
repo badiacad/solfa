@@ -8,7 +8,7 @@ import { EtiquetaSeccion, Tarjeta } from '../../ui/Bloques.tsx'
 import { Boton } from '../../ui/Boton.tsx'
 import { Icono } from '../../ui/Icono.tsx'
 import { CabeceraCierre } from './Comunes.tsx'
-import type { DatosEjercicio } from './useEjercicio.ts'
+import { esObra, type DatosJuego } from './useEjercicio.ts'
 import type { FinalPractica } from './usePractica.ts'
 
 const MS_POR_MINUTO = 60_000
@@ -85,7 +85,7 @@ function ErrorQueSeRepite({ error }: { error: ErrorRepetido }) {
 }
 
 interface PropsResumen {
-  datos: DatosEjercicio
+  datos: DatosJuego
   final: FinalPractica
   alPracticar: (tempoPorcentaje: number) => void
   alPasarActuacion: () => void
@@ -98,7 +98,7 @@ export function ResumenPractica({ datos, final, alPracticar, alPasarActuacion }:
   const sugerido = final.resumen.tempoSugeridoPorcentaje
   return (
     <section className="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-margen-movil pt-5 pb-7">
-      <CabeceraCierre etiqueta={t('resumen.titulo', { numero: datos.numero })} leccion={datos.leccion} />
+      <CabeceraCierre etiqueta={esObra(datos) ? datos.titulo : t('resumen.titulo', { numero: datos.numero })} datos={datos} />
       <h1 className="mt-5 mb-1.5 font-titulos text-titulo1 font-medium">{t('resumen.terminada')}</h1>
       <p className="m-0 text-cuerpo text-texto-suave">
         {minutos < 1 ? t('resumen.menosDeUnMinuto') : t('resumen.minutos', { count: minutos })} · {t('resumen.sinNota')}

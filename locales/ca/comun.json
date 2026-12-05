@@ -102,6 +102,36 @@
     "yaSabes": "Ja ho saps?",
     "pruebaNivel": "Prova de nivell"
   },
+  "repertorio": {
+    "subtitulo": "Guitarra · {{grado}} · obres per tocar quan vulguis",
+    "gradoMasAdelante": "Grau {{numero}} · arriba més endavant",
+    "desdeLeccion": "Des de la lliçó {{numero}}",
+    "vacio": "Encara no hi ha obres al repertori.",
+    "pie": "Totes són melodies de domini públic arranjades per a Solfa. A cada obra pots consultar-ne la llicència.",
+    "volver": "Tornar al repertori",
+    "licenciaYOrigen": "Llicència i origen",
+    "fuente": "Font",
+    "licencia": "Llicència",
+    "partitura": {
+      "titulo": "Partitura i tablatura",
+      "cargando": "Dibuixant la partitura…",
+      "error": "No s'ha pogut dibuixar la partitura. La resta de la fitxa continua disponible.",
+      "falta": "Aquesta obra no té la partitura guardada en aquest dispositiu.",
+      "practica": "Pràctica",
+      "actuacion": "Actuació"
+    },
+    "sonido": {
+      "titulo": "So",
+      "acompanamiento": "Acompanyament",
+      "porcentaje": "{{valor}} %",
+      "miParte": "Que soni la meva part",
+      "miParteAyuda": "Apaga-ho per tocar-la tu",
+      "escuchar": "Escoltar l'obra",
+      "pausar": "Pausa",
+      "preparando": "Preparant el so…",
+      "error": "No s'ha pogut preparar el so. La partitura continua disponible."
+    }
+  },
   "leccion": {
     "numero": "Lliçó {{numero}} de {{total}}",
     "volver": "Tornar al temari",
@@ -235,7 +265,8 @@
       "licenciaNombre": "GPL-3.0 o posterior",
       "codigo": "Codi font",
       "verCodigo": "Veure a GitHub",
-      "nota": "Solfa és programari lliure: pots usar-lo, estudiar-lo, compartir-lo i canviar-lo segons la GPL-3.0 o posterior. Inclou aubio (GPL-3.0) per detectar quan comença cada nota."
+      "nota": "Solfa és programari lliure: pots usar-lo, estudiar-lo, compartir-lo i canviar-lo segons la GPL-3.0 o posterior. Inclou aubio (GPL-3.0) per detectar quan comença cada nota.",
+      "creditos": "Les partitures es dibuixen i sonen amb alphaTab (MPL-2.0). El so de guitarra és FluidR3 de Frank Wen, en la versió mono de Michael Cowgill adaptada per S. Christian Collins (MIT)."
     },
     "calibrar": "Calibra",
     "cuenta": {
@@ -349,6 +380,7 @@
     "repetir": "Repeteix",
     "volverLeccion": "Torna a la lliçó",
     "volverPrueba": "Torna a la prova",
+    "volverObra": "Torna a l'obra",
     "noExiste": "Aquest exercici no existeix.",
     "girar": "Gira el mòbil: la vista de joc es fa servir en horitzontal.",
     "leyenda": "Llegenda",
@@ -362,6 +394,14 @@
     },
     "antesActuacion": "La pista no s'atura: toca cada nota quan arribi a la línia daurada. Es puntuen les notes i el ritme.",
     "sinCalibrar": "Sense calibrar: el ritme no puntua.",
+    "sinAcompanamiento": "No s'ha pogut preparar l'acompanyament. Pots tocar igualment, sense acompanyament.",
+    "auriculares": "Millor amb auriculars: si l'acompanyament sona per l'altaveu, el micròfon el pot sentir.",
+    "tira": {
+      "titulo": "Tira de partitura",
+      "etiqueta": "Partitura",
+      "figura": "Partitura i tablatura de la teva part; la nota que s'espera, ressaltada",
+      "error": "No s'ha pogut dibuixar la partitura. Pots tocar igualment."
+    },
     "tempoActuacion": "♩ = {{ppm}} · 100 %",
     "compasDe": "Compàs {{compas}} de {{total}}",
     "progreso": "Progrés per compassos"
@@ -401,6 +441,8 @@
     "objetivoConseguido": "Objectiu {{estrellas}} aconseguit en aquest exercici",
     "objetivoPendiente": "Objectiu {{estrellas}}: encara no el tens en aquest exercici",
     "leccionSuperada": "Lliçó superada",
+    "estrellasObra": "Les teves estrelles en aquesta obra: {{estrellas}}",
+    "sinEstrellas": "encara cap",
     "sinGuardar": "No s'ha pogut desar aquest intent.",
     "siguiente": "Següent: exercici {{numero}}"
   },

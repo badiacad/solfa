@@ -96,6 +96,8 @@ describe('Juego y la lección bloqueada', () => {
     expect(screen.queryByText(BLOQUEADA)).toBeNull()
     expect(salir.getAttribute('href')).toBe('#/prueba/gtr.g1.prueba')
     expect(screen.queryByRole('group', { name: 'Modo' })).toBeNull()
+    // Los ejercicios del temario no llevan acompañamiento (V4.8b2).
+    expect(screen.queryByRole('region', { name: 'Sonido' })).toBeNull()
   })
 
   it('con /prueba, un ejercicio que no es de la prueba sigue bloqueado', async () => {
@@ -108,5 +110,60 @@ describe('Juego y la lección bloqueada', () => {
     pintar(await baseConLeccionBloqueada(false), EJERCICIO_BLOQUEADO, true)
 
     expect(await screen.findByText(BLOQUEADA)).toBeTruthy()
+  })
+})
+
+const ID_OBRA = 'obra.oda-a-la-alegria.gtr'
+
+/** Una obra con su lista de notas y 2 estrellas, en una base sin lecciones. */
+async function baseConObra(conLista = true): Promise<BaseSolfa> {
+  contador += 1
+  const base = crearBase(`solfa-juego-${contador}`)
+  abiertas.push(base)
+  if (conLista) {
+    await base.listasNotas.put({
+      id: ID_OBRA,
+      tempo: [{ pulso: 0, ppm: 90 }],
+      compas: [{ pulso: 0, numerador: 4, denominador: 4 }],
+      notas: [{ i: 0, midi: 64, inicio: 0, duracion: 1, compas: 1, cuerda: 1, traste: 0 }],
+    })
+  }
+  await base.elementos.put({ id: ID_OBRA, paquete: 'gtr.g1', instrumento: 'gtr', grado: 1, tipo: 'obra', listaNotas: ID_OBRA })
+  await base.progresoElementos.put({ elemento: ID_OBRA, instrumento: 'gtr', mejorPuntuacion: 80, mejoresEstrellas: 2, superado: true, cambiadoEn: '2026-12-04T10:00:00Z' })
+  return base
+}
+
+describe('Juego con una obra', () => {
+  it('se toca sin bloqueo: título de la obra, sus estrellas, selector de modo y salida a su ficha', async () => {
+    pintar(await baseConObra(), ID_OBRA, false)
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Oda a la alegría' })).toBeTruthy()
+    expect(screen.getByRole('img', { name: '2 estrellas de 3' })).toBeTruthy()
+    expect(screen.queryByText(BLOQUEADA)).toBeNull()
+    expect(screen.getByRole('radio', { name: 'Actuación' })).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Salir del ejercicio' }).getAttribute('href')).toBe(`#/obra/${ID_OBRA}`)
+    // Lleva el panel «Sonido» del acompañamiento; sin su MusicXML guardado, avisa y se toca en silencio (V4.8b2).
+    expect(screen.getByRole('region', { name: 'Sonido' })).toBeTruthy()
+    expect(await screen.findByText('No se ha podido preparar el acompañamiento. Puedes tocar igual, sin él.')).toBeTruthy()
+  })
+
+  it('una obra cuyo elemento es un ejercicio, o de otro instrumento, dice que no existe', async () => {
+    const base = await baseConObra()
+    await base.elementos.put({ id: ID_OBRA, paquete: 'gtr.g1', instrumento: 'gtr', grado: 1, tipo: 'ejercicio', listaNotas: ID_OBRA })
+    pintar(base, ID_OBRA, false)
+    expect(await screen.findByText('Este ejercicio no existe.')).toBeTruthy()
+    cleanup()
+
+    const otra = await baseConObra()
+    const idBajo = 'obra.oda-a-la-alegria.baj'
+    await otra.elementos.put({ id: idBajo, paquete: 'baj.g1', instrumento: 'baj', grado: 1, tipo: 'obra', listaNotas: ID_OBRA })
+    pintar(otra, idBajo, false)
+    expect(await screen.findByText('Este ejercicio no existe.')).toBeTruthy()
+  })
+
+  it('una obra desconocida o sin lista de notas dice que no existe', async () => {
+    pintar(await baseConObra(false), ID_OBRA, false)
+
+    expect(await screen.findByText('Este ejercicio no existe.')).toBeTruthy()
   })
 })

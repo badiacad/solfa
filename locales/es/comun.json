@@ -102,6 +102,36 @@
     "yaSabes": "¿Ya sabes?",
     "pruebaNivel": "Prueba de nivel"
   },
+  "repertorio": {
+    "subtitulo": "Guitarra · {{grado}} · obras para tocar cuando quieras",
+    "gradoMasAdelante": "Grado {{numero}} · llega más adelante",
+    "desdeLeccion": "Desde la lección {{numero}}",
+    "vacio": "Aún no hay obras en el repertorio.",
+    "pie": "Todas son melodías de dominio público arregladas para Solfa. En cada obra puedes consultar su licencia.",
+    "volver": "Volver a Repertorio",
+    "licenciaYOrigen": "Licencia y origen",
+    "fuente": "Fuente",
+    "licencia": "Licencia",
+    "partitura": {
+      "titulo": "Partitura y tablatura",
+      "cargando": "Dibujando la partitura…",
+      "error": "No se ha podido dibujar la partitura. El resto de la ficha sigue disponible.",
+      "falta": "Esta obra no tiene su partitura guardada en este dispositivo.",
+      "practica": "Práctica",
+      "actuacion": "Actuación"
+    },
+    "sonido": {
+      "titulo": "Sonido",
+      "acompanamiento": "Acompañamiento",
+      "porcentaje": "{{valor}} %",
+      "miParte": "Que suene mi parte",
+      "miParteAyuda": "Apágalo para tocarla tú",
+      "escuchar": "Escuchar la obra",
+      "pausar": "Pausar",
+      "preparando": "Preparando el sonido…",
+      "error": "No se ha podido preparar el sonido. La partitura sigue disponible."
+    }
+  },
   "leccion": {
     "numero": "Lección {{numero}} de {{total}}",
     "volver": "Volver al temario",
@@ -235,7 +265,8 @@
       "licenciaNombre": "GPL-3.0 o posterior",
       "codigo": "Código fuente",
       "verCodigo": "Ver en GitHub",
-      "nota": "Solfa es software libre: puedes usarlo, estudiarlo, compartirlo y cambiarlo según la GPL-3.0 o posterior. Incluye aubio (GPL-3.0) para detectar cuándo empieza cada nota."
+      "nota": "Solfa es software libre: puedes usarlo, estudiarlo, compartirlo y cambiarlo según la GPL-3.0 o posterior. Incluye aubio (GPL-3.0) para detectar cuándo empieza cada nota.",
+      "creditos": "Las partituras se dibujan y suenan con alphaTab (MPL-2.0). El sonido de guitarra es FluidR3 de Frank Wen, en la versión mono de Michael Cowgill adaptada por S. Christian Collins (MIT)."
     },
     "calibrar": "Calibrar",
     "cuenta": {
@@ -349,6 +380,7 @@
     "repetir": "Repetir",
     "volverLeccion": "Volver a la lección",
     "volverPrueba": "Volver a la prueba",
+    "volverObra": "Volver a la obra",
     "noExiste": "Este ejercicio no existe.",
     "girar": "Gira el móvil: la vista de juego se usa en horizontal.",
     "leyenda": "Leyenda",
@@ -362,6 +394,14 @@
     },
     "antesActuacion": "La pista no se para: toca cada nota cuando llegue a la línea dorada. Se puntúan las notas y el ritmo.",
     "sinCalibrar": "Sin calibrar: el ritmo no puntúa.",
+    "sinAcompanamiento": "No se ha podido preparar el acompañamiento. Puedes tocar igual, sin él.",
+    "auriculares": "Mejor con auriculares: si el acompañamiento suena por el altavoz, el micrófono puede oírlo.",
+    "tira": {
+      "titulo": "Tira de partitura",
+      "etiqueta": "Partitura",
+      "figura": "Partitura y tablatura de tu parte; la nota que se espera, resaltada",
+      "error": "No se ha podido dibujar la partitura. Puedes tocar igual."
+    },
     "tempoActuacion": "♩ = {{ppm}} · 100 %",
     "compasDe": "Compás {{compas}} de {{total}}",
     "progreso": "Progreso por compases"
@@ -401,6 +441,8 @@
     "objetivoConseguido": "Objetivo {{estrellas}} conseguido en este ejercicio",
     "objetivoPendiente": "Objetivo {{estrellas}}: aún no lo tienes en este ejercicio",
     "leccionSuperada": "Lección superada",
+    "estrellasObra": "Tus estrellas en esta obra: {{estrellas}}",
+    "sinEstrellas": "aún ninguna",
     "sinGuardar": "No se ha podido guardar este intento.",
     "siguiente": "Siguiente: ejercicio {{numero}}"
   },

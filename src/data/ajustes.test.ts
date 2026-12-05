@@ -26,7 +26,32 @@ describe('ajustes', () => {
       itinerario: undefined,
       objetivoDiario: 15,
       tema: 'auto',
+      volumenAcompanamiento: 70,
+      sueneMiParte: false,
     })
+  })
+
+  it('guarda el volumen del acompañamiento (0 a 100, de 10 en 10) y «que suene mi parte»', async () => {
+    const base = baseDePrueba()
+
+    await guardarAjustes(base, { volumenAcompanamiento: 0, sueneMiParte: true })
+    expect(await leerAjustes(base)).toMatchObject({ volumenAcompanamiento: 0, sueneMiParte: true })
+    await guardarAjustes(base, { volumenAcompanamiento: 100, sueneMiParte: false })
+    expect(await leerAjustes(base)).toMatchObject({ volumenAcompanamiento: 100, sueneMiParte: false })
+  })
+
+  it.each([
+    ['volumenAcompanamiento', 75],
+    ['volumenAcompanamiento', 110],
+    ['volumenAcompanamiento', '70'],
+    ['sueneMiParte', 'true'],
+    ['sueneMiParte', 1],
+  ])('el sonido no acepta %s = %j', async (clave, valor) => {
+    const base = baseDePrueba()
+    await base.ajustes.put({ clave, valor, cambiadoEn: '2026-11-26T10:00:00.000Z' })
+
+    expect(await leerAjustes(base)).toMatchObject({ volumenAcompanamiento: 70, sueneMiParte: false })
+    await expect(guardarAjustes(base, { [clave]: valor } as never)).rejects.toThrow(RangeError)
   })
 
   it('guarda y lee los ajustes con su fecha de cambio', async () => {

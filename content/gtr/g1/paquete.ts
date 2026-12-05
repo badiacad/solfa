@@ -5,11 +5,24 @@
  * Notación: [cuerda, traste, duración en pulsos]. Cuerda 1 = Mi agudo. 1 pulso = negra; 2 = blanca; 3 = blanca con puntillo; 4 = redonda.
  */
 import type { EjercicioFuente, NotaFuente } from '../../../src/contenido/generar.ts'
+import type { ObraPaquete } from '../../../src/contenido/obras.ts'
 import type { Leccion, PruebaNivel } from '../../../src/data/esquema.ts'
+import ahVousNotas from './obras/ah-vous-dirai-je-maman.notas.json?raw'
+import ahVousXml from './obras/ah-vous-dirai-je-maman.musicxml?raw'
+import amazingNotas from './obras/amazing-grace.notas.json?raw'
+import amazingXml from './obras/amazing-grace.musicxml?raw'
+import auClairNotas from './obras/au-clair-de-la-lune.notas.json?raw'
+import auClairXml from './obras/au-clair-de-la-lune.musicxml?raw'
+import frereNotas from './obras/frere-jacques.notas.json?raw'
+import frereXml from './obras/frere-jacques.musicxml?raw'
+import joyNotas from './obras/joy-to-the-world.notas.json?raw'
+import joyXml from './obras/joy-to-the-world.musicxml?raw'
+import odaNotas from './obras/oda-a-la-alegria.notas.json?raw'
+import odaXml from './obras/oda-a-la-alegria.musicxml?raw'
 
 export const PAQUETE = 'gtr.g1'
 /** Versión del contenido del paquete (M2); se guarda en la tabla `paquetes` al cargarlo. */
-export const VERSION_CONTENIDO = '2026-12-03.4'
+export const VERSION_CONTENIDO = '2026-12-04.1'
 /** Objetivo por defecto de cada lección (R-PROG-2). */
 const OBJETIVO_ESTRELLAS = 2
 
@@ -351,3 +364,61 @@ export const PRUEBA: PruebaNivel = {
   elementos: ['gtr.g1.e09', 'gtr.g1.e21', 'gtr.g1.e24', 'gtr.g1.e36'],
   objetivoEstrellas: OBJETIVO_ESTRELLAS,
 }
+
+const LICENCIA_ARREGLOS = 'GPL-3.0-or-later'
+
+/**
+ * Obras del grado (V4.4): libres en Repertorio, con la lección a partir de la cual se pueden tocar (V4-D4); no son ejercicios
+ * de ninguna lección. Cada una: `content/gtr/g1/obras/<nombre>.musicxml` y su `.notas.json`, importados como texto con `?raw`,
+ * más sus textos `{ "<nombre>": { "titulo", "autor" } }` en `obras.<idioma>.json`. Las obras 1 a 3 llegaron en V4.5a y la 4 a 6 en V4.5b.
+ */
+export const OBRAS: readonly ObraPaquete[] = [
+  {
+    nombre: 'au-clair-de-la-lune',
+    leccionSugerida: 'gtr.g1.l05',
+    fuente: 'Melodía de dominio público: canción tradicional francesa (siglo XVIII). Arreglo de Solfa.',
+    licencia: LICENCIA_ARREGLOS,
+    musicxml: auClairXml,
+    notasJson: auClairNotas,
+  },
+  {
+    nombre: 'oda-a-la-alegria',
+    leccionSugerida: 'gtr.g1.l04',
+    fuente: 'Melodía de dominio público: Ludwig van Beethoven, Novena sinfonía (1824). Arreglo de Solfa.',
+    licencia: LICENCIA_ARREGLOS,
+    musicxml: odaXml,
+    notasJson: odaNotas,
+  },
+  {
+    nombre: 'ah-vous-dirai-je-maman',
+    leccionSugerida: 'gtr.g1.l06',
+    fuente: 'Melodía de dominio público: canción tradicional francesa (1761). Arreglo de Solfa.',
+    licencia: LICENCIA_ARREGLOS,
+    musicxml: ahVousXml,
+    notasJson: ahVousNotas,
+  },
+  {
+    nombre: 'amazing-grace',
+    leccionSugerida: 'gtr.g1.l08',
+    fuente: 'Melodía de dominio público: melodía «New Britain», tradicional de Estados Unidos (1829). Arreglo de Solfa.',
+    licencia: LICENCIA_ARREGLOS,
+    musicxml: amazingXml,
+    notasJson: amazingNotas,
+  },
+  {
+    nombre: 'frere-jacques',
+    leccionSugerida: 'gtr.g1.l09',
+    fuente: 'Melodía de dominio público: canción tradicional francesa. Arreglo de Solfa.',
+    licencia: LICENCIA_ARREGLOS,
+    musicxml: frereXml,
+    notasJson: frereNotas,
+  },
+  {
+    nombre: 'joy-to-the-world',
+    leccionSugerida: 'gtr.g1.l12',
+    fuente: 'Melodía de dominio público: melodía «Antioch», atribuida a Lowell Mason (1839). Arreglo de Solfa.',
+    licencia: LICENCIA_ARREGLOS,
+    musicxml: joyXml,
+    notasJson: joyNotas,
+  },
+]

@@ -25,9 +25,9 @@
 | # | Slice | Rama | Depende de | Estado |
 |---|---|---|---|---|
 | V1 | Guitarra, notas sueltas | `feat/V1-guitarra-notas` | — | hecho (PR badiacad/solfa#7, fusionada el 2026-12-03) |
-| V2 | Grado 1 de guitarra completo | `feat/V2-grado1-guitarra` | V1 | en curso |
-| V3 | Progreso en la nube | `feat/V3-nube` | V1 | pendiente |
-| V4 | Partitura, tablatura y repertorio | `feat/V4-partitura-repertorio` | V2 | pendiente |
+| V2 | Grado 1 de guitarra completo | `feat/V2-grado1-guitarra` | V1 | hecho (PR badiacad/solfa#8, fusionada el 2026-12-03) |
+| V3 | Progreso en la nube | `feat/V3-progreso-nube` | V1 | hecho (PR badiacad/solfa#9, fusionada el 2026-12-04) |
+| V4 | Partitura, tablatura y repertorio | `feat/V4-partitura-repertorio` | V2 | en curso |
 | V5 | Herramientas y estadísticas | `feat/V5-herramientas` | V2 | pendiente |
 | P1 *(rev. 1, rev. 2)* | Piano por micrófono | `feat/P1-piano` (desde `main`) | V1 (va tras V5, R9) | pendiente |
 
@@ -206,6 +206,34 @@ Rama de todos: `feat/V2-grado1-guitarra`, un commit por troceo. Temario propuest
 | V3.11 | Importar en Ajustes · «Tus datos»: validar, fusionar con M6 sin borrar y añadir los intentos por id | V3.3, V3.4, V3.10 | hecho | Unitarios (exportar, borrar e importar recupera todo; archivo inválido o enorme se rechaza) y e2e |
 | V3.12 | **Tuyo, en la consola de Firebase:** crear la base de Firestore (plan gratuito, Europa) y publicar las reglas con tu `uid` (te guío paso a paso) | V3.1 | hecho | Desde la vista previa, tu cuenta sincroniza; otra cuenta recibe rechazo |
 | V3.13 | Prueba del slice en el móvil y el PC (§2, V3) | Todos | hecho | Lección superada sin conexión en el móvil aparece en el PC; exportar, borrar e importar recupera todo |
+
+### Troceado de V4
+
+**APROBADO el 2026-12-04.** Rama de todos: `feat/V4-partitura-repertorio`, un commit por troceo. Decisiones: arreglos propios de melodías de dominio público (V4-D1), 6 obras en V4 (V4-D2), acompañamiento de segunda guitarra (V4-D3), obras libres en Repertorio con lección sugerida (V4-D4). `security-auditor` con `opus` en V4.2 (dependencia nueva, CSP y archivos) y V4.4 (carga de archivos en el catálogo).
+
+**Decisiones técnicas (Claude, vetables):**
+- **V4-D5:** `@coderline/alphatab` **1.9.0** (última estable, MPL-2.0), cargado de forma diferida: solo al abrir una partitura o una obra. El soundfont, las fuentes de notación y los workers de alphaTab se guardan en la PWA para usarlos sin conexión; antes de instalarlo se comprueban la licencia del soundfont y el peso.
+- **V4-D6:** la lista de notas de cada obra se genera **al preparar el paquete** con un script (`npm run contenido`) que lee el MusicXML con el importador de alphaTab y escribe un JSON junto a él; un test comprueba que el JSON coincide con lo que sale del MusicXML (nunca se edita a mano, M3). Así la app no carga alphaTab al arrancar.
+- **V4-D7:** cada obra lleva dos pistas en el mismo MusicXML: la tuya (melodía, la que se evalúa) y la segunda guitarra (acompañamiento). La lección sugerida y el registro de licencia (fuente y licencia, que ya existen en `Elemento`) van en el paquete; los títulos y la nota de licencia, en `textos.<idioma>.json`.
+- **V4-D8:** la vista de juego sigue siendo el reloj; el acompañamiento de alphaTab se arranca, se para y se ajusta al tempo desde ese reloj (tech-stack §3). En práctica, cuando la pista espera tu nota, el acompañamiento se pausa.
+
+**En paralelo** (cuando se cumplen sus dependencias): V4.1 (maquetas) y V4.2 (alphaTab) no se tocan entre sí; V4.5a y V4.5b (contenido) pueden ir mientras se hacen V4.6 y V4.7.
+
+| ID | Tarea | Depende de | Estado | Verificación |
+|---|---|---|---|---|
+| V4.1 | Maquetas de P10 (Repertorio), P9 (partitura y tablatura, con volumen y silencio de tu parte) y la tira de partitura de la vista de juego del PC, en claro y oscuro, con el sistema de diseño (D11) | — | hecho | Aprobadas por ti el 2026-12-04 (lienzo «Solfa · V4 Repertorio y partitura», copia en `design/mockups/v4-repertorio/`) |
+| V4.2 | Instalar alphaTab 1.9.0 (licencias y peso comprobados) y un envoltorio mínimo en `src/notation/` que dibuja un MusicXML de prueba con los colores del sistema de diseño, cargado de forma diferida; PWA y CSP para sus workers, fuentes y soundfont | V2 | hecho | 1532 unitarios y 143 e2e (partitura en claro, oscuro y sin conexión); build: chunk principal sin alphaTab, precaché 47 entradas (4104 KiB, +1,6 MB de alphaTab y Bravura) |
+| V4.3 | Script `npm run contenido`: MusicXML → lista de notas esperadas (domain-model §3) con el importador de alphaTab, solo de tu pista; test de coherencia | V4.2 | hecho | 1584 unitarios (conversor estricto, V4-D10) y test del script; tres rondas de revisión (traste deducido sin avisar, saltos y repeticiones, ligaduras) |
+| V4.4 | Obras en el paquete: `Elemento` de tipo `obra` con archivo original, lista de notas, lección sugerida, fuente y licencia; carga en el catálogo (`cargarCatalogo`) | V4.3 | hecho | 1611 unitarios (carga, versión efectiva con la huella de las obras, paquete real validado en CI) y 143 e2e |
+| V4.5a | Contenido: 3 arreglos (melodía y segunda guitarra) en MusicXML, con títulos y licencia en es, ca y en | V4.3 | hecho | Aprobadas por ti el 2026-12-04; 1623 unitarios (posiciones y duraciones enseñadas), 143 e2e (WebKit incluido) |
+| V4.5b | Contenido: las otras 3 obras | V4.3 | hecho | Aprobadas por ti el 2026-12-04; 1629 unitarios, 143 e2e (con la carpeta temporal en E:), `npm run contenido`: 6 obras sin errores |
+| V4.6 | Repertorio (P10): lista de obras con autor, lección sugerida, estrellas y su registro de licencia | V4.1, V4.4 | hecho | 1659 unitarios y 149 e2e (Repertorio con las 6 obras, ficha con licencia, ids no válidos) |
+| V4.7 | Vista de partitura y tablatura (P9) de una obra, en claro y oscuro, con volumen del acompañamiento y silencio de tu parte | V4.1, V4.2, V4.4 | hecho | 1668 unitarios y 155 e2e (partitura en claro y oscuro, fallo de lectura y de alphaTab sin tumbar la ficha) |
+| V4.8a | Tocar una obra en la vista de juego, en práctica y en actuación, con la evaluación de siempre | V4.4 | hecho | 1681 unitarios y 157 e2e (tocar una obra en práctica y actuación con micrófono simulado) |
+| V4.8b1 | Sonido de guitarra FluidR3 (solo la guitarra, V4-D14) y «Escuchar la obra» en la ficha, con volumen y «Que suene mi parte» | V4.7 | hecho | 1737 unitarios y 160 e2e; guitarra de 148.878 bytes fuera de la precaché (caché `solfa-sonido` tras el primer uso) |
+| V4.8b2 | Acompañamiento sincronizado con la vista de juego (V4-D8): avanza en actuación y espera tu nota en práctica | V4.8a, V4.8b1 | hecho | Tests del controlador y e2e |
+| V4.9 | Tira de partitura sincronizada debajo de la vista de juego en el PC | V4.1, V4.8b2 | hecho | 1777 unitarios y 168 e2e (tira en actuación y práctica, sin tira en ejercicios ni en el móvil); desplazamiento comprobado en Chromium con Amazing Grace |
+| V4.10 | Prueba del slice en el móvil y el PC (§2, V4) | Todos | pendiente | Abrir una obra, ver partitura y tablatura, tocarla con acompañamiento en práctica y actuación, consultar su licencia; sin conexión |
 
 ## 4. Fases posteriores al MVP
 

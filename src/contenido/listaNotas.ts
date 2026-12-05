@@ -1,15 +1,15 @@
 import { enteroEnRango } from '../comun/numeros.ts'
 import type { CambioCompas, CambioTempo, Instrumento, ListaNotas, NotaEsperada } from '../data/esquema.ts'
+import { AFINACION_ESTANDAR } from './afinacion.ts'
 
 /** Límites de la lista de notas (docs/domain-model.md §3). */
 export const MIDI_MINIMO = 0
 export const MIDI_MAXIMO = 127
 
 /**
- * Cuerdas por instrumento de cuerda (la 1 es la más aguda) y traste máximo. Son los del instrumento estándar
- * (guitarra de 6, bajo de 4, 24 trastes), no reglas de evaluación; un bajo de 5 cuerdas llegaría con su slice.
+ * Traste máximo del instrumento estándar (24), no una regla de evaluación. Las cuerdas (la 1 es la más aguda)
+ * salen de `AFINACION_ESTANDAR`: guitarra de 6, bajo de 4; un bajo de 5 cuerdas llegaría con su slice.
  */
-export const CUERDAS: Readonly<Partial<Record<Instrumento, number>>> = Object.freeze({ gtr: 6, baj: 4 })
 export const TRASTE_MAXIMO = 24
 
 function esEntero(valor: unknown): valor is number {
@@ -21,7 +21,7 @@ function esNumeroFinito(valor: unknown): valor is number {
 }
 
 function cuerdasDe(instrumento: Instrumento): number | undefined {
-  return Object.hasOwn(CUERDAS, instrumento) ? CUERDAS[instrumento] : undefined
+  return Object.hasOwn(AFINACION_ESTANDAR, instrumento) ? AFINACION_ESTANDAR[instrumento]?.length : undefined
 }
 
 function revisarCamposBase(nota: NotaEsperada, posicion: number): string[] {

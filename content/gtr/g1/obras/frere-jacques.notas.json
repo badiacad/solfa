@@ -1,0 +1,306 @@
+{
+  "id": "obra.frere-jacques.gtr",
+  "tempo": [
+    {
+      "pulso": 0,
+      "ppm": 90
+    }
+  ],
+  "compas": [
+    {
+      "pulso": 0,
+      "numerador": 4,
+      "denominador": 4
+    }
+  ],
+  "notas": [
+    {
+      "i": 0,
+      "inicio": 0,
+      "duracion": 1,
+      "compas": 1,
+      "midi": 55,
+      "cuerda": 3,
+      "traste": 0
+    },
+    {
+      "i": 1,
+      "inicio": 1,
+      "duracion": 1,
+      "compas": 1,
+      "midi": 57,
+      "cuerda": 3,
+      "traste": 2
+    },
+    {
+      "i": 2,
+      "inicio": 2,
+      "duracion": 1,
+      "compas": 1,
+      "midi": 59,
+      "cuerda": 2,
+      "traste": 0
+    },
+    {
+      "i": 3,
+      "inicio": 3,
+      "duracion": 1,
+      "compas": 1,
+      "midi": 55,
+      "cuerda": 3,
+      "traste": 0
+    },
+    {
+      "i": 4,
+      "inicio": 4,
+      "duracion": 1,
+      "compas": 2,
+      "midi": 55,
+      "cuerda": 3,
+      "traste": 0
+    },
+    {
+      "i": 5,
+      "inicio": 5,
+      "duracion": 1,
+      "compas": 2,
+      "midi": 57,
+      "cuerda": 3,
+      "traste": 2
+    },
+    {
+      "i": 6,
+      "inicio": 6,
+      "duracion": 1,
+      "compas": 2,
+      "midi": 59,
+      "cuerda": 2,
+      "traste": 0
+    },
+    {
+      "i": 7,
+      "inicio": 7,
+      "duracion": 1,
+      "compas": 2,
+      "midi": 55,
+      "cuerda": 3,
+      "traste": 0
+    },
+    {
+      "i": 8,
+      "inicio": 8,
+      "duracion": 1,
+      "compas": 3,
+      "midi": 59,
+      "cuerda": 2,
+      "traste": 0
+    },
+    {
+      "i": 9,
+      "inicio": 9,
+      "duracion": 1,
+      "compas": 3,
+      "midi": 60,
+      "cuerda": 2,
+      "traste": 1
+    },
+    {
+      "i": 10,
+      "inicio": 10,
+      "duracion": 2,
+      "compas": 3,
+      "midi": 62,
+      "cuerda": 2,
+      "traste": 3
+    },
+    {
+      "i": 11,
+      "inicio": 12,
+      "duracion": 1,
+      "compas": 4,
+      "midi": 59,
+      "cuerda": 2,
+      "traste": 0
+    },
+    {
+      "i": 12,
+      "inicio": 13,
+      "duracion": 1,
+      "compas": 4,
+      "midi": 60,
+      "cuerda": 2,
+      "traste": 1
+    },
+    {
+      "i": 13,
+      "inicio": 14,
+      "duracion": 2,
+      "compas": 4,
+      "midi": 62,
+      "cuerda": 2,
+      "traste": 3
+    },
+    {
+      "i": 14,
+      "inicio": 16,
+      "duracion": 1,
+      "compas": 5,
+      "midi": 62,
+      "cuerda": 2,
+      "traste": 3
+    },
+    {
+      "i": 15,
+      "inicio": 17,
+      "duracion": 1,
+      "compas": 5,
+      "midi": 64,
+      "cuerda": 1,
+      "traste": 0
+    },
+    {
+      "i": 16,
+      "inicio": 18,
+      "duracion": 1,
+      "compas": 5,
+      "midi": 62,
+      "cuerda": 2,
+      "traste": 3
+    },
+    {
+      "i": 17,
+      "inicio": 19,
+      "duracion": 1,
+      "compas": 5,
+      "midi": 60,
+      "cuerda": 2,
+      "traste": 1
+    },
+    {
+      "i": 18,
+      "inicio": 20,
+      "duracion": 2,
+      "compas": 6,
+      "midi": 59,
+      "cuerda": 2,
+      "traste": 0
+    },
+    {
+      "i": 19,
+      "inicio": 22,
+      "duracion": 2,
+      "compas": 6,
+      "midi": 55,
+      "cuerda": 3,
+      "traste": 0
+    },
+    {
+      "i": 20,
+      "inicio": 24,
+      "duracion": 1,
+      "compas": 7,
+      "midi": 62,
+      "cuerda": 2,
+      "traste": 3
+    },
+    {
+      "i": 21,
+      "inicio": 25,
+      "duracion": 1,
+      "compas": 7,
+      "midi": 64,
+      "cuerda": 1,
+      "traste": 0
+    },
+    {
+      "i": 22,
+      "inicio": 26,
+      "duracion": 1,
+      "compas": 7,
+      "midi": 62,
+      "cuerda": 2,
+      "traste": 3
+    },
+    {
+      "i": 23,
+      "inicio": 27,
+      "duracion": 1,
+      "compas": 7,
+      "midi": 60,
+      "cuerda": 2,
+      "traste": 1
+    },
+    {
+      "i": 24,
+      "inicio": 28,
+      "duracion": 2,
+      "compas": 8,
+      "midi": 59,
+      "cuerda": 2,
+      "traste": 0
+    },
+    {
+      "i": 25,
+      "inicio": 30,
+      "duracion": 2,
+      "compas": 8,
+      "midi": 55,
+      "cuerda": 3,
+      "traste": 0
+    },
+    {
+      "i": 26,
+      "inicio": 32,
+      "duracion": 1,
+      "compas": 9,
+      "midi": 55,
+      "cuerda": 3,
+      "traste": 0
+    },
+    {
+      "i": 27,
+      "inicio": 33,
+      "duracion": 1,
+      "compas": 9,
+      "midi": 50,
+      "cuerda": 4,
+      "traste": 0
+    },
+    {
+      "i": 28,
+      "inicio": 34,
+      "duracion": 2,
+      "compas": 9,
+      "midi": 55,
+      "cuerda": 3,
+      "traste": 0
+    },
+    {
+      "i": 29,
+      "inicio": 36,
+      "duracion": 1,
+      "compas": 10,
+      "midi": 55,
+      "cuerda": 3,
+      "traste": 0
+    },
+    {
+      "i": 30,
+      "inicio": 37,
+      "duracion": 1,
+      "compas": 10,
+      "midi": 50,
+      "cuerda": 4,
+      "traste": 0
+    },
+    {
+      "i": 31,
+      "inicio": 38,
+      "duracion": 2,
+      "compas": 10,
+      "midi": 55,
+      "cuerda": 3,
+      "traste": 0
+    }
+  ]
+}

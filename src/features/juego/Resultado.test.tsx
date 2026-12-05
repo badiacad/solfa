@@ -9,7 +9,7 @@ import { iniciarIdiomas } from '../../i18n/idiomas.ts'
 import type { CategoriaResultado } from '../../juego/categoria.ts'
 import { Resultado } from './Resultado.tsx'
 import type { FinalActuacion } from './useActuacion.ts'
-import type { DatosEjercicio } from './useEjercicio.ts'
+import type { DatosEjercicio, DatosObra } from './useEjercicio.ts'
 
 let idiomas: i18n
 
@@ -20,6 +20,7 @@ beforeAll(async () => {
 afterEach(cleanup)
 
 const DATOS: DatosEjercicio = {
+  tipo: 'ejercicio',
   id: 'gtr.g1.e01',
   leccion: 'gtr.g1.l01',
   numeroLeccion: 1,
@@ -38,7 +39,7 @@ function puntuacion(cambios: Partial<Puntuacion> = {}): Puntuacion {
 }
 
 function guardado(cambios: Partial<IntentoGuardado> = {}): IntentoGuardado {
-  return { id: 'i1', objetivo: 2, estrellasAntes: 0, objetivoConseguido: true, leccionesSuperadas: [], ...cambios }
+  return { id: 'i1', objetivo: 2, estrellasAntes: 0, mejoresEstrellas: 0, objetivoConseguido: true, leccionesSuperadas: [], ...cambios }
 }
 
 /** `a` está antes que `b` en la página. */
@@ -53,7 +54,7 @@ function textoDeEstado(): string {
     .join(' ')
 }
 
-function pintar(final: FinalActuacion, alRepetir = vi.fn(), datos: DatosEjercicio = DATOS) {
+function pintar(final: FinalActuacion, alRepetir = vi.fn(), datos: DatosEjercicio | DatosObra = DATOS) {
   render(
     <I18nextProvider i18n={idiomas}>
       <Resultado datos={datos} final={final} alRepetir={alRepetir} />
@@ -131,5 +132,42 @@ describe('Resultado (P8)', () => {
 
     const lineas = [...screen.getByRole('list').querySelectorAll('li')].map((li) => li.textContent)
     expect(lineas).toEqual(['✓5 a tiempo', '✕1 nota equivocada'])
+  })
+
+  describe('de una obra', () => {
+    const OBRA: DatosObra = { tipo: 'obra', id: 'obra.oda-a-la-alegria.gtr', titulo: 'Oda a la alegría', grado: 1, estrellas: 1, lista: DATOS.lista }
+
+    it('vuelve a la obra, sin siguiente ejercicio, sin lección superada y con las mejores estrellas', () => {
+      pintar({ puntuacion: puntuacion({ estrellas: 2 }), cuentas: SIN_CUENTAS, guardado: guardado({ mejoresEstrellas: 2 }) }, vi.fn(), OBRA)
+
+      expect(screen.queryByRole('link', { name: /siguiente/i })).toBeNull()
+      expect(screen.queryByRole('link', { name: /volver a la lección/i })).toBeNull()
+      const volver = screen.getAllByRole('link', { name: 'Volver a la obra' })
+      expect(volver.length).toBeGreaterThan(1)
+      for (const enlace of volver) expect(enlace.getAttribute('href')).toBe('#/obra/obra.oda-a-la-alegria.gtr')
+      expect(textoDeEstado()).toContain('Tus estrellas en esta obra: ★★')
+      expect(textoDeEstado()).not.toMatch(/objetivo|lección superada/i)
+    })
+
+    it('no baja las estrellas de la obra si este intento saca menos', () => {
+      pintar({ puntuacion: puntuacion({ estrellas: 0 }), cuentas: SIN_CUENTAS, guardado: guardado({ estrellasAntes: 3, mejoresEstrellas: 3 }) }, vi.fn(), { ...OBRA, estrellas: 3 })
+
+      expect(textoDeEstado()).toContain('★★★')
+    })
+
+    it('si no se pudo guardar, enseña las estrellas que tenía y no las de este intento', () => {
+      pintar({ puntuacion: puntuacion({ estrellas: 3 }), cuentas: SIN_CUENTAS, guardado: null }, vi.fn(), OBRA)
+
+      expect(textoDeEstado()).toContain('Tus estrellas en esta obra: ★')
+      expect(textoDeEstado()).not.toContain('★★')
+    })
+
+    it('repetir sigue disponible y, si no se pudo guardar, avisa', () => {
+      const alRepetir = pintar({ puntuacion: puntuacion(), cuentas: SIN_CUENTAS, guardado: null }, vi.fn(), OBRA)
+
+      fireEvent.click(screen.getByRole('button', { name: /repetir/i }))
+      expect(alRepetir).toHaveBeenCalledTimes(1)
+      expect(textoDeEstado()).toMatch(/guard/i)
+    })
   })
 })

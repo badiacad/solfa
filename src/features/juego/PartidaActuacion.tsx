@@ -1,13 +1,14 @@
-import { useEffect } from 'react'
+import { useCallback, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PORCENTAJE } from '../../comun/numeros.ts'
 import { GRADO_ACTUAL } from '../../contenido/catalogoActual.ts'
+import { relojDeActuacion } from '../../juego/acompanamiento.ts'
 import { LEYENDA } from '../../juego/categoria.ts'
 import { BarraProgreso } from '../../ui/Bloques.tsx'
-import { Cabecera, EnlaceCalibrar, IconoCategoria, medidasDe, PantallaEmpezar, type ModoJuego } from './Comunes.tsx'
+import { Cabecera, EnlaceCalibrar, IconoCategoria, medidasDe, PantallaEmpezar, ZonaJuego, type ModoJuego } from './Comunes.tsx'
 import { Lienzo } from './Lienzo.tsx'
 import { useActuacion, type FinalActuacion } from './useActuacion.ts'
-import type { DatosEjercicio } from './useEjercicio.ts'
+import { esObra, type DatosJuego } from './useEjercicio.ts'
 
 /** Sin calibración (R-CAL-4) el ✓ no dice "a tiempo", solo "acierto": la leyenda lo explica así. */
 function Leyenda({ ritmoPuntuado }: { ritmoPuntuado: boolean | null }) {
@@ -39,7 +40,7 @@ function AvisoCalibracion() {
 
 /** P7 · Vista de juego en modo actuación (maqueta `Juego-Actuacion`): la pista no se para y cada nota se puntúa. */
 interface PropsActuacion {
-  datos: DatosEjercicio
+  datos: DatosJuego
   alCambiarModo: (modo: ModoJuego) => void
   /** Con el intento ya guardado (o sin poder guardarlo): la vista de juego pasa a la pantalla de resultado (P8). */
   alTerminar: (final: FinalActuacion) => void
@@ -47,12 +48,15 @@ interface PropsActuacion {
 
 export function PartidaActuacion({ datos, alCambiarModo, alTerminar }: PropsActuacion) {
   const { t } = useTranslation()
-  const { vista, empezar, leerPista } = useActuacion(datos.id, datos.lista, GRADO_ACTUAL)
+  const { vista, empezar, leerPista } = useActuacion(datos.id, datos.lista, esObra(datos) ? datos.grado : GRADO_ACTUAL)
   const final = vista.fase === 'terminado' ? vista.final : null
   useEffect(() => {
     if (final) alTerminar(final)
   }, [final, alTerminar])
   const { ppm, compases } = medidasDe(datos.lista)
+  const tocando = vista.fase === 'tocando'
+  const terminada = vista.fase === 'guardando' || vista.fase === 'terminado'
+  const leerReloj = useCallback(() => relojDeActuacion({ tocando, terminada, posicion: leerPista()?.posicion ?? null }), [leerPista, tocando, terminada])
 
   return (
     <>
@@ -60,13 +64,15 @@ export function PartidaActuacion({ datos, alCambiarModo, alTerminar }: PropsActu
         <span className="text-secundario text-texto-suave tabular-nums">{t('juego.tempoActuacion', { ppm })}</span>
       </Cabecera>
 
-      <div className="relative min-h-0 flex-1 overflow-hidden px-4">
-        <Lienzo lista={datos.lista} leer={leerPista} etiqueta={t('juego.pista')} actuacion />
-        {vista.ritmoPuntuado === false && vista.fase === 'tocando' && <AvisoCalibracion />}
-        {(vista.fase === 'inicio' || vista.fase === 'pidiendo' || vista.fase === 'error') && (
-          <PantallaEmpezar texto={t('juego.antesActuacion')} fase={vista.fase} motivo={vista.motivo} alEmpezar={() => void empezar()} />
-        )}
-      </div>
+      <ZonaJuego datos={datos} leerReloj={leerReloj}>
+        <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden px-4">
+          <Lienzo lista={datos.lista} leer={leerPista} etiqueta={t('juego.pista')} actuacion />
+          {vista.ritmoPuntuado === false && tocando && <AvisoCalibracion />}
+          {(vista.fase === 'inicio' || vista.fase === 'pidiendo' || vista.fase === 'error') && (
+            <PantallaEmpezar texto={t('juego.antesActuacion')} fase={vista.fase} motivo={vista.motivo} alEmpezar={() => void empezar()} />
+          )}
+        </div>
+      </ZonaJuego>
 
       <footer className="flex h-16 shrink-0 items-center gap-5 border-t border-borde px-5">
         <div className="flex w-48 shrink-0 flex-col gap-1">

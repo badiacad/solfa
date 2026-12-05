@@ -4,23 +4,16 @@ import { hashDe } from '../../app/rutas.ts'
 import { GRADO_ACTUAL } from '../../contenido/catalogoActual.ts'
 import type { ProgresoElemento } from '../../data/esquema.ts'
 import { Estrellas } from '../../ui/Bloques.tsx'
-import { FOCO, unirClases } from '../../ui/clases.ts'
+import { CabeceraVolver } from '../../ui/CabeceraVolver.tsx'
+import { unirClases } from '../../ui/clases.ts'
 import { etiquetaEstrellas } from '../../ui/estrellas.ts'
-import { Icono } from '../../ui/Icono.tsx'
 
 const TAMANO_ESTRELLA_EJERCICIO = 16
 
 /** Cabecera de la pantalla de una lección o de la prueba: flecha para volver al temario y el grado. */
 export function CabeceraTemario() {
   const { t } = useTranslation()
-  return (
-    <div className="flex h-tactil items-center">
-      <a href={hashDe('temario')} aria-label={t('leccion.volver')} className={unirClases('-ml-2.5 flex size-tactil items-center justify-center text-texto', FOCO)}>
-        <Icono nombre="atras" trazo={1.8} />
-      </a>
-      <span className="text-secundario text-texto-suave">{t('temario.grado', { numero: GRADO_ACTUAL })}</span>
-    </div>
-  )
+  return <CabeceraVolver destino={hashDe('temario')} etiqueta={t('leccion.volver')} texto={t('temario.grado', { numero: GRADO_ACTUAL })} />
 }
 
 interface PropsListaEjercicios {

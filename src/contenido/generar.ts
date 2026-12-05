@@ -1,10 +1,8 @@
 import type { CambioCompas, Instrumento, ListaNotas, NotaEsperada } from '../data/esquema.ts'
+import { afinacionDe } from './afinacion.ts'
 
-/** MIDI de cada cuerda al aire en la afinación estándar; la cuerda 1 es la más aguda (Mi4 en guitarra). */
-export const AFINACION_ESTANDAR: Readonly<Partial<Record<Instrumento, readonly number[]>>> = Object.freeze({
-  gtr: [64, 59, 55, 50, 45, 40],
-  baj: [43, 38, 33, 28],
-})
+// Reexportada para quien ya la importa de aquí; la fuente es afinacion.ts.
+export { AFINACION_ESTANDAR } from './afinacion.ts'
 
 /** Una nota escrita a mano: cuerda, traste y duración en pulsos (1 = negra). */
 export type NotaFuente = readonly [cuerda: number, traste: number, duracion: number]
@@ -19,15 +17,18 @@ export interface EjercicioFuente {
 
 const PULSOS_POR_REDONDA = 4
 
+/** Afinación del instrumento; el error lleva el id del ejercicio. */
+function afinacionDeEjercicio(instrumento: Instrumento, id: string): readonly number[] {
+  try {
+    return afinacionDe(instrumento)
+  } catch (error) {
+    throw new Error(`${id}: ${error instanceof Error ? error.message : String(error)}`)
+  }
+}
+
 /** Pulsos (negras) que dura un compás: 4/4 → 4; 6/8 → 3. */
 export function pulsosPorCompas({ numerador, denominador }: EjercicioFuente['compas']): number {
   return (numerador * PULSOS_POR_REDONDA) / denominador
-}
-
-function afinacionDe(instrumento: Instrumento, id: string): readonly number[] {
-  const afinacion = Object.hasOwn(AFINACION_ESTANDAR, instrumento) ? AFINACION_ESTANDAR[instrumento] : undefined
-  if (!afinacion) throw new Error(`${id}: ${instrumento} no es un instrumento de cuerda`)
-  return afinacion
 }
 
 /**
@@ -36,7 +37,7 @@ function afinacionDe(instrumento: Instrumento, id: string): readonly number[] {
  * `revisarListaNotas`, que comprueba rangos de traste, duración y tempo.
  */
 export function generarListaNotas(fuente: EjercicioFuente, instrumento: Instrumento): ListaNotas {
-  const afinacion = afinacionDe(instrumento, fuente.id)
+  const afinacion = afinacionDeEjercicio(instrumento, fuente.id)
   const pulsos = pulsosPorCompas(fuente.compas)
   if (!Number.isInteger(pulsos)) {
     throw new Error(`${fuente.id}: el compás ${fuente.compas.numerador}/${fuente.compas.denominador} no tiene un número entero de pulsos`)

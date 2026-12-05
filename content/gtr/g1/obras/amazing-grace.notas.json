@@ -1,0 +1,261 @@
+{
+  "id": "obra.amazing-grace.gtr",
+  "tempo": [
+    {
+      "pulso": 0,
+      "ppm": 80
+    }
+  ],
+  "compas": [
+    {
+      "pulso": 0,
+      "numerador": 3,
+      "denominador": 4
+    }
+  ],
+  "notas": [
+    {
+      "i": 0,
+      "inicio": 0,
+      "duracion": 1,
+      "compas": 1,
+      "midi": 55,
+      "cuerda": 3,
+      "traste": 0
+    },
+    {
+      "i": 1,
+      "inicio": 1,
+      "duracion": 2,
+      "compas": 2,
+      "midi": 60,
+      "cuerda": 2,
+      "traste": 1
+    },
+    {
+      "i": 2,
+      "inicio": 3,
+      "duracion": 1,
+      "compas": 2,
+      "midi": 64,
+      "cuerda": 1,
+      "traste": 0
+    },
+    {
+      "i": 3,
+      "inicio": 4,
+      "duracion": 2,
+      "compas": 3,
+      "midi": 64,
+      "cuerda": 1,
+      "traste": 0
+    },
+    {
+      "i": 4,
+      "inicio": 6,
+      "duracion": 1,
+      "compas": 3,
+      "midi": 62,
+      "cuerda": 2,
+      "traste": 3
+    },
+    {
+      "i": 5,
+      "inicio": 7,
+      "duracion": 2,
+      "compas": 4,
+      "midi": 60,
+      "cuerda": 2,
+      "traste": 1
+    },
+    {
+      "i": 6,
+      "inicio": 9,
+      "duracion": 1,
+      "compas": 4,
+      "midi": 57,
+      "cuerda": 3,
+      "traste": 2
+    },
+    {
+      "i": 7,
+      "inicio": 10,
+      "duracion": 2,
+      "compas": 5,
+      "midi": 55,
+      "cuerda": 3,
+      "traste": 0
+    },
+    {
+      "i": 8,
+      "inicio": 12,
+      "duracion": 1,
+      "compas": 5,
+      "midi": 55,
+      "cuerda": 3,
+      "traste": 0
+    },
+    {
+      "i": 9,
+      "inicio": 13,
+      "duracion": 2,
+      "compas": 6,
+      "midi": 60,
+      "cuerda": 2,
+      "traste": 1
+    },
+    {
+      "i": 10,
+      "inicio": 15,
+      "duracion": 1,
+      "compas": 6,
+      "midi": 64,
+      "cuerda": 1,
+      "traste": 0
+    },
+    {
+      "i": 11,
+      "inicio": 16,
+      "duracion": 2,
+      "compas": 7,
+      "midi": 64,
+      "cuerda": 1,
+      "traste": 0
+    },
+    {
+      "i": 12,
+      "inicio": 18,
+      "duracion": 1,
+      "compas": 7,
+      "midi": 62,
+      "cuerda": 2,
+      "traste": 3
+    },
+    {
+      "i": 13,
+      "inicio": 19,
+      "duracion": 3,
+      "compas": 8,
+      "midi": 67,
+      "cuerda": 1,
+      "traste": 3
+    },
+    {
+      "i": 14,
+      "inicio": 22,
+      "duracion": 2,
+      "compas": 9,
+      "midi": 67,
+      "cuerda": 1,
+      "traste": 3
+    },
+    {
+      "i": 15,
+      "inicio": 24,
+      "duracion": 1,
+      "compas": 9,
+      "midi": 64,
+      "cuerda": 1,
+      "traste": 0
+    },
+    {
+      "i": 16,
+      "inicio": 25,
+      "duracion": 2,
+      "compas": 10,
+      "midi": 64,
+      "cuerda": 1,
+      "traste": 0
+    },
+    {
+      "i": 17,
+      "inicio": 27,
+      "duracion": 1,
+      "compas": 10,
+      "midi": 62,
+      "cuerda": 2,
+      "traste": 3
+    },
+    {
+      "i": 18,
+      "inicio": 28,
+      "duracion": 2,
+      "compas": 11,
+      "midi": 60,
+      "cuerda": 2,
+      "traste": 1
+    },
+    {
+      "i": 19,
+      "inicio": 30,
+      "duracion": 1,
+      "compas": 11,
+      "midi": 57,
+      "cuerda": 3,
+      "traste": 2
+    },
+    {
+      "i": 20,
+      "inicio": 31,
+      "duracion": 2,
+      "compas": 12,
+      "midi": 55,
+      "cuerda": 3,
+      "traste": 0
+    },
+    {
+      "i": 21,
+      "inicio": 33,
+      "duracion": 1,
+      "compas": 12,
+      "midi": 55,
+      "cuerda": 3,
+      "traste": 0
+    },
+    {
+      "i": 22,
+      "inicio": 34,
+      "duracion": 2,
+      "compas": 13,
+      "midi": 60,
+      "cuerda": 2,
+      "traste": 1
+    },
+    {
+      "i": 23,
+      "inicio": 36,
+      "duracion": 1,
+      "compas": 13,
+      "midi": 64,
+      "cuerda": 1,
+      "traste": 0
+    },
+    {
+      "i": 24,
+      "inicio": 37,
+      "duracion": 2,
+      "compas": 14,
+      "midi": 64,
+      "cuerda": 1,
+      "traste": 0
+    },
+    {
+      "i": 25,
+      "inicio": 39,
+      "duracion": 1,
+      "compas": 14,
+      "midi": 62,
+      "cuerda": 2,
+      "traste": 3
+    },
+    {
+      "i": 26,
+      "inicio": 40,
+      "duracion": 3,
+      "compas": 15,
+      "midi": 60,
+      "cuerda": 2,
+      "traste": 1
+    }
+  ]
+}

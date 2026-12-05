@@ -5,7 +5,12 @@
  * Llegan en sus slices: importadas y generados.
  */
 
-export type Instrumento = 'gtr' | 'baj' | 'pno' | 'voz'
+export const INSTRUMENTOS = ['gtr', 'baj', 'pno', 'voz'] as const
+export type Instrumento = (typeof INSTRUMENTOS)[number]
+/** ¿Es un instrumento conocido? */
+export function esInstrumento(valor: unknown): valor is Instrumento {
+  return INSTRUMENTOS.some((instrumento) => instrumento === valor)
+}
 export type Modo = 'practica' | 'actuacion'
 export type TipoElemento = 'ejercicio' | 'obra'
 export type FormatoArchivo = 'musicxml' | 'guitarpro' | 'midi' | 'lrc'
@@ -57,6 +62,7 @@ export interface Elemento {
   listaNotas: string // id en `listasNotas`
   fuente?: string // registro de licencias (obras)
   licencia?: string
+  leccionSugerida?: string // id de lección (obras): desde dónde se puede tocar; no bloquea nada (V4-D4)
 }
 
 /** Lista de notas esperadas (docs/domain-model.md §3). */
@@ -95,7 +101,7 @@ export interface Archivo {
   id: string
   huella: string // SHA-256
   formato: FormatoArchivo
-  contenido: Blob
+  contenido: ArrayBuffer // bytes (no Blob: WebKit/Safari falla al guardar Blobs en IndexedDB; V4-D11)
 }
 
 // ---- Progreso e historial (§4.3) ----

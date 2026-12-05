@@ -1,6 +1,7 @@
 import 'fake-indexeddb/auto'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { Puntuacion } from '../evaluacion/puntuacion.ts'
+import { validarIntento, validarProgresoElemento } from '../sync/validar.ts'
 import { crearBase, type BaseSolfa } from './base.ts'
 import { CLAVE_ESTADO_SINCRONIZACION, type Leccion, type ProgresoLeccion } from './esquema.ts'
 import { fechaLocal } from './estadisticas.ts'
@@ -71,6 +72,49 @@ let ids = 0
 const crearId = () => `intento-${++ids}`
 
 describe('guardarIntento (M4)', () => {
+  it('una obra guarda su intento y sus estrellas sin superar ninguna lección (V4-D4)', async () => {
+    const id = 'obra.oda-a-la-alegria.gtr'
+    const base = await conLecciones(leccion('l1', 1, ['e1']))
+    await base.elementos.put({ id, paquete: 'gtr.g1', instrumento: 'gtr', grado: 1, tipo: 'obra', listaNotas: id })
+
+    const guardado = await guardarIntento(base, actuacion(id, puntuacion(95, 3)), AHORA, crearId)
+
+    expect(guardado.leccionesSuperadas).toEqual([])
+    expect(await base.progresoLecciones.count()).toBe(0)
+    expect((await base.progresoElementos.get(id))?.mejoresEstrellas).toBe(3)
+    expect(await base.intentos.get(guardado.id)).toMatchObject({ elemento: id, modo: 'actuacion', estrellas: 3 })
+  })
+
+  it('la práctica de una obra guarda el intento y sus fallos, y no toca su progreso', async () => {
+    const id = 'obra.oda-a-la-alegria.gtr'
+    const base = await conLecciones(leccion('l1', 1, ['e1']))
+    await base.elementos.put({ id, paquete: 'gtr.g1', instrumento: 'gtr', grado: 1, tipo: 'obra', listaNotas: id })
+
+    const guardado = await guardarIntento(base, practica(id), AHORA, crearId)
+
+    expect(guardado).toMatchObject({ estrellasAntes: 0, mejoresEstrellas: 0, leccionesSuperadas: [] })
+    expect(await base.progresoElementos.count()).toBe(0)
+    expect((await base.detalleIntentos.get(guardado.id))?.notas).toEqual([{ i: 3, tono: 'equivocada', ritmo: 'noExigido', compas: 2 }])
+  })
+
+  it('devuelve las mejores estrellas contando este intento y sin bajarlas', async () => {
+    const id = 'obra.oda-a-la-alegria.gtr'
+    const base = await conLecciones()
+    await guardarIntento(base, actuacion(id, puntuacion(95, 3)), AHORA, crearId)
+
+    expect((await guardarIntento(base, actuacion(id, puntuacion(65, 1)), AHORA, crearId)).mejoresEstrellas).toBe(3)
+  })
+
+  it('el intento y el progreso de una obra pasan la validación de la sincronización', async () => {
+    const id = 'obra.oda-a-la-alegria.gtr'
+    const base = await conLecciones()
+
+    const guardado = await guardarIntento(base, actuacion(id, puntuacion(95, 3)), AHORA)
+
+    expect(validarIntento(await base.intentos.get(guardado.id), AHORA)).not.toBeNull()
+    expect(validarProgresoElemento(await base.progresoElementos.get(id), AHORA)).not.toBeNull()
+  })
+
   it('guarda el intento de actuación con su detalle y el dispositivo', async () => {
     const base = await conLecciones(leccion('l1', 1, ['e1']))
     const guardado = await guardarIntento(base, actuacion('e1', puntuacion(83, 2)), AHORA, crearId)

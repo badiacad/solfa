@@ -102,6 +102,36 @@
     "yaSabes": "Already know it?",
     "pruebaNivel": "Level test"
   },
+  "repertorio": {
+    "subtitulo": "Guitar · {{grado}} · pieces to play whenever you like",
+    "gradoMasAdelante": "Grade {{numero}} · coming later",
+    "desdeLeccion": "From lesson {{numero}}",
+    "vacio": "There are no pieces in the repertoire yet.",
+    "pie": "All of them are public-domain melodies arranged for Solfa. In each piece you can check its licence.",
+    "volver": "Back to Repertoire",
+    "licenciaYOrigen": "Licence and origin",
+    "fuente": "Source",
+    "licencia": "Licence",
+    "partitura": {
+      "titulo": "Score and tablature",
+      "cargando": "Drawing the score…",
+      "error": "The score could not be drawn. The rest of the page is still available.",
+      "falta": "This piece has no score saved on this device.",
+      "practica": "Practice",
+      "actuacion": "Performance"
+    },
+    "sonido": {
+      "titulo": "Sound",
+      "acompanamiento": "Accompaniment",
+      "porcentaje": "{{valor}}%",
+      "miParte": "Play my part",
+      "miParteAyuda": "Turn it off to play it yourself",
+      "escuchar": "Listen to the piece",
+      "pausar": "Pause",
+      "preparando": "Preparing the sound…",
+      "error": "The sound could not be prepared. The score is still available."
+    }
+  },
   "leccion": {
     "numero": "Lesson {{numero}} of {{total}}",
     "volver": "Back to the syllabus",
@@ -235,7 +265,8 @@
       "licenciaNombre": "GPL-3.0 or later",
       "codigo": "Source code",
       "verCodigo": "View on GitHub",
-      "nota": "Solfa is free software: you can use, study, share and change it under the GPL-3.0 or later. It includes aubio (GPL-3.0) to detect when each note starts."
+      "nota": "Solfa is free software: you can use, study, share and change it under the GPL-3.0 or later. It includes aubio (GPL-3.0) to detect when each note starts.",
+      "creditos": "Scores are drawn and played with alphaTab (MPL-2.0). The guitar sound is FluidR3 by Frank Wen, in Michael Cowgill's mono version adapted by S. Christian Collins (MIT)."
     },
     "calibrar": "Calibrate",
     "cuenta": {
@@ -349,6 +380,7 @@
     "repetir": "Play again",
     "volverLeccion": "Back to the lesson",
     "volverPrueba": "Back to the test",
+    "volverObra": "Back to the piece",
     "noExiste": "This exercise doesn't exist.",
     "girar": "Turn your phone: the game view is used in landscape.",
     "leyenda": "Legend",
@@ -362,6 +394,14 @@
     },
     "antesActuacion": "The track doesn't stop: play each note when it reaches the gold line. Notes and rhythm are scored.",
     "sinCalibrar": "Not calibrated: rhythm isn't scored.",
+    "sinAcompanamiento": "The accompaniment couldn't be prepared. You can still play without it.",
+    "auriculares": "Better with headphones: if the accompaniment plays through the speaker, the microphone may pick it up.",
+    "tira": {
+      "titulo": "Score strip",
+      "etiqueta": "Score",
+      "figura": "Score and tab of your part; the expected note is highlighted",
+      "error": "The score couldn't be drawn. You can still play."
+    },
     "tempoActuacion": "♩ = {{ppm}} · 100 %",
     "compasDe": "Bar {{compas}} of {{total}}",
     "progreso": "Progress by bars"
@@ -401,6 +441,8 @@
     "objetivoConseguido": "Goal {{estrellas}} reached in this exercise",
     "objetivoPendiente": "Goal {{estrellas}}: not reached yet in this exercise",
     "leccionSuperada": "Lesson passed",
+    "estrellasObra": "Your stars on this piece: {{estrellas}}",
+    "sinEstrellas": "none yet",
     "sinGuardar": "This attempt couldn't be saved.",
     "siguiente": "Next: exercise {{numero}}"
   },

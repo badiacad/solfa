@@ -1,11 +1,13 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { hashDeLeccion } from '../../app/rutas.ts'
 import { PORCENTAJE } from '../../comun/numeros.ts'
 import { ID_PRUEBA_ACTUAL } from '../../contenido/catalogoActual.ts'
+import { tipoDeId } from '../../contenido/ids.ts'
 import { nombreNota } from '../../contenido/notas.ts'
 import type { NotaEsperada } from '../../data/esquema.ts'
 import { useNombresNotas } from '../../i18n/useNombresNotas.ts'
+import { relojDePractica } from '../../juego/acompanamiento.ts'
 import { consejoDe } from '../../juego/consejo.ts'
 import { TEMPO_MAXIMO } from '../../juego/motorPractica.ts'
 import type { UltimaOida } from '../../juego/motorPractica.ts'
@@ -13,13 +15,13 @@ import { EtiquetaSeccion, Tarjeta } from '../../ui/Bloques.tsx'
 import { Boton } from '../../ui/Boton.tsx'
 import { unirClases } from '../../ui/clases.ts'
 import { Icono } from '../../ui/Icono.tsx'
-import { BOTON_REDONDO, Cabecera, medidasDe, PantallaEmpezar, type ModoJuego } from './Comunes.tsx'
+import { BOTON_REDONDO, Cabecera, medidasDe, PantallaEmpezar, ZonaJuego, type ModoJuego } from './Comunes.tsx'
 import { Lienzo } from './Lienzo.tsx'
 import { PartidaActuacion } from './PartidaActuacion.tsx'
 import { Resultado } from './Resultado.tsx'
 import { ResumenPractica } from './ResumenPractica.tsx'
 import type { FinalActuacion } from './useActuacion.ts'
-import { useEjercicio, type DatosEjercicio } from './useEjercicio.ts'
+import { esObra, useEjercicio, useObra, type DatosEjercicio, type DatosJuego } from './useEjercicio.ts'
 import { usePractica, type FinalPractica, type VistaPractica } from './usePractica.ts'
 
 /** "Te espero": la nota que falta y, si ha sonado otra, cuál y qué hacer (maqueta `Juego-Practica`). */
@@ -58,7 +60,7 @@ function Superpuesto({ vista, alEmpezar }: { vista: VistaPractica; alEmpezar: ()
 }
 
 interface PropsPractica {
-  datos: DatosEjercicio
+  datos: DatosJuego
   tempoInicial: number
   alCambiarModo: (modo: ModoJuego) => void
   /** Con el intento ya guardado (o sin poder guardarlo): la vista de juego pasa al resumen (P8). */
@@ -75,6 +77,21 @@ function PartidaPractica({ datos, tempoInicial, alCambiarModo, alTerminar }: Pro
   const { ppm, compases } = medidasDe(datos.lista)
   const compasActual = vista.esperada?.compas ?? compases
   const tocando = vista.fase === 'tocando'
+  const terminada = vista.fase === 'guardando' || vista.fase === 'terminado'
+  const inicios = useMemo(() => new Map(datos.lista.notas.map((nota) => [nota.i, nota.inicio])), [datos.lista])
+  // La esperada se lee de la pista (al momento), no de `vista`: tras sonar la nota, `vista` llega un render más tarde.
+  const leerReloj = useCallback(() => {
+    const pista = leerPista()
+    const esperada = pista?.esperada
+    return relojDePractica({
+      tocando,
+      terminada,
+      posicion: pista?.posicion ?? null,
+      pausado: vista.pausado,
+      tempoPorcentaje: vista.tempoPorcentaje,
+      inicioEsperada: esperada === null || esperada === undefined ? null : (inicios.get(esperada) ?? null),
+    })
+  }, [leerPista, tocando, terminada, vista.pausado, vista.tempoPorcentaje, inicios])
 
   return (
     <>
@@ -90,10 +107,12 @@ function PartidaPractica({ datos, tempoInicial, alCambiarModo, alTerminar }: Pro
         </button>
       </Cabecera>
 
-      <div className="relative min-h-0 flex-1 overflow-hidden px-4">
-        <Lienzo lista={datos.lista} leer={leerPista} etiqueta={t('juego.pista')} />
-        <Superpuesto vista={vista} alEmpezar={() => void empezar()} />
-      </div>
+      <ZonaJuego datos={datos} leerReloj={leerReloj}>
+        <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden px-4">
+          <Lienzo lista={datos.lista} leer={leerPista} etiqueta={t('juego.pista')} />
+          <Superpuesto vista={vista} alEmpezar={() => void empezar()} />
+        </div>
+      </ZonaJuego>
 
       <footer className="flex h-16 shrink-0 items-center gap-3.5 border-t border-borde px-5">
         <div role="group" aria-label={t('juego.tempo')} className="flex items-center gap-1">
@@ -131,8 +150,21 @@ type Final = { modo: 'actuacion'; datos: FinalActuacion } | { modo: 'practica'; 
 
 /** P7 · Vista de juego (ui.md §4, maquetas `Juego-Practica`, `Juego-Actuacion` y `Juego-PC`). Sin menú: solo salir. */
 export function Juego({ id, actuacion = false, modoPrueba = false }: { id: string; actuacion?: boolean; modoPrueba?: boolean }) {
+  // Una obra (V4-D4: libre, sin lección) y un ejercicio se leen por caminos distintos.
+  return tipoDeId(id) === 'obra' ? <JuegoObra id={id} actuacion={actuacion} /> : <JuegoEjercicio id={id} actuacion={actuacion} modoPrueba={modoPrueba} />
+}
+
+function JuegoEjercicio({ id, actuacion, modoPrueba }: { id: string; actuacion: boolean; modoPrueba: boolean }) {
+  return <VistaJuego datos={useEjercicio(id, modoPrueba ? ID_PRUEBA_ACTUAL : undefined)} actuacion={actuacion} />
+}
+
+function JuegoObra({ id, actuacion }: { id: string; actuacion: boolean }) {
+  return <VistaJuego datos={useObra(id)} actuacion={actuacion} />
+}
+
+/** `datos`: `undefined` mientras se leen y `null` si no existen. */
+function VistaJuego({ datos, actuacion }: { datos: DatosJuego | null | undefined; actuacion: boolean }) {
   const { t } = useTranslation()
-  const datos = useEjercicio(id, modoPrueba ? ID_PRUEBA_ACTUAL : undefined)
   // Repetir o cambiar de modo crea una partida nueva desde cero (motor, oyente y micrófono).
   const [partida, setPartida] = useState(0)
   const [modo, setModo] = useState<ModoJuego>(actuacion ? 'actuacion' : 'practica')
@@ -150,7 +182,7 @@ export function Juego({ id, actuacion = false, modoPrueba = false }: { id: strin
   if (datos === undefined) return null
   if (datos === null) return <Aviso datos={null} texto={t('juego.noExiste')} />
   // Los ejercicios de la prueba de nivel se tocan aunque su lección siga bloqueada (R-PROG-3).
-  if (datos.estadoLeccion === 'bloqueada' && !datos.pruebaId) return <Aviso datos={datos} texto={t('leccion.bloqueada')} />
+  if (!esObra(datos) && datos.estadoLeccion === 'bloqueada' && !datos.pruebaId) return <Aviso datos={datos} texto={t('leccion.bloqueada')} />
   if (final?.modo === 'actuacion') return <Resultado datos={datos} final={final.datos} alRepetir={() => nuevaPartida('actuacion')} />
   if (final?.modo === 'practica') {
     return (

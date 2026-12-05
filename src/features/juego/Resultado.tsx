@@ -10,7 +10,7 @@ import { etiquetaEstrellas } from '../../ui/estrellas.ts'
 import { Icono } from '../../ui/Icono.tsx'
 import { CabeceraCierre, claveDeSalida, EnlaceCalibrar, hashDeSalida, IconoCategoria } from './Comunes.tsx'
 import type { FinalActuacion } from './useActuacion.ts'
-import type { DatosEjercicio } from './useEjercicio.ts'
+import { esObra, type DatosEjercicio, type DatosJuego } from './useEjercicio.ts'
 
 const TAMANO_ESTRELLA_RESULTADO = 44
 /** Diferencia entre notas y ritmo a partir de la que se señala la parte más floja. */
@@ -78,6 +78,11 @@ function Desglose({ final }: { final: FinalActuacion }) {
   )
 }
 
+function AvisoSinGuardar({ final }: { final: FinalActuacion }) {
+  const { t } = useTranslation()
+  return final.guardado ? null : <p className="m-0 text-aviso">{t('resultado.sinGuardar')}</p>
+}
+
 /** Objetivo del ejercicio y, si este intento la supera, la lección (R-PROG-1). */
 function Objetivo({ final, objetivo, conseguido }: { final: FinalActuacion; objetivo: number; conseguido: boolean }) {
   const { t } = useTranslation()
@@ -98,13 +103,24 @@ function Objetivo({ final, objetivo, conseguido }: { final: FinalActuacion; obje
           {t('resultado.leccionSuperada')}
         </p>
       )}
-      {!final.guardado && <p className="m-0 text-aviso">{t('resultado.sinGuardar')}</p>}
+      <AvisoSinGuardar final={final} />
     </div>
   )
 }
 
-/** Botones: si se llegó al objetivo, seguir; si no, repetir (maqueta `Resultado`). */
-function Acciones({ datos, conseguido, alRepetir }: { datos: DatosEjercicio; conseguido: boolean; alRepetir: () => void }) {
+/** Estrellas de la obra: las mejores guardadas o, si no se pudo guardar, las que tenía (una obra no tiene objetivo ni supera lecciones). */
+function EstrellasObra({ final, mejores }: { final: FinalActuacion; mejores: number }) {
+  const { t } = useTranslation()
+  return (
+    <div role="status" className="mt-4 flex flex-col gap-1.5 text-secundario font-semibold">
+      <p className="m-0 text-texto-suave">{t('resultado.estrellasObra', { estrellas: ESTRELLA.repeat(mejores) || t('resultado.sinEstrellas') })}</p>
+      <AvisoSinGuardar final={final} />
+    </div>
+  )
+}
+
+/** Botones: si se llegó al objetivo, seguir; si no, repetir (maqueta `Resultado`). En una obra, volver a ella es lo principal. */
+function Acciones({ datos, conseguido, alRepetir }: { datos: DatosJuego; conseguido: boolean; alRepetir: () => void }) {
   const { t } = useTranslation()
   const repetir = (
     <Boton variante={conseguido ? 'secundario' : 'principal'} onClick={alRepetir}>
@@ -112,11 +128,11 @@ function Acciones({ datos, conseguido, alRepetir }: { datos: DatosEjercicio; con
     </Boton>
   )
   // Desde la prueba de nivel no hay «siguiente ejercicio» de la lección: se vuelve a la prueba.
-  const siguiente = conseguido && !datos.pruebaId ? datos.siguiente : undefined
+  const siguiente = conseguido && !esObra(datos) && !datos.pruebaId && datos.siguiente ? { id: datos.siguiente, numero: datos.numero + 1 } : null
   const seguir = (
     <Boton asChild variante={conseguido ? 'principal' : 'secundario'}>
       {siguiente ? (
-        <a href={hashDeJuego(siguiente, true)}>{t('resultado.siguiente', { numero: datos.numero + 1 })}</a>
+        <a href={hashDeJuego(siguiente.id, true)}>{t('resultado.siguiente', { numero: siguiente.numero })}</a>
       ) : (
         <a href={hashDeSalida(datos)}>{t(claveDeSalida(datos))}</a>
       )}
@@ -131,19 +147,24 @@ function Acciones({ datos, conseguido, alRepetir }: { datos: DatosEjercicio; con
   )
 }
 
+/** Guardado, manda lo que calculó el guardado (R-PROG-2); si no se pudo guardar, el objetivo de la lección. */
+function objetivoDe(datos: DatosEjercicio, final: FinalActuacion): number {
+  return final.guardado?.objetivo ?? datos.objetivo
+}
+
 /** P8 · Resultado de la actuación (maqueta `Resultado`): estrellas, puntuación, desglose, recuento y objetivo. */
-export function Resultado({ datos, final, alRepetir }: { datos: DatosEjercicio; final: FinalActuacion; alRepetir: () => void }) {
+export function Resultado({ datos, final, alRepetir }: { datos: DatosJuego; final: FinalActuacion; alRepetir: () => void }) {
   const { t } = useTranslation()
   const { puntuacion } = final
   const valoracion = useFraseValoracion(puntuacion)
   const umbral = UMBRALES_ESTRELLAS[puntuacion.estrellas]
-  // Guardado, manda lo que calculó el guardado (R-PROG-2); si no se pudo guardar, el objetivo de la lección.
-  const objetivo = final.guardado?.objetivo ?? datos.objetivo
-  const conseguido = final.guardado?.objetivoConseguido ?? puntuacion.estrellas >= objetivo
+  const ejercicio = esObra(datos) ? null : datos
+  const objetivo = ejercicio ? objetivoDe(ejercicio, final) : 0
+  const conseguido = ejercicio ? (final.guardado?.objetivoConseguido ?? puntuacion.estrellas >= objetivo) : true
 
   return (
     <section className="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-margen-movil pt-5 pb-7">
-      <CabeceraCierre etiqueta={t('resultado.titulo', { numero: datos.numero })} leccion={datos.leccion} pruebaId={datos.pruebaId} />
+      <CabeceraCierre etiqueta={esObra(datos) ? datos.titulo : t('resultado.titulo', { numero: datos.numero })} datos={datos} />
 
       <div className="mt-5 flex flex-col items-center gap-2.5 text-center">
         <Estrellas conseguidas={puntuacion.estrellas} tamano={TAMANO_ESTRELLA_RESULTADO} etiqueta={etiquetaEstrellas(t)} />
@@ -158,7 +179,11 @@ export function Resultado({ datos, final, alRepetir }: { datos: DatosEjercicio; 
       </div>
 
       <Desglose final={final} />
-      <Objetivo final={final} objetivo={objetivo} conseguido={conseguido} />
+      {esObra(datos) ? (
+        <EstrellasObra final={final} mejores={final.guardado?.mejoresEstrellas ?? datos.estrellas} />
+      ) : (
+        <Objetivo final={final} objetivo={objetivo} conseguido={conseguido} />
+      )}
       <Acciones datos={datos} conseguido={conseguido} alRepetir={alRepetir} />
     </section>
   )
