@@ -11,13 +11,9 @@ const VOLUMEN_MAXIMO = VOLUMENES_ACOMPANAMIENTO[VOLUMENES_ACOMPANAMIENTO.length 
 
 export type Volumen = Ajustes['volumenAcompanamiento']
 
-export interface SonidoObraProps {
+export interface SonidoObraProps extends ControlesSonidoProps {
   /** `undefined` mientras la partitura no está dibujada: aún no se puede escuchar. */
   estado: EstadoSonido | undefined
-  volumen: Volumen
-  sueneMiParte: boolean
-  alCambiarVolumen: (volumen: Volumen) => void
-  alCambiarMiParte: (suena: boolean) => void
   alAlternar: () => void
 }
 
@@ -26,17 +22,20 @@ const esVolumen = (valor: number): valor is Volumen => (VOLUMENES_ACOMPANAMIENTO
 /** Fila de la tarjeta: etiqueta a la izquierda y control a la derecha (maquetas `Partitura-Movil` y `Partitura-PC`). */
 const FILA = 'flex min-h-14 items-center gap-3'
 
-/** Tarjeta «Sonido» de la ficha: volumen del acompañamiento, «Que suene mi parte» y «Escuchar la obra». */
-export function SonidoObra({ estado, volumen, sueneMiParte, alCambiarVolumen, alCambiarMiParte, alAlternar }: SonidoObraProps) {
+export interface ControlesSonidoProps {
+  volumen: Volumen
+  sueneMiParte: boolean
+  alCambiarVolumen: (volumen: Volumen) => void
+  alCambiarMiParte: (suena: boolean) => void
+}
+
+/** Volumen del acompañamiento y «Que suene mi parte»: en la ficha y en el panel «Sonido» de la vista de juego (V4.8b2). */
+export function ControlesSonido({ volumen, sueneMiParte, alCambiarVolumen, alCambiarMiParte }: ControlesSonidoProps) {
   const { t } = useTranslation()
   const idVolumen = useId()
   const idMiParte = useId()
-  const sonando = estado === 'sonando'
-  const sePuedeAlternar = estado === 'inactivo' || estado === 'parado' || sonando
-
   return (
-    <Tarjeta role="region" aria-label={t('repertorio.sonido.titulo')} className="flex flex-col px-4 py-1 lg:px-5">
-      <EtiquetaSeccion className="mt-3 mb-1 hidden lg:block">{t('repertorio.sonido.titulo')}</EtiquetaSeccion>
+    <>
       <div className={`${FILA} border-b border-borde`}>
         <label htmlFor={idVolumen} className="flex-1">
           {t('repertorio.sonido.acompanamiento')}
@@ -70,6 +69,20 @@ export function SonidoObra({ estado, volumen, sueneMiParte, alCambiarVolumen, al
           className="h-6 w-11 accent-acento"
         />
       </div>
+    </>
+  )
+}
+
+/** Tarjeta «Sonido» de la ficha: volumen del acompañamiento, «Que suene mi parte» y «Escuchar la obra». */
+export function SonidoObra({ estado, alAlternar, ...controles }: SonidoObraProps) {
+  const { t } = useTranslation()
+  const sonando = estado === 'sonando'
+  const sePuedeAlternar = estado === 'inactivo' || estado === 'parado' || sonando
+
+  return (
+    <Tarjeta role="region" aria-label={t('repertorio.sonido.titulo')} className="flex flex-col px-4 py-1 lg:px-5">
+      <EtiquetaSeccion className="mt-3 mb-1 hidden lg:block">{t('repertorio.sonido.titulo')}</EtiquetaSeccion>
+      <ControlesSonido {...controles} />
       <Boton variante="secundario" className="mt-1 mb-3 w-full" disabled={!sePuedeAlternar} onClick={alAlternar}>
         <Icono nombre={sonando ? 'pausa' : 'reproducir'} />
         {estado === 'cargando' ? t('repertorio.sonido.preparando') : sonando ? t('repertorio.sonido.pausar') : t('repertorio.sonido.escuchar')}

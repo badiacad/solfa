@@ -96,6 +96,8 @@ describe('Juego y la lección bloqueada', () => {
     expect(screen.queryByText(BLOQUEADA)).toBeNull()
     expect(salir.getAttribute('href')).toBe('#/prueba/gtr.g1.prueba')
     expect(screen.queryByRole('group', { name: 'Modo' })).toBeNull()
+    // Los ejercicios del temario no llevan acompañamiento (V4.8b2).
+    expect(screen.queryByRole('region', { name: 'Sonido' })).toBeNull()
   })
 
   it('con /prueba, un ejercicio que no es de la prueba sigue bloqueado', async () => {
@@ -140,6 +142,9 @@ describe('Juego con una obra', () => {
     expect(screen.queryByText(BLOQUEADA)).toBeNull()
     expect(screen.getByRole('radio', { name: 'Actuación' })).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Salir del ejercicio' }).getAttribute('href')).toBe(`#/obra/${ID_OBRA}`)
+    // Lleva el panel «Sonido» del acompañamiento; sin su MusicXML guardado, avisa y se toca en silencio (V4.8b2).
+    expect(screen.getByRole('region', { name: 'Sonido' })).toBeTruthy()
+    expect(await screen.findByText('No se ha podido preparar el acompañamiento. Puedes tocar igual, sin él.')).toBeTruthy()
   })
 
   it('una obra cuyo elemento es un ejercicio, o de otro instrumento, dice que no existe', async () => {

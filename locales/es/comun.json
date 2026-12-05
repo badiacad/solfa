@@ -394,6 +394,8 @@
     },
     "antesActuacion": "La pista no se para: toca cada nota cuando llegue a la línea dorada. Se puntúan las notas y el ritmo.",
     "sinCalibrar": "Sin calibrar: el ritmo no puntúa.",
+    "sinAcompanamiento": "No se ha podido preparar el acompañamiento. Puedes tocar igual, sin él.",
+    "auriculares": "Mejor con auriculares: si el acompañamiento suena por el altavoz, el micrófono puede oírlo.",
     "tempoActuacion": "♩ = {{ppm}} · 100 %",
     "compasDe": "Compás {{compas}} de {{total}}",
     "progreso": "Progreso por compases"

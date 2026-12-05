@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { hashDeLeccion } from '../../app/rutas.ts'
 import { PORCENTAJE } from '../../comun/numeros.ts'
@@ -7,6 +7,7 @@ import { tipoDeId } from '../../contenido/ids.ts'
 import { nombreNota } from '../../contenido/notas.ts'
 import type { NotaEsperada } from '../../data/esquema.ts'
 import { useNombresNotas } from '../../i18n/useNombresNotas.ts'
+import { relojDePractica } from '../../juego/acompanamiento.ts'
 import { consejoDe } from '../../juego/consejo.ts'
 import { TEMPO_MAXIMO } from '../../juego/motorPractica.ts'
 import type { UltimaOida } from '../../juego/motorPractica.ts'
@@ -14,6 +15,7 @@ import { EtiquetaSeccion, Tarjeta } from '../../ui/Bloques.tsx'
 import { Boton } from '../../ui/Boton.tsx'
 import { unirClases } from '../../ui/clases.ts'
 import { Icono } from '../../ui/Icono.tsx'
+import { Acompanamiento } from './Acompanamiento.tsx'
 import { BOTON_REDONDO, Cabecera, medidasDe, PantallaEmpezar, type ModoJuego } from './Comunes.tsx'
 import { Lienzo } from './Lienzo.tsx'
 import { PartidaActuacion } from './PartidaActuacion.tsx'
@@ -76,6 +78,21 @@ function PartidaPractica({ datos, tempoInicial, alCambiarModo, alTerminar }: Pro
   const { ppm, compases } = medidasDe(datos.lista)
   const compasActual = vista.esperada?.compas ?? compases
   const tocando = vista.fase === 'tocando'
+  const terminada = vista.fase === 'guardando' || vista.fase === 'terminado'
+  const inicios = useMemo(() => new Map(datos.lista.notas.map((nota) => [nota.i, nota.inicio])), [datos.lista])
+  // La esperada se lee de la pista (al momento), no de `vista`: tras sonar la nota, `vista` llega un render más tarde.
+  const leerReloj = useCallback(() => {
+    const pista = leerPista()
+    const esperada = pista?.esperada
+    return relojDePractica({
+      tocando,
+      terminada,
+      posicion: pista?.posicion ?? null,
+      pausado: vista.pausado,
+      tempoPorcentaje: vista.tempoPorcentaje,
+      inicioEsperada: esperada === null || esperada === undefined ? null : (inicios.get(esperada) ?? null),
+    })
+  }, [leerPista, tocando, terminada, vista.pausado, vista.tempoPorcentaje, inicios])
 
   return (
     <>
@@ -91,9 +108,13 @@ function PartidaPractica({ datos, tempoInicial, alCambiarModo, alTerminar }: Pro
         </button>
       </Cabecera>
 
-      <div className="relative min-h-0 flex-1 overflow-hidden px-4">
-        <Lienzo lista={datos.lista} leer={leerPista} etiqueta={t('juego.pista')} />
-        <Superpuesto vista={vista} alEmpezar={() => void empezar()} />
+      <div className="relative flex min-h-0 flex-1">
+        <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden px-4">
+          <Lienzo lista={datos.lista} leer={leerPista} etiqueta={t('juego.pista')} />
+          <Superpuesto vista={vista} alEmpezar={() => void empezar()} />
+        </div>
+        {/* Solo las obras llevan acompañamiento; los ejercicios del temario, no. */}
+        {esObra(datos) && <Acompanamiento archivo={datos.archivo} leerReloj={leerReloj} />}
       </div>
 
       <footer className="flex h-16 shrink-0 items-center gap-3.5 border-t border-borde px-5">

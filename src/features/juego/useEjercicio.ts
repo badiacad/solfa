@@ -37,6 +37,8 @@ export interface DatosObra {
   /** Mejores estrellas conseguidas en la obra. */
   estrellas: number
   lista: ListaNotas
+  /** Id en `archivos` del MusicXML de la obra, para el acompañamiento (V4.8b2); sin él se toca en silencio. */
+  archivo?: string
 }
 
 /** Lo que se toca en la vista de juego: un ejercicio (de lección o de la prueba) o una obra. */
@@ -96,10 +98,10 @@ export function useObra(id: string): DatosObra | null | undefined {
     const elemento = await base.elementos.get(id)
     if (elemento?.tipo !== 'obra') return null
     const lista = await base.listasNotas.get(elemento.listaNotas)
-    return lista && listaValida(lista) ? { grado: elemento.grado, lista } : null
+    return lista && listaValida(lista) ? { grado: elemento.grado, lista, archivo: elemento.archivoOriginal } : null
   }, [base, id, propia])
   const estrellas = useLiveQuery(async () => (await base.progresoElementos.get(id))?.mejoresEstrellas ?? 0, [base, id])
   if (obra === undefined || estrellas === undefined) return undefined
   if (obra === null || nombre === null) return null
-  return { tipo: 'obra', id, titulo: textosObra(nombre)?.titulo ?? nombre, grado: obra.grado, estrellas, lista: obra.lista }
+  return { tipo: 'obra', id, titulo: textosObra(nombre)?.titulo ?? nombre, grado: obra.grado, estrellas, lista: obra.lista, archivo: obra.archivo }
 }

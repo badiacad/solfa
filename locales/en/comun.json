@@ -394,6 +394,8 @@
     },
     "antesActuacion": "The track doesn't stop: play each note when it reaches the gold line. Notes and rhythm are scored.",
     "sinCalibrar": "Not calibrated: rhythm isn't scored.",
+    "sinAcompanamiento": "The accompaniment couldn't be prepared. You can still play without it.",
+    "auriculares": "Better with headphones: if the accompaniment plays through the speaker, the microphone may pick it up.",
     "tempoActuacion": "♩ = {{ppm}} · 100 %",
     "compasDe": "Bar {{compas}} of {{total}}",
     "progreso": "Progress by bars"
