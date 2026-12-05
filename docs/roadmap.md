@@ -230,8 +230,8 @@ Rama de todos: `feat/V2-grado1-guitarra`, un commit por troceo. Temario propuest
 | V4.6 | Repertorio (P10): lista de obras con autor, lección sugerida, estrellas y su registro de licencia | V4.1, V4.4 | hecho | 1659 unitarios y 149 e2e (Repertorio con las 6 obras, ficha con licencia, ids no válidos) |
 | V4.7 | Vista de partitura y tablatura (P9) de una obra, en claro y oscuro, con volumen del acompañamiento y silencio de tu parte | V4.1, V4.2, V4.4 | hecho | 1668 unitarios y 155 e2e (partitura en claro y oscuro, fallo de lectura y de alphaTab sin tumbar la ficha) |
 | V4.8a | Tocar una obra en la vista de juego, en práctica y en actuación, con la evaluación de siempre | V4.4 | hecho | 1681 unitarios y 157 e2e (tocar una obra en práctica y actuación con micrófono simulado) |
-| V4.8b1 | Sonido de guitarra FluidR3 (solo la guitarra, V4-D14) y «Escuchar la obra» en la ficha, con volumen y «Que suene mi parte» | V4.7 | en curso | Tests del envoltorio y e2e del reproductor; peso medido |
-| V4.8b2 | Acompañamiento sincronizado con la vista de juego (V4-D8): avanza en actuación y espera tu nota en práctica | V4.8a, V4.8b1 | pendiente | Tests del controlador y e2e |
+| V4.8b1 | Sonido de guitarra FluidR3 (solo la guitarra, V4-D14) y «Escuchar la obra» en la ficha, con volumen y «Que suene mi parte» | V4.7 | hecho | 1737 unitarios y 160 e2e; guitarra de 148.878 bytes fuera de la precaché (caché `solfa-sonido` tras el primer uso) |
+| V4.8b2 | Acompañamiento sincronizado con la vista de juego (V4-D8): avanza en actuación y espera tu nota en práctica | V4.8a, V4.8b1 | en curso | Tests del controlador y e2e |
 | V4.9 | Tira de partitura sincronizada debajo de la vista de juego en el PC | V4.1, V4.8b2 | pendiente | e2e en escritorio |
 | V4.10 | Prueba del slice en el móvil y el PC (§2, V4) | Todos | pendiente | Abrir una obra, ver partitura y tablatura, tocarla con acompañamiento en práctica y actuación, consultar su licencia; sin conexión |
 

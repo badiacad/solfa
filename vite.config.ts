@@ -14,13 +14,19 @@ const FONDO = '#F6F1E7'
  */
 const MODO_MOVIL = 'movil'
 
+/**
+ * El SoundFont de guitarra (`public/sonido/`, V4.8b1) no entra en la precaché: solo se descarga al escuchar una obra.
+ * Desde ese primer uso queda en esta caché y suena sin conexión. Si cambia el archivo, cambia su nombre.
+ */
+const CACHE_SONIDO = 'solfa-sonido'
+
 export default defineConfig(({ mode, command }) => ({
   plugins: [
     react(),
     tailwindcss(),
-    // Solo los workers de dibujo. Bravura se importa con `?url` (src/notation/cargar.ts) y el soundfont no se sirve:
-    // no hay sonido todavía y su procedencia está por aclarar (V4.2).
-    alphaTab({ assetOutputDir: false, audioWorklets: false }),
+    // Workers (dibujo y sintetizador) y el AudioWorklet del sonido. Sin copiar recursos: Bravura se importa con `?url`
+    // (src/notation/cargar.ts) y el SoundFont es propio (public/sonido/guitarra.sf3), no el de alphaTab.
+    alphaTab({ assetOutputDir: false }),
     command === 'serve' && mode === MODO_MOVIL && basicSsl(),
     VitePWA({
       // La app avisa de que hay versión nueva y el usuario decide cuándo actualizar (S9).
@@ -46,6 +52,22 @@ export default defineConfig(({ mode, command }) => ({
         navigateFallbackDenylist: [/^\/partitura-prueba/],
         // La página interna de prueba de alphaTab (y su script de entrada) tampoco: no es parte de la app.
         globIgnores: ['**/*-cyrillic*', '**/*-greek*', '**/*-vietnamese*', '**/partitura-prueba*'],
+        // Las funciones se copian tal cual en el service worker: no pueden usar nada de este archivo.
+        runtimeCaching: [
+          {
+            // Solo el SoundFont propio: mismo origen y `/sonido/*.sf3`.
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && /^\/sonido\/[^/]+\.sf3$/.test(url.pathname),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: CACHE_SONIDO,
+              // El archivo actual y, como mucho, el anterior mientras se cambia de versión.
+              expiration: { maxEntries: 2 },
+              cacheableResponse: { statuses: [200] },
+              // Una página HTML con estado 200 (la de la app o la de un error del servidor) no es un SoundFont.
+              plugins: [{ cacheWillUpdate: async ({ response }) => (response.headers.get('content-type')?.includes('text/html') ? null : response) }],
+            },
+          },
+        ],
       },
     }),
   ],

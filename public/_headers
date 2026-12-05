@@ -7,6 +7,9 @@
 #   de Firebase (VITE_FIREBASE_AUTH_DOMAIN; si cambia el proyecto, cambiarlo aquí) son del inicio de sesión con Google.
 #   alphaTab (V4.2) no pide nada más: sus workers de dibujo caen en worker-src 'self' blob:, la fuente Bravura sale de la app
 #   (font-src 'self') y su SVG usa estilos en línea (style-src 'unsafe-inline'). No usa eval.
+#   Su sonido (V4.8b1) tampoco pide nada: el sintetizador es otro worker de la app (worker-src), el AudioWorklet se
+#   carga desde la app (script-src 'self') y el SoundFont se descarga de /sonido/ (connect-src 'self'). Web Audio no
+#   necesita media-src. Sin CDN.
 /*
   X-Robots-Tag: noindex, nofollow
   X-Content-Type-Options: nosniff

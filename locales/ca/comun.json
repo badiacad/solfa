@@ -119,6 +119,17 @@
       "falta": "Aquesta obra no té la partitura guardada en aquest dispositiu.",
       "practica": "Pràctica",
       "actuacion": "Actuació"
+    },
+    "sonido": {
+      "titulo": "So",
+      "acompanamiento": "Acompanyament",
+      "porcentaje": "{{valor}} %",
+      "miParte": "Que soni la meva part",
+      "miParteAyuda": "Apaga-ho per tocar-la tu",
+      "escuchar": "Escoltar l'obra",
+      "pausar": "Pausa",
+      "preparando": "Preparant el so…",
+      "error": "No s'ha pogut preparar el so. La partitura continua disponible."
     }
   },
   "leccion": {
@@ -254,7 +265,8 @@
       "licenciaNombre": "GPL-3.0 o posterior",
       "codigo": "Codi font",
       "verCodigo": "Veure a GitHub",
-      "nota": "Solfa és programari lliure: pots usar-lo, estudiar-lo, compartir-lo i canviar-lo segons la GPL-3.0 o posterior. Inclou aubio (GPL-3.0) per detectar quan comença cada nota."
+      "nota": "Solfa és programari lliure: pots usar-lo, estudiar-lo, compartir-lo i canviar-lo segons la GPL-3.0 o posterior. Inclou aubio (GPL-3.0) per detectar quan comença cada nota.",
+      "creditos": "Les partitures es dibuixen i sonen amb alphaTab (MPL-2.0). El so de guitarra és FluidR3 de Frank Wen, en la versió mono de Michael Cowgill adaptada per S. Christian Collins (MIT)."
     },
     "calibrar": "Calibra",
     "cuenta": {

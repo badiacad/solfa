@@ -1,27 +1,55 @@
 // @vitest-environment jsdom
 import 'fake-indexeddb/auto'
-import { cleanup, render, renderHook, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react'
 import type { i18n } from 'i18next'
 import { I18nextProvider } from 'react-i18next'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { ProveedorBase } from '../../data/BaseContexto.tsx'
+import { guardarAjustes, leerAjustes } from '../../data/ajustes.ts'
 import { crearBase, type BaseSolfa } from '../../data/base.ts'
+import type { ControlSonido, EstadoSonido, PreferenciasSonido } from '../../notation/sonido.ts'
 import { iniciarIdiomas } from '../../i18n/idiomas.ts'
 import { useRepertorio } from './useRepertorio.ts'
 import { FichaObra } from './FichaObra.tsx'
 import { Repertorio } from './Repertorio.tsx'
 
-// Partitura simulada: alphaTab no corre en jsdom. Deja a la vista los bytes recibidos y avisa según `resultadoPartitura`.
-const partituraSimulada = vi.hoisted(() => ({ resultado: 'dibuja' as 'dibuja' | 'falla' | 'espera', recibidos: [] as ArrayBuffer[] }))
+// Partitura simulada: alphaTab no corre en jsdom. Deja a la vista los bytes recibidos y avisa según `resultado`; al
+// dibujar avisa de que se puede escuchar (como la real). Guarda las preferencias de sonido y su aviso de estado, y cuenta
+// las veces que se pide sonar.
+const partituraSimulada = vi.hoisted(() => ({
+  resultado: 'dibuja' as 'dibuja' | 'falla' | 'espera',
+  recibidos: [] as ArrayBuffer[],
+  sonido: undefined as PreferenciasSonido | undefined,
+  cambiarSonido: (_estado: EstadoSonido) => {},
+  alternadas: 0,
+}))
 vi.mock('../../notation/Partitura.tsx', async () => {
-  const { useEffect } = await import('react')
+  const { useEffect, useRef } = await import('react')
+  interface Props {
+    musicXml: ArrayBuffer
+    alDibujar?: () => void
+    alFallar?: (e: Error) => void
+    sonido?: PreferenciasSonido
+    alCambiarSonido?: (estado: EstadoSonido) => void
+    alListo?: (control: ControlSonido) => void
+  }
   return {
-    Partitura: ({ musicXml, alDibujar, alFallar }: { musicXml: ArrayBuffer; alDibujar?: () => void; alFallar?: (e: Error) => void }) => {
+    Partitura: ({ musicXml, alDibujar, alFallar, sonido, alCambiarSonido, alListo }: Props) => {
       partituraSimulada.recibidos.push(musicXml)
+      partituraSimulada.sonido = sonido
+      partituraSimulada.cambiarSonido = (estado) => alCambiarSonido?.(estado)
       useEffect(() => {
-        if (partituraSimulada.resultado === 'dibuja') alDibujar?.()
+        alListo?.({ alternar: () => (partituraSimulada.alternadas += 1), parar: () => {}, irAPulso: () => {}, velocidad: () => {} })
+      }, [alListo])
+      const avisada = useRef(false)
+      useEffect(() => {
+        if (partituraSimulada.resultado === 'dibuja') {
+          alDibujar?.()
+          if (!avisada.current) alCambiarSonido?.('inactivo')
+          avisada.current = true
+        }
         if (partituraSimulada.resultado === 'falla') alFallar?.(new Error('alphaTab'))
-      }, [alDibujar, alFallar])
+      }, [alDibujar, alFallar, alCambiarSonido])
       return <div data-testid="partitura" data-bytes={musicXml.byteLength} />
     },
   }
@@ -43,6 +71,8 @@ afterEach(async () => {
   cleanup()
   partituraSimulada.resultado = 'dibuja'
   partituraSimulada.recibidos = []
+  partituraSimulada.sonido = undefined
+  partituraSimulada.alternadas = 0
   await Promise.all(
     abiertas.splice(0).map(async (base) => {
       base.close()
@@ -285,5 +315,105 @@ describe('FichaObra', () => {
     pintar(await baseConObra(true), <FichaObra id="obra.no-existe.gtr" />)
 
     await vi.waitFor(() => expect(window.location.hash).toBe('#/repertorio'))
+  })
+})
+
+describe('FichaObra · sonido', () => {
+  const botonEscuchar = () => screen.findByRole('button', { name: 'Escuchar la obra' })
+
+  it('trae el acompañamiento al 70 % y tu parte callada, y se lo pasa a la partitura', async () => {
+    pintar(await baseConObra(true), <FichaObra id={ID_OBRA} />)
+
+    const sonido = await screen.findByRole('region', { name: 'Sonido' })
+    await screen.findByTestId('partitura')
+    expect((screen.getByRole('slider', { name: 'Acompañamiento' }) as HTMLInputElement).value).toBe('70')
+    expect(sonido.textContent).toContain('70 %')
+    expect((screen.getByRole('switch', { name: /Que suene mi parte/ }) as HTMLInputElement).checked).toBe(false)
+    expect(screen.getByText('Apágalo para tocarla tú')).toBeTruthy()
+    expect(partituraSimulada.sonido).toEqual({ volumenAcompanamiento: 70, sueneMiParte: false })
+  })
+
+  it('«Escuchar la obra» espera a que la partitura esté dibujada', async () => {
+    partituraSimulada.resultado = 'espera'
+    pintar(await baseConObra(true), <FichaObra id={ID_OBRA} />)
+
+    expect((await botonEscuchar()).hasAttribute('disabled')).toBe(true)
+  })
+
+  it.each([
+    ['falla', () => baseConObra(true)],
+    ['falta el archivo', () => baseConObra(true, false)],
+  ])('si la partitura no está (%s) no se puede escuchar, pero el resto de controles sigue', async (caso, crear) => {
+    if (caso === 'falla') partituraSimulada.resultado = 'falla'
+    pintar(await crear(), <FichaObra id={ID_OBRA} />)
+
+    await waitFor(() => expect(screen.queryByTestId('partitura')).toBeNull())
+    expect((await botonEscuchar()).hasAttribute('disabled')).toBe(true)
+    expect(screen.getByRole('slider', { name: 'Acompañamiento' }).hasAttribute('disabled')).toBe(false)
+  })
+
+  it('pide sonar a la partitura y sigue su estado: preparando, pausar y volver a escuchar', async () => {
+    pintar(await baseConObra(true), <FichaObra id={ID_OBRA} />)
+    const boton = await botonEscuchar()
+    await waitFor(() => expect(boton.hasAttribute('disabled')).toBe(false))
+
+    fireEvent.click(boton)
+    expect(partituraSimulada.alternadas).toBe(1)
+
+    act(() => partituraSimulada.cambiarSonido('cargando'))
+    expect(screen.getByRole('button', { name: 'Preparando el sonido…' }).hasAttribute('disabled')).toBe(true)
+    act(() => partituraSimulada.cambiarSonido('sonando'))
+    fireEvent.click(screen.getByRole('button', { name: 'Pausar' }))
+    expect(partituraSimulada.alternadas).toBe(2)
+    act(() => partituraSimulada.cambiarSonido('parado'))
+    expect(await botonEscuchar()).toBeTruthy()
+  })
+
+  it('si el sonido falla avisa y la partitura y la ficha siguen', async () => {
+    pintar(await baseConObra(true), <FichaObra id={ID_OBRA} />)
+    // Primero llega el aviso de que se puede escuchar (tras dibujar); el error, después.
+    await waitFor(async () => expect((await botonEscuchar()).hasAttribute('disabled')).toBe(false))
+
+    act(() => partituraSimulada.cambiarSonido('error'))
+
+    expect(screen.getByText('No se ha podido preparar el sonido. La partitura sigue disponible.')).toBeTruthy()
+    expect((await botonEscuchar()).hasAttribute('disabled')).toBe(true)
+    expect(screen.getByTestId('partitura')).toBeTruthy()
+    expect(screen.getByText('Licencia y origen')).toBeTruthy()
+  })
+
+  it('guarda el volumen y «que suene mi parte» en los ajustes y los aplica al momento', async () => {
+    const base = await baseConObra(true)
+    pintar(base, <FichaObra id={ID_OBRA} />)
+    await screen.findByTestId('partitura')
+
+    fireEvent.change(await screen.findByRole('slider', { name: 'Acompañamiento' }), { target: { value: '30' } })
+    fireEvent.click(screen.getByRole('switch', { name: /Que suene mi parte/ }))
+
+    expect(partituraSimulada.sonido).toEqual({ volumenAcompanamiento: 30, sueneMiParte: true })
+    expect(screen.getByRole('region', { name: 'Sonido' }).textContent).toContain('30 %')
+    await waitFor(async () => expect(await leerAjustes(base)).toMatchObject({ volumenAcompanamiento: 30, sueneMiParte: true }))
+  })
+
+  it('usa las preferencias guardadas', async () => {
+    const base = await baseConObra(true)
+    await guardarAjustes(base, { volumenAcompanamiento: 0, sueneMiParte: true })
+    pintar(base, <FichaObra id={ID_OBRA} />)
+
+    await screen.findByTestId('partitura')
+    await waitFor(() => expect((screen.getByRole('slider', { name: 'Acompañamiento' }) as HTMLInputElement).value).toBe('0'))
+    expect((screen.getByRole('switch', { name: /Que suene mi parte/ }) as HTMLInputElement).checked).toBe(true)
+    expect(partituraSimulada.sonido).toEqual({ volumenAcompanamiento: 0, sueneMiParte: true })
+  })
+
+  it.each([
+    [() => idiomasCa, 'So', 'Acompanyament', "Escoltar l'obra"],
+    [() => idiomasEn, 'Sound', 'Accompaniment', 'Listen to the piece'],
+  ])('los controles de sonido se pintan en otro idioma (%#)', async (idioma, titulo, acompanamiento, escuchar) => {
+    pintar(await baseConObra(true), <FichaObra id={ID_OBRA} />, idioma())
+
+    expect(await screen.findByRole('region', { name: titulo })).toBeTruthy()
+    expect(screen.getByRole('slider', { name: acompanamiento })).toBeTruthy()
+    expect(screen.getByRole('button', { name: escuchar })).toBeTruthy()
   })
 })

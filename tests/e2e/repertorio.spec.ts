@@ -3,6 +3,9 @@ import { abrirApp } from './ayudas.ts'
 
 const OBRAS_GRADO_1 = 6
 const ESPERA_DIBUJO_MS = 30_000
+/** Descargar el SoundFont, decodificar sus muestras y arrancar el sintetizador. */
+const ESPERA_SONIDO_MS = 30_000
+const SONIDO = /\/sonido\/guitarra\.sf3$/
 
 test.describe('repertorio (P10)', () => {
   test('lista las 6 obras de grado 1, sin candado, y cada una abre su ficha con la licencia', async ({ page }) => {
@@ -39,6 +42,37 @@ test.describe('repertorio (P10)', () => {
       await expect(page.getByRole('link', { name: 'Actuación' })).toHaveAttribute('href', '#/juego/obra.oda-a-la-alegria.gtr/actuacion')
     })
   }
+
+  test('«Escuchar la obra» descarga el sonido solo al pulsarlo, arranca el reproductor y se puede pausar', async ({ page }) => {
+    // No se comprueba el audio real: solo que el reproductor de alphaTab pasa a sonar y a pausa.
+    const pedidasDelSonido: string[] = []
+    page.on('request', (peticion) => {
+      if (SONIDO.test(new URL(peticion.url()).pathname)) pedidasDelSonido.push(peticion.url())
+    })
+    await abrirApp(page, '/#/obra/obra.oda-a-la-alegria.gtr')
+    await expect(page.locator('[data-dibujada="true"]')).toBeVisible({ timeout: ESPERA_DIBUJO_MS })
+    const sonido = page.getByRole('region', { name: 'Sonido' })
+    await expect(sonido.getByRole('slider', { name: 'Acompañamiento' })).toHaveValue('70')
+    await expect(sonido.getByRole('switch', { name: /Que suene mi parte/ })).not.toBeChecked()
+    expect(pedidasDelSonido).toEqual([])
+
+    // El WebKit de Playwright en Windows no trae Web Audio: ahí se comprueba el aviso y que la ficha sigue usable.
+    if (!(await page.evaluate(() => 'AudioContext' in window))) {
+      await sonido.getByRole('button', { name: 'Escuchar la obra' }).click()
+      await expect(sonido.getByText('No se ha podido preparar el sonido. La partitura sigue disponible.')).toBeVisible()
+      await expect(page.locator('[data-dibujada="true"] svg').first()).toBeVisible()
+      await expect(page.getByRole('link', { name: 'Práctica' })).toBeVisible()
+      expect(pedidasDelSonido).toEqual([])
+      return
+    }
+    const descarga = page.waitForResponse((respuesta) => SONIDO.test(new URL(respuesta.url()).pathname))
+    await sonido.getByRole('button', { name: 'Escuchar la obra' }).click()
+
+    expect((await descarga).status()).toBe(200)
+    await sonido.getByRole('button', { name: 'Pausar' }).click({ timeout: ESPERA_SONIDO_MS })
+    await expect(sonido.getByRole('button', { name: 'Escuchar la obra' })).toBeEnabled()
+    await expect(page.getByText('No se ha podido preparar el sonido')).toHaveCount(0)
+  })
 
   test('un id de obra desconocido lleva a Repertorio', async ({ page }) => {
     await abrirApp(page, '/#/obra/obra.no-existe.gtr')

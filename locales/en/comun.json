@@ -119,6 +119,17 @@
       "falta": "This piece has no score saved on this device.",
       "practica": "Practice",
       "actuacion": "Performance"
+    },
+    "sonido": {
+      "titulo": "Sound",
+      "acompanamiento": "Accompaniment",
+      "porcentaje": "{{valor}}%",
+      "miParte": "Play my part",
+      "miParteAyuda": "Turn it off to play it yourself",
+      "escuchar": "Listen to the piece",
+      "pausar": "Pause",
+      "preparando": "Preparing the sound…",
+      "error": "The sound could not be prepared. The score is still available."
     }
   },
   "leccion": {
@@ -254,7 +265,8 @@
       "licenciaNombre": "GPL-3.0 or later",
       "codigo": "Source code",
       "verCodigo": "View on GitHub",
-      "nota": "Solfa is free software: you can use, study, share and change it under the GPL-3.0 or later. It includes aubio (GPL-3.0) to detect when each note starts."
+      "nota": "Solfa is free software: you can use, study, share and change it under the GPL-3.0 or later. It includes aubio (GPL-3.0) to detect when each note starts.",
+      "creditos": "Scores are drawn and played with alphaTab (MPL-2.0). The guitar sound is FluidR3 by Frank Wen, in Michael Cowgill's mono version adapted by S. Christian Collins (MIT)."
     },
     "calibrar": "Calibrate",
     "cuenta": {

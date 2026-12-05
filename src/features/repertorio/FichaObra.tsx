@@ -1,13 +1,16 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { hashDe, hashDeJuego } from '../../app/rutas.ts'
 import { useTextosObras } from '../../contenido/useTextosObras.ts'
+import type { ControlSonido, EstadoSonido } from '../../notation/sonido.ts'
 import { Boton } from '../../ui/Boton.tsx'
 import { EtiquetaSeccion, Estrellas, Tarjeta } from '../../ui/Bloques.tsx'
 import { CabeceraVolver } from '../../ui/CabeceraVolver.tsx'
 import { etiquetaEstrellas } from '../../ui/estrellas.ts'
 import { detalleObra } from './detalleObra.ts'
 import { PartituraObra } from './PartituraObra.tsx'
+import { SonidoObra } from './SonidoObra.tsx'
+import { usePreferenciasSonido } from './usePreferenciasSonido.ts'
 import { useObra } from './useRepertorio.ts'
 
 const TAMANO_ESTRELLA_FICHA = 16
@@ -32,11 +35,17 @@ export function AccionesObra({ destinos }: { destinos: DestinosObra }) {
   )
 }
 
-/** Ficha de una obra (V4-D12): título, autor, lección sugerida, estrellas y registro de licencia. Una obra desconocida lleva a Repertorio. */
+/**
+ * Ficha de una obra (V4-D12): título, autor, lección sugerida, estrellas, sonido (V4.8b1) y registro de licencia.
+ * Una obra desconocida lleva a Repertorio.
+ */
 export function FichaObra({ id }: { id: string }) {
   const { t } = useTranslation()
   const { textosObra } = useTextosObras()
   const obra = useObra(id)
+  const [sonido, setSonido] = useState<ControlSonido>()
+  const [estadoSonido, setEstadoSonido] = useState<EstadoSonido>()
+  const preferencias = usePreferenciasSonido()
   const desconocida = obra === null
   useEffect(() => {
     if (desconocida) window.location.replace(hashDe('repertorio'))
@@ -62,19 +71,34 @@ export function FichaObra({ id }: { id: string }) {
       </div>
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
         <div className="min-w-0 lg:flex-1">
-          <PartituraObra archivoId={obra.archivoOriginal} />
+          <PartituraObra
+            alListo={setSonido}
+            archivoId={obra.archivoOriginal}
+            sonido={{ volumenAcompanamiento: preferencias.volumenAcompanamiento, sueneMiParte: preferencias.sueneMiParte }}
+            alCambiarSonido={setEstadoSonido}
+          />
         </div>
-        <Tarjeta className="flex flex-col gap-2 p-4 lg:w-80 lg:shrink-0">
-          <EtiquetaSeccion>{t('repertorio.licenciaYOrigen')}</EtiquetaSeccion>
-          <p className="m-0">
-            <span className="font-semibold">{t('repertorio.fuente')}: </span>
-            {obra.fuente}
-          </p>
-          <p className="m-0">
-            <span className="font-semibold">{t('repertorio.licencia')}: </span>
-            {obra.licencia}
-          </p>
-        </Tarjeta>
+        <div className="flex flex-col gap-4 lg:w-80 lg:shrink-0">
+          <SonidoObra
+            estado={estadoSonido}
+            volumen={preferencias.volumenAcompanamiento}
+            sueneMiParte={preferencias.sueneMiParte}
+            alCambiarVolumen={preferencias.cambiarVolumen}
+            alCambiarMiParte={preferencias.cambiarMiParte}
+            alAlternar={() => sonido?.alternar()}
+          />
+          <Tarjeta className="flex flex-col gap-2 p-4">
+            <EtiquetaSeccion>{t('repertorio.licenciaYOrigen')}</EtiquetaSeccion>
+            <p className="m-0">
+              <span className="font-semibold">{t('repertorio.fuente')}: </span>
+              {obra.fuente}
+            </p>
+            <p className="m-0">
+              <span className="font-semibold">{t('repertorio.licencia')}: </span>
+              {obra.licencia}
+            </p>
+          </Tarjeta>
+        </div>
       </div>
     </section>
   )

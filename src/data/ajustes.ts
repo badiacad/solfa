@@ -13,6 +13,10 @@ export { esInstrumento }
 export const ITINERARIOS = ['graduados', 'conservatorio'] as const
 export const OBJETIVOS_DIARIOS_MIN = [5, 10, 15, 30] as const
 export const TEMAS = ['auto', 'claro', 'oscuro'] as const
+/** Volumen del acompañamiento al escuchar una obra (V4.8b1): de 0 a 100, en pasos de `PASO_VOLUMEN`. */
+export const PASO_VOLUMEN = 10
+export const VOLUMENES_ACOMPANAMIENTO = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100] as const
+const BOOLEANOS = [true, false] as const
 
 export interface Ajustes {
   idioma: (typeof IDIOMAS_AJUSTE)[number] | undefined
@@ -20,6 +24,9 @@ export interface Ajustes {
   itinerario: (typeof ITINERARIOS)[number] | undefined
   objetivoDiario: (typeof OBJETIVOS_DIARIOS_MIN)[number]
   tema: (typeof TEMAS)[number]
+  volumenAcompanamiento: (typeof VOLUMENES_ACOMPANAMIENTO)[number]
+  /** «Que suene mi parte» (pista 1) al escuchar una obra; apagado por defecto. */
+  sueneMiParte: boolean
 }
 
 export type ClaveAjuste = keyof Ajustes
@@ -27,12 +34,17 @@ export type ClaveAjuste = keyof Ajustes
 /** Objetivo diario recomendado (maqueta P1, "15 min · recomendado"). */
 export const OBJETIVO_DIARIO_RECOMENDADO = 15
 
+/** Volumen inicial del acompañamiento (maquetas `Partitura-Movil` y `Partitura-PC`, «70 %»). */
+export const VOLUMEN_ACOMPANAMIENTO_INICIAL = 70
+
 const POR_DEFECTO: Ajustes = {
   idioma: undefined,
   instrumento: undefined,
   itinerario: undefined,
   objetivoDiario: OBJETIVO_DIARIO_RECOMENDADO,
   tema: 'auto',
+  volumenAcompanamiento: VOLUMEN_ACOMPANAMIENTO_INICIAL,
+  sueneMiParte: false,
 }
 
 const VALIDOS: Record<ClaveAjuste, readonly unknown[]> = {
@@ -41,6 +53,8 @@ const VALIDOS: Record<ClaveAjuste, readonly unknown[]> = {
   itinerario: ITINERARIOS,
   objetivoDiario: OBJETIVOS_DIARIOS_MIN,
   tema: TEMAS,
+  volumenAcompanamiento: VOLUMENES_ACOMPANAMIENTO,
+  sueneMiParte: BOOLEANOS,
 }
 
 const CLAVES = Object.keys(POR_DEFECTO) as ClaveAjuste[]

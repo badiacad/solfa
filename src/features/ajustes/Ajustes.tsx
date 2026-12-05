@@ -152,6 +152,7 @@ export function Ajustes() {
           </Boton>
         </Fila>
         <p className="m-0 px-4 py-2 text-secundario text-texto-suave">{t('ajustes.acercaDe.nota')}</p>
+        <p className="m-0 px-4 py-2 text-secundario text-texto-suave">{t('ajustes.acercaDe.creditos')}</p>
       </Seccion>
 
       <p className="m-0 text-center text-secundario text-texto-suave">{t('ajustes.pie')}</p>

@@ -3,19 +3,47 @@ import { act, render, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Partitura } from './Partitura.tsx'
 import type { MotorAlphaTab } from './cargar.ts'
+import type { ControlSonido } from './sonido.ts'
+
+/** Emisor de eventos como los de alphaTab: `on` devuelve la función que quita el manejador. */
+class Emisor<T = void> {
+  readonly manejadores = new Set<(valor: T) => void>()
+  on = (manejador: (valor: T) => void) => {
+    this.manejadores.add(manejador)
+    return () => this.manejadores.delete(manejador)
+  }
+  emitir(valor: T) {
+    this.manejadores.forEach((manejador) => manejador(valor))
+  }
+}
 
 /** alphaTab simulado: guarda los ajustes, lo cargado y los manejadores, y cuenta las llamadas. */
 class ApiFalsa {
   static instancias: ApiFalsa[] = []
   readonly settings = { fillFromJson: vi.fn() }
   readonly load = vi.fn<(datos: Uint8Array) => boolean>(() => true)
-  readonly updateSettings = vi.fn()
+  readonly updateSettings = vi.fn(() => {
+    this.player = { soundFontLoadFailed: new Emisor<Error>(), midiLoadFailed: new Emisor<Error>() }
+  })
   readonly render = vi.fn()
   readonly destroy = vi.fn()
   private readonly dibujo = new Set<() => void>()
   private readonly errores = new Set<(error: Error) => void>()
   readonly postRenderFinished = { on: (fn: () => void) => (this.dibujo.add(fn), () => this.dibujo.delete(fn)) }
   readonly error = { on: (fn: (error: Error) => void) => (this.errores.add(fn), () => this.errores.delete(fn)) }
+  // Lo que usa el sonido (src/notation/sonido.ts): el reproductor se "crea" al actualizar los ajustes.
+  readonly scoreLoaded = new Emisor<unknown>()
+  readonly playerReady = new Emisor()
+  readonly playerStateChanged = new Emisor<{ state: number }>()
+  player: { soundFontLoadFailed: Emisor<Error>; midiLoadFailed: Emisor<Error> } | null = null
+  readonly score = { tracks: [{ playbackInfo: { program: 0, volume: 15 }, staves: [] }, { playbackInfo: { program: 0, volume: 15 }, staves: [] }] }
+  readonly play = vi.fn()
+  readonly pause = vi.fn()
+  readonly stop = vi.fn()
+  tickPosition = 0
+  playbackSpeed = 1
+  readonly changeTrackVolume = vi.fn()
+  readonly changeTrackMute = vi.fn()
 
   readonly ajustes: unknown
 
@@ -190,6 +218,132 @@ describe('Partitura', () => {
 
     await waitFor(() => expect(ultima().updateSettings).toHaveBeenCalledTimes(1))
     expect(ultima().render).not.toHaveBeenCalled()
+  })
+
+  it('avisa de que se puede escuchar tras el primer dibujo, una sola vez', async () => {
+    const alCambiarSonido = vi.fn()
+    render(<Partitura musicXml="<x/>" cargarMotor={cargarMotor} alCambiarSonido={alCambiarSonido} />)
+    await waitFor(() => expect(ultima().load).toHaveBeenCalledTimes(1))
+    expect(alCambiarSonido).not.toHaveBeenCalled()
+
+    act(() => ultima().terminarDeDibujar())
+    act(() => ultima().terminarDeDibujar())
+
+    expect(alCambiarSonido.mock.calls).toEqual([['inactivo']])
+  })
+
+  /** Pinta la partitura y devuelve el control del sonido que entrega `alListo`. */
+  async function conControl(props: Partial<Parameters<typeof Partitura>[0]> = {}) {
+    let control: ControlSonido | undefined
+    const vista = render(<Partitura musicXml="<x/>" cargarMotor={cargarMotor} alListo={(c) => (control = c)} {...props} />)
+    await waitFor(() => expect(control).toBeDefined())
+    return { ...vista, control: control!, api: ultima() }
+  }
+
+  it('entrega el control del sonido una vez creada la API, sin lo interno del envoltorio', async () => {
+    const alListo = vi.fn()
+    render(<Partitura musicXml="<x/>" cargarMotor={cargarMotor} alListo={alListo} />)
+
+    await waitFor(() => expect(alListo).toHaveBeenCalledTimes(1))
+    expect(Object.keys(alListo.mock.calls[0]![0] as object).sort()).toEqual(['alternar', 'irAPulso', 'parar', 'velocidad'])
+  })
+
+  it('con el control reproduce la obra con la guitarra forzada y las preferencias de sonido', async () => {
+    const alCambiarSonido = vi.fn()
+    const { control, api } = await conControl({ sonido: { volumenAcompanamiento: 70, sueneMiParte: false }, alCambiarSonido })
+    api.scoreLoaded.emitir(api.score)
+    expect(api.score.tracks.map((t) => t.playbackInfo.program)).toEqual([24, 24])
+
+    act(() => control.alternar())
+    act(() => api.playerReady.emitir())
+
+    expect(api.settings.fillFromJson).toHaveBeenCalledWith({ player: expect.objectContaining({ playerMode: 'EnabledSynthesizer', soundFont: '/sonido/guitarra.sf3' }) })
+    expect(api.changeTrackVolume).toHaveBeenCalledWith([api.score.tracks[1]], 0.7)
+    expect(api.score.tracks[1]!.playbackInfo.volume).toBeCloseTo(11.2)
+    expect(api.changeTrackMute).toHaveBeenCalledWith([api.score.tracks[0]], true)
+    expect(api.play).toHaveBeenCalledTimes(1)
+    expect(alCambiarSonido.mock.calls).toEqual([['cargando'], ['parado']])
+  })
+
+  it('con el control para, va a un pulso y cambia la velocidad', async () => {
+    const { control, api } = await conControl()
+
+    control.parar()
+    control.irAPulso(4)
+    control.velocidad(0.75)
+
+    expect(api.stop).toHaveBeenCalledTimes(1)
+    expect(api.tickPosition).toBe(3840)
+    expect(api.playbackSpeed).toBe(0.75)
+  })
+
+  it('aplica los cambios de las preferencias de sonido', async () => {
+    const { control, api, rerender } = await conControl({ sonido: { volumenAcompanamiento: 70, sueneMiParte: false } })
+    act(() => control.alternar())
+    act(() => api.playerReady.emitir())
+
+    rerender(<Partitura musicXml="<x/>" cargarMotor={cargarMotor} sonido={{ volumenAcompanamiento: 30, sueneMiParte: true }} />)
+
+    expect(api.changeTrackVolume).toHaveBeenLastCalledWith([api.score.tracks[1]], 0.3)
+    expect(api.changeTrackMute).toHaveBeenLastCalledWith([api.score.tracks[0]], false)
+  })
+
+  it.each([
+    ['mientras se prepara', false],
+    ['con el reproductor listo', true],
+  ])('un fallo con el reproductor creado avisa del sonido, no de la partitura (%s)', async (_caso, estarListo) => {
+    const alFallar = vi.fn()
+    const alCambiarSonido = vi.fn()
+    const { control, api } = await conControl({ alFallar, alCambiarSonido })
+
+    act(() => control.alternar())
+    if (estarListo) act(() => api.playerReady.emitir())
+    // Como alphaTab: el reproductor avisa y reenvía ese mismo error a `api.error`.
+    const error = new Error('SoundFont')
+    act(() => {
+      api.player!.soundFontLoadFailed.emitir(error)
+      api.fallar(error)
+    })
+
+    expect(alFallar).not.toHaveBeenCalled()
+    expect(alCambiarSonido).toHaveBeenLastCalledWith('error')
+  })
+
+  it('un error de dibujo con el reproductor creado es de la partitura y no cambia el sonido', async () => {
+    const alFallar = vi.fn()
+    const alCambiarSonido = vi.fn()
+    const { control, api } = await conControl({ alFallar, alCambiarSonido })
+    act(() => control.alternar())
+    act(() => api.playerReady.emitir())
+    alCambiarSonido.mockClear()
+
+    act(() => api.fallar(new Error('render')))
+
+    expect(alFallar).toHaveBeenCalledWith(expect.objectContaining({ message: 'render' }))
+    expect(alCambiarSonido).not.toHaveBeenCalledWith('error')
+  })
+
+  it('un fallo de dibujo mientras la partitura carga, sin haber pedido sonar, es de la partitura', async () => {
+    const alFallar = vi.fn()
+    const alCambiarSonido = vi.fn()
+    const { api } = await conControl({ alFallar, alCambiarSonido })
+
+    act(() => api.fallar(new Error('formato no válido')))
+
+    expect(alFallar).toHaveBeenCalledWith(expect.objectContaining({ message: 'formato no válido' }))
+    expect(alCambiarSonido).not.toHaveBeenCalled()
+  })
+
+  it('al desmontar suelta también los manejadores del sonido', async () => {
+    const { unmount } = render(<Partitura musicXml="<x/>" cargarMotor={cargarMotor} />)
+    await waitFor(() => expect(ApiFalsa.instancias).toHaveLength(1))
+    const api = ultima()
+
+    unmount()
+
+    expect(api.scoreLoaded.manejadores.size).toBe(0)
+    expect(api.playerReady.manejadores.size).toBe(0)
+    expect(api.playerStateChanged.manejadores.size).toBe(0)
   })
 
   it('si `cargarMotor` rechaza después de desmontar, no avisa', async () => {

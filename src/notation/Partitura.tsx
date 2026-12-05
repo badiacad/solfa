@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ajustesAlphaTab } from './ajustes.ts'
 import { alCambiarTema } from '../ui/tema.ts'
 import { cargarAlphaTab, type MotorAlphaTab } from './cargar.ts'
+import { crearSonido, type ControlSonido, type EstadoSonido, type PreferenciasSonido, type SonidoEnganchado } from './sonido.ts'
 
 export interface PartituraProps {
   /** Contenido MusicXML: texto o bytes (un `.musicxml` o `.mxl` leído tal cual). */
@@ -12,6 +13,12 @@ export interface PartituraProps {
   alFallar?: (error: Error) => void
   /** Se llama cuando termina de dibujar. */
   alDibujar?: () => void
+  /** Volumen del acompañamiento y si suena tu parte; se aplican al sonar y en cuanto cambian. */
+  sonido?: PreferenciasSonido
+  /** Estado del sonido: `inactivo` tras el primer dibujo (ya se puede escuchar) y después cada cambio. */
+  alCambiarSonido?: (estado: EstadoSonido) => void
+  /** Entrega el control del sonido (reproducir, parar, ir a un pulso, velocidad) en cuanto alphaTab está creado. */
+  alListo?: (control: ControlSonido) => void
 }
 
 const aBytes = (datos: string | ArrayBuffer): Uint8Array => (typeof datos === 'string' ? new TextEncoder().encode(datos) : new Uint8Array(datos))
@@ -19,26 +26,37 @@ const aBytes = (datos: string | ArrayBuffer): Uint8Array => (typeof datos === 's
 interface Avisos {
   alFallar?: (error: Error) => void
   alDibujar?: () => void
+  alCambiarSonido?: (estado: EstadoSonido) => void
+  alListo?: (control: ControlSonido) => void
 }
 
-/** Una API de alphaTab creada: `cargar` dibuja una partitura y `destruir` suelta todo (workers incluidos). */
+/** Una API de alphaTab creada: `cargar` dibuja una partitura y `destruir` suelta todo (workers y reproductor incluidos). */
 interface ApiViva {
   cargar: (datos: string | ArrayBuffer) => void
+  sonido: SonidoEnganchado
   destruir: () => void
 }
 
 /**
- * Crea la API de alphaTab sobre `elemento` y engancha sus avisos y el cambio de tema (se vuelven a leer los tokens).
- * El redibujado por tema solo ocurre si hay una partitura cargada.
+ * Crea la API de alphaTab sobre `elemento` y engancha sus avisos, el sonido y el cambio de tema (se vuelven a leer los
+ * tokens). El redibujado por tema solo ocurre si hay una partitura cargada.
  */
 function crearApi(elemento: HTMLElement, { AlphaTabApi, fuenteNotacion }: MotorAlphaTab, avisos: { current: Avisos }, alDibujar: () => void): ApiViva {
   const api = new AlphaTabApi(elemento, ajustesAlphaTab(elemento, fuenteNotacion))
   let hayPartitura = false
+  let dibujadaAlgunaVez = false
+  // Antes de `load`: así el programa de las pistas se fuerza al cargar cada partitura.
+  const sonido = crearSonido(api, (estado) => avisos.current.alCambiarSonido?.(estado))
   const quitarDibujo = api.postRenderFinished.on(() => {
     alDibujar()
     avisos.current.alDibujar?.()
+    if (!dibujadaAlgunaVez) avisos.current.alCambiarSonido?.('inactivo')
+    dibujadaAlgunaVez = true
   })
-  const quitarError = api.error.on((error) => avisos.current.alFallar?.(error))
+  // Con el reproductor creado, un fallo es del sonido y no tira la partitura; antes, es de la partitura.
+  const quitarError = api.error.on((error) => {
+    if (!sonido.atenderError(error)) avisos.current.alFallar?.(error)
+  })
   const dejarDeOirTema = alCambiarTema(() => {
     api.settings.fillFromJson(ajustesAlphaTab(elemento, fuenteNotacion))
     api.updateSettings()
@@ -48,7 +66,9 @@ function crearApi(elemento: HTMLElement, { AlphaTabApi, fuenteNotacion }: MotorA
     cargar: (datos) => {
       hayPartitura = api.load(aBytes(datos))
     },
+    sonido,
     destruir: () => {
+      sonido.destruir()
       quitarDibujo()
       quitarError()
       dejarDeOirTema()
@@ -61,17 +81,19 @@ const comoError = (error: unknown): Error => (error instanceof Error ? error : n
 
 /**
  * Dibuja un MusicXML con pentagrama y tablatura, con los colores del tema (se redibuja al cambiar de tema).
- * Solo dibuja: el sonido llega en otro troceo. La API de alphaTab se crea una vez y se destruye al desmontar; al
- * cambiar `musicXml` solo se carga otra partitura. `musicXml` debe ser estable (mismo valor, misma identidad): un
- * `ArrayBuffer` nuevo en cada render recargaría la partitura en cada render.
+ * El sonido se prepara solo al pedirlo (con el control que entrega `alListo`). La API de alphaTab se crea una vez y se
+ * destruye al desmontar; al cambiar `musicXml` solo se carga otra partitura. `musicXml` debe ser estable (mismo valor,
+ * misma identidad): un `ArrayBuffer` nuevo en cada render recargaría la partitura en cada render.
+ * El estado del sonido no se reinicia al cambiar de partitura en la misma instancia: cada obra monta su propia
+ * `Partitura` (la ficha remonta con `key` por obra, src/app/App.tsx).
  */
-export function Partitura({ musicXml, cargarMotor = cargarAlphaTab, alFallar, alDibujar }: PartituraProps) {
+export function Partitura({ musicXml, cargarMotor = cargarAlphaTab, alFallar, alDibujar, sonido, alCambiarSonido, alListo }: PartituraProps) {
   const contenedor = useRef<HTMLDivElement>(null)
   // Los avisos y la carga del motor se leen en el momento de usarlos: cambiar su identidad no reinicia alphaTab.
-  const avisos = useRef<Avisos>({ alFallar, alDibujar })
+  const avisos = useRef<Avisos>({ alFallar, alDibujar, alCambiarSonido, alListo })
   const motor = useRef(cargarMotor)
   useEffect(() => {
-    avisos.current = { alFallar, alDibujar }
+    avisos.current = { alFallar, alDibujar, alCambiarSonido, alListo }
     motor.current = cargarMotor
   })
   const [dibujada, setDibujada] = useState(false)
@@ -106,6 +128,19 @@ export function Partitura({ musicXml, cargarMotor = cargarAlphaTab, alFallar, al
     setDibujada(false)
     api.cargar(musicXml)
   }, [api, musicXml])
+
+  useEffect(() => {
+    if (!api) return
+    // Solo el control de la pantalla: aplicar, atender errores y destruir son del envoltorio.
+    const { alternar, parar, irAPulso, velocidad } = api.sonido
+    avisos.current.alListo?.({ alternar, parar, irAPulso, velocidad })
+  }, [api])
+
+  const volumenAcompanamiento = sonido?.volumenAcompanamiento
+  const sueneMiParte = sonido?.sueneMiParte
+  useEffect(() => {
+    if (api && volumenAcompanamiento !== undefined && sueneMiParte !== undefined) api.sonido.aplicar({ volumenAcompanamiento, sueneMiParte })
+  }, [api, volumenAcompanamiento, sueneMiParte])
 
   return <div ref={contenedor} data-dibujada={dibujada} className="text-texto" />
 }
