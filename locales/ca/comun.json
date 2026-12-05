@@ -118,8 +118,7 @@
       "error": "No s'ha pogut dibuixar la partitura. La resta de la fitxa continua disponible.",
       "falta": "Aquesta obra no té la partitura guardada en aquest dispositiu.",
       "practica": "Pràctica",
-      "actuacion": "Actuació",
-      "llegaMasAdelante": "Arriba més endavant"
+      "actuacion": "Actuació"
     }
   },
   "leccion": {
@@ -369,6 +368,7 @@
     "repetir": "Repeteix",
     "volverLeccion": "Torna a la lliçó",
     "volverPrueba": "Torna a la prova",
+    "volverObra": "Torna a l'obra",
     "noExiste": "Aquest exercici no existeix.",
     "girar": "Gira el mòbil: la vista de joc es fa servir en horitzontal.",
     "leyenda": "Llegenda",
@@ -421,6 +421,8 @@
     "objetivoConseguido": "Objectiu {{estrellas}} aconseguit en aquest exercici",
     "objetivoPendiente": "Objectiu {{estrellas}}: encara no el tens en aquest exercici",
     "leccionSuperada": "Lliçó superada",
+    "estrellasObra": "Les teves estrelles en aquesta obra: {{estrellas}}",
+    "sinEstrellas": "encara cap",
     "sinGuardar": "No s'ha pogut desar aquest intent.",
     "siguiente": "Següent: exercici {{numero}}"
   },

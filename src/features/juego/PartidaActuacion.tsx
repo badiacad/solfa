@@ -7,7 +7,7 @@ import { BarraProgreso } from '../../ui/Bloques.tsx'
 import { Cabecera, EnlaceCalibrar, IconoCategoria, medidasDe, PantallaEmpezar, type ModoJuego } from './Comunes.tsx'
 import { Lienzo } from './Lienzo.tsx'
 import { useActuacion, type FinalActuacion } from './useActuacion.ts'
-import type { DatosEjercicio } from './useEjercicio.ts'
+import { esObra, type DatosJuego } from './useEjercicio.ts'
 
 /** Sin calibración (R-CAL-4) el ✓ no dice "a tiempo", solo "acierto": la leyenda lo explica así. */
 function Leyenda({ ritmoPuntuado }: { ritmoPuntuado: boolean | null }) {
@@ -39,7 +39,7 @@ function AvisoCalibracion() {
 
 /** P7 · Vista de juego en modo actuación (maqueta `Juego-Actuacion`): la pista no se para y cada nota se puntúa. */
 interface PropsActuacion {
-  datos: DatosEjercicio
+  datos: DatosJuego
   alCambiarModo: (modo: ModoJuego) => void
   /** Con el intento ya guardado (o sin poder guardarlo): la vista de juego pasa a la pantalla de resultado (P8). */
   alTerminar: (final: FinalActuacion) => void
@@ -47,7 +47,7 @@ interface PropsActuacion {
 
 export function PartidaActuacion({ datos, alCambiarModo, alTerminar }: PropsActuacion) {
   const { t } = useTranslation()
-  const { vista, empezar, leerPista } = useActuacion(datos.id, datos.lista, GRADO_ACTUAL)
+  const { vista, empezar, leerPista } = useActuacion(datos.id, datos.lista, esObra(datos) ? datos.grado : GRADO_ACTUAL)
   const final = vista.fase === 'terminado' ? vista.final : null
   useEffect(() => {
     if (final) alTerminar(final)

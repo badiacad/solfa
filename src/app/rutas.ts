@@ -21,7 +21,7 @@ export interface Ruta {
   prueba?: string
   /** Id de la obra, solo en `obra` (validado con la forma de M1). */
   obra?: string
-  /** Id del ejercicio, solo en `juego`. */
+  /** Id del ejercicio o de la obra que se toca, solo en `juego`. */
   ejercicio?: string
   /** Solo en `juego`: abrir directamente en actuación (al pasar al siguiente ejercicio desde un resultado). */
   actuacion?: boolean
@@ -48,8 +48,10 @@ export function rutaDeHash(hash: string): Ruta {
     return parametro && tipoDeId(parametro) === 'obra' ? { pantalla: 'obra', obra: parametro } : { pantalla: 'repertorio' }
   }
   if (nombre === 'juego') {
-    if (!parametro || tipoDeId(parametro) !== 'ejercicio') return { pantalla: 'temario' }
-    if (modo === SEGMENTO_PRUEBA) return { pantalla: 'juego', ejercicio: parametro, actuacion: true, modoPrueba: true }
+    const tipo = parametro ? tipoDeId(parametro) : null
+    if (!parametro || (tipo !== 'ejercicio' && tipo !== 'obra')) return { pantalla: 'temario' }
+    // Una obra no es de la prueba de nivel: su segmento `prueba` se ignora.
+    if (modo === SEGMENTO_PRUEBA && tipo === 'ejercicio') return { pantalla: 'juego', ejercicio: parametro, actuacion: true, modoPrueba: true }
     return modo === SEGMENTO_ACTUACION ? { pantalla: 'juego', ejercicio: parametro, actuacion: true } : { pantalla: 'juego', ejercicio: parametro }
   }
   return { pantalla: nombre as Pantalla }
@@ -78,6 +80,7 @@ export function hashDePrueba(id: string): string {
   return `#/prueba/${id}`
 }
 
+/** Vista de juego de un ejercicio o de una obra (`ejercicio` es el id de cualquiera de los dos). */
 export function hashDeJuego(ejercicio: string, actuacion = false): string {
   return actuacion ? `#/juego/${ejercicio}/${SEGMENTO_ACTUACION}` : `#/juego/${ejercicio}`
 }

@@ -118,8 +118,7 @@
       "error": "The score could not be drawn. The rest of the page is still available.",
       "falta": "This piece has no score saved on this device.",
       "practica": "Practice",
-      "actuacion": "Performance",
-      "llegaMasAdelante": "Coming later"
+      "actuacion": "Performance"
     }
   },
   "leccion": {
@@ -369,6 +368,7 @@
     "repetir": "Play again",
     "volverLeccion": "Back to the lesson",
     "volverPrueba": "Back to the test",
+    "volverObra": "Back to the piece",
     "noExiste": "This exercise doesn't exist.",
     "girar": "Turn your phone: the game view is used in landscape.",
     "leyenda": "Legend",
@@ -421,6 +421,8 @@
     "objetivoConseguido": "Goal {{estrellas}} reached in this exercise",
     "objetivoPendiente": "Goal {{estrellas}}: not reached yet in this exercise",
     "leccionSuperada": "Lesson passed",
+    "estrellasObra": "Your stars on this piece: {{estrellas}}",
+    "sinEstrellas": "none yet",
     "sinGuardar": "This attempt couldn't be saved.",
     "siguiente": "Next: exercise {{numero}}"
   },

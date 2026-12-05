@@ -243,28 +243,23 @@ describe('FichaObra', () => {
     expect(new Set(partituraSimulada.recibidos).size).toBe(2)
   })
 
-  it('Práctica y Actuación aparecen desactivadas con un único «Llega más adelante»', async () => {
-    pintar(await baseConObra(true), <FichaObra id={ID_OBRA} />)
+  it('Práctica y Actuación son enlaces a la vista de juego de la obra, sin botones dentro del enlace', async () => {
+    const { container } = pintar(await baseConObra(true), <FichaObra id={ID_OBRA} />)
 
-    const avisos = new Set<string | null>()
-    for (const nombre of ['Práctica', 'Actuación']) {
-      const boton = await screen.findByRole('button', { name: nombre })
-      expect((boton as HTMLButtonElement).disabled).toBe(true)
-      avisos.add(boton.getAttribute('aria-describedby'))
-    }
-    expect(avisos.size).toBe(1)
-    expect(avisos.has(null)).toBe(false)
-    expect(screen.getAllByText('Llega más adelante')).toHaveLength(1)
+    expect((await screen.findByRole('link', { name: 'Práctica' })).getAttribute('href')).toBe(`#/juego/${ID_OBRA}`)
+    expect(screen.getByRole('link', { name: 'Actuación' }).getAttribute('href')).toBe(`#/juego/${ID_OBRA}/actuacion`)
+    expect(container.querySelector('a button')).toBeNull()
+    expect(screen.queryByText('Llega más adelante')).toBeNull()
   })
 
   it.each([
-    [() => idiomasCa, 'Pràctica', 'Arriba més endavant'],
-    [() => idiomasEn, 'Practice', 'Coming later'],
-  ])('los textos de la partitura se pintan en otro idioma (%#)', async (idioma, practica, aviso) => {
+    [() => idiomasCa, 'Pràctica', 'Actuació'],
+    [() => idiomasEn, 'Practice', 'Performance'],
+  ])('los textos de la partitura se pintan en otro idioma (%#)', async (idioma, practica, actuacion) => {
     pintar(await baseConObra(true), <FichaObra id={ID_OBRA} />, idioma())
 
-    expect(await screen.findByRole('button', { name: practica })).toBeTruthy()
-    expect(screen.getAllByText(aviso)).toHaveLength(1)
+    expect(await screen.findByRole('link', { name: practica })).toBeTruthy()
+    expect(screen.getByRole('link', { name: actuacion })).toBeTruthy()
   })
 
   it('un id desconocido no pinta la ficha', async () => {

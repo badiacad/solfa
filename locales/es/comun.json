@@ -118,8 +118,7 @@
       "error": "No se ha podido dibujar la partitura. El resto de la ficha sigue disponible.",
       "falta": "Esta obra no tiene su partitura guardada en este dispositivo.",
       "practica": "Práctica",
-      "actuacion": "Actuación",
-      "llegaMasAdelante": "Llega más adelante"
+      "actuacion": "Actuación"
     }
   },
   "leccion": {
@@ -369,6 +368,7 @@
     "repetir": "Repetir",
     "volverLeccion": "Volver a la lección",
     "volverPrueba": "Volver a la prueba",
+    "volverObra": "Volver a la obra",
     "noExiste": "Este ejercicio no existe.",
     "girar": "Gira el móvil: la vista de juego se usa en horizontal.",
     "leyenda": "Leyenda",
@@ -421,6 +421,8 @@
     "objetivoConseguido": "Objetivo {{estrellas}} conseguido en este ejercicio",
     "objetivoPendiente": "Objetivo {{estrellas}}: aún no lo tienes en este ejercicio",
     "leccionSuperada": "Lección superada",
+    "estrellasObra": "Tus estrellas en esta obra: {{estrellas}}",
+    "sinEstrellas": "aún ninguna",
     "sinGuardar": "No se ha podido guardar este intento.",
     "siguiente": "Siguiente: ejercicio {{numero}}"
   },

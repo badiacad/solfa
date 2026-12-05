@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { hashDeLeccion } from '../../app/rutas.ts'
 import { PORCENTAJE } from '../../comun/numeros.ts'
 import { ID_PRUEBA_ACTUAL } from '../../contenido/catalogoActual.ts'
+import { tipoDeId } from '../../contenido/ids.ts'
 import { nombreNota } from '../../contenido/notas.ts'
 import type { NotaEsperada } from '../../data/esquema.ts'
 import { useNombresNotas } from '../../i18n/useNombresNotas.ts'
@@ -19,7 +20,7 @@ import { PartidaActuacion } from './PartidaActuacion.tsx'
 import { Resultado } from './Resultado.tsx'
 import { ResumenPractica } from './ResumenPractica.tsx'
 import type { FinalActuacion } from './useActuacion.ts'
-import { useEjercicio, type DatosEjercicio } from './useEjercicio.ts'
+import { esObra, useEjercicio, useObra, type DatosEjercicio, type DatosJuego } from './useEjercicio.ts'
 import { usePractica, type FinalPractica, type VistaPractica } from './usePractica.ts'
 
 /** "Te espero": la nota que falta y, si ha sonado otra, cuál y qué hacer (maqueta `Juego-Practica`). */
@@ -58,7 +59,7 @@ function Superpuesto({ vista, alEmpezar }: { vista: VistaPractica; alEmpezar: ()
 }
 
 interface PropsPractica {
-  datos: DatosEjercicio
+  datos: DatosJuego
   tempoInicial: number
   alCambiarModo: (modo: ModoJuego) => void
   /** Con el intento ya guardado (o sin poder guardarlo): la vista de juego pasa al resumen (P8). */
@@ -131,8 +132,21 @@ type Final = { modo: 'actuacion'; datos: FinalActuacion } | { modo: 'practica'; 
 
 /** P7 · Vista de juego (ui.md §4, maquetas `Juego-Practica`, `Juego-Actuacion` y `Juego-PC`). Sin menú: solo salir. */
 export function Juego({ id, actuacion = false, modoPrueba = false }: { id: string; actuacion?: boolean; modoPrueba?: boolean }) {
+  // Una obra (V4-D4: libre, sin lección) y un ejercicio se leen por caminos distintos.
+  return tipoDeId(id) === 'obra' ? <JuegoObra id={id} actuacion={actuacion} /> : <JuegoEjercicio id={id} actuacion={actuacion} modoPrueba={modoPrueba} />
+}
+
+function JuegoEjercicio({ id, actuacion, modoPrueba }: { id: string; actuacion: boolean; modoPrueba: boolean }) {
+  return <VistaJuego datos={useEjercicio(id, modoPrueba ? ID_PRUEBA_ACTUAL : undefined)} actuacion={actuacion} />
+}
+
+function JuegoObra({ id, actuacion }: { id: string; actuacion: boolean }) {
+  return <VistaJuego datos={useObra(id)} actuacion={actuacion} />
+}
+
+/** `datos`: `undefined` mientras se leen y `null` si no existen. */
+function VistaJuego({ datos, actuacion }: { datos: DatosJuego | null | undefined; actuacion: boolean }) {
   const { t } = useTranslation()
-  const datos = useEjercicio(id, modoPrueba ? ID_PRUEBA_ACTUAL : undefined)
   // Repetir o cambiar de modo crea una partida nueva desde cero (motor, oyente y micrófono).
   const [partida, setPartida] = useState(0)
   const [modo, setModo] = useState<ModoJuego>(actuacion ? 'actuacion' : 'practica')
@@ -150,7 +164,7 @@ export function Juego({ id, actuacion = false, modoPrueba = false }: { id: strin
   if (datos === undefined) return null
   if (datos === null) return <Aviso datos={null} texto={t('juego.noExiste')} />
   // Los ejercicios de la prueba de nivel se tocan aunque su lección siga bloqueada (R-PROG-3).
-  if (datos.estadoLeccion === 'bloqueada' && !datos.pruebaId) return <Aviso datos={datos} texto={t('leccion.bloqueada')} />
+  if (!esObra(datos) && datos.estadoLeccion === 'bloqueada' && !datos.pruebaId) return <Aviso datos={datos} texto={t('leccion.bloqueada')} />
   if (final?.modo === 'actuacion') return <Resultado datos={datos} final={final.datos} alRepetir={() => nuevaPartida('actuacion')} />
   if (final?.modo === 'practica') {
     return (

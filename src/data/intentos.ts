@@ -37,6 +37,8 @@ export interface IntentoGuardado {
   objetivo: number
   /** Mejores estrellas del ejercicio antes de este intento. */
   estrellasAntes: number
+  /** Mejores estrellas del elemento ya guardadas, contando este intento (la práctica no puntúa: las de antes). */
+  mejoresEstrellas: number
   /** Este intento llega al objetivo (solo actuación). */
   objetivoConseguido: boolean
   /** Lecciones que este intento acaba de superar. */
@@ -253,7 +255,7 @@ export async function guardarIntento(
     const objetivo = objetivoDe(lecciones)
     const previo = await base.progresoElementos.get(nuevo.elemento)
     const estrellasAntes = estrellasGuardadas(previo)
-    const sinProgreso = { id: intento.id, objetivo, estrellasAntes, objetivoConseguido: false, leccionesSuperadas: [] }
+    const sinProgreso = { id: intento.id, objetivo, estrellasAntes, mejoresEstrellas: estrellasAntes, objetivoConseguido: false, leccionesSuperadas: [] }
     if (!nuevo.puntuacion) return sinProgreso
 
     await base.progresoElementos.put(progresoNuevo(previo, nuevo, nuevo.puntuacion, objetivo, ahoraIso))
@@ -261,6 +263,7 @@ export async function guardarIntento(
     const porPrueba = await superarPorPrueba(base, nuevo, ahoraIso)
     return {
       ...sinProgreso,
+      mejoresEstrellas: Math.max(estrellasAntes, nuevo.puntuacion.estrellas),
       objetivoConseguido: nuevo.puntuacion.estrellas >= objetivo,
       leccionesSuperadas: [...porLeccion, ...porPrueba],
     }

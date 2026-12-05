@@ -50,6 +50,14 @@ describe('rutas', () => {
     expect(rutaDeHash('#/juego/gtr.g1.e02/otro')).toEqual({ pantalla: 'juego', ejercicio: 'gtr.g1.e02' })
   })
 
+  it('una obra se abre en la vista de juego, en práctica o en actuación, y no admite la prueba', () => {
+    const id = 'obra.oda-a-la-alegria.gtr'
+    expect(rutaDeHash(hashDeJuego(id))).toEqual({ pantalla: 'juego', ejercicio: id })
+    expect(rutaDeHash(hashDeJuego(id, true))).toEqual({ pantalla: 'juego', ejercicio: id, actuacion: true })
+    expect(rutaDeHash(`#/juego/${id}/prueba`)).toEqual({ pantalla: 'juego', ejercicio: id })
+    expect(rutaDeHash('#/juego/gtr.g1.e02/prueba')).toEqual({ pantalla: 'juego', ejercicio: 'gtr.g1.e02', actuacion: true, modoPrueba: true })
+  })
+
   it('una obra lleva su id', () => {
     expect(rutaDeHash(hashDeObra('obra.oda-a-la-alegria.gtr'))).toEqual({ pantalla: 'obra', obra: 'obra.oda-a-la-alegria.gtr' })
   })

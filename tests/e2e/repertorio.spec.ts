@@ -35,8 +35,8 @@ test.describe('repertorio (P10)', () => {
       await expect(page.locator('[data-dibujada="true"]')).toBeVisible({ timeout: ESPERA_DIBUJO_MS })
       await expect(page.locator('[data-dibujada="true"] svg').first()).toBeVisible()
       await expect(page.getByText('Dibujando la partitura…')).toHaveCount(0)
-      await expect(page.getByRole('button', { name: 'Práctica' })).toBeDisabled()
-      await expect(page.getByRole('button', { name: 'Actuación' })).toBeDisabled()
+      await expect(page.getByRole('link', { name: 'Práctica' })).toHaveAttribute('href', '#/juego/obra.oda-a-la-alegria.gtr')
+      await expect(page.getByRole('link', { name: 'Actuación' })).toHaveAttribute('href', '#/juego/obra.oda-a-la-alegria.gtr/actuacion')
     })
   }
 
