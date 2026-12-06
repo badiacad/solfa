@@ -192,7 +192,9 @@ Es una app de **uso personal**: no se distribuye ni se comercializa.
   - En el móvil, «Te espero» va en la barra de abajo; en el PC no cambia.
   - Revisiones: seguridad sin hallazgos (1 INFO); calidad sin bloqueantes. Corrección encontró un test que siempre pasaba: el de «con la marca guardada no sale» no pintaba la tarjeta de inicio. Está arreglado y comprobado con una mutación (ignorar la marca hace fallar el test).
 - Verificado V4.11: typecheck, 1786 unitarios, e2e 172 pasados y 50 omitidos (en una de tres pasadas falló un e2e de forma intermitente), build (precaché 48 entradas). Capturas a 740×360, 844×390 y PC.
-- **Siguiente paso:** PR de V4.11 hacia `main` (con tu OK) y repetir tu prueba en el móvil.
+- **V4.11 en producción** el 2026-12-06: PR badiacad/solfa#11 fusionada (`9424de1`), CI y despliegue en verde.
+- **V4.10 hecho y V4 cerrado** el 2026-12-07: lo has probado todo en producción, en el móvil y el PC (obra con partitura y tablatura, acompañamiento en práctica y actuación, licencia y sin conexión), y funciona.
+- **Siguiente paso:** V5 · Herramientas y estadísticas, empezando por su spec en DRAFT (Puerta 1). Conviene cambiar a Opus para la spec y el troceado.
 
 - **Piano (2026-12-01):** pides adelantar el piano y dejar la voz. Spec en DRAFT en `docs/specs/piano.md`; dudas de una en una. **PN1 (2026-12-02):** el piano va justo después de cerrar V1; V2–V5 de guitarra se corren detrás (cambia R1/R2 al aprobar la spec). **PN2:** el piano empieza por micrófono (no tienes teclado MIDI); MIDI en un slice posterior. **PN3:** las dos manos por separado (lecciones de mano derecha y de izquierda, notas sueltas, nunca a la vez). **PN4:** vista de notas que bajan hacia un teclado, con color por mano y maqueta antes de programar. **PN5:** se reutiliza la calibración de V1 y con piano no hay afinador. **PN6:** la rama del piano sale de `main` cuando V1 esté fusionada; mientras, maqueta y contenido. Spec **APROBADA** el 2026-12-02 (rev. 1: el slice se llama P1, sin renumerar). Revisión 1 del roadmap **APROBADA** el 2026-12-02: P1 va justo detrás de V1.
 
