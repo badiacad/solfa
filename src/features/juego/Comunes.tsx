@@ -13,6 +13,7 @@ import { Icono } from '../../ui/Icono.tsx'
 import { Selector } from '../../ui/Selector.tsx'
 import type { RelojJuego } from '../../juego/acompanamiento.ts'
 import { Acompanamiento } from './Acompanamiento.tsx'
+import { useAvisoInicio } from './AvisoInicio.ts'
 import { esObra, type DatosJuego } from './useEjercicio.ts'
 
 /** Piezas comunes a los dos modos de la vista de juego. */
@@ -92,6 +93,7 @@ interface PropsEmpezar {
 export function PantallaEmpezar({ texto, fase, motivo, alEmpezar }: PropsEmpezar) {
   const { t } = useTranslation()
   const pidiendo = fase === 'pidiendo'
+  const aviso = useAvisoInicio()
   return (
     <Centrado>
       <p className="m-0 text-cuerpo text-texto-suave">{texto}</p>
@@ -100,6 +102,16 @@ export function PantallaEmpezar({ texto, fase, motivo, alEmpezar }: PropsEmpezar
         <p role="alert" className="m-0 text-cuerpo font-semibold text-aviso">
           {t(`afinador.error.${motivo}`)}
         </p>
+      )}
+      {aviso && (
+        <div className="flex flex-col items-center [@media(max-height:480px)]:flex-row [@media(max-height:480px)]:gap-2">
+          <p role="status" className="m-0 text-secundario text-texto-suave">
+            {aviso.texto}
+          </p>
+          <Boton variante="texto" onClick={aviso.alAceptar}>
+            {t('juego.aceptarAviso')}
+          </Boton>
+        </div>
       )}
       <Boton onClick={alEmpezar} disabled={pidiendo}>
         {t(pidiendo ? 'comun.microfono.pidiendo' : 'juego.empezar')}
@@ -160,11 +172,13 @@ export function Cabecera({ datos, modo, alCambiarModo, children }: PropsCabecera
   )
 }
 
-/** Tarjeta centrada sobre la pista (antes de empezar, al terminar). */
+/** Tarjeta centrada sobre la pista (antes de empezar, al terminar). Con poco alto (móvil horizontal, ≤480 px) se compacta; si aun así no cabe, se desplaza. */
 export function Centrado({ children }: { children: ReactNode }) {
   return (
-    <div className="absolute inset-0 flex items-center justify-center p-4">
-      <Tarjeta className="flex max-w-md flex-col items-center gap-3 px-6 py-5 text-center shadow-sm">{children}</Tarjeta>
+    <div className="absolute inset-0 flex items-center justify-center p-4 [@media(max-height:480px)]:p-2">
+      <Tarjeta className="flex max-h-full max-w-md flex-col items-center gap-3 overflow-y-auto px-6 py-5 text-center shadow-sm [@media(max-height:480px)]:gap-1 [@media(max-height:480px)]:py-2">
+        {children}
+      </Tarjeta>
     </div>
   )
 }

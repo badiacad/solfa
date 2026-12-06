@@ -24,26 +24,54 @@ import type { FinalActuacion } from './useActuacion.ts'
 import { esObra, useEjercicio, useObra, type DatosEjercicio, type DatosJuego } from './useEjercicio.ts'
 import { usePractica, type FinalPractica, type VistaPractica } from './usePractica.ts'
 
-/** "Te espero": la nota que falta y, si ha sonado otra, cuál y qué hacer (maqueta `Juego-Practica`). */
-function TeEspero({ esperada, ultimaOida }: { esperada: NotaEsperada; ultimaOida: UltimaOida | null }) {
+/** Lo que dice "Te espero": la nota que falta y, si ha sonado otra, cuál y qué hacer. Una sola fuente para la barra y la tarjeta. */
+function useTextosTeEspero(esperada: NotaEsperada, ultimaOida: UltimaOida | null) {
   const { t } = useTranslation()
   const nombres = useNombresNotas()
   const fallida = ultimaOida && ultimaOida.resultado !== 'correcta' && ultimaOida.esperada.i === esperada.i ? ultimaOida : null
   const consejo = fallida && consejoDe(esperada.midi, fallida.midi)
+  const nota = t('juego.nota', { nota: nombreNota(esperada.midi, nombres), cuerda: esperada.cuerda, traste: esperada.traste })
+  if (!fallida || !consejo) return { nota, haSonado: null }
+  const detalle =
+    consejo.tipo === 'subir' || consejo.tipo === 'bajar'
+      ? `: ${t(`juego.consejo.${consejo.tipo}`, { count: consejo.trastes })}`
+      : consejo.tipo !== 'otra' && `: ${t(`juego.consejo.${consejo.tipo}`)}`
+  return { nota, haSonado: `${t('juego.haSonado', { nota: nombreNota(fallida.midi, nombres) })}${detalle || ''}` }
+}
+
+interface PropsTeEspero {
+  esperada: NotaEsperada
+  ultimaOida: UltimaOida | null
+  /** `barra`: en la barra de abajo, solo por debajo de `lg`; `tarjeta`: sobre la pista, solo en el PC. */
+  variante: 'barra' | 'tarjeta'
+}
+
+/** "Te espero" (maqueta `Juego-Practica`). En el móvil va en la barra (no tapa la línea dorada); en el PC, abajo a la derecha. */
+export function TeEspero({ esperada, ultimaOida, variante }: PropsTeEspero) {
+  const { t } = useTranslation()
+  const { nota, haSonado } = useTextosTeEspero(esperada, ultimaOida)
+  if (variante === 'barra') {
+    return (
+      <div className="flex min-w-0 flex-1 flex-col text-etiqueta lg:hidden">
+        <span className="line-clamp-1 font-semibold">
+          {t('juego.teEspero')}: {nota}
+        </span>
+        {haSonado && (
+          <span role="status" className="line-clamp-1 font-semibold text-aviso">
+            {haSonado}
+          </span>
+        )}
+      </div>
+    )
+  }
   return (
-    // En el móvil, como en la maqueta, bajo la 1.ª cuerda; en el PC, abajo a la derecha (allí iría el panel lateral).
-    <Tarjeta className="absolute top-te-espero-arriba left-te-espero-izquierda flex w-te-espero flex-col gap-1.5 px-4 py-3.5 shadow-sm lg:top-auto lg:right-6 lg:bottom-6 lg:left-auto">
+    <Tarjeta className="absolute right-6 bottom-6 hidden w-te-espero flex-col gap-1.5 px-4 py-3.5 shadow-sm lg:flex">
       <EtiquetaSeccion>{t('juego.teEspero')}</EtiquetaSeccion>
-      <span className="font-titulos text-titulo2">
-        {t('juego.nota', { nota: nombreNota(esperada.midi, nombres), cuerda: esperada.cuerda, traste: esperada.traste })}
-      </span>
-      {fallida && consejo && (
+      <span className="font-titulos text-titulo2">{nota}</span>
+      {haSonado && (
         <span role="status" className="flex items-center gap-1.5 text-secundario font-semibold text-aviso">
           <Icono nombre="cerrar" tamano={14} trazo={2.6} />
-          {t('juego.haSonado', { nota: nombreNota(fallida.midi, nombres) })}
-          {consejo.tipo === 'subir' || consejo.tipo === 'bajar'
-            ? `: ${t(`juego.consejo.${consejo.tipo}`, { count: consejo.trastes })}`
-            : consejo.tipo !== 'otra' && `: ${t(`juego.consejo.${consejo.tipo}`)}`}
+          {haSonado}
         </span>
       )}
     </Tarjeta>
@@ -52,7 +80,7 @@ function TeEspero({ esperada, ultimaOida }: { esperada: NotaEsperada; ultimaOida
 
 function Superpuesto({ vista, alEmpezar }: { vista: VistaPractica; alEmpezar: () => void }) {
   const { t } = useTranslation()
-  if (vista.fase === 'tocando' && vista.esperada) return <TeEspero esperada={vista.esperada} ultimaOida={vista.ultimaOida} />
+  if (vista.fase === 'tocando' && vista.esperada) return <TeEspero variante="tarjeta" esperada={vista.esperada} ultimaOida={vista.ultimaOida} />
   if (vista.fase === 'tocando' || vista.fase === 'guardando' || vista.fase === 'terminado') return null
   return (
     <PantallaEmpezar texto={t('juego.antes')} fase={vista.fase} motivo={vista.motivo} alEmpezar={alEmpezar} />
@@ -126,7 +154,8 @@ function PartidaPractica({ datos, tempoInicial, alCambiarModo, alTerminar }: Pro
             +
           </button>
         </div>
-        <span className="ml-auto text-etiqueta text-texto-suave">{t('juego.estado', { compas: compasActual, total: compases })}</span>
+        {tocando && vista.esperada && <TeEspero variante="barra" esperada={vista.esperada} ultimaOida={vista.ultimaOida} />}
+        <span className="ml-auto shrink-0 text-etiqueta text-texto-suave">{t('juego.estado', { compas: compasActual, total: compases })}</span>
       </footer>
     </>
   )

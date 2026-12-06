@@ -8,7 +8,8 @@ import { ID_PRUEBA_ACTUAL } from '../../contenido/catalogoActual.ts'
 import { ProveedorBase } from '../../data/BaseContexto.tsx'
 import { crearBase, type BaseSolfa } from '../../data/base.ts'
 import { iniciarIdiomas } from '../../i18n/idiomas.ts'
-import { Juego } from './Juego.tsx'
+import type { UltimaOida } from '../../juego/motorPractica.ts'
+import { Juego, TeEspero } from './Juego.tsx'
 
 // La pista se dibuja con PixiJS, que no hace falta (ni funciona) en jsdom.
 vi.mock('./Lienzo.tsx', () => ({ Lienzo: () => null }))
@@ -165,5 +166,33 @@ describe('Juego con una obra', () => {
     pintar(await baseConObra(false), ID_OBRA, false)
 
     expect(await screen.findByText('Este ejercicio no existe.')).toBeTruthy()
+  })
+})
+
+describe('«Te espero» (V4.11)', () => {
+  const esperada = { i: 0, midi: 64, inicio: 0, duracion: 1, cuerda: 1, traste: 0, compas: 1 }
+
+  it('en la barra muestra la nota, la cuerda y el traste, y el «Ha sonado» con su consejo', () => {
+    const ultimaOida = { midi: 65, resultado: 'mala', esperada } as unknown as UltimaOida
+    const { container } = render(
+      <I18nextProvider i18n={idiomas}>
+        <footer>
+          <TeEspero variante="barra" esperada={esperada} ultimaOida={ultimaOida} />
+        </footer>
+      </I18nextProvider>,
+    )
+
+    const barra = container.querySelector('footer')
+    expect(barra?.textContent).toContain('Te espero: Mi · cuerda 1 · traste 0')
+    expect(screen.getByRole('status').textContent).toContain('Ha sonado')
+  })
+
+  it('sin otra nota sonada no hay «Ha sonado»', () => {
+    render(
+      <I18nextProvider i18n={idiomas}>
+        <TeEspero variante="barra" esperada={esperada} ultimaOida={null} />
+      </I18nextProvider>,
+    )
+    expect(screen.queryByRole('status')).toBeNull()
   })
 })
