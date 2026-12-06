@@ -26,7 +26,7 @@ test.describe('vista de juego en práctica', () => {
     await expect(page.locator('canvas')).toHaveCount(1)
 
     await page.getByRole('button', { name: 'Empezar' }).click()
-    await expect(page.getByText('Mi · cuerda 1 · traste 0')).toBeVisible({ timeout: 10_000 })
+    await expect(page.getByText('Mi · cuerda 1 · traste 0').filter({ visible: true })).toBeVisible({ timeout: 10_000 })
     await expect(page.getByText('Sin puntuación · compás 1 de 4')).toBeVisible()
 
     // P8: el resumen de práctica sustituye a la vista de juego, con el intento ya guardado.
@@ -44,7 +44,7 @@ test.describe('vista de juego en práctica', () => {
   test('tras practicar más despacio sin fallos sugiere subir el tempo y deja practicar a ese tempo', async ({ page }) => {
     await abrirApp(page, '/#/juego/gtr.g1.e01')
     await page.getByRole('button', { name: 'Empezar' }).click()
-    await expect(page.getByText('Mi · cuerda 1 · traste 0')).toBeVisible({ timeout: 10_000 })
+    await expect(page.getByText('Mi · cuerda 1 · traste 0').filter({ visible: true })).toBeVisible({ timeout: 10_000 })
     await page.getByRole('button', { name: 'Bajar el tempo' }).click()
     await page.getByRole('button', { name: 'Bajar el tempo' }).click()
     await expect(page.getByText('♩ 54 · 90 %')).toBeVisible()
@@ -58,7 +58,7 @@ test.describe('vista de juego en práctica', () => {
   test('el tempo se cambia en pasos del 5 % y la pausa se alterna', async ({ page }) => {
     await abrirApp(page, '/#/juego/gtr.g1.e01')
     await page.getByRole('button', { name: 'Empezar' }).click()
-    await expect(page.getByText('Mi · cuerda 1 · traste 0')).toBeVisible({ timeout: 10_000 })
+    await expect(page.getByText('Mi · cuerda 1 · traste 0').filter({ visible: true })).toBeVisible({ timeout: 10_000 })
 
     await page.getByRole('button', { name: 'Bajar el tempo' }).click()
     await expect(page.getByText('♩ 57 · 95 %')).toBeVisible()

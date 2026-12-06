@@ -73,10 +73,8 @@
   --spacing-barra-inferior: 76px;
   --spacing-menu-lateral: 256px;
 
-  /* Tarjeta "Te espero" de la vista de juego en el móvil (maqueta Juego-Practica): bajo la 1.ª cuerda */
+  /* Tarjeta "Te espero" de la vista de juego en el PC (maqueta Juego-Practica) */
   --spacing-te-espero: 320px;
-  --spacing-te-espero-arriba: 96px;
-  --spacing-te-espero-izquierda: 192px;
 
   /* Radios */
   --radius-boton: 10px;

@@ -2,6 +2,7 @@
 import 'fake-indexeddb/auto'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import type { i18n } from 'i18next'
+import type { ReactNode } from 'react'
 import { I18nextProvider } from 'react-i18next'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { leerAjustes } from '../../data/ajustes.ts'
@@ -11,6 +12,7 @@ import { iniciarIdiomas } from '../../i18n/idiomas.ts'
 import type { RelojJuego } from '../../juego/acompanamiento.ts'
 import type { ControlSonido, EstadoSonido, PreferenciasSonido } from '../../notation/sonido.ts'
 import { Acompanamiento } from './Acompanamiento.tsx'
+import { PantallaEmpezar } from './Comunes.tsx'
 
 // Partitura simulada (alphaTab no corre en jsdom): entrega un reproductor falso que anota las órdenes, guarda las
 // preferencias recibidas y deja avisar de cada estado del sonido o de un fallo, como la real.
@@ -52,6 +54,7 @@ vi.mock('../../notation/Partitura.tsx', async () => {
 const ARCHIVO = 'obra.oda-a-la-alegria.gtr'
 const AURICULARES = 'Mejor con auriculares: si el acompañamiento suena por el altavoz, el micrófono puede oírlo.'
 const AVISO = 'No se ha podido preparar el acompañamiento. Puedes tocar igual, sin él.'
+const CLAVE_AURICULARES = 'solfa.avisoAuriculares'
 const AVISO_TIRA = 'No se ha podido dibujar la partitura. Puedes tocar igual.'
 const MUSICXML = new TextEncoder().encode('<score-partwise/>').buffer as ArrayBuffer
 
@@ -65,6 +68,8 @@ beforeAll(async () => {
 
 afterEach(async () => {
   cleanup()
+  vi.restoreAllMocks()
+  sessionStorage.clear()
   simulada.ordenes = []
   simulada.sonido = undefined
   simulada.bytes = undefined
@@ -96,14 +101,23 @@ function relojDePrueba() {
   return { reloj, leer: () => reloj.actual }
 }
 
-function pintar(base: BaseSolfa, archivo: string | undefined, leerReloj: () => RelojJuego) {
-  return render(
+/** La tarjeta de inicio, que es donde se pinta el aviso de auriculares (V4-D23); sin ella, la partida está en marcha. */
+const INICIO = <PantallaEmpezar texto="Antes" fase="inicio" alEmpezar={() => {}} />
+
+function vista(base: BaseSolfa, archivo: string | undefined, leerReloj: () => RelojJuego, hijo?: ReactNode) {
+  return (
     <I18nextProvider i18n={idiomas}>
       <ProveedorBase base={base}>
-        <Acompanamiento archivo={archivo} leerReloj={leerReloj} />
+        <Acompanamiento archivo={archivo} leerReloj={leerReloj}>
+          {hijo}
+        </Acompanamiento>
       </ProveedorBase>
-    </I18nextProvider>,
+    </I18nextProvider>
   )
+}
+
+function pintar(base: BaseSolfa, archivo: string | undefined, leerReloj: () => RelojJuego, hijo?: ReactNode) {
+  return render(vista(base, archivo, leerReloj, hijo))
 }
 
 describe('Acompanamiento en la vista de juego (V4.8b2)', () => {
@@ -173,7 +187,7 @@ describe('Acompanamiento en la vista de juego (V4.8b2)', () => {
   })
 
   it('recomienda auriculares mientras el sonido no falla y no bloquea nada', async () => {
-    pintar(await baseConArchivo(), ARCHIVO, relojDePrueba().leer)
+    pintar(await baseConArchivo(), ARCHIVO, relojDePrueba().leer, INICIO)
     await screen.findByTestId('partitura')
 
     expect(screen.getByRole('status').textContent).toBe(AURICULARES)
@@ -252,5 +266,92 @@ describe('Acompanamiento en la vista de juego (V4.8b2)', () => {
     pintar(await baseConArchivo(), undefined, relojDePrueba().leer)
     expect(await screen.findByText(AVISO)).toBeTruthy()
     expect(screen.queryByTestId('partitura')).toBeNull()
+  })
+
+  describe('«Aceptar» en los avisos (V4.11)', () => {
+    it('aceptar el aviso de auriculares lo oculta y lo guarda para toda la sesión', async () => {
+      pintar(await baseConArchivo(), ARCHIVO, relojDePrueba().leer, INICIO)
+      await screen.findByTestId('partitura')
+
+      fireEvent.click(screen.getByRole('button', { name: 'Aceptar' }))
+
+      expect(screen.queryByText(AURICULARES)).toBeNull()
+      expect(screen.queryByRole('button', { name: 'Aceptar' })).toBeNull()
+      expect(sessionStorage.getItem(CLAVE_AURICULARES)).toBe('1')
+    })
+
+    it('con la marca guardada (otra obra o recarga) no sale; si el sonido falla, el aviso de fallo sí', async () => {
+      sessionStorage.setItem(CLAVE_AURICULARES, '1')
+      pintar(await baseConArchivo(), ARCHIVO, relojDePrueba().leer, INICIO)
+      await screen.findByTestId('partitura')
+      expect(screen.getByRole('button', { name: 'Empezar' })).toBeTruthy()
+      expect(screen.queryByText(AURICULARES)).toBeNull()
+      expect(screen.queryByRole('button', { name: 'Aceptar' })).toBeNull()
+
+      act(() => simulada.avisar('error'))
+      expect(await screen.findByText(AVISO)).toBeTruthy()
+      expect(screen.getByRole('button', { name: 'Aceptar' })).toBeTruthy()
+    })
+
+    it('si sessionStorage lanza, el aviso sale y se puede aceptar', async () => {
+      vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+        throw new Error('bloqueado')
+      })
+      vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+        throw new Error('bloqueado')
+      })
+      pintar(await baseConArchivo(), ARCHIVO, relojDePrueba().leer, INICIO)
+      await screen.findByTestId('partitura')
+      expect(screen.getByText(AURICULARES)).toBeTruthy()
+
+      fireEvent.click(screen.getByRole('button', { name: 'Aceptar' }))
+
+      expect(screen.queryByText(AURICULARES)).toBeNull()
+    })
+
+    it('el aviso de auriculares va dentro de la tarjeta de inicio y desaparece al empezar', async () => {
+      const base = await baseConArchivo()
+      const { leer } = relojDePrueba()
+      const { rerender } = pintar(base, ARCHIVO, leer, INICIO)
+      await screen.findByTestId('partitura')
+      const aviso = screen.getByText(AURICULARES)
+      expect(aviso.closest('div.absolute')?.contains(screen.getByRole('button', { name: 'Empezar' }))).toBe(true)
+
+      rerender(vista(base, ARCHIVO, leer))
+      expect(screen.queryByText(AURICULARES)).toBeNull()
+      expect(screen.queryByRole('button', { name: 'Aceptar' })).toBeNull()
+    })
+
+    it('el fallo antes de empezar va en la tarjeta de inicio; durante la partida, abajo a la izquierda', async () => {
+      const base = await baseConArchivo()
+      const { leer } = relojDePrueba()
+      const { rerender } = pintar(base, ARCHIVO, leer, INICIO)
+      await screen.findByTestId('partitura')
+      act(() => simulada.avisar('error'))
+      const enTarjeta = await screen.findByText(AVISO)
+      expect(enTarjeta.closest('div.absolute')?.contains(screen.getByRole('button', { name: 'Empezar' }))).toBe(true)
+
+      // Al empezar, sin aceptarlo, el aviso sigue a la vista, ya abajo a la izquierda.
+      rerender(vista(base, ARCHIVO, leer))
+      expect(screen.queryByRole('button', { name: 'Empezar' })).toBeNull()
+      expect(screen.getByText(AVISO).closest('div')?.className).toContain('bottom-2')
+    })
+
+    it('un fallo con la partida ya en marcha sale abajo a la izquierda', async () => {
+      pintar(await baseConArchivo(), ARCHIVO, relojDePrueba().leer)
+      await screen.findByTestId('partitura')
+      act(() => simulada.avisar('error'))
+      expect((await screen.findByText(AVISO)).closest('div')?.className).toContain('bottom-2')
+    })
+
+    it('el aviso de fallo se oculta con «Aceptar» y no se guarda', async () => {
+      pintar(await baseConArchivo(false), ARCHIVO, relojDePrueba().leer)
+      expect(await screen.findByText(AVISO)).toBeTruthy()
+
+      fireEvent.click(screen.getByRole('button', { name: 'Aceptar' }))
+
+      expect(screen.queryByText(AVISO)).toBeNull()
+      expect(sessionStorage.getItem(CLAVE_AURICULARES)).toBeNull()
+    })
   })
 })
