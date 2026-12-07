@@ -27,7 +27,7 @@
 | V1 | Guitarra, notas sueltas | `feat/V1-guitarra-notas` | — | hecho (PR badiacad/solfa#7, fusionada el 2026-12-03) |
 | V2 | Grado 1 de guitarra completo | `feat/V2-grado1-guitarra` | V1 | hecho (PR badiacad/solfa#8, fusionada el 2026-12-03) |
 | V3 | Progreso en la nube | `feat/V3-progreso-nube` | V1 | hecho (PR badiacad/solfa#9, fusionada el 2026-12-04) |
-| V4 | Partitura, tablatura y repertorio | `feat/V4-partitura-repertorio` | V2 | en curso |
+| V4 | Partitura, tablatura y repertorio | `feat/V4-partitura-repertorio` | V2 | hecho (PR badiacad/solfa#10, fusionada el 2026-12-06; arreglo V4.11 en badiacad/solfa#11) |
 | V5 | Herramientas y estadísticas | `feat/V5-herramientas` | V2 | pendiente |
 | P1 *(rev. 1, rev. 2)* | Piano por micrófono | `feat/P1-piano` (desde `main`) | V1 (va tras V5, R9) | pendiente |
 
@@ -234,7 +234,7 @@ Rama de todos: `feat/V2-grado1-guitarra`, un commit por troceo. Temario propuest
 | V4.8b2 | Acompañamiento sincronizado con la vista de juego (V4-D8): avanza en actuación y espera tu nota en práctica | V4.8a, V4.8b1 | hecho | Tests del controlador y e2e |
 | V4.9 | Tira de partitura sincronizada debajo de la vista de juego en el PC | V4.1, V4.8b2 | hecho | 1777 unitarios y 168 e2e (tira en actuación y práctica, sin tira en ejercicios ni en el móvil); desplazamiento comprobado en Chromium con Amazing Grace |
 | V4.11 | Arreglo de tu prueba en el móvil: el aviso de auriculares lleva «Aceptar» (V4-D19) y «Te espero» va en la barra de abajo (V4-D20) | V4.8b2, V4.9 | hecho | 1786 unitarios y 172 e2e (a 740×360: aviso en la tarjeta de inicio, «Empezar» pulsable y la tarjeta cabe entera; «Te espero» fuera de la pista); capturas a 740×360, 844×390 y PC |
-| V4.10 | Prueba del slice en el móvil y el PC (§2, V4) | Todos | pendiente | Abrir una obra, ver partitura y tablatura, tocarla con acompañamiento en práctica y actuación, consultar su licencia; sin conexión |
+| V4.10 | Prueba del slice en el móvil y el PC (§2, V4) | Todos | hecho | Probado por ti en el móvil y el PC el 2026-12-07, en producción y tras V4.11: abrir una obra, ver partitura y tablatura, tocarla con acompañamiento en práctica y actuación, consultar su licencia; sin conexión |
 
 ## 4. Fases posteriores al MVP
 
